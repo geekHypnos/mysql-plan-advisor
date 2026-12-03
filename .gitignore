@@ -1,0 +1,15 @@
+/target/
+/private-batches/
+.env
+.env.*
+*.jar
+*.class
+*.log
+*.p12
+*.pem
+*.key
+*.jks
+.DS_Store
+.idea/
+.vscode/
+__pycache__/

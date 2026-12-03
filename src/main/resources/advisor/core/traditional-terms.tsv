@@ -1,0 +1,68 @@
+# MySQL TRADITIONAL EXPLAIN terms; independently written descriptions, not performance guarantees.
+select_type	SIMPLE	单个查询块，没有子查询或 UNION。
+select_type	PRIMARY	包含子查询或集合运算的语句中，最外层的查询块。
+select_type	UNION	UNION 中第一个分支之后的查询块。
+select_type	DEPENDENT	旧词表中的依赖标记；需结合查询块和当前版本的完整 select_type 判断。
+select_type	DEPENDENT UNION	UNION 中依赖外层数据的后续分支。
+select_type	UNION RESULT	合并 UNION 分支结果的步骤。
+select_type	SUBQUERY	子查询中的第一个查询块。
+select_type	DEPENDENT SUBQUERY	依赖外层值的子查询块；执行次数不能仅由此标签算出。
+select_type	DERIVED	FROM 子句中的派生表查询块。
+select_type	MATERIALIZED	子查询被物化，其结果可供后续步骤访问。
+select_type	UNCACHEABLE SUBQUERY	子查询结果不能复用，需针对外层行重新计算。
+select_type	UNCACHEABLE UNION	UNION 的后续分支属于不可缓存的子查询。
+type	system	只有一行的系统表访问，是 const 的特例。
+type	const	通过常量条件最多匹配一行，其列可在后续步骤作为常量使用。
+type	eq_ref	对前序表的每个行组合，通过唯一键等值查找最多一行。
+type	ref	按索引键等值查找，可以匹配多行。
+type	fulltext	通过全文索引检索。
+type	ref_or_null	除等值查找外，还检查索引键为 NULL 的行。
+type	index_merge	组合多个索引扫描；具体采用并集或交集可查 Extra。
+type	unique_subquery	某些 IN 子查询使用唯一索引查找。
+type	index_subquery	某些 IN 子查询使用非唯一索引查找。
+type	range	按一个或多个索引区间访问数据。
+type	index	扫描索引；是否覆盖所需列要结合 Extra 判断。
+type	ALL	扫描整张表；小表或低选择性查询也可能适合此方式。
+extra	Using temporary	使用内部临时表保存中间结果，不等于一定落盘。
+extra	Using filesort	需要额外排序，不能直接用索引顺序完成；可能在内存完成，并不证明发生磁盘排序。
+extra	Using index condition	索引条件下推：部分过滤可在取完整行前进行，并非覆盖索引的同义词。
+extra	Range checked for each record	结合前序行的值重新评估是否采用范围访问。
+extra	Using where with pushed condition	部分过滤条件下推到存储引擎处理。
+extra	Using MRR	使用多范围读取策略组织数据行访问。
+extra	Skip_open_table	元数据查询无需打开目标表文件。
+extra	Open_frm_only	元数据查询只需表定义；这是与服务端版本相关的标记。
+extra	Open_full_table	元数据查询需要打开完整的表。
+extra	Scanned	报告元数据查询扫描的数据库目录范围。
+extra	Using index for group-by	通过索引获取分组或去重所需的列，不同于普通的覆盖索引扫描。
+extra	Start temporary	半连接的 Duplicate Weedout 去重区间开始。
+extra	End temporary	半连接的 Duplicate Weedout 去重区间结束。
+extra	FirstMatch	半连接找到首个匹配后即可停止继续查找该组合。
+extra	Materialize	计划将子查询结果物化供后续访问。
+extra	Start materialize	子查询物化区间开始。
+extra	End materialize	子查询物化区间结束。
+extra	unique row not found	按唯一键查找时未找到满足条件的行。
+extra	Index dive skipped due to FORCE	强制使用索引的特定计划跳过了索引探测估算。
+extra	Impossible WHERE noticed after reading const tables	读取常量表后判定 WHERE 不可能成立。
+extra	Using where	该步骤会用过滤条件筛选行。
+extra	Using join buffer	连接使用缓冲区；括号中的算法可帮助区分哈希连接等实现。
+extra	Using index	可以从覆盖索引获取所需列，无需另行读取完整行。
+extra	const row not found	常量表访问没有找到匹配行。
+extra	Distinct	针对当前行组合，找到首个所需的不同值后可停止继续匹配。
+extra	Full scan on NULL key	相关键值为 NULL 时可能转为扫描，不能由此断言每次都会全扫。
+extra	Impossible HAVING	HAVING 不可能成立，没有分组能通过这个条件。
+extra	Impossible WHERE	WHERE 条件不可能成立，不代表执行全表扫描。
+extra	LooseScan	半连接使用索引跳过同组的重复候选值。
+extra	No matching min/max row	没有行能为本次 MIN/MAX 查找提供匹配值。
+extra	no matching row in const table	常量表中不存在满足连接条件的行。
+extra	No matching rows after partition pruning	分区裁剪后没有需要处理的匹配行。
+extra	No tables used	该查询块不需要读取表。
+extra	Not exists	可在确认存在匹配行后提前结束反连接查找。
+extra	Plan isn't ready yet	查看另一连接时计划尚未准备好。
+extra	Using intersect	索引合并采用交集。
+extra	Using union	索引合并采用并集。
+extra	Using sort_union	索引合并采用排序并集。
+extra	Backward index scan	沿索引的反方向扫描。
+extra	Using index for skip scan	通过索引跳跃扫描访问范围。
+extra	Select tables optimized away	优化阶段即可求得结果，无需按普通方式扫描这些表。
+extra	Recursive	该步骤是递归公用表表达式的递归部分。
+extra	Zero limit	LIMIT 为零，无需返回数据行。

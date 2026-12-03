@@ -1,0 +1,134 @@
+[
+  {
+    "case": "upstream",
+    "sql": "select 1",
+    "bytes": 8,
+    "fingerprint": "select ?"
+  },
+  {
+    "case": "outer-whitespace",
+    "sql": "  SeLeCt   123456 ;  ",
+    "bytes": 10,
+    "fingerprint": "select ? ;"
+  },
+  {
+    "case": "huge-literal",
+    "sql": "select 'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'",
+    "bytes": 8,
+    "fingerprint": "select ?"
+  },
+  {
+    "case": "comment",
+    "sql": "SELECT /* lengthy synthetic comment */ 1 FROM t WHERE a = 42",
+    "bytes": 59,
+    "fingerprint": "select /* lengthy synthetic comment */ ? from t where a = ?"
+  },
+  {
+    "case": "list",
+    "sql": "SELECT id FROM t WHERE id IN (1, 2, 3, 4, 5)",
+    "bytes": 32,
+    "fingerprint": "select id from t where id in(?+)"
+  },
+  {
+    "case": "tuple-list",
+    "sql": "select * from t where (a,b) in ((1,2),(3,4))",
+    "bytes": 34,
+    "fingerprint": "select * from t where (a,b) in(?+)"
+  },
+  {
+    "case": "subquery-list",
+    "sql": "SELECT id FROM t WHERE id IN (SELECT id FROM u WHERE n=10)",
+    "bytes": 32,
+    "fingerprint": "select id from t where id in(?+)"
+  },
+  {
+    "case": "values",
+    "sql": "INSERT INTO t(a,b) VALUES (1,'ok'),(2,'other')",
+    "bytes": 29,
+    "fingerprint": "insert into t(a,b) values(?+)"
+  },
+  {
+    "case": "update",
+    "sql": "UPDATE t SET a=3 WHERE id = 1234;",
+    "bytes": 30,
+    "fingerprint": "update t set a=? where id = ?;"
+  },
+  {
+    "case": "unary",
+    "sql": "select -12, +1.5e-2, a-3, 0xAF from shard32",
+    "bytes": 31,
+    "fingerprint": "select ?, ?, a?, ? from shard32"
+  },
+  {
+    "case": "order",
+    "sql": "select a from t order by a ASC, b DESC",
+    "bytes": 34,
+    "fingerprint": "select a from t order by a, b desc"
+  },
+  {
+    "case": "non-ascii",
+    "sql": "SELECT `订单列` FROM `订单` WHERE id=123",
+    "bytes": 43,
+    "fingerprint": "select `订单列` from `订单` where id=?"
+  },
+  {
+    "case": "unicode-literal",
+    "sql": "SELECT '工单😀' FROM t",
+    "bytes": 15,
+    "fingerprint": "select ? from t"
+  },
+  {
+    "case": "backticks",
+    "sql": "select `col1`, `sales-42` from `sales-42`",
+    "bytes": 41,
+    "fingerprint": "select `col1`, `sales-42` from `sales-42`"
+  },
+  {
+    "case": "existing-placeholders",
+    "sql": "select * from t where a=? and b in (?, ?, ?)",
+    "bytes": 38,
+    "fingerprint": "select * from t where a=? and b in(?+)"
+  },
+  {
+    "case": "null",
+    "sql": "select null, isnull(x) from t where y is null",
+    "bytes": 42,
+    "fingerprint": "select ?, isnull(x) from t where y is null"
+  },
+  {
+    "case": "whitespace-lines",
+    "sql": "SELECT\r\n a,\tb FROM t -- explanation\n WHERE a = 123",
+    "bytes": 30,
+    "fingerprint": "select a, b from t where a = ?"
+  },
+  {
+    "case": "escaped-quote",
+    "sql": "select 'it\\'s OK' from t",
+    "bytes": 15,
+    "fingerprint": "select ? from t"
+  },
+  {
+    "case": "long-name",
+    "sql": "SELECT synthetic_identifier_that_does_not_shrink FROM t",
+    "bytes": 55,
+    "fingerprint": "select synthetic_identifier_that_does_not_shrink from t"
+  },
+  {
+    "case": "executable-comment",
+    "sql": "select /*! SQL_NO_CACHE */ id from t",
+    "bytes": 36,
+    "fingerprint": "select /*! sql_no_cache */ id from t"
+  },
+  {
+    "case": "date",
+    "sql": "select date('2024-06-01') from t",
+    "bytes": 21,
+    "fingerprint": "select date(?) from t"
+  },
+  {
+    "case": "call",
+    "sql": "CALL example_proc(1, 'text')",
+    "bytes": 17,
+    "fingerprint": "call example_proc"
+  }
+]

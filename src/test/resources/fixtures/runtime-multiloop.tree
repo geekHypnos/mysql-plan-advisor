@@ -1,0 +1,4 @@
+-> Nested loop inner join  (cost=2.5 rows=4) (actual time=0.1..2 rows=4 loops=1)
+    -> Table scan on a  (cost=1 rows=8) (actual time=0.01..0.1 rows=8 loops=1)
+    -> Filter: (b.id = a.id)  (cost=1 rows=5e-1) (actual time=1e-2..1.5e-1 rows=0.5 loops=8)
+        -> Index lookup on b using ix (id=a.id)  (cost=1 rows=1) (never executed)

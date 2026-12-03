@@ -1,0 +1,110 @@
+{
+  "commit": "c12ae96ca63adac5eda38ca07b6d0fdf33a8552b",
+  "source": "ast/rewrite_test.go",
+  "cases": [
+    {
+      "line": 218,
+      "rule": "HAVING",
+      "original": "SELECT state, COUNT(*) FROM Drivers GROUP BY state HAVING state IN ('GA', 'TX') ORDER BY state",
+      "upstream": "select state, COUNT(*) from Drivers where state in ('GA', 'TX') group by state order by state asc",
+      "rows": 2,
+      "input_sha256": "7a47c7055e47014dd15ff4a7a7cc94141d8c578f36627bde52184ba7b4420907"
+    },
+    {
+      "line": 222,
+      "rule": "HAVING",
+      "original": "SELECT state, COUNT(*) FROM Drivers WHERE col =1 GROUP BY state HAVING state IN ('GA', 'TX') ORDER BY state",
+      "upstream": "select state, COUNT(*) from Drivers where (col = 1) and state in ('GA', 'TX') group by state order by state asc",
+      "rows": 1,
+      "input_sha256": "749e8d7ea2c5bb7b4be877253f4a93208554724e91b7e2db775ceccda881b5cb"
+    },
+    {
+      "line": 226,
+      "rule": "HAVING",
+      "original": "SELECT state, COUNT(*) FROM Drivers WHERE col =1 or col1 =2 GROUP BY state HAVING state IN ('GA', 'TX') ORDER BY state",
+      "upstream": "select state, COUNT(*) from Drivers where (col = 1 or col1 = 2) and state in ('GA', 'TX') group by state order by state asc",
+      "rows": 2,
+      "input_sha256": "db052f06b8ecbf767f0e206618fff467bf33b56855e2dde22969328e80b8b501"
+    },
+    {
+      "line": 508,
+      "rule": "SUB_TO_JOIN",
+      "original": "SELECT * FROM t1 WHERE id IN (SELECT id FROM t2);",
+      "upstream": "",
+      "rows": 2,
+      "input_sha256": "8f96135a5ab06591815f5515fd06f042709fa3cd5a66438fbfa7704ca9189ac2"
+    },
+    {
+      "line": 513,
+      "rule": "SUB_TO_JOIN",
+      "original": "SELECT * FROM t1 WHERE id NOT IN (SELECT id FROM t2);",
+      "upstream": "",
+      "rows": 0,
+      "input_sha256": "c0ed8367cf1222badb31b564bcd0769e50674aafb4f177b69597eabbc59ccaec"
+    },
+    {
+      "line": 518,
+      "rule": "SUB_TO_JOIN",
+      "original": "SELECT * FROM t1 WHERE NOT EXISTS (SELECT id FROM t2 WHERE t1.id=t2.id);",
+      "upstream": "",
+      "rows": 2,
+      "input_sha256": "bbc6137f1327d4e3ac8fa8e2165410d9706e8cb528f7b12d48a303f05041041f"
+    },
+    {
+      "line": 594,
+      "rule": "DISTINCT_STAR",
+      "original": "SELECT DISTINCT * FROM film;",
+      "upstream": "SELECT * FROM film;",
+      "rows": 3,
+      "input_sha256": "cce7b58f8c52655221f016d86d4ff554e5dc1cefabf4952bf899f546cc14b4a9"
+    },
+    {
+      "line": 602,
+      "rule": "DISTINCT_STAR",
+      "original": "SELECT DISTINCT film.* FROM film;",
+      "upstream": "SELECT * FROM film;",
+      "rows": 3,
+      "input_sha256": "5c79f8f96a629374e3d99d5a86e0894b10c88f205d0796def0da365872b21752"
+    },
+    {
+      "line": 720,
+      "rule": "OR_TO_IN",
+      "original": "select country_id from city where country_id = 1 or country_id = 2 or country_id = 3;",
+      "upstream": "select country_id from city where country_id in (1, 2, 3)",
+      "rows": 4,
+      "input_sha256": "c960999722fa180376923c92bae96b630bc0cadd7842a4f5453272bb20840357"
+    },
+    {
+      "line": 734,
+      "rule": "OR_TO_IN",
+      "original": "select country_id from city where col1 = 1 or col2 = 1 or col2 = 2;",
+      "upstream": "select country_id from city where col1 = 1 or col2 in (1, 2)",
+      "rows": 5,
+      "input_sha256": "4629ce8156ca267b2fe7ebc33ed7e43089aef0c471132d2ab734dea9250daa23"
+    },
+    {
+      "line": 738,
+      "rule": "OR_TO_IN",
+      "original": "select country_id from city where col1 = 1 or col2 = 1 or col2 = 2 or col1 = 3;",
+      "upstream": "select country_id from city where col2 in (1, 2) or col1 in (1, 3)",
+      "rows": 6,
+      "input_sha256": "84ebce6d6ad5dbc54cf29e63a45968097fe348815eb88848aea801cbae5b1a39"
+    },
+    {
+      "line": 742,
+      "rule": "OR_TO_IN",
+      "original": "select country_id from city where (col1 = 1 or col2 = 1 or col2 = 2 ) or col1 = 3;",
+      "upstream": "select country_id from city where (col1 = 1 or col2 in (1, 2)) or col1 = 3",
+      "rows": 6,
+      "input_sha256": "c95239aa498cb6ed7be759ac8596c3b27799c95da39f29a13f9e89ff8a60ad8d"
+    },
+    {
+      "line": 746,
+      "rule": "OR_TO_IN",
+      "original": "select country_id from city where col1 = 1 or (col2 = 1 or col2 = 2 ) or col1 = 3;",
+      "upstream": "select country_id from city where (col2 in (1, 2)) or col1 in (1, 3)",
+      "rows": 6,
+      "input_sha256": "98ebdde93512afbfb00eb96b8a999eb7d1750d49372f2e31a1c54da79adf3aaf"
+    }
+  ]
+}

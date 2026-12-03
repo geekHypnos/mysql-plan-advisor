@@ -1,0 +1,21 @@
+诊断数：3
+[INFO] TEMPORARY_TABLE：计划使用临时表或物化子查询。
+  root/grouping_operation using_filesort=false (boolean)
+  root/grouping_operation using_temporary_table=true (boolean)
+  建议：核对去重、分组或子查询的中间结果规模，不据此断言临时表已落盘。
+[WARNING] FULL_TABLE_SCAN：预计逐行扫描整表，扫描行数达到筛查阈值。
+  root/grouping_operation/table table_name=trips (name)
+  root/grouping_operation/table access_type=ALL (enum)
+  root/grouping_operation/table rows_examined_per_scan=314455 (rows)
+  root/grouping_operation/table filtered=100.0 (percent)
+  建议：核对过滤条件和返回比例；需要读取大部分数据时，全表扫描可能合理。
+[WARNING] NON_SARGABLE_PREDICATE：过滤列被函数包裹。
+  Span[start=45, end=64] predicate=YEAR(trip_day)=2021 (sql)
+  Span[start=45, end=64] blockId=0 (block)
+  建议：确认列类型、日期范围与数据完整性后，评估等价范围条件。
+原 SQL：SELECT route_code, COUNT(*) FROM trips WHERE YEAR(trip_day)=2021 GROUP BY route_code
+执行计划：[{key=无, table=trips, estimatedRows=314455, access=ALL}]；实际检查 300004 行；服务端耗时 133.988 ms（中位数）
+优化 SQL：SELECT route_code, COUNT(*) FROM trips WHERE (trip_day >= '2021-01-01' AND trip_day < '2022-01-01') GROUP BY route_code
+执行计划：[{key=ix_trip_day, table=trips, estimatedRows=5477, access=range}]；实际检查 5477 行；服务端耗时 9.888 ms（中位数）
+同一快照，逐行比较分组键和计数（忽略行序）；74 组，8 对计时：结果一致，本次实测改写更快。
+原耗时 / 改写耗时 = 13.55 倍（仅本次数据与环境）。

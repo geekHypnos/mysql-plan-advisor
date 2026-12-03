@@ -1,0 +1,39 @@
+# Derived from XiaoMi/soar (c12ae96ca63adac5eda38ca07b6d0fdf33a8552b) ast/token.go and vendored gedex/inflector.
+# Transformed for Java matching only. Notices and licenses: META-INF/third-party/.
+keywords	_binary add against all alter analyze and as asc auto_increment begin between bigint binary bit blob bool boolean by case cast char character charset collate column comment commit constraint convert create cross current_date current_time current_timestamp database databases date datetime decimal default delete desc describe distinct div double drop duplicate else end enum escape exists expansion explain false float for force foreign from fulltext geometry geometrycollection global group group_concat having if ignore in index inner insert int integer interval into is join json key key_block_size keys language last_insert_id left less like limit linestring localtime localtimestamp lock longblob longtext match maxvalue mediumblob mediumint mediumtext mod mode multilinestring multipoint multipolygon names natural nchar next not null numeric offset on optimize or order outer partition point polygon primary procedure query real regexp rename reorganize repair replace right rlike rollback schema select separator session set share show signed smallint spatial sql_cache sql_no_cache start status straight_join stream substr substring table tables text than then time timestamp tinyblob tinyint tinytext to transaction trigger true truncate union unique unsigned update use using utc_date utc_time utc_timestamp values varbinary varchar variables view vindex vindexes vitess_keyspaces vitess_shards vitess_tablets vschema_tables when where with year zerofill
+irregular	foes|waves|curves|atlases|beefs|brothers|cafes|children|cookies|corpuses|cows|ganglions|genies|genera|graffiti|hoofs|loaves|men|monies|mongooses|moves|mythoi|niches|numina|occiputs|octopuses|opuses|oxen|penises|people|sexes|soliloquies|testes|trilbys|turfs|potatoes|heroes|teeth|geese|feet
+invariant	Amoyese|bison|Borghese|bream|breeches|britches|buffalo|cantus|carp|chassis|clippers|cod|coitus|Congoese|contretemps|corps|debris|diabetes|djinn|eland|elk|equipment|Faroese|flounder|Foochowese|gallows|Genevese|Genoese|Gilbertese|graffiti|headquarters|herpes|hijinks|Hottentotese|information|innings|jackanapes|Kiplingese|Kongoese|Lucchese|mackerel|Maltese|.*?media|mews|moose|mumps|Nankingese|news|nexus|Niasese|Pekingese|Piedmontese|pincers|Pistoiese|pliers|Portuguese|proceedings|rabies|rice|rhinoceros|salmon|Sarawakese|scissors|sea[- ]bass|series|Shavese|shears|siemens|species|swine|testes|trousers|trout|tuna|Vermontese|Wenchowese|whiting|wildebeest|Yengeese|.*[nrlm]ese|.*deer|.*fish|.*measles|.*ois|.*pox|.*sheep|.*ss
+rule	(?i)(s)tatuses$	$1tatus
+rule	(?i)^(.*)(menu)s$	$1$2
+rule	(?i)(quiz)zes$	$1
+rule	(?i)(matr)ices$	$1ix
+rule	(?i)(vert|ind)ices$	$1ex
+rule	(?i)^(ox)en	$1
+rule	(?i)(alias)(es)*$	$1
+rule	(?i)(alumn|bacill|cact|foc|fung|nucle|radi|stimul|syllab|termin|viri?)i$	$1us
+rule	(?i)([ftw]ax)es	$1
+rule	(?i)(cris|ax|test)es$	$1is
+rule	(?i)(shoe|slave)s$	$1
+rule	(?i)(o)es$	$1
+rule	ouses$	ouse
+rule	([^a])uses$	$1us
+rule	(?i)([m|l])ice$	$1ouse
+rule	(?i)(x|ch|ss|sh)es$	$1
+rule	(?i)(m)ovies$	$1ovie
+rule	(?i)(s)eries$	$1eries
+rule	(?i)([^aeiouy]|qu)ies$	$1y
+rule	(?i)(tive)s$	$1
+rule	(?i)([lre])ves$	$1f
+rule	(?i)([^fo])ves$	$1fe
+rule	(?i)(hive)s$	$1
+rule	(?i)(drive)s$	$1
+rule	(?i)(^analy)ses$	$1sis
+rule	(?i)(analy|diagno|^ba|(p)arenthe|(p)rogno|(s)ynop|(t)he)ses$	$1$2sis
+rule	(?i)([ti])a$	$1um
+rule	(?i)(p)eople$	$1erson
+rule	(?i)(m)en$	$1an
+rule	(?i)(c)hildren$	$1hild
+rule	(?i)(n)ews$	$1ews
+rule	eaus$	eau
+rule	^(.*us)$	$1
+rule	(?i)s$	
