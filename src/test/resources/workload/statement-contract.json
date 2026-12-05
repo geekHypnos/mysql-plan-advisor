@@ -1,0 +1,1032 @@
+[
+  {
+    "id": "SELECT",
+    "upstream": "advisor/heuristic.go:44",
+    "code": "ALI.001",
+    "source": "example.query",
+    "sql": "select col c from tbl where id < 1000",
+    "control": "SELECT col AS c FROM tbl WHERE id<1000",
+    "fingerprint": "select col c from tbl where id < ?",
+    "controlFingerprint": "select col as c from tbl where id<?"
+  },
+  {
+    "id": "SELECT UNION",
+    "upstream": "advisor/heuristic.go:2201",
+    "code": "SUB.002",
+    "source": "example.query",
+    "sql": "select teacher_id as id,people_name as name from t1,t2 where t1.teacher_id=t2.people_id union select student_id as id,people_name as name from t1,t2 where t1.student_id=t2.people_id;",
+    "control": "SELECT a FROM t UNION ALL SELECT a FROM u",
+    "fingerprint": "select teacher_id as id,people_name as name from t1,t2 where t1.teacher_id=t2.people_id union select student_id as id,people_name as name from t1,t2 where t1.student_id=t2.people_id",
+    "controlFingerprint": "select a from t union all select a from u"
+  },
+  {
+    "id": "SELECT INTO OUTFILE",
+    "upstream": "advisor/heuristic.go:1286",
+    "code": "RES.008",
+    "source": "example.query",
+    "sql": "SELECT a,b,a+b INTO OUTFILE '/tmp/result.txt' FIELDS TERMINATED BY ',' OPTIONALLY ENCLOSED BY '\"' LINES TERMINATED BY '\\n' FROM test_table;",
+    "control": "SELECT a FROM t WHERE a=1",
+    "fingerprint": "select b into outfile ? fields terminated by ? optionally enclosed by ? lines terminated by ? from test_table",
+    "controlFingerprint": "select a from t where a=?"
+  },
+  {
+    "id": "INSERT VALUES",
+    "upstream": "advisor/heuristic.go:796",
+    "code": "COL.002",
+    "source": "example.query",
+    "sql": "insert into tbl values(1,'name')",
+    "control": "INSERT INTO t(a) VALUES (1)",
+    "fingerprint": "insert into tbl values(?+)",
+    "controlFingerprint": "insert into t(a) values(?+)"
+  },
+  {
+    "id": "INSERT SELECT",
+    "upstream": "advisor/heuristic.go:1446",
+    "code": "LCK.001",
+    "source": "example.query",
+    "sql": "INSERT INTO tbl SELECT * FROM tbl2;",
+    "control": "INSERT INTO t(a) VALUES (1)",
+    "fingerprint": "insert into tbl select * from tbl2",
+    "controlFingerprint": "insert into t(a) values(?+)"
+  },
+  {
+    "id": "INSERT ON DUPLICATE KEY UPDATE",
+    "upstream": "advisor/heuristic.go:1459",
+    "code": "LCK.002",
+    "source": "example.query",
+    "sql": "INSERT INTO t1(a,b,c) VALUES (1,2,3) ON DUPLICATE KEY UPDATE c=c+1;",
+    "control": "INSERT INTO t(a) VALUES (1)",
+    "fingerprint": "insert into t1(a,b,c) values(?+) on duplicate key update c=c?",
+    "controlFingerprint": "insert into t(a) values(?+)"
+  },
+  {
+    "id": "REPLACE VALUES",
+    "upstream": "advisor/heuristic.go:796",
+    "code": "COL.002",
+    "source": "example.query",
+    "sql": "replace into tbl values(1,'name')",
+    "control": "REPLACE INTO t(a) VALUES (1)",
+    "fingerprint": "replace into tbl values(?+)",
+    "controlFingerprint": "replace into t(a) values(?+)"
+  },
+  {
+    "id": "UPDATE",
+    "upstream": "advisor/heuristic.go:354",
+    "code": "CLA.015",
+    "source": "example.query",
+    "sql": "update tbl set col=1",
+    "control": "UPDATE t SET a=1 WHERE id=2",
+    "fingerprint": "update tbl set col=?",
+    "controlFingerprint": "update t set a=? where id=?"
+  },
+  {
+    "id": "UPDATE JOIN",
+    "upstream": "advisor/heuristic.go:2073",
+    "code": "JOI.007",
+    "source": "example.query",
+    "sql": "UPDATE users u LEFT JOIN hobby h ON u.id = h.uid SET u.name = 'pianoboy' WHERE h.hobby = 'piano';",
+    "control": "UPDATE t SET a=1 WHERE id=2",
+    "fingerprint": "update users u left join hobby h on u.id = h.uid set u.name = ? where h.hobby = ?",
+    "controlFingerprint": "update t set a=? where id=?"
+  },
+  {
+    "id": "DELETE",
+    "upstream": "advisor/heuristic.go:354",
+    "code": "CLA.014",
+    "source": "example.query",
+    "sql": "delete from tbl",
+    "control": "DELETE FROM t WHERE id=2",
+    "fingerprint": "delete from tbl",
+    "controlFingerprint": "delete from t where id=?"
+  },
+  {
+    "id": "DELETE JOIN",
+    "upstream": "advisor/heuristic.go:2073",
+    "code": "JOI.007",
+    "source": "example.query",
+    "sql": "DELETE u FROM users u LEFT JOIN hobby tna ON u.id = tna.uid WHERE tna.hobby = 'piano'; ",
+    "control": "DELETE FROM t WHERE id=2",
+    "fingerprint": "delete u from users u left join hobby tna on u.id = tna.uid where tna.hobby = ?",
+    "controlFingerprint": "delete from t where id=?"
+  },
+  {
+    "id": "LOAD DATA INFILE",
+    "upstream": "advisor/heuristic.go:1286",
+    "code": "RES.008",
+    "source": "example.query",
+    "sql": "LOAD DATA INFILE 'data.txt' INTO TABLE db2.my_table;",
+    "control": "SELECT a FROM t WHERE a=1",
+    "fingerprint": "load data infile ? into table db2.my_table",
+    "controlFingerprint": "select a from t where a=?"
+  },
+  {
+    "id": "USE (client delimiter)",
+    "upstream": "advisor/heuristic.go:1561",
+    "code": "LIT.004",
+    "source": "example.query",
+    "sql": "use sakila\n\t\tselect * from film",
+    "control": "USE d;",
+    "fingerprint": "use ?",
+    "controlFingerprint": "use ?"
+  },
+  {
+    "id": "SHOW DATABASES (client delimiter)",
+    "upstream": "advisor/heuristic.go:1561",
+    "code": "LIT.004",
+    "source": "example.query",
+    "sql": "show databases",
+    "control": "SHOW DATABASES;",
+    "fingerprint": "show databases",
+    "controlFingerprint": "show databases"
+  },
+  {
+    "id": "CREATE TABLE",
+    "upstream": "advisor/heuristic.go:2935",
+    "code": "TBL.005",
+    "source": "example.query",
+    "sql": "create table tbl (a int) DEFAULT CHARSET=latin1;",
+    "control": "CREATE TABLE t(a INT) DEFAULT CHARSET=utf8mb4",
+    "fingerprint": "create table tbl (a int) default charset=latin1",
+    "controlFingerprint": "create table t(a int) default charset=utf8mb4"
+  },
+  {
+    "id": "CREATE TEMPORARY TABLE",
+    "upstream": "advisor/heuristic.go:3025",
+    "code": "TBL.007",
+    "source": "example.query",
+    "sql": "CREATE TEMPORARY TABLE `work` (`time` time DEFAULT NULL) ENGINE=InnoDB;",
+    "control": "CREATE TABLE t(a INT)",
+    "fingerprint": "create temporary table `work` (`time` time default null) engine=innodb",
+    "controlFingerprint": "create table t(a int)"
+  },
+  {
+    "id": "ALTER TABLE",
+    "upstream": "advisor/heuristic.go:2935",
+    "code": "TBL.005",
+    "source": "example.query",
+    "sql": "ALTER TABLE tbl CONVERT TO CHARACTER SET latin1;",
+    "control": "ALTER TABLE t CONVERT TO CHARACTER SET utf8mb4",
+    "fingerprint": "alter table tbl convert to character set latin1",
+    "controlFingerprint": "alter table t convert to character set utf8mb4"
+  },
+  {
+    "id": "CREATE INDEX",
+    "upstream": "advisor/heuristic.go:1711",
+    "code": "KEY.004",
+    "source": "example.query",
+    "sql": "create index idx1 on tab(last_name,first_name);",
+    "control": "CREATE INDEX idx ON t(a)",
+    "fingerprint": "create index idx1 on tab(last_name,first_name)",
+    "controlFingerprint": "create index idx on t(a)"
+  },
+  {
+    "id": "CREATE UNIQUE INDEX",
+    "upstream": "advisor/heuristic.go:2744",
+    "code": "KEY.009",
+    "source": "example.query",
+    "sql": "CREATE UNIQUE INDEX part_of_name ON customer (name(10));",
+    "control": "CREATE INDEX idx ON t(a)",
+    "fingerprint": "create unique index part_of_name on customer (name(?))",
+    "controlFingerprint": "create index idx on t(a)"
+  },
+  {
+    "id": "CREATE DATABASE",
+    "upstream": "advisor/heuristic.go:2935",
+    "code": "TBL.005",
+    "source": "example.query",
+    "sql": "CREATE DATABASE sbtest /*!40100 DEFAULT CHARACTER SET latin1 */;",
+    "control": "CREATE DATABASE d DEFAULT CHARSET=utf8mb4",
+    "fingerprint": "create database sbtest /*!40100 default character set latin1 */",
+    "controlFingerprint": "create database d default charset=utf8mb4"
+  },
+  {
+    "id": "CREATE VIEW",
+    "upstream": "advisor/heuristic.go:2999",
+    "code": "TBL.006",
+    "source": "example.query",
+    "sql": "create view v_today (today) AS SELECT CURRENT_DATE;",
+    "control": "SELECT a FROM t WHERE a=1",
+    "fingerprint": "create view v_today (today) as select current_date",
+    "controlFingerprint": "select a from t where a=?"
+  },
+  {
+    "id": "CREATE TRIGGER",
+    "upstream": "advisor/heuristic.go:1819",
+    "code": "FUN.007",
+    "source": "example.query",
+    "sql": "CREATE TRIGGER t1 AFTER INSERT ON work FOR EACH ROW INSERT INTO time VALUES(NOW());",
+    "control": "CREATE VIEW v AS SELECT 1",
+    "fingerprint": "create trigger t1 after insert on work for each row insert into time values(?+)",
+    "controlFingerprint": "create view v as select ?"
+  },
+  {
+    "id": "CREATE PROCEDURE",
+    "upstream": "advisor/heuristic.go:1844",
+    "code": "FUN.008",
+    "source": "example.query",
+    "sql": "CREATE PROCEDURE simpleproc (OUT param1 INT)",
+    "control": "CREATE FUNCTION f() RETURNS INT RETURN 1",
+    "fingerprint": "create procedure simpleproc (out param1 int)",
+    "controlFingerprint": "create function f() returns int return ?"
+  },
+  {
+    "id": "CREATE FUNCTION",
+    "upstream": "advisor/heuristic.go:1869",
+    "code": "FUN.009",
+    "source": "example.query",
+    "sql": "CREATE FUNCTION hello (s CHAR(20));",
+    "control": "CREATE PROCEDURE p() SELECT 1",
+    "fingerprint": "create function hello (s char(?))",
+    "controlFingerprint": "create procedure p() select ?"
+  },
+  {
+    "id": "TRUNCATE TABLE",
+    "upstream": "advisor/heuristic.go:2277",
+    "code": "SEC.003",
+    "source": "example.query",
+    "sql": "truncate table tb;",
+    "control": "CREATE TABLE t(id INT)",
+    "fingerprint": "truncate table tb",
+    "controlFingerprint": "create table t(id int)"
+  },
+  {
+    "id": "DROP TABLE",
+    "upstream": "advisor/heuristic.go:2277",
+    "code": "SEC.003",
+    "source": "example.query",
+    "sql": "drop table tb;",
+    "control": "CREATE TABLE t(id INT)",
+    "fingerprint": "drop table tb",
+    "controlFingerprint": "create table t(id int)"
+  },
+  {
+    "id": "DROP DATABASE",
+    "upstream": "advisor/heuristic.go:2277",
+    "code": "SEC.003",
+    "source": "example.query",
+    "sql": "drop database db;",
+    "control": "CREATE TABLE t(id INT)",
+    "fingerprint": "drop database db",
+    "controlFingerprint": "create table t(id int)"
+  },
+  {
+    "id": "DROP SCHEMA",
+    "upstream": "advisor/heuristic.go:2277",
+    "code": "SEC.003",
+    "source": "example.query",
+    "sql": "DROP SCHEMA auditdb",
+    "control": "CREATE TABLE t(id INT)",
+    "fingerprint": "drop schema auditdb",
+    "controlFingerprint": "create table t(id int)"
+  },
+  {
+    "id": "DROP VIEW",
+    "upstream": "advisor/heuristic.go:2277",
+    "code": "SEC.003",
+    "source": "example.query",
+    "sql": "DROP VIEW v",
+    "control": "CREATE TABLE t(id INT)",
+    "fingerprint": "drop view v",
+    "controlFingerprint": "create table t(id int)"
+  },
+  {
+    "id": "ALTER VIEW",
+    "upstream": "advisor/heuristic.go:2466",
+    "code": "TBL.003",
+    "source": "example.query",
+    "sql": "ALTER VIEW dual AS SELECT 1",
+    "control": "ALTER VIEW events AS SELECT 1",
+    "fingerprint": "alter view dual as select ?",
+    "controlFingerprint": "alter view events as select ?"
+  },
+  {
+    "id": "ANALYZE TABLE",
+    "upstream": "advisor/heuristic.go:2466",
+    "code": "TBL.003",
+    "source": "example.query",
+    "sql": "ANALYZE TABLE dual",
+    "control": "ANALYZE TABLE events",
+    "fingerprint": "analyze table dual",
+    "controlFingerprint": "analyze table events"
+  },
+  {
+    "id": "DROP INDEX",
+    "upstream": "advisor/heuristic.go:2466",
+    "code": "TBL.003",
+    "source": "example.query",
+    "sql": "DROP INDEX idx ON dual",
+    "control": "DROP INDEX idx ON events",
+    "fingerprint": "drop index idx on dual",
+    "controlFingerprint": "drop index idx on events"
+  },
+  {
+    "id": "CREATE OR REPLACE VIEW",
+    "upstream": "advisor/heuristic.go:2999",
+    "code": "TBL.006",
+    "source": "example.query",
+    "sql": "CREATE OR REPLACE VIEW v AS SELECT 1",
+    "control": "SELECT a FROM t WHERE a=1",
+    "fingerprint": "create or replace view v as select ?",
+    "controlFingerprint": "select a from t where a=?"
+  },
+  {
+    "id": "CREATE SCHEMA",
+    "upstream": "advisor/heuristic.go:2935",
+    "code": "TBL.005",
+    "source": "example.query",
+    "sql": "CREATE SCHEMA db DEFAULT CHARACTER SET latin1",
+    "control": "CREATE DATABASE d DEFAULT CHARSET=utf8mb4",
+    "fingerprint": "create schema db default character set latin1",
+    "controlFingerprint": "create database d default charset=utf8mb4"
+  },
+  {
+    "id": "CREATE TABLE LIKE",
+    "upstream": "advisor/heuristic.go:3342",
+    "code": "CHECK_INHERITED_ROW_KEY",
+    "source": "example.query",
+    "sql": "CREATE TABLE dst LIKE src",
+    "control": "CREATE TABLE dst(id INT PRIMARY KEY)",
+    "fingerprint": "create table dst like src",
+    "controlFingerprint": "create table dst(id int primary key)"
+  },
+  {
+    "id": "CREATE TABLE AS SELECT",
+    "upstream": "advisor/heuristic.go:3342",
+    "code": "CHECK_CTAS_ROW_KEY",
+    "source": "example.query",
+    "sql": "CREATE TABLE dst AS SELECT * FROM src",
+    "control": "CREATE TABLE dst(id INT PRIMARY KEY) AS SELECT id FROM src",
+    "fingerprint": "create table dst as select * from src",
+    "controlFingerprint": "create table dst(id int primary key) as select id from src"
+  },
+  {
+    "id": "REPLACE SELECT",
+    "upstream": "advisor/heuristic.go:1446",
+    "code": "LCK.001",
+    "source": "example.query",
+    "sql": "REPLACE INTO dst SELECT * FROM src",
+    "control": "REPLACE INTO t(a) VALUES (1)",
+    "fingerprint": "replace into dst select * from src",
+    "controlFingerprint": "replace into t(a) values(?+)"
+  },
+  {
+    "id": "INSERT SET",
+    "upstream": "advisor/heuristic.go:1770",
+    "code": "FUN.004",
+    "source": "example.query",
+    "sql": "INSERT INTO dst SET a=sysdate()",
+    "control": "INSERT INTO dst SET a='sysdate()'",
+    "fingerprint": "insert into dst set a=sysdate()",
+    "controlFingerprint": "insert into dst set a=?"
+  },
+  {
+    "id": "REPLACE SET",
+    "upstream": "advisor/heuristic.go:1770",
+    "code": "FUN.004",
+    "source": "example.query",
+    "sql": "REPLACE INTO dst SET a=sysdate()",
+    "control": "REPLACE INTO dst SET a='sysdate()'",
+    "fingerprint": "replace into dst set a=sysdate()",
+    "controlFingerprint": "replace into dst set a=?"
+  },
+  {
+    "id": "SELECT INTO DUMPFILE",
+    "upstream": "advisor/heuristic.go:1286",
+    "code": "RES.008",
+    "source": "example.query",
+    "sql": "SELECT a INTO DUMPFILE 'fixture' FROM t",
+    "control": "SELECT a FROM t WHERE a=1",
+    "fingerprint": "select a into dumpfile ? from t",
+    "controlFingerprint": "select a from t where a=?"
+  },
+  {
+    "id": "SELECT UNION ALL",
+    "upstream": "advisor/heuristic.go:773",
+    "code": "COL.001",
+    "source": "example.query",
+    "sql": "SELECT a FROM t UNION ALL SELECT * FROM u",
+    "control": "SELECT a FROM t UNION ALL SELECT b FROM u",
+    "fingerprint": "select a from t union all select * from u",
+    "controlFingerprint": "select a from t union all select b from u"
+  },
+  {
+    "id": "CREATE FULLTEXT INDEX",
+    "upstream": "advisor/heuristic.go:2787",
+    "code": "KEY.010",
+    "source": "example.query",
+    "sql": "CREATE FULLTEXT INDEX idx ON t(a)",
+    "control": "CREATE INDEX idx ON t(a)",
+    "fingerprint": "create fulltext index idx on t(a)",
+    "controlFingerprint": "create index idx on t(a)"
+  },
+  {
+    "id": "CREATE TABLE LIKE (target name)",
+    "upstream": "advisor/heuristic.go:2466",
+    "code": "TBL.003",
+    "source": "example.query",
+    "sql": "CREATE TABLE `dual` LIKE src",
+    "control": "CREATE TABLE `events` LIKE src",
+    "fingerprint": "create table `dual` like src",
+    "controlFingerprint": "create table `events` like src"
+  },
+  {
+    "id": "CREATE TABLE AS SELECT (target name)",
+    "upstream": "advisor/heuristic.go:2466",
+    "code": "TBL.003",
+    "source": "example.query",
+    "sql": "CREATE TABLE `dual` AS SELECT id FROM src",
+    "control": "CREATE TABLE `events` AS SELECT id FROM src",
+    "fingerprint": "create table `dual` as select id from src",
+    "controlFingerprint": "create table `events` as select id from src"
+  },
+  {
+    "id": "CALL",
+    "upstream": "advisor/heuristic.go:2132",
+    "code": "ARG.009",
+    "source": "example.query",
+    "sql": "CALL proc(' padded ')",
+    "control": "CALL proc('padded')",
+    "fingerprint": "call proc",
+    "controlFingerprint": "call proc"
+  },
+  {
+    "id": "CREATE EVENT",
+    "upstream": "advisor/heuristic.go:2132",
+    "code": "ARG.009",
+    "source": "example.query",
+    "sql": "CREATE EVENT ev ON SCHEDULE EVERY 1 DAY DO SELECT ' padded '",
+    "control": "CREATE EVENT ev ON SCHEDULE EVERY 1 DAY DO SELECT 'padded'",
+    "fingerprint": "create event ev on schedule every ? day do select ?",
+    "controlFingerprint": "create event ev on schedule every ? day do select ?"
+  },
+  {
+    "id": "ALTER EVENT",
+    "upstream": "advisor/heuristic.go:2132",
+    "code": "ARG.009",
+    "source": "example.query",
+    "sql": "ALTER EVENT ev DO SELECT ' padded '",
+    "control": "ALTER EVENT ev DO SELECT 'padded'",
+    "fingerprint": "alter event ev do select ?",
+    "controlFingerprint": "alter event ev do select ?"
+  },
+  {
+    "id": "SIGNAL",
+    "upstream": "advisor/heuristic.go:2132",
+    "code": "ARG.009",
+    "source": "example.query",
+    "sql": "SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT=' padded '",
+    "control": "SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='padded'",
+    "fingerprint": "signal sqlstate ? set message_text=?",
+    "controlFingerprint": "signal sqlstate ? set message_text=?"
+  },
+  {
+    "id": "HANDLER READ",
+    "upstream": "advisor/heuristic.go:2132",
+    "code": "ARG.009",
+    "source": "example.query",
+    "sql": "HANDLER t READ idx=(' padded ')",
+    "control": "HANDLER t READ idx=('padded')",
+    "fingerprint": "handler t read (?)",
+    "controlFingerprint": "handler t read (?)"
+  },
+  {
+    "id": "XA START",
+    "upstream": "advisor/heuristic.go:2132",
+    "code": "ARG.009",
+    "source": "example.query",
+    "sql": "XA START ' padded '",
+    "control": "XA START 'padded'",
+    "fingerprint": "xa start ?",
+    "controlFingerprint": "xa start ?"
+  },
+  {
+    "id": "AdminStmt",
+    "upstream": "vendor/github.com/pingcap/parser/parser.y:5737",
+    "code": "STA.004",
+    "source": "example.query",
+    "sql": "ADMIN CHECK TABLE tenant__events",
+    "control": "ADMIN CHECK TABLE tenant_events",
+    "fingerprint": "admin check table tenant__events",
+    "controlFingerprint": "admin check table tenant_events"
+  },
+  {
+    "id": "AlterTableStmt",
+    "upstream": "vendor/github.com/pingcap/parser/parser.y:985",
+    "code": "ALT.003",
+    "source": "example.query",
+    "sql": "ALTER TABLE t DROP COLUMN a",
+    "control": "ALTER TABLE t ADD COLUMN a INT",
+    "fingerprint": "alter table t drop column a",
+    "controlFingerprint": "alter table t add column a int"
+  },
+  {
+    "id": "AlterUserStmt",
+    "upstream": "vendor/github.com/pingcap/parser/parser.y:7252",
+    "code": "ARG.009",
+    "source": "example.query",
+    "sql": "ALTER USER 'fixture'@'localhost' IDENTIFIED BY ' padding '",
+    "control": "ALTER USER 'fixture'@'localhost' IDENTIFIED BY 'padding'",
+    "fingerprint": "alter user ?@? identified by ?",
+    "controlFingerprint": "alter user ?@? identified by ?"
+  },
+  {
+    "id": "AnalyzeTableStmt",
+    "upstream": "vendor/github.com/pingcap/parser/parser.y:1342",
+    "code": "CLA.012",
+    "source": "fingerprint",
+    "sql": "ANALYZE TABLE t",
+    "control": "ANALYZE TABLE t",
+    "fingerprint": "analyze table t",
+    "controlFingerprint": "analyze table t"
+  },
+  {
+    "id": "BeginTransactionStmt",
+    "upstream": "vendor/github.com/pingcap/parser/parser.y:1399",
+    "code": "CLA.012",
+    "source": "fingerprint",
+    "sql": "START TRANSACTION",
+    "control": "START TRANSACTION",
+    "fingerprint": "start transaction",
+    "controlFingerprint": "start transaction"
+  },
+  {
+    "id": "BinlogStmt",
+    "upstream": "vendor/github.com/pingcap/parser/parser.y:1413",
+    "code": "ARG.009",
+    "source": "example.query",
+    "sql": "BINLOG ' fixture '",
+    "control": "BINLOG 'fixture'",
+    "fingerprint": "binlog ?",
+    "controlFingerprint": "binlog ?"
+  },
+  {
+    "id": "CommitStmt",
+    "upstream": "vendor/github.com/pingcap/parser/parser.y:1479",
+    "code": "CLA.012",
+    "source": "fingerprint",
+    "sql": "COMMIT",
+    "control": "COMMIT",
+    "fingerprint": "commit",
+    "controlFingerprint": "commit"
+  },
+  {
+    "id": "DeallocateStmt",
+    "upstream": "vendor/github.com/pingcap/parser/parser.y:4460",
+    "code": "STA.004",
+    "source": "example.query",
+    "sql": "DEALLOCATE PREPARE stmt__old",
+    "control": "DEALLOCATE PREPARE stmt_old",
+    "fingerprint": "deallocate prepare stmt__old",
+    "controlFingerprint": "deallocate prepare stmt_old"
+  },
+  {
+    "id": "DeleteFromStmt",
+    "upstream": "vendor/github.com/pingcap/parser/parser.y:2281",
+    "code": "CLA.014",
+    "source": "example.query",
+    "sql": "DELETE FROM t",
+    "control": "DELETE FROM t WHERE id=2",
+    "fingerprint": "delete from t",
+    "controlFingerprint": "delete from t where id=?"
+  },
+  {
+    "id": "ExecuteStmt",
+    "upstream": "vendor/github.com/pingcap/parser/parser.y:4433",
+    "code": "STA.004",
+    "source": "example.query",
+    "sql": "EXECUTE stmt__old",
+    "control": "EXECUTE stmt_old",
+    "fingerprint": "execute stmt__old",
+    "controlFingerprint": "execute stmt_old"
+  },
+  {
+    "id": "ExplainStmt",
+    "upstream": "vendor/github.com/pingcap/parser/parser.y:2441",
+    "code": "ARG.009",
+    "source": "example.query",
+    "sql": "EXPLAIN SELECT a FROM t WHERE a=' padding '",
+    "control": "EXPLAIN SELECT a FROM t WHERE a='padding'",
+    "fingerprint": "explain select a from t where a=?",
+    "controlFingerprint": "explain select a from t where a=?"
+  },
+  {
+    "id": "CreateDatabaseStmt",
+    "upstream": "vendor/github.com/pingcap/parser/parser.y:1844",
+    "code": "TBL.005",
+    "source": "example.query",
+    "sql": "CREATE DATABASE fixture CHARACTER SET latin1",
+    "control": "CREATE DATABASE d DEFAULT CHARSET=utf8mb4",
+    "fingerprint": "create database fixture character set latin1",
+    "controlFingerprint": "create database d default charset=utf8mb4"
+  },
+  {
+    "id": "CreateIndexStmt",
+    "upstream": "vendor/github.com/pingcap/parser/parser.y:1780",
+    "code": "KEY.009",
+    "source": "example.query",
+    "sql": "CREATE UNIQUE INDEX ix ON t(a)",
+    "control": "CREATE INDEX idx ON t(a)",
+    "fingerprint": "create unique index ix on t(a)",
+    "controlFingerprint": "create index idx on t(a)"
+  },
+  {
+    "id": "CreateTableStmt",
+    "upstream": "vendor/github.com/pingcap/parser/parser.y:1902",
+    "code": "CLA.011",
+    "source": "example.query",
+    "sql": "CREATE TABLE t(a INT)",
+    "control": "CREATE TABLE t(a INT) COMMENT='fixture'",
+    "fingerprint": "create table t(a int)",
+    "controlFingerprint": "create table t(a int) comment=?"
+  },
+  {
+    "id": "CreateViewStmt",
+    "upstream": "vendor/github.com/pingcap/parser/parser.y:2146",
+    "code": "TBL.006",
+    "source": "example.query",
+    "sql": "CREATE VIEW v AS SELECT a FROM t",
+    "control": "SELECT a FROM t WHERE a=1",
+    "fingerprint": "create view v as select a from t",
+    "controlFingerprint": "select a from t where a=?"
+  },
+  {
+    "id": "CreateUserStmt",
+    "upstream": "vendor/github.com/pingcap/parser/parser.y:7241",
+    "code": "ARG.009",
+    "source": "example.query",
+    "sql": "CREATE USER 'fixture'@'localhost' IDENTIFIED BY ' padding '",
+    "control": "CREATE USER 'fixture'@'localhost' IDENTIFIED BY 'padding'",
+    "fingerprint": "create user ?@? identified by ?",
+    "controlFingerprint": "create user ?@? identified by ?"
+  },
+  {
+    "id": "CreateBindingStmt",
+    "upstream": "vendor/github.com/pingcap/parser/parser.y:7342",
+    "code": "ARG.009",
+    "source": "example.query",
+    "sql": "CREATE GLOBAL BINDING FOR SELECT a FROM t WHERE a=' padded ' USING SELECT a FROM t WHERE a=' padded '",
+    "control": "CREATE GLOBAL BINDING FOR SELECT a FROM t WHERE a='padded' USING SELECT a FROM t WHERE a='padded'",
+    "fingerprint": "create global binding for select a from t where a=? using select a from t where a=?",
+    "controlFingerprint": "create global binding for select a from t where a=? using select a from t where a=?"
+  },
+  {
+    "id": "DoStmt",
+    "upstream": "vendor/github.com/pingcap/parser/parser.y:2268",
+    "code": "ARG.009",
+    "source": "example.query",
+    "sql": "DO ' padding '",
+    "control": "DO 'padding'",
+    "fingerprint": "do ?",
+    "controlFingerprint": "do ?"
+  },
+  {
+    "id": "DropDatabaseStmt",
+    "upstream": "vendor/github.com/pingcap/parser/parser.y:2350",
+    "code": "SEC.003",
+    "source": "example.query",
+    "sql": "DROP DATABASE fixture",
+    "control": "CREATE TABLE t(id INT)",
+    "fingerprint": "drop database fixture",
+    "controlFingerprint": "create table t(id int)"
+  },
+  {
+    "id": "DropIndexStmt",
+    "upstream": "vendor/github.com/pingcap/parser/parser.y:2356",
+    "code": "CLA.012",
+    "source": "fingerprint",
+    "sql": "DROP INDEX ix ON t",
+    "control": "DROP INDEX ix ON t",
+    "fingerprint": "drop index ix on t",
+    "controlFingerprint": "drop index ix on t"
+  },
+  {
+    "id": "DropTableStmt",
+    "upstream": "vendor/github.com/pingcap/parser/parser.y:2362",
+    "code": "SEC.003",
+    "source": "example.query",
+    "sql": "DROP TABLE t",
+    "control": "CREATE TABLE t(id INT)",
+    "fingerprint": "drop table t",
+    "controlFingerprint": "create table t(id int)"
+  },
+  {
+    "id": "DropViewStmt",
+    "upstream": "vendor/github.com/pingcap/parser/parser.y:2372",
+    "code": "SEC.003",
+    "source": "example.query",
+    "sql": "DROP VIEW v",
+    "control": "CREATE TABLE t(id INT)",
+    "fingerprint": "drop view v",
+    "controlFingerprint": "create table t(id int)"
+  },
+  {
+    "id": "DropUserStmt",
+    "upstream": "vendor/github.com/pingcap/parser/parser.y:2383",
+    "code": "ARG.009",
+    "source": "example.query",
+    "sql": "DROP USER ' fixture '@'localhost'",
+    "control": "DROP USER 'fixture'@'localhost'",
+    "fingerprint": "drop user ?@?",
+    "controlFingerprint": "drop user ?@?"
+  },
+  {
+    "id": "DropStatsStmt",
+    "upstream": "vendor/github.com/pingcap/parser/parser.y:2393",
+    "code": "STA.004",
+    "source": "example.query",
+    "sql": "DROP STATS tenant__events",
+    "control": "DROP STATS tenant_events",
+    "fingerprint": "drop stats tenant__events",
+    "controlFingerprint": "drop stats tenant_events"
+  },
+  {
+    "id": "DropBindingStmt",
+    "upstream": "vendor/github.com/pingcap/parser/parser.y:7369",
+    "code": "ARG.009",
+    "source": "example.query",
+    "sql": "DROP GLOBAL BINDING FOR SELECT a FROM t WHERE a=' padded '",
+    "control": "DROP GLOBAL BINDING FOR SELECT a FROM t WHERE a='padded'",
+    "fingerprint": "drop global binding for select a from t where a=?",
+    "controlFingerprint": "drop global binding for select a from t where a=?"
+  },
+  {
+    "id": "FlushStmt",
+    "upstream": "vendor/github.com/pingcap/parser/parser.y:6245",
+    "code": "STA.004",
+    "source": "example.query",
+    "sql": "FLUSH TABLES tenant__events",
+    "control": "FLUSH TABLES tenant_events",
+    "fingerprint": "flush tables tenant__events",
+    "controlFingerprint": "flush tables tenant_events"
+  },
+  {
+    "id": "GrantStmt",
+    "upstream": "vendor/github.com/pingcap/parser/parser.y:7388",
+    "code": "ARG.009",
+    "source": "example.query",
+    "sql": "GRANT SELECT ON fixture.* TO ' fixture '@'localhost'",
+    "control": "GRANT SELECT ON fixture.* TO 'fixture'@'localhost'",
+    "fingerprint": "grant select on fixture.* to ?@?",
+    "controlFingerprint": "grant select on fixture.* to ?@?"
+  },
+  {
+    "id": "InsertIntoStmt",
+    "upstream": "vendor/github.com/pingcap/parser/parser.y:3018",
+    "code": "COL.002",
+    "source": "example.query",
+    "sql": "INSERT INTO t VALUES (1)",
+    "control": "INSERT INTO t(a) VALUES (1)",
+    "fingerprint": "insert into t values(?+)",
+    "controlFingerprint": "insert into t(a) values(?+)"
+  },
+  {
+    "id": "KillStmt",
+    "upstream": "vendor/github.com/pingcap/parser/parser.y:7800",
+    "code": "CLA.012",
+    "source": "fingerprint",
+    "sql": "KILL CONNECTION 123",
+    "control": "KILL CONNECTION 123",
+    "fingerprint": "kill connection ?",
+    "controlFingerprint": "kill connection ?"
+  },
+  {
+    "id": "LoadDataStmt",
+    "upstream": "vendor/github.com/pingcap/parser/parser.y:7630",
+    "code": "RES.008",
+    "source": "example.query",
+    "sql": "LOAD DATA INFILE 'fixture' INTO TABLE t",
+    "control": "SELECT a FROM t WHERE a=1",
+    "fingerprint": "load data infile ? into table t",
+    "controlFingerprint": "select a from t where a=?"
+  },
+  {
+    "id": "LoadStatsStmt",
+    "upstream": "vendor/github.com/pingcap/parser/parser.y:7838",
+    "code": "ARG.009",
+    "source": "example.query",
+    "sql": "LOAD STATS ' fixture '",
+    "control": "LOAD STATS 'fixture'",
+    "fingerprint": "load stats ?",
+    "controlFingerprint": "load stats ?"
+  },
+  {
+    "id": "PreparedStmt",
+    "upstream": "vendor/github.com/pingcap/parser/parser.y:4397",
+    "code": "ARG.009",
+    "source": "example.query",
+    "sql": "PREPARE fixture FROM ' SELECT a FROM t '",
+    "control": "PREPARE fixture FROM 'SELECT a FROM t'",
+    "fingerprint": "prepare fixture from ?",
+    "controlFingerprint": "prepare fixture from ?"
+  },
+  {
+    "id": "RollbackStmt",
+    "upstream": "vendor/github.com/pingcap/parser/parser.y:4472",
+    "code": "CLA.012",
+    "source": "fingerprint",
+    "sql": "ROLLBACK",
+    "control": "ROLLBACK",
+    "fingerprint": "rollback",
+    "controlFingerprint": "rollback"
+  },
+  {
+    "id": "RenameTableStmt",
+    "upstream": "vendor/github.com/pingcap/parser/parser.y:1310",
+    "code": "STA.004",
+    "source": "example.query",
+    "sql": "RENAME TABLE tenant__events TO events",
+    "control": "RENAME TABLE tenant_events TO events",
+    "fingerprint": "rename table tenant__events to events",
+    "controlFingerprint": "rename table tenant_events to events"
+  },
+  {
+    "id": "ReplaceIntoStmt",
+    "upstream": "vendor/github.com/pingcap/parser/parser.y:3163",
+    "code": "COL.002",
+    "source": "example.query",
+    "sql": "REPLACE INTO t VALUES (1)",
+    "control": "REPLACE INTO t(a) VALUES (1)",
+    "fingerprint": "replace into t values(?+)",
+    "controlFingerprint": "replace into t(a) values(?+)"
+  },
+  {
+    "id": "RevokeStmt",
+    "upstream": "vendor/github.com/pingcap/parser/parser.y:7616",
+    "code": "ARG.009",
+    "source": "example.query",
+    "sql": "REVOKE SELECT ON fixture.* FROM ' fixture '@'localhost'",
+    "control": "REVOKE SELECT ON fixture.* FROM 'fixture'@'localhost'",
+    "fingerprint": "revoke select on fixture.* from ?@?",
+    "controlFingerprint": "revoke select on fixture.* from ?@?"
+  },
+  {
+    "id": "SelectStmt",
+    "upstream": "vendor/github.com/pingcap/parser/parser.y:4532",
+    "code": "COL.001",
+    "source": "example.query",
+    "sql": "SELECT * FROM t",
+    "control": "SELECT a FROM t WHERE a=1",
+    "fingerprint": "select * from t",
+    "controlFingerprint": "select a from t where a=?"
+  },
+  {
+    "id": "UnionStmt",
+    "upstream": "vendor/github.com/pingcap/parser/parser.y:5337",
+    "code": "SUB.002",
+    "source": "example.query",
+    "sql": "SELECT a FROM t UNION SELECT a FROM u",
+    "control": "SELECT a FROM t UNION ALL SELECT a FROM u",
+    "fingerprint": "select a from t union select a from u",
+    "controlFingerprint": "select a from t union all select a from u"
+  },
+  {
+    "id": "SetStmt",
+    "upstream": "vendor/github.com/pingcap/parser/parser.y:5460",
+    "code": "ARG.009",
+    "source": "example.query",
+    "sql": "SET @x=' padding '",
+    "control": "SET @x='padding'",
+    "fingerprint": "set @x=?",
+    "controlFingerprint": "set @x=?"
+  },
+  {
+    "id": "ShowStmt",
+    "upstream": "vendor/github.com/pingcap/parser/parser.y:5913",
+    "code": "ARG.009",
+    "source": "example.query",
+    "sql": "SHOW TABLES LIKE ' padding '",
+    "control": "SHOW TABLES LIKE 'padding'",
+    "fingerprint": "show tables like ?",
+    "controlFingerprint": "show tables like ?"
+  },
+  {
+    "id": "SubSelect",
+    "upstream": "vendor/github.com/pingcap/parser/parser.y:5301",
+    "code": "ARG.009",
+    "source": "example.query",
+    "sql": "(SELECT a FROM t WHERE a=' padded ')",
+    "control": "(SELECT a FROM t WHERE a='padded')",
+    "fingerprint": "(select a from t where a=?)",
+    "controlFingerprint": "(select a from t where a=?)"
+  },
+  {
+    "id": "TraceStmt",
+    "upstream": "vendor/github.com/pingcap/parser/parser.y:2418",
+    "code": "ARG.009",
+    "source": "example.query",
+    "sql": "TRACE SELECT a FROM t WHERE a=' padding '",
+    "control": "TRACE SELECT a FROM t WHERE a='padding'",
+    "fingerprint": "trace select a from t where a=?",
+    "controlFingerprint": "trace select a from t where a=?"
+  },
+  {
+    "id": "TruncateTableStmt",
+    "upstream": "vendor/github.com/pingcap/parser/parser.y:6589",
+    "code": "SEC.003",
+    "source": "example.query",
+    "sql": "TRUNCATE TABLE t",
+    "control": "CREATE TABLE t(id INT)",
+    "fingerprint": "truncate table t",
+    "controlFingerprint": "create table t(id int)"
+  },
+  {
+    "id": "UpdateStmt",
+    "upstream": "vendor/github.com/pingcap/parser/parser.y:7165",
+    "code": "CLA.015",
+    "source": "example.query",
+    "sql": "UPDATE t SET a=1",
+    "control": "UPDATE t SET a=1 WHERE id=2",
+    "fingerprint": "update t set a=?",
+    "controlFingerprint": "update t set a=? where id=?"
+  },
+  {
+    "id": "UseStmt",
+    "upstream": "vendor/github.com/pingcap/parser/parser.y:7211",
+    "code": "CLA.012",
+    "source": "fingerprint",
+    "sql": "USE fixture",
+    "control": "USE fixture",
+    "fingerprint": "use ?",
+    "controlFingerprint": "use ?"
+  },
+  {
+    "id": "UnlockTablesStmt",
+    "upstream": "vendor/github.com/pingcap/parser/parser.y:7771",
+    "code": "CLA.012",
+    "source": "fingerprint",
+    "sql": "UNLOCK TABLES",
+    "control": "UNLOCK TABLES",
+    "fingerprint": "unlock tables",
+    "controlFingerprint": "unlock tables"
+  },
+  {
+    "id": "LockTablesStmt",
+    "upstream": "vendor/github.com/pingcap/parser/parser.y:7774",
+    "code": "STA.004",
+    "source": "example.query",
+    "sql": "LOCK TABLES tenant__events WRITE",
+    "control": "LOCK TABLES tenant_events WRITE",
+    "fingerprint": "lock tables tenant__events write",
+    "controlFingerprint": "lock tables tenant_events write"
+  },
+  {
+    "id": "vitess:stream_statement",
+    "upstream": "vendor/vitess.io/vitess/go/vt/sqlparser/sql.y:367",
+    "code": "COL.001",
+    "source": "example.query",
+    "sql": "STREAM * FROM t",
+    "control": "STREAM a FROM t",
+    "fingerprint": "stream * from t",
+    "controlFingerprint": "stream a from t"
+  },
+  {
+    "id": "vitess:other_statement:DESC",
+    "upstream": "vendor/vitess.io/vitess/go/vt/sqlparser/sql.y:1709",
+    "code": "ARG.009",
+    "source": "example.query",
+    "sql": "DESC SELECT a FROM t WHERE a=' padded '",
+    "control": "DESC SELECT a FROM t WHERE a='padded'",
+    "fingerprint": "desc select a from t where a=?",
+    "controlFingerprint": "desc select a from t where a=?"
+  },
+  {
+    "id": "vitess:other_statement:DESCRIBE",
+    "upstream": "vendor/vitess.io/vitess/go/vt/sqlparser/sql.y:1709",
+    "code": "ARG.009",
+    "source": "example.query",
+    "sql": "DESCRIBE SELECT a FROM t WHERE a=' padded '",
+    "control": "DESCRIBE SELECT a FROM t WHERE a='padded'",
+    "fingerprint": "describe select a from t where a=?",
+    "controlFingerprint": "describe select a from t where a=?"
+  },
+  {
+    "id": "vitess:other_statement:REPAIR",
+    "upstream": "vendor/vitess.io/vitess/go/vt/sqlparser/sql.y:1709",
+    "code": "STA.004",
+    "source": "example.query",
+    "sql": "REPAIR TABLE tenant__events",
+    "control": "REPAIR TABLE tenant_events",
+    "fingerprint": "repair table tenant__events",
+    "controlFingerprint": "repair table tenant_events"
+  },
+  {
+    "id": "vitess:other_statement:OPTIMIZE",
+    "upstream": "vendor/vitess.io/vitess/go/vt/sqlparser/sql.y:1709",
+    "code": "STA.004",
+    "source": "example.query",
+    "sql": "OPTIMIZE TABLE tenant__events",
+    "control": "OPTIMIZE TABLE tenant_events",
+    "fingerprint": "optimize table tenant__events",
+    "controlFingerprint": "optimize table tenant_events"
+  },
+  {
+    "id": "vitess:alter_statement:VSCHEMA",
+    "upstream": "vendor/vitess.io/vitess/go/vt/sqlparser/sql.y:1282",
+    "code": "TBL.003",
+    "source": "example.query",
+    "sql": "ALTER VSCHEMA ADD TABLE dual",
+    "control": "ALTER VSCHEMA ADD TABLE events",
+    "fingerprint": "alter vschema add table dual",
+    "controlFingerprint": "alter vschema add table events"
+  }
+]

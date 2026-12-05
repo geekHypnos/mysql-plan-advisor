@@ -9,3 +9,5 @@
       --sql-file benchmarks/business-sql/public-cases/percona/grouped-year.sql --save-json evidence.json
 
 程序从 analyze 的 YEAR_EQ_TO_RANGE 候选取 SQL，不读取 grouped-range.sql。对原/新 SQL 分别抓真实 JSON 计划；同一 InnoDB 只读一致性快照内各预热一次，随后交替先后次序执行 8 对；逐次比较完整结果多重集，不依赖 GROUP BY 输出顺序。中位耗时取自 MySQL 语句事件 TIMER_WAIT，不含客户端输出耗时；实际行数是 ROWS_EXAMINED（语句级，不是 EXPLAIN 的估计或物理页读次数）。事件须与本连接刚执行的 SQL 完全匹配；无法确认、分组超过 10,000 或查询超时则失败，不补造数据。结果一致仅指该快照。返回文本和 JSON 都由程序生成，见 [文本](report.txt) 和 [同次完整证据](evidence.json)。
+
+以上证据属于当时的独立 compare 命令，并非本次 workload 的双版本验收。当前 workload 要取得可归属的实测计数，专用账号还需对 performance_schema.threads 有 SELECT 权限；若无法定位线程或事件，程序保留已完成的结果比较和计划，将缺失指标留空并说明原因，不据此宣称性能改善。

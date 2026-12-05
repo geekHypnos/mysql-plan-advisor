@@ -1,0 +1,21 @@
+# Time: 2025-01-01T01:00:00.000000Z
+# User@Host: fixture[fixture] @ localhost []
+# Query_time: 5.100001  Lock_time: 0.000000 Rows_sent: 0  Rows_examined: 100
+use fixture;
+SET timestamp=1735693200;
+UPDATE tasks SET flag=1;
+# Time: 2025-01-01T01:00:06.000000Z
+# User@Host: fixture[fixture] @ localhost []
+# Query_time: 4.900002  Lock_time: 0.000000 Rows_sent: 0  Rows_examined: 100
+SET timestamp=1735693206;
+UPDATE tasks SET flag=2;
+# Time: 2025-01-01T01:00:12.000000Z
+# User@Host: fixture[fixture] @ localhost []
+# Query_time: 6.000000  Lock_time: 0.000000 Rows_sent: 2  Rows_examined: 80
+SET timestamp=1735693212;
+SELECT team, COUNT(*) FROM events WHERE YEAR(created)=2020 GROUP BY team;
+# Time: 2025-01-01T01:00:20.000000Z
+# User@Host: fixture[fixture] @ localhost []
+# Query_time: 30.000000  Lock_time: 0.000000 Rows_sent: 1  Rows_examined: 1
+SET timestamp=1735693220;
+SELECT name FROM teams WHERE id=7;

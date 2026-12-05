@@ -14,7 +14,8 @@ final class AlterLobReview {
     private static final Pattern DROP=Pattern.compile("(?i)DROP\\s+COLUMN\\s+("+ID+")");
     private record Change(String action,String column,boolean lob){}
 
-    static List<Finding> inspect(Connection c,String sql,int maxLobs){
+    static List<Finding> inspect(Connection c,String sql,int maxLobs){return prepare(sql,maxLobs,false).inspect(c);}
+    static MysqlAdvisor.PreparedMetadataAudit prepare(String sql,int maxLobs,boolean localOnly){
         var header=HEADER.matcher(sql==null?"":sql);
         if(!header.matches() || !(OfflineInput.single(sql) instanceof Alter alter))throw unsupported();
         var changes=new ArrayList<Change>();
@@ -32,6 +33,11 @@ final class AlterLobReview {
         }
         if(alter.getAlterExpressions().size()!=changes.size())throw unsupported();
         String[] table=header.group(1).replace("`","").split("\\.");
+        if(localOnly && table.length!=1)throw unsupported();
+        var location=new Evidence.Span(header.start(1),header.end(1));
+        return c->project(c,table,changes,location,maxLobs);
+    }
+    private static List<Finding> project(Connection c,String[] table,List<Change> changes,Evidence.Span location,int maxLobs){
         var ddl=MetadataReader.persistentDefinition(c,table).orElseThrow(AlterLobReview::unavailable);
         if(ddl.contains("/*!") || !(OfflineInput.mutation(ddl) instanceof CreateTable def)
                 || SelectGuard.list(def.getColumnDefinitions()).isEmpty())throw unavailable();
@@ -50,7 +56,6 @@ final class AlterLobReview {
         if(columns.isEmpty())throw unsupported();
         int count=Collections.frequency(columns.values(),true);
         if(count<=maxLobs)return List.of();
-        var location=new Evidence.Span(header.start(1),header.end(1));
         return List.of(new Finding("COL.007",Finding.Severity.WARNING,"按当前定义推算，变更后有 "+count+" 个 TEXT/BLOB 列。",
                 List.of(Evidence.sql(location,"projectedLobColumns",count,"columns")),"检查常用投影与实际读取量；未执行 ALTER 或验证其可执行性。"));
     }

@@ -1,0 +1,248 @@
+{
+  "classes": [
+    {
+      "attribute": "fingerprint",
+      "checksum": "2007F0BC0799BED2C7AB35E8B5AC7990",
+      "distillate": "UPDATE tasks",
+      "example": {
+        "Query_time": "5.100001",
+        "as_select": "select  flag=1 from tasks ",
+        "query": "UPDATE tasks SET flag=1",
+        "ts": "2025-01-01T01:00:00"
+      },
+      "fingerprint": "update tasks set flag=?",
+      "histograms": {
+        "Query_time": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0
+        ]
+      },
+      "metrics": {
+        "Lock_time": {
+          "avg": "0.000000",
+          "max": "0.000000",
+          "median": "0.000000",
+          "min": "0.000000",
+          "pct": "0.500000",
+          "pct_95": "0.000000",
+          "stddev": "0.000000",
+          "sum": "0.000000"
+        },
+        "Query_length": {
+          "avg": "23",
+          "max": "23",
+          "median": "23",
+          "min": "23",
+          "pct": "0",
+          "pct_95": "23",
+          "stddev": "0",
+          "sum": "46"
+        },
+        "Query_time": {
+          "avg": "5.000001",
+          "max": "5.100001",
+          "median": "5.000001",
+          "min": "4.900002",
+          "pct": "0.500000",
+          "pct_95": "5.100001",
+          "stddev": "0.141421",
+          "sum": "10.000003"
+        },
+        "Rows_examined": {
+          "avg": "100",
+          "max": "100",
+          "median": "100",
+          "min": "100",
+          "pct": "0",
+          "pct_95": "100",
+          "stddev": "0",
+          "sum": "200"
+        },
+        "Rows_sent": {
+          "avg": "0",
+          "max": "0",
+          "median": "0",
+          "min": "0",
+          "pct": "0",
+          "pct_95": "0",
+          "stddev": "0",
+          "sum": "0"
+        },
+        "db": {
+          "value": "fixture"
+        },
+        "host": {
+          "value": "localhost"
+        },
+        "user": {
+          "value": "fixture"
+        }
+      },
+      "query_count": 2,
+      "tables": [
+        {
+          "create": "SHOW CREATE TABLE `fixture`.`tasks`\\G",
+          "status": "SHOW TABLE STATUS FROM `fixture` LIKE 'tasks'\\G"
+        }
+      ],
+      "ts_max": "2025-01-01T01:00:06",
+      "ts_min": "2025-01-01T01:00:00"
+    },
+    {
+      "attribute": "fingerprint",
+      "checksum": "11ABA8108C4EA7D5B350C3A04EC99C15",
+      "distillate": "SELECT events",
+      "example": {
+        "Query_time": "6.000000",
+        "query": "SELECT team, COUNT(*) FROM events WHERE YEAR(created)=2020 GROUP BY team",
+        "ts": "2025-01-01T01:00:12"
+      },
+      "fingerprint": "select team, count(*) from events where year(created)=? group by team",
+      "histograms": {
+        "Query_time": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ]
+      },
+      "metrics": {
+        "Lock_time": {
+          "avg": "0.000000",
+          "max": "0.000000",
+          "median": "0.000000",
+          "min": "0.000000",
+          "pct": "0.250000",
+          "pct_95": "0.000000",
+          "stddev": "0.000000",
+          "sum": "0.000000"
+        },
+        "Query_length": {
+          "avg": "72",
+          "max": "72",
+          "median": "72",
+          "min": "72",
+          "pct": "0",
+          "pct_95": "72",
+          "stddev": "0",
+          "sum": "72"
+        },
+        "Query_time": {
+          "avg": "6.000000",
+          "max": "6.000000",
+          "median": "6.000000",
+          "min": "6.000000",
+          "pct": "0.250000",
+          "pct_95": "6.000000",
+          "stddev": "0.000000",
+          "sum": "6.000000"
+        },
+        "Rows_examined": {
+          "avg": "80",
+          "max": "80",
+          "median": "80",
+          "min": "80",
+          "pct": "0",
+          "pct_95": "80",
+          "stddev": "0",
+          "sum": "80"
+        },
+        "Rows_sent": {
+          "avg": "2",
+          "max": "2",
+          "median": "2",
+          "min": "2",
+          "pct": "0",
+          "pct_95": "2",
+          "stddev": "0",
+          "sum": "2"
+        },
+        "db": {
+          "value": "fixture"
+        },
+        "host": {
+          "value": "localhost"
+        },
+        "user": {
+          "value": "fixture"
+        }
+      },
+      "query_count": 1,
+      "tables": [
+        {
+          "create": "SHOW CREATE TABLE `fixture`.`events`\\G",
+          "status": "SHOW TABLE STATUS FROM `fixture` LIKE 'events'\\G"
+        }
+      ],
+      "ts_max": "2025-01-01T01:00:12",
+      "ts_min": "2025-01-01T01:00:12"
+    }
+  ],
+  "global": {
+    "files": [
+      {
+        "name": "input.slow",
+        "size": 905
+      }
+    ],
+    "metrics": {
+      "Lock_time": {
+        "avg": "0.000000",
+        "max": "0.000000",
+        "median": "0.000000",
+        "min": "0.000000",
+        "pct_95": "0.000000",
+        "stddev": "0.000000",
+        "sum": "0.000000"
+      },
+      "Query_length": {
+        "avg": "37",
+        "max": "72",
+        "median": "50",
+        "min": "23",
+        "pct_95": "69",
+        "stddev": "19",
+        "sum": "151"
+      },
+      "Query_time": {
+        "avg": "4.500001",
+        "max": "6.000000",
+        "median": "5.355062",
+        "min": "2.000000",
+        "pct_95": "5.746275",
+        "stddev": "1.428298",
+        "sum": "18.000003"
+      },
+      "Rows_examined": {
+        "avg": "70",
+        "max": "100",
+        "median": "97",
+        "min": "1",
+        "pct_95": "97",
+        "stddev": "39",
+        "sum": "281"
+      },
+      "Rows_sent": {
+        "avg": "0",
+        "max": "2",
+        "median": "1",
+        "min": "0",
+        "pct_95": "1",
+        "stddev": "0",
+        "sum": "3"
+      }
+    },
+    "query_count": 4,
+    "unique_query_count": 3
+  }
+}

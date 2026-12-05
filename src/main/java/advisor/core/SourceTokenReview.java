@@ -24,16 +24,9 @@ final class SourceTokenReview {
         for(Token t=parser.getNextToken();t.kind!=0;beforePrevious=previous,previous=t,t=parser.getNextToken()){
             int start=t.absoluteBegin-1;
             String word=t.image;
-            boolean quoted=t.kind==S_QUOTED_IDENTIFIER && word.startsWith("`");
-            if(quoted || t.kind==S_IDENTIFIER){
-                if(!unicode && word.chars().anyMatch(c->c>127)){
-                    unicode=true;
-                    add(hits,sql,"KWR.004",start,t.absoluteEnd-1,"标识符包含非 ASCII 字符。","核对团队命名与跨工具兼容性；不是性能问题，不自动改名。");
-                }
-                if(!nameStyle && (word.contains("__") || quoted && nonstandardQuoted(word))){
-                    nameStyle=true;
-                    add(hits,sql,"STA.004",start,t.absoluteEnd-1,"标识符不符合该命名约定。","检查特殊字符、连续下划线或反引号内的大小写混用；避免更改已有调用契约。");
-                }
+            if(!unicode || !nameStyle){
+                int flags=identifier(sql,hits,t,unicode,nameStyle);
+                unicode|=(flags&1)!=0;nameStyle|=(flags&2)!=0;
             }
             if(!nullUsage && t.kind==K_NULL){
                 nullUsage=true;
@@ -69,6 +62,26 @@ final class SourceTokenReview {
                 }
             }
         }
+    }
+    /** Safe without a semantic parser: identifiers and their source spans only, never executable SQL. */
+    static List<Finding> identifierStyle(String sql){
+        var p=CCJSqlParserUtil.newParser(sql);var hits=new java.util.ArrayList<Finding>();int seen=0;
+        for(var t=p.getNextToken();t.kind!=0 && seen!=3;t=p.getNextToken())
+            seen|=identifier(sql,hits,t,(seen&1)!=0,(seen&2)!=0);
+        return List.copyOf(hits);
+    }
+    private static int identifier(String sql,List<Finding> hits,Token t,boolean unicode,boolean style){
+        String word=t.image;boolean quoted=t.kind==S_QUOTED_IDENTIFIER && word.startsWith("`");
+        if(!(quoted || t.kind==S_IDENTIFIER))return 0;
+        int a=t.absoluteBegin-1,b=t.absoluteEnd-1,flags=0;
+        if(a<0 || b>sql.length() || !sql.regionMatches(a,word,0,word.length()) || b-a!=word.length())return 0;
+        if(!unicode && word.chars().anyMatch(c->c>127)){
+            flags|=1;add(hits,sql,"KWR.004",a,b,"标识符包含非 ASCII 字符。","核对团队命名与跨工具兼容性；不是性能问题，不自动改名。");
+        }
+        if(!style && (word.contains("__") || quoted && nonstandardQuoted(word))){
+            flags|=2;add(hits,sql,"STA.004",a,b,"标识符不符合该命名约定。","检查特殊字符、连续下划线或反引号内的大小写混用；避免更改已有调用契约。");
+        }
+        return flags;
     }
     private static boolean qualifierPart(Token t){
         if(t==null || t.kind==0 || t.image.isEmpty())return false;

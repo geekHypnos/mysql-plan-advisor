@@ -1,0 +1,54 @@
+production,grammar_evidence,sample,upstream_default_codes,upstream_length_policy,sdk_route,sdk_matching_codes,baseline_on_sample
+AdminStmt,vendor/github.com/pingcap/parser/parser.y:5737,ADMIN CHECK TABLE tenant__events,STA.004,True,reviewMutationSql,,MISSING
+AlterTableStmt,vendor/github.com/pingcap/parser/parser.y:985,ALTER TABLE t DROP COLUMN a,ALT.003,True,reviewMutationSql,ALT.003,SDK_ONLY
+AlterUserStmt,vendor/github.com/pingcap/parser/parser.y:7252,ALTER USER 'fixture'@'localhost' IDENTIFIED BY ' padding ',ARG.009,True,reviewMutationSql,,MISSING
+AnalyzeTableStmt,vendor/github.com/pingcap/parser/parser.y:1342,ANALYZE TABLE t,OK,True,reviewMutationSql,,GENERIC_ONLY
+BeginTransactionStmt,vendor/github.com/pingcap/parser/parser.y:1399,START TRANSACTION,OK,True,reviewMutationSql,,GENERIC_ONLY
+BinlogStmt,vendor/github.com/pingcap/parser/parser.y:1413,BINLOG ' fixture ',ARG.009,True,reviewMutationSql,,MISSING
+CommitStmt,vendor/github.com/pingcap/parser/parser.y:1479,COMMIT,OK,True,reviewMutationSql,,GENERIC_ONLY
+DeallocateStmt,vendor/github.com/pingcap/parser/parser.y:4460,DEALLOCATE PREPARE stmt__old,STA.004,True,reviewMutationSql,,MISSING
+DeleteFromStmt,vendor/github.com/pingcap/parser/parser.y:2281,DELETE FROM t,CLA.014|SEC.003,True,reviewMutationSql,CLA.014|SEC.003,SDK_ONLY
+ExecuteStmt,vendor/github.com/pingcap/parser/parser.y:4433,EXECUTE stmt__old,STA.004,True,reviewMutationSql,,MISSING
+ExplainStmt,vendor/github.com/pingcap/parser/parser.y:2441,EXPLAIN SELECT a FROM t WHERE a=' padding ',ARG.009,True,reviewMutationSql,,MISSING
+CreateDatabaseStmt,vendor/github.com/pingcap/parser/parser.y:1844,CREATE DATABASE fixture CHARACTER SET latin1,TBL.005,True,reviewMutationSql,TBL.005,SDK_ONLY
+CreateIndexStmt,vendor/github.com/pingcap/parser/parser.y:1780,CREATE UNIQUE INDEX ix ON t(a),KEY.009,True,reviewMutationSql,KEY.009,SDK_ONLY
+CreateTableStmt,vendor/github.com/pingcap/parser/parser.y:1902,CREATE TABLE t(a INT),CLA.011|COL.004|COL.005|KEY.007|TBL.002,True,reviewMutationSql,CLA.011|COL.004|COL.005|KEY.007|TBL.002,SDK_ONLY
+CreateViewStmt,vendor/github.com/pingcap/parser/parser.y:2146,CREATE VIEW v AS SELECT a FROM t,KEY.002|TBL.006,True,reviewMutationSql,TBL.006,SDK_ONLY
+CreateUserStmt,vendor/github.com/pingcap/parser/parser.y:7241,CREATE USER 'fixture'@'localhost' IDENTIFIED BY ' padding ',ARG.009,True,reviewMutationSql,,MISSING
+CreateBindingStmt,vendor/github.com/pingcap/parser/parser.y:7342,CREATE GLOBAL BINDING FOR SELECT a FROM t WHERE a=' padded ' USING SELECT a FROM t WHERE a=' padded ',ARG.009,True,reviewMutationSql,,MISSING
+DoStmt,vendor/github.com/pingcap/parser/parser.y:2268,DO ' padding ',ARG.009,True,reviewMutationSql,,MISSING
+DropDatabaseStmt,vendor/github.com/pingcap/parser/parser.y:2350,DROP DATABASE fixture,SEC.003,True,reviewMutationSql,SEC.003,SDK_ONLY
+DropIndexStmt,vendor/github.com/pingcap/parser/parser.y:2356,DROP INDEX ix ON t,OK,True,reviewMutationSql,,GENERIC_ONLY
+DropTableStmt,vendor/github.com/pingcap/parser/parser.y:2362,DROP TABLE t,SEC.003,True,reviewMutationSql,SEC.003,SDK_ONLY
+DropViewStmt,vendor/github.com/pingcap/parser/parser.y:2372,DROP VIEW v,SEC.003,True,reviewMutationSql,SEC.003,SDK_ONLY
+DropUserStmt,vendor/github.com/pingcap/parser/parser.y:2383,DROP USER ' fixture '@'localhost',ARG.009,True,reviewMutationSql,,MISSING
+DropStatsStmt,vendor/github.com/pingcap/parser/parser.y:2393,DROP STATS tenant__events,STA.004,True,reviewMutationSql,STA.004,SDK_ONLY
+DropBindingStmt,vendor/github.com/pingcap/parser/parser.y:7369,DROP GLOBAL BINDING FOR SELECT a FROM t WHERE a=' padded ',ARG.009,True,reviewMutationSql,,MISSING
+FlushStmt,vendor/github.com/pingcap/parser/parser.y:6245,FLUSH TABLES tenant__events,STA.004,True,reviewMutationSql,,MISSING
+GrantStmt,vendor/github.com/pingcap/parser/parser.y:7388,GRANT SELECT ON fixture.* TO ' fixture '@'localhost',ARG.009,True,reviewMutationSql,,MISSING
+InsertIntoStmt,vendor/github.com/pingcap/parser/parser.y:3018,INSERT INTO t VALUES (1),COL.002,True,reviewMutationSql,COL.002,SDK_ONLY
+KillStmt,vendor/github.com/pingcap/parser/parser.y:7800,KILL CONNECTION 123,OK,True,reviewMutationSql,,GENERIC_ONLY
+LoadDataStmt,vendor/github.com/pingcap/parser/parser.y:7630,LOAD DATA INFILE 'fixture' INTO TABLE t,RES.008,True,reviewMutationSql,RES.008,SDK_ONLY
+LoadStatsStmt,vendor/github.com/pingcap/parser/parser.y:7838,LOAD STATS ' fixture ',ARG.009,True,reviewMutationSql,,MISSING
+PreparedStmt,vendor/github.com/pingcap/parser/parser.y:4397,PREPARE fixture FROM ' SELECT a FROM t ',ARG.009,True,reviewMutationSql,,MISSING
+RollbackStmt,vendor/github.com/pingcap/parser/parser.y:4472,ROLLBACK,OK,True,reviewMutationSql,,GENERIC_ONLY
+RenameTableStmt,vendor/github.com/pingcap/parser/parser.y:1310,RENAME TABLE tenant__events TO events,STA.004,True,reviewMutationSql,,MISSING
+ReplaceIntoStmt,vendor/github.com/pingcap/parser/parser.y:3163,REPLACE INTO t VALUES (1),COL.002,True,reviewMutationSql,COL.002,SDK_ONLY
+RevokeStmt,vendor/github.com/pingcap/parser/parser.y:7616,REVOKE SELECT ON fixture.* FROM ' fixture '@'localhost',ARG.009,True,reviewMutationSql,,MISSING
+SelectStmt,vendor/github.com/pingcap/parser/parser.y:4532,SELECT * FROM t,CLA.001|COL.001,True,reviewSql,CLA.001|COL.001,SDK_ONLY
+UnionStmt,vendor/github.com/pingcap/parser/parser.y:5337,SELECT a FROM t UNION SELECT a FROM u,CLA.001|SUB.002,True,reviewSql,CLA.001|SUB.002,SDK_ONLY
+SetStmt,vendor/github.com/pingcap/parser/parser.y:5460,SET @x=' padding ',ARG.009,True,reviewMutationSql,,MISSING
+ShowStmt,vendor/github.com/pingcap/parser/parser.y:5913,SHOW TABLES LIKE ' padding ',ARG.009,True,reviewMutationSql,,MISSING
+SubSelect,vendor/github.com/pingcap/parser/parser.y:5301,(SELECT a FROM t WHERE a=' padded '),ARG.009,True,reviewSql,ARG.009,SDK_ONLY
+TraceStmt,vendor/github.com/pingcap/parser/parser.y:2418,TRACE SELECT a FROM t WHERE a=' padding ',ARG.009,True,reviewMutationSql,,MISSING
+TruncateTableStmt,vendor/github.com/pingcap/parser/parser.y:6589,TRUNCATE TABLE t,SEC.001|SEC.003,True,reviewMutationSql,SEC.001|SEC.003,SDK_ONLY
+UpdateStmt,vendor/github.com/pingcap/parser/parser.y:7165,UPDATE t SET a=1,CLA.015,True,reviewMutationSql,CLA.015,SDK_ONLY
+UseStmt,vendor/github.com/pingcap/parser/parser.y:7211,USE fixture,OK,True,reviewClientDelimiter,,GENERIC_ONLY
+UnlockTablesStmt,vendor/github.com/pingcap/parser/parser.y:7771,UNLOCK TABLES,OK,True,reviewMutationSql,,GENERIC_ONLY
+LockTablesStmt,vendor/github.com/pingcap/parser/parser.y:7774,LOCK TABLES tenant__events WRITE,STA.004,True,reviewMutationSql,,MISSING
+vitess:stream_statement,vendor/vitess.io/vitess/go/vt/sqlparser/sql.y:367,STREAM * FROM t,COL.001|ERR.000,True,reviewMutationSql,,MISSING
+vitess:other_statement:DESC,vendor/vitess.io/vitess/go/vt/sqlparser/sql.y:1709,DESC SELECT a FROM t WHERE a=' padded ',ARG.009,True,reviewMutationSql,,MISSING
+vitess:other_statement:DESCRIBE,vendor/vitess.io/vitess/go/vt/sqlparser/sql.y:1709,DESCRIBE SELECT a FROM t WHERE a=' padded ',ARG.009,True,reviewMutationSql,,MISSING
+vitess:other_statement:REPAIR,vendor/vitess.io/vitess/go/vt/sqlparser/sql.y:1709,REPAIR TABLE tenant__events,ERR.000|STA.004,True,reviewMutationSql,,MISSING
+vitess:other_statement:OPTIMIZE,vendor/vitess.io/vitess/go/vt/sqlparser/sql.y:1709,OPTIMIZE TABLE tenant__events,ERR.000|STA.004,True,reviewMutationSql,,MISSING
+vitess:alter_statement:VSCHEMA,vendor/vitess.io/vitess/go/vt/sqlparser/sql.y:1282,ALTER VSCHEMA ADD TABLE dual,ERR.000|TBL.003,True,reviewMutationSql,,MISSING

@@ -1,0 +1,43 @@
+{
+  "command": "./mvnw -o -Pit verify",
+  "engine": "isolated Colima Docker",
+  "jarSha256": "9da9660e4414bb4943b3c9135414e6b9284d17cd306b96fa307bf72c91165b3a",
+  "versions": {
+    "8.0.20": {
+      "oldCommandsExit": {
+        "inspect": 0,
+        "analyze": 0,
+        "verify": 0,
+        "timeout": 1
+      },
+      "workloadCompareExit": 0,
+      "groups": 2,
+      "coverage": {
+        "selectedDenominator": 3,
+        "withFinding": 2,
+        "withCandidate": 1,
+        "resultCompared": 1,
+        "equalWithCompleteCounters": 1
+      },
+      "publicCaseSha256": "bf98246325a9740b6aa3babc9423cc7b51809f6325355042aa91e0e3ee467ede"
+    },
+    "8.0.44": {
+      "oldCommandsExit": {
+        "inspect": 0,
+        "analyze": 0,
+        "verify": 0,
+        "timeout": 1
+      },
+      "workloadCompareExit": 0,
+      "groups": 2,
+      "coverage": {
+        "selectedDenominator": 3,
+        "withFinding": 2,
+        "withCandidate": 1,
+        "resultCompared": 1,
+        "equalWithCompleteCounters": 1
+      },
+      "publicCaseSha256": "959fb896fdfdbe1da54bbdf418639dd90dfaeda75a285f8af7774cb478325073"
+    }
+  }
+}

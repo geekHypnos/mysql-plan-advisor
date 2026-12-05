@@ -1,0 +1,8 @@
+[INFO] Tests run: 1561, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 26.54 s -- in advisor.mysql.YearRangeRewriteIT
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 21.76 s -- in advisor.mysql.AnalyzeIT
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 14.46 s -- in advisor.mysql.TemporaryShadowIT
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 55.34 s -- in advisor.mysql.WorkloadReleaseIT
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1122 s -- in advisor.mysql.VerifyReleaseIT
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS

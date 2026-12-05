@@ -24,7 +24,7 @@ public final class Main {
         return DriverManager.getConnection(url,properties);
     }
     static int run(String[] args,Reader in,PrintWriter out,PrintWriter err,Connector connector){
-        var cli=new CommandLine(new Root()).addSubcommand("analyze",new Analyze(in,out,connector)).addSubcommand("compare",new Compare(in,out,connector)).addSubcommand("inspect",new Inspect(out)).addSubcommand("verify",new Verify(in,out,connector));
+        var cli=new CommandLine(new Root()).addSubcommand("workload",new WorkloadCommand(in,out,err,connector)).addSubcommand("analyze",new Analyze(in,out,connector)).addSubcommand("compare",new Compare(in,out,connector)).addSubcommand("inspect",new Inspect(out)).addSubcommand("verify",new Verify(in,out,connector));
         cli.setOut(out).setErr(err);
         cli.setParameterExceptionHandler((e,a)->{err.println("参数错误；使用子命令 --help 查看用法。");return 2;});
         cli.setExecutionExceptionHandler((e,c,p)->{err.println(e instanceof UnboundParameterException ? e.getMessage() : e instanceof SQLTimeoutException || e instanceof SQLException se && se.getErrorCode()==3024?"验证超时；服务端是否停止尚未确认。":e instanceof SQLException?"数据库请求失败。":"分析失败：请检查输入。");return 1;});
@@ -77,10 +77,10 @@ public final class Main {
                     print(new AnalysisReport(r.diagnosis().findings(),r.diagnosis().indexCandidates(),java.util.List.of(),r.diagnosis().warnings()),format,out);
                     for(var side:java.util.List.of(r.original(),r.optimized())){
                         out.println((side==r.original()?"原 SQL：":"优化 SQL：")+side.sql());
-                        out.printf("执行计划：%s；实际检查 %.0f 行；服务端耗时 %.3f ms（中位数）%n",side.accessPlan(),side.medianRowsExamined(),side.medianServerMs());
+                        out.printf("执行计划：%s；实际检查 %s 行；服务端耗时 %s ms（中位数）%n",side.accessPlan(),side.medianRowsExamined()==null?"未知":side.medianRowsExamined(),side.medianServerMs()==null?"未知":side.medianServerMs());
                     }
                     out.printf("同一快照，逐行比较分组键和计数（忽略行序）；%d 组，%d 对计时：%s%n",r.groups(),r.measuredPairs(),r.verdict());
-                    if(r.equalResults())out.printf("原耗时 / 改写耗时 = %.2f 倍（仅本次数据与环境）。%n",r.measuredSpeedup());
+                    if(r.measuredSpeedup()!=null)out.printf("原耗时 / 改写耗时 = %.2f 倍（仅本次数据与环境）。%n",r.measuredSpeedup());
                 }
                 return r.equalResults()?0:1;
             }

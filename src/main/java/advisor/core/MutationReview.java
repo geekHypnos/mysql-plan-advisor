@@ -26,6 +26,10 @@ import net.sf.jsqlparser.statement.update.Update;
 final class MutationReview {
     private static final java.util.regex.Pattern DROP_DATABASE=java.util.regex.Pattern.compile(
             "(?i)\\s*DROP\\s+DATABASE\\s+(?:IF\\s+EXISTS\\s+)?([\\p{L}_][\\p{L}\\p{N}_]*|`(?:[^`\\r\\n]|``)+`)\\s*;?\\s*");
+    // These single-target forms are audit-only. Never substitute the index name for its owner.
+    private static final String IDENT="(?:[a-z_][a-z_0-9$]*|`(?:[^`\\r\\n]|``)+`)";
+    private static final java.util.regex.Pattern ADMIN_TARGET=java.util.regex.Pattern.compile(
+            "(?i)\\s*(?:ANALYZE\\s+TABLE|DROP\\s+INDEX\\s+"+IDENT+"\\s+ON)\\s+(?:"+IDENT+"\\s*\\.\\s*)?("+IDENT+")\\s*;?\\s*");
     private final String sql;
     private final List<Finding> findings=new ArrayList<>();
     private final DdlReviewPolicy policy;
@@ -38,6 +42,16 @@ final class MutationReview {
         // JSqlParser does not accept MySQL DROP DATABASE. For this audit-only
         // form identify the whole statement, including its single target.
         if(sql!=null && !sql.isBlank()){
+            var owner=ADMIN_TARGET.matcher(sql);
+            if(owner.matches()){
+                if(unquote(owner.group(1)).equalsIgnoreCase("dual")){
+                    var loc=Evidence.sql(new Evidence.Span(owner.start(1),owner.end(1)),"fragment",owner.group(1),"sql");
+                    findings.add(new Finding("TBL.003",Finding.Severity.INFO,"目标表与 DUAL 同名。",List.of(loc),
+                            "核对是否有意操作同名业务表；本检查不执行维护语句。"));
+                }
+                if(sql.stripLeading().regionMatches(true,0,"ANALYZE",0,7))return finish();
+                // DROP keeps the existing object-removal diagnostic from the parsed statement below.
+            }
             if(characters.database(sql,findings))return finish();
             var load=FileTransferReview.load(sql);
             if(load!=null)return List.of(load);
@@ -90,6 +104,7 @@ final class MutationReview {
                 QueryExpressionReview.inspect(sql,statement,u.getTable(),findings,limits);
                 insertSource(u.getTable(),u.getSelect(),!SelectGuard.list(u.getColumns()).isEmpty() || u.getUpsertType()==UpsertType.REPLACE_SET);
             }
+            case net.sf.jsqlparser.statement.create.view.AlterView v -> tableName(v.getView());
             case net.sf.jsqlparser.statement.create.view.CreateView v -> {
                 QueryExpressionReview.inspect(sql,statement,v.getView(),findings,limits);
                 add("TBL.006",v.getView(),"创建或替换视图。","检查视图依赖和底层查询计划；视图本身不等于慢查询。");
@@ -193,7 +208,19 @@ final class MutationReview {
     }
     private void primaryKeyPolicy(CreateTable t){
         var columns=SelectGuard.list(t.getColumnDefinitions());
-        if(columns.isEmpty() || t.getSelect()!=null || sql.contains("/*!") || sql.contains("/*+"))return;
+        if(sql.contains("/*!") || sql.contains("/*+"))return;
+        if(t.getLikeTable()!=null){
+            add("CHECK_INHERITED_ROW_KEY",t.getLikeTable(),"LIKE 从源表复制定义，语句未展示源表键。",
+                    "核对源表定义中是否有可用于在线变更的主键或唯一键；不能仅凭 LIKE 断言缺键。");
+            return;
+        }
+        if(t.getSelect()!=null){
+            if(columns.isEmpty() && SelectGuard.list(t.getIndexes()).isEmpty())
+                add("CHECK_CTAS_ROW_KEY",t.getTable(),"查询投影不等同于目标键定义。",
+                        "核对新表是否具有所需行标识；不要假定 SELECT 会复制源表主键。");
+            return;
+        }
+        if(columns.isEmpty())return;
         var primary=new ArrayList<String>();
         boolean unique=false;
         for(var k:SelectGuard.list(t.getIndexes())){

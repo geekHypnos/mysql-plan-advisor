@@ -127,7 +127,39 @@ public final class MysqlAdvisor {
     public List<AlterMergeCandidate> mergeAlterByTable(String sql,boolean independentTables){return AlterMerger.groups(sql,independentTables);}
     public List<Finding> reviewAlterLobCount(Connection borrowed,String sql){return reviewAlterLobCount(borrowed,sql,ReviewLimits.DEFAULT);}
     public List<Finding> reviewAlterLobCount(Connection borrowed,String sql,ReviewLimits limits){return AlterLobReview.inspect(borrowed,sql,limits.get(ReviewLimits.Limit.LOB_COLUMNS));}
+    /** Prepared offline; implementations issue only SHOW CREATE TABLE for local target names. */
+    @FunctionalInterface public interface PreparedMetadataAudit{List<Finding> inspect(Connection c);}
+    public PreparedMetadataAudit prepareWorkloadMetadata(String sql){
+        var lexer=net.sf.jsqlparser.parser.CCJSqlParserUtil.newParser(sql);
+        return switch(lexer.getNextToken().image.toUpperCase(Locale.ROOT)){
+            case "CREATE" -> prepareInheritedKey(sql);
+            case "UPDATE" -> UpdateKeyReview.prepare(sql,true);
+            case "ALTER" -> AlterLobReview.prepare(sql,ReviewLimits.DEFAULT.get(ReviewLimits.Limit.LOB_COLUMNS),true);
+            default -> null;
+        };
+    }
+    private PreparedMetadataAudit prepareInheritedKey(String sql){
+        String id="(?:[a-z_][a-z0-9_]*|`[a-z_][a-z0-9_]*`)";
+        if(!sql.matches("(?i)\\s*CREATE\\s+TABLE\\s+"+id+"\\s+LIKE\\s+"+id+"\\s*;?\\s*"))return null;
+        if(!(OfflineInput.single(sql) instanceof net.sf.jsqlparser.statement.create.table.CreateTable t)
+                || t.getLikeTable()==null)return null;
+        String src=t.getLikeTable().getName().replace("`","");
+        var location=OfflineInput.fragment(sql,t.getLikeTable());
+        return c->{
+            var ddl=MetadataReader.persistentDefinition(c,new String[]{src}).orElse("");
+            if(!ddl.startsWith("CREATE TABLE ") || ddl.contains("/*!") ||
+                    !(OfflineInput.mutation(ddl) instanceof net.sf.jsqlparser.statement.create.table.CreateTable def)
+                    || !src.equals(def.getTable().getName().replace("`",""))
+                    || SelectGuard.list(def.getColumnDefinitions()).isEmpty())
+                throw new IllegalArgumentException("无法确认 LIKE 源表的持久表定义。");
+            return reviewMutationSql(ddl).stream().filter(f->f.code().equals("KEY.002"))
+                    .map(f->new Finding(f.code(),f.severity(),"LIKE 源表定义未包含主键或唯一键。",
+                            List.of(location),f.recommendation())).toList();
+        };
+    }
     public List<Finding> reviewUpdateKey(Connection borrowed,String sql){return UpdateKeyReview.inspect(borrowed,sql);}
+    /** Lexical evidence only: not a grammar check and never an online admission decision. */
+    public List<Finding> reviewIdentifierStyle(String sql){return SourceTokenReview.identifierStyle(sql);}
     public List<Finding> reviewMutationSql(String sql){return reviewMutationSql(sql,ReviewLimits.DEFAULT);}
     public List<Finding> reviewMutationSql(String sql,int maxFingerprintBytes){
         return reviewMutationSql(sql,maxFingerprintBytes,Set.of());
@@ -181,6 +213,19 @@ public final class MysqlAdvisor {
     public AnalysisReport analyze(Connection borrowed,String sql,AnalyzeOptions options) throws SQLException {
         return analyze(borrowed,SelectGuard.parseForAnalysis(sql),options);
     }
+    /** Prepared offline before opening an isolated workload connection. An explicit database
+     * qualifier is not remapped to the configured clone. This handle grants EXPLAIN, not execution. */
+    public record PlannedAnalysis(AnalysisReport report,String originalPlanJson){}
+    public final class PreparedAnalysis {
+        private final ParsedQuery parsed;
+        private PreparedAnalysis(ParsedQuery parsed){this.parsed=parsed;}
+        public boolean hasQualifiedTable(){
+            return new TablesNamesFinder<Void>().getTables((Statement)parsed.ast()).stream().anyMatch(t->t.contains("."));
+        }
+        public PlannedAnalysis inspect(Connection c) throws SQLException{return analyzeWithPlan(c,parsed,AnalyzeOptions.DEFAULT);}
+    }
+    public PreparedAnalysis prepareAnalysis(String sql){return new PreparedAnalysis(SelectGuard.parseForAnalysis(sql));}
+
     /** Lazy creation lets a CLI reject SQL before connecting; this overload owns the new connection. */
     @FunctionalInterface public interface OpenConnection { Connection open() throws SQLException; }
     public AnalysisReport analyzeOwned(OpenConnection factory,String sql,AnalyzeOptions options) throws SQLException {
@@ -214,9 +259,13 @@ public final class MysqlAdvisor {
     }
     private AnalysisReport analyze(Connection c,ParsedQuery q,AnalyzeOptions options) throws SQLException {
         Objects.requireNonNull(options);
-        var plan=parseExplain(ExplainReader.read(c,q));
+        return analyzeWithPlan(c,q,options).report();
+    }
+    private PlannedAnalysis analyzeWithPlan(Connection c,ParsedQuery q,AnalyzeOptions options)throws SQLException{
+        String json=ExplainReader.read(c,q);
+        var plan=parseExplain(json);
         var metadata=MetadataReader.read(c,new TablesNamesFinder().getTables((Statement)q.ast()),q.ast().getGroupBy()!=null);
-        return report(q,plan,options,metadata);
+        return new PlannedAnalysis(report(q,plan,options,metadata),json);
     }
     static AnalysisReport report(ParsedQuery q,ExplainPlan plan,AnalyzeOptions options,MetadataReader metadata){
         var facts=ColumnResolver.resolve(q,metadata.columns());

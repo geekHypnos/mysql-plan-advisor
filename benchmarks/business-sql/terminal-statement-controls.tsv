@@ -1,0 +1,14 @@
+# family	tokens admitted by the fixed grammar, not arbitrary SQL following the verb
+BeginTransactionStmt	BEGIN
+BeginTransactionStmt	START TRANSACTION
+BeginTransactionStmt	START TRANSACTION WITH CONSISTENT SNAPSHOT
+CommitStmt	COMMIT
+RollbackStmt	ROLLBACK
+KillStmt	KILL 123
+KillStmt	KILL CONNECTION 123
+KillStmt	KILL QUERY 123
+KillStmt	KILL TIDB 123
+KillStmt	KILL TIDB CONNECTION 123
+KillStmt	KILL TIDB QUERY 123
+UnlockTablesStmt	UNLOCK TABLE
+UnlockTablesStmt	UNLOCK TABLES

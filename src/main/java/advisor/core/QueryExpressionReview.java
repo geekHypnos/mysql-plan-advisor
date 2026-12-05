@@ -93,6 +93,9 @@ final class QueryExpressionReview {
                     "分组查询的投影包含未显式分组的列或通配符。",
                     "核对唯一键、等值约束及函数依赖，确认每组只有一个预期值；离线诊断不判定查询非法，也不自动添加 GROUP BY 列。"));
         }
+        if(mutation && queryTerms && node.getId()==JJTFUNCTION && node.jjtGetValue() instanceof Function clock
+                && "SYSDATE".equalsIgnoreCase(clock.getName()))
+            add("FUN.004",node,"写入表达式调用 SYSDATE。","核对实际执行时刻与语句开始时间的差异；不自动替换。");
         if(filtered && node.getId()==JJTFUNCTION && node.jjtGetValue() instanceof Function f && simpleCount(f))
             add("FUN.002",node,"COUNT 所在查询块带有 WHERE 条件。","检查过滤后的访问路径与扫描行数；不能仅凭 COUNT 断定慢，也不要改变其 NULL 语义。");
         if(node.getId()==JJTLIKEEXPRESSION && node.jjtGetValue() instanceof LikeExpression like &&

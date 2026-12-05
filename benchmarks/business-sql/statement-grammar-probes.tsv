@@ -1,0 +1,54 @@
+# TiDB production (or Vitess extra) | representative SQL (all synthetic; never submit to MySQL)
+AdminStmt	ADMIN CHECK TABLE tenant__events
+AlterTableStmt	ALTER TABLE t DROP COLUMN a
+AlterUserStmt	ALTER USER 'fixture'@'localhost' IDENTIFIED BY ' padding '
+AnalyzeTableStmt	ANALYZE TABLE t
+BeginTransactionStmt	START TRANSACTION
+BinlogStmt	BINLOG ' fixture '
+CommitStmt	COMMIT
+DeallocateStmt	DEALLOCATE PREPARE stmt__old
+DeleteFromStmt	DELETE FROM t
+ExecuteStmt	EXECUTE stmt__old
+ExplainStmt	EXPLAIN SELECT a FROM t WHERE a=' padding '
+CreateDatabaseStmt	CREATE DATABASE fixture CHARACTER SET latin1
+CreateIndexStmt	CREATE UNIQUE INDEX ix ON t(a)
+CreateTableStmt	CREATE TABLE t(a INT)
+CreateViewStmt	CREATE VIEW v AS SELECT a FROM t
+CreateUserStmt	CREATE USER 'fixture'@'localhost' IDENTIFIED BY ' padding '
+CreateBindingStmt	CREATE GLOBAL BINDING FOR SELECT a FROM t WHERE a=' padded ' USING SELECT a FROM t WHERE a=' padded '
+DoStmt	DO ' padding '
+DropDatabaseStmt	DROP DATABASE fixture
+DropIndexStmt	DROP INDEX ix ON t
+DropTableStmt	DROP TABLE t
+DropViewStmt	DROP VIEW v
+DropUserStmt	DROP USER ' fixture '@'localhost'
+DropStatsStmt	DROP STATS tenant__events
+DropBindingStmt	DROP GLOBAL BINDING FOR SELECT a FROM t WHERE a=' padded '
+FlushStmt	FLUSH TABLES tenant__events
+GrantStmt	GRANT SELECT ON fixture.* TO ' fixture '@'localhost'
+InsertIntoStmt	INSERT INTO t VALUES (1)
+KillStmt	KILL CONNECTION 123
+LoadDataStmt	LOAD DATA INFILE 'fixture' INTO TABLE t
+LoadStatsStmt	LOAD STATS ' fixture '
+PreparedStmt	PREPARE fixture FROM ' SELECT a FROM t '
+RollbackStmt	ROLLBACK
+RenameTableStmt	RENAME TABLE tenant__events TO events
+ReplaceIntoStmt	REPLACE INTO t VALUES (1)
+RevokeStmt	REVOKE SELECT ON fixture.* FROM ' fixture '@'localhost'
+SelectStmt	SELECT * FROM t
+UnionStmt	SELECT a FROM t UNION SELECT a FROM u
+SetStmt	SET @x=' padding '
+ShowStmt	SHOW TABLES LIKE ' padding '
+SubSelect	(SELECT a FROM t WHERE a=' padded ')
+TraceStmt	TRACE SELECT a FROM t WHERE a=' padding '
+TruncateTableStmt	TRUNCATE TABLE t
+UpdateStmt	UPDATE t SET a=1
+UseStmt	USE fixture
+UnlockTablesStmt	UNLOCK TABLES
+LockTablesStmt	LOCK TABLES tenant__events WRITE
+vitess:stream_statement	STREAM * FROM t
+vitess:other_statement:DESC	DESC SELECT a FROM t WHERE a=' padded '
+vitess:other_statement:DESCRIBE	DESCRIBE SELECT a FROM t WHERE a=' padded '
+vitess:other_statement:REPAIR	REPAIR TABLE tenant__events
+vitess:other_statement:OPTIMIZE	OPTIMIZE TABLE tenant__events
+vitess:alter_statement:VSCHEMA	ALTER VSCHEMA ADD TABLE dual

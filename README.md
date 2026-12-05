@@ -1,7 +1,7 @@
 # MySQL Plan Advisor (MVP)
 ## 一条命令拿到诊断、改写与真库对照
 
-在隔离的 MySQL 8.0 InnoDB 副本上使用只读账号（还需可读 performance_schema.events_statements_history，并启用语句 history 与计时）：
+在隔离的 MySQL 8.0 InnoDB 副本上使用只读账号（采集实测指标还需可读 performance_schema.threads 和 performance_schema.events_statements_history，并启用语句 history 与计时）：
 
     java -jar target/mysql-plan-advisor-0.1-SNAPSHOT.jar compare --isolated-readonly \
       --url jdbc:mysql://localhost:3306/app --user reader --password-stdin \
@@ -1095,3 +1095,24 @@ and indexes, and returns DDL text only for an ordinary index that is a strict
 left prefix of the named visible BTREE. Use the catalog spelling of both names.
 A proposed ADD, a unique key to remove, a shadowing temporary table or an
 unconfirmed cover does not qualify. Normal reports do not emit DROP statements.
+
+### 从 pt-query-digest 报告开始（离线）
+
+    java -jar target/mysql-plan-advisor-0.1-SNAPSHOT.jar workload --digest digest.json --top 10 --format json
+
+接受按 fingerprint 分组的单份 JSON / JSON-anon（[3.7.0 实物夹具](src/test/resources/workload/README.md)）。
+按导入模板累计秒数降序，不按代表样本耗时排序；报告全局分母缺失或小于导入总量时改用导入分母。
+逐条输出审核结果、证据位置和阶段状态；默认不回显代表 SQL、不连接数据库。离线排名不是全库排名，
+静态诊断也不是实测慢因。在线模式有单独的授权步骤：
+
+    java -jar target/mysql-plan-advisor-0.1-SNAPSHOT.jar workload --digest digest.json --mode compare \
+      --target-profile isolated.json --isolated-readonly --password-stdin --format json
+
+目标配置独立于聚合报告，由操作者核实隔离副本、只读账号及单一来源库。示意（哈希占位符须替换）：
+
+    {"url":"jdbc:mysql://localhost:3306/clone","user":"reader","sourceSchema":"app",
+     "samples":{"AB":{"schema":"app","sha256":"<64位小写十六进制>"}}}
+
+哈希对象为独立来源确认的**完整代表 SQL** 的 UTF-8 字节，须与 example.query 完全一致（不自动去空白或添加分号）；不能直接从可能已截断的报告计算然后批准自己。不在名册、来源不明、未绑定、多语句或显式跨库目标均不执行。账号须有直接 SELECT 权限，SHOW GRANTS 若包含未认可权限或活动角色则拒绝。数据库连接只取目标配置，不接受报告附带的命令。--mode analyze 不运行输入 SELECT；对允许的 UPDATE、ALTER 及 CREATE TABLE … LIKE 只读取相应持久表定义，不提交写语句。--mode compare 只运行已有的只读分组 YEAR 白名单，整批 120 秒，到期停止后续连接。需要逐次计数时还须允许读 performance_schema.threads、events_statements_history 并由管理员预先启用相应 consumer；缺失实测不填零。
+
+默认展示脱敏候选；需要完整 SQL 和完整计划时同时指定 --include-sql --private-report /path/to/new-report.json。本地文件创建权限 0600，不覆盖既有文件；stdout 仍脱敏。退出 0 可包含明确说明的未覆盖项，退出 1 表示运行故障或结果不一致，2 表示输入/参数无效。固定类型覆盖与数据范围见[逐项矩阵](benchmarks/business-sql/soar-type-matrix.csv)。双版本 workload 真库验收已通过，见[完整结果与适用范围](benchmarks/business-sql/acceptance/2026-12-05-workload-dual-mysql/README.md)。

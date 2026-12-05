@@ -12,7 +12,8 @@ final class UpdateKeyReview {
     private record Target(Column column,Table qualifiedOwner){}
     private record Definition(Set<String> columns,Set<String> primary){}
 
-    static List<Finding> inspect(Connection c,String sql){
+    static List<Finding> inspect(Connection c,String sql){return prepare(sql,false).inspect(c);}
+    static MysqlAdvisor.PreparedMetadataAudit prepare(String sql,boolean localOnly){
         if(sql==null || sql.contains("/*!") || sql.contains("/*+") || !(OfflineInput.single(sql) instanceof Update u)
                 || u.getTable()==null || u.getFromItem()!=null || !SelectGuard.list(u.getJoins()).isEmpty()
                 || !SelectGuard.list(u.getWithItemsList()).isEmpty() || u.getReturningClause()!=null)
@@ -31,6 +32,7 @@ final class UpdateKeyReview {
             if(!t.getFullyQualifiedName().matches("[A-Za-z_][A-Za-z_0-9]*(\\.[A-Za-z_][A-Za-z_0-9]*)?"))throw unsupported();
             SelectGuard.id(QueryScope.visibleName(t));
         }
+        if(localOnly && new net.sf.jsqlparser.util.TablesNamesFinder<Void>().getTables(u).stream().anyMatch(t->t.contains(".")))throw unsupported();
         StarExpansion.checkNames(tables);
         var targets=new ArrayList<Target>();
         for(var set:u.getUpdateSets())for(var col:set.getColumns()){
@@ -42,6 +44,9 @@ final class UpdateKeyReview {
 
         // A self-join shares a definition, not a table instance. Unqualified targets must
         // resolve on exactly one instance; merged USING/NATURAL names are not writable proof.
+        return c->boundTargets(c,sql,tables,targets);
+    }
+    private static List<Finding> boundTargets(Connection c,String sql,List<Table> tables,List<Target> targets){
         var definitions=new HashMap<String,Definition>();
         var hits=new ArrayList<Finding>();
         for(var target:targets){
