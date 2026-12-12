@@ -1,0 +1,46 @@
+{
+  "jarSha256": "6a2f527898559b6c24dc5478637774902dd1db3916bbdaeea5486666cb73e1a3",
+  "scope": "independent fixtures",
+  "rows": [
+    {
+      "id": "percona-052-2",
+      "sourceBlob": "37b556a0d69801f951c12f9cd089ff5c98507e66",
+      "calls": 100,
+      "totalMs": "308467.548000",
+      "p95Ms": "4765.938",
+      "p99Ms": "4875.766"
+    },
+    {
+      "id": "percona-052-1",
+      "sourceBlob": "37b556a0d69801f951c12f9cd089ff5c98507e66",
+      "calls": 100,
+      "totalMs": "104934.358000",
+      "p95Ms": "1094.941",
+      "p99Ms": "1098.151"
+    },
+    {
+      "id": "percona-009-1",
+      "sourceBlob": "7eece5d8e8207d9f412f7b475457ff200482faa1",
+      "calls": 2001,
+      "totalMs": "1798.899000",
+      "p95Ms": "0.899",
+      "p99Ms": "0.899"
+    },
+    {
+      "id": "percona-030-2",
+      "sourceBlob": "9bb5dccfad7157b69184398ecbbbfbc26efa7d23",
+      "calls": 180,
+      "totalMs": "130689.360000",
+      "p95Ms": "726.052",
+      "p99Ms": "726.052"
+    },
+    {
+      "id": "percona-030-1",
+      "sourceBlob": "9bb5dccfad7157b69184398ecbbbfbc26efa7d23",
+      "calls": 1,
+      "totalMs": "726.052000",
+      "p95Ms": "726.052",
+      "p99Ms": "726.052"
+    }
+  ]
+}

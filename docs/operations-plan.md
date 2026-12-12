@@ -72,14 +72,15 @@ ALL 会阻断所有新增命中，包括本地提示；按指定编号阻断时�
 
     python3 benchmarks/business-sql/operations/verify_ui.py --measured 8.0.20
     python3 benchmarks/business-sql/operations/verify_ui.py --measured 8.0.44
+    python3 benchmarks/business-sql/operations/verify_ui.py --measured 8.4.4
 
 带 --measured 时只使用同一构建的合成真库报告。evidence.py 另回放公开七天指纹，核对原始分母与不可测原因，按版本校验 23 条自动比较控制和四项安全反例。8.0 两版额外复核各 14 个索引实验；8.4.4 兼容性测试不含该实验，不能外推。
 
 ### 真实 FILE 日志验收
 
-    python3 benchmarks/business-sql/operations/live_slowlog.py 8.0.20 8.0.44
+    python3 benchmarks/business-sql/operations/live_slowlog.py 8.0.20 8.0.44 8.4.4
 
-仅在专用外盘 mysqlqa 环境运行。脚本使用已缓存的指定镜像、无外网的临时容器与 tmpfs，不接收连接地址；只移除本次创建的容器。读取服务器实际日志，核对切库、三次同模板查询、退出、次数和累计秒数。原始内容不归档。8.4.4 需单独运行，不能用 8.0 输出代替。
+仅在专用外盘 mysqlqa 环境运行。脚本使用已缓存的指定镜像、无外网的临时容器与 tmpfs，不接收连接地址；只移除本次创建的容器。读取服务器实际日志，核对切库、三次同模板查询、退出、次数和累计秒数。原始内容不归档。8.4.4 需独立容器验证，不能用 8.0 输出代替。
 
 ### 固定 Percona 原始夹具交叉验证
 

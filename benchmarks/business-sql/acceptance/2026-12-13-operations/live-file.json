@@ -1,0 +1,38 @@
+{
+  "jarSha256": "6a2f527898559b6c24dc5478637774902dd1db3916bbdaeea5486666cb73e1a3",
+  "servers": [
+    {
+      "version": "8.0.20",
+      "events": 5,
+      "accepted": 4,
+      "inferredSchema": 3,
+      "administrative": 1,
+      "selectCalls": 3,
+      "selectSeconds": "0.005524",
+      "durationMatched": true,
+      "complete": true
+    },
+    {
+      "version": "8.0.44",
+      "events": 5,
+      "accepted": 4,
+      "inferredSchema": 3,
+      "administrative": 1,
+      "selectCalls": 3,
+      "selectSeconds": "0.000179",
+      "durationMatched": true,
+      "complete": true
+    },
+    {
+      "version": "8.4.4",
+      "events": 5,
+      "accepted": 4,
+      "inferredSchema": 3,
+      "administrative": 1,
+      "selectCalls": 3,
+      "selectSeconds": "0.000198",
+      "durationMatched": true,
+      "complete": true
+    }
+  ]
+}

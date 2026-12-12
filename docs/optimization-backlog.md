@@ -22,11 +22,11 @@
 
 |编号|工作区证据|仍缺 / 发布条件|
 |---|---|---|
-|B01–03|SlowLogTest 及[双版本真实 FILE](../benchmarks/business-sql/acceptance/2026-12-12-operations/live-file.json)：相邻同连接省略 USE、退出、轮转、坏记录、大小写、参数、分位数、私有 digest 回读|仅支持 FILE 子集；未覆盖 general log、抓包和全部 Percona 指纹语法|
+|B01–03|SlowLogTest 及[三版本真实 FILE](../benchmarks/business-sql/acceptance/2026-12-13-operations/live-file.json)：相邻同连接省略 USE、退出、轮转、坏记录、大小写、参数、分位数、私有 digest 回读|仅支持 FILE 子集；未覆盖 general log、抓包和全部 Percona 指纹语法|
 |B04|TrendTest：等长窗口、完整性、调用量和单次耗时拆分|不能自行证明采集连续或改写导致收益；缺授权业务样本|
 |B05、C05|AuditGateTest、AuditPolicyTest、verify_ci.py 通过|提供 CI 入口，未替仓库启用强制检查；无可执行插件|
-|B06|[8.0 两版 34 项回归通过](../benchmarks/business-sql/acceptance/2026-12-12-operations/README.md)，CompatibilityIT 已编写|8.4.4 镜像下载中，未验收；不视为全版本支持|
-|B07|[v0.2.0 已发布](https://github.com/geekHypnos/mysql-plan-advisor/releases/tag/v0.2.0)，提交 c7c1a3d，远端 1636 个文件对象逐项一致，无 JAR|仅自动优化版；运维扩展独立验收|
+|B06|[三版本共 36 项回归通过](../benchmarks/business-sql/acceptance/2026-12-13-operations/README.md)，包括 8.4.4 的打包命令与自动比较|8.4 仅验证 Community 8.4.4，未覆盖该版实建索引实验|
+|B07|[v0.2.0 已发布](https://github.com/geekHypnos/mysql-plan-advisor/releases/tag/v0.2.0)，提交 c7c1a3d，远端 1636 个文件对象逐项一致，无 JAR|运维扩展见 [v0.3.0](https://github.com/geekHypnos/mysql-plan-advisor/releases/tag/v0.3.0)，同样仅发布源码和脱敏证据|
 |B08|五类命令可给出意图和位置，workload 显式 --control-facts；未伪造 SOAR 命中|新增语法必须附真实反例和期望语义|
 |C01–03|AdvisorServiceTest 和本地 Chromium verify_ui.py 通过|仅本机授权；无公网服务、组织角色和集中密钥托管|
 |C04|WatchTest：本地文件、状态、静默、确认与恢复|未接外部投递系统；不保证消息恰好送达一次|
