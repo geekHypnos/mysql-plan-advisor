@@ -2,6 +2,10 @@
 
 基线：[双版本验收](../benchmarks/business-sql/acceptance/2026-12-12-ddl-locations/README.md) · [逐项对照](../benchmarks/business-sql/acceptance/2026-12-12-ddl-locations/evidence-index.json)。下表保留原始差距，最新状态以本页进度表为准。P0 为自动优化主线，P1 为独立数据与发布能力，P2 为按需平台化。编号稳定，后续每项用“状态、提交、通过的测试、报告、剩余限制”更新，未验收不划掉。
 
+## 下一阶段（提案，尚未实施）
+
+[业务 SQL 优化方案及版本路线图](superpowers/specs/2026-12-13-business-sql-optimization.md) · [v0.4.0 详细实施计划](superpowers/plans/2026-12-13-business-sql-optimization.md)。先做三表内连接、自连接、外连接保留侧和相关 EXISTS 的受限验证；以下仍按 v0.3.0 已验收范围统计。
+
 ## 当前进度（自动优化与运维扩展分开验收）
 
 [执行说明](../benchmarks/business-sql/auto-optimize/README.md) · [本次验收记录](../benchmarks/business-sql/acceptance/2026-12-12-auto-optimization/README.md)。下面的“支持”均指有约束的查询形态，而不是某个 SQL 大类的全部写法。

@@ -1,0 +1,41 @@
+id	shape	sql	expected	source	parameters	baseline
+three	join3	SELECT a.id,c.id FROM orders a INNER JOIN tags b ON a.state=b.k INNER JOIN regions c ON b.region_id=c.id WHERE DATE(a.created_at)='2024-02-29'	1,1;1,1;2,1;2,1;3,2	synthetic	literal	join
+manager	self	SELECT e.id,m.id FROM staff e INNER JOIN staff m ON e.manager_id=m.id WHERE DATE(e.created_at)='2024-02-29'	2,1;3,1	synthetic	literal	join
+left	outer	SELECT a.id,b.k FROM orders a LEFT JOIN tags b ON a.state=b.k WHERE DATE(a.created_at)='2024-02-29'	1,10;1,10;2,10;2,10;3,20;4,NULL	synthetic	literal	join
+right	outer	SELECT a.id,b.k FROM tags b RIGHT JOIN orders a ON a.state=b.k WHERE DATE(a.created_at)='2024-02-29'	1,10;1,10;2,10;2,10;3,20;4,NULL	synthetic	literal	join
+correlated	exists	SELECT a.id FROM orders a WHERE EXISTS (SELECT 1 FROM tags b WHERE b.k=a.state)	1;2;3;5	synthetic	literal	semi
+duplicates	exists	SELECT a.state FROM orders a WHERE EXISTS (SELECT 1 FROM tags b WHERE b.k=a.state)	10;10;10;20	synthetic	literal	semi
+forward	join3	SELECT a.id,c.id FROM orders a INNER JOIN tags b ON c.id=b.k INNER JOIN regions c ON b.region_id=c.id WHERE DATE(a.created_at)='2024-02-29'	SOURCE_OUTSIDE_COMPARE_SHAPE	synthetic	literal	join
+broken	join3	SELECT a.id,c.id FROM orders a INNER JOIN tags b ON a.state=b.k INNER JOIN regions c ON a.id=b.k WHERE DATE(a.created_at)='2024-02-29'	SOURCE_OUTSIDE_COMPARE_SHAPE	synthetic	literal	join
+four	join3	SELECT a.id,c.id FROM orders a INNER JOIN tags b ON a.state=b.k INNER JOIN regions c ON b.region_id=c.id INNER JOIN staff d ON d.id=a.id WHERE DATE(a.created_at)='2024-02-29'	SOURCE_OUTSIDE_COMPARE_SHAPE	synthetic	literal	join
+schema	join3	SELECT a.id,c.id FROM orders a INNER JOIN tags b ON a.state=b.k INNER JOIN db.regions c ON b.region_id=c.id WHERE DATE(a.created_at)='2024-02-29'	SOURCE_OUTSIDE_COMPARE_SHAPE	synthetic	literal	join
+comma	join3	SELECT a.id,c.id FROM orders a,tags b INNER JOIN regions c ON b.region_id=c.id WHERE DATE(a.created_at)='2024-02-29'	SOURCE_OUTSIDE_COMPARE_SHAPE	synthetic	literal	join
+twice	join3	SELECT a.id,c.id FROM orders a INNER JOIN tags b ON a.state=b.k INNER JOIN regions c ON b.region_id=c.id WHERE DATE(a.created_at)='2024-02-29' AND DATE(a.created_at)='2024-02-29'	SOURCE_OUTSIDE_COMPARE_SHAPE	synthetic	literal	join
+unknown	join3	SELECT z.id,c.id FROM orders a INNER JOIN tags b ON a.state=b.k INNER JOIN regions c ON b.region_id=c.id WHERE DATE(a.created_at)='2024-02-29'	SOURCE_OUTSIDE_COMPARE_SHAPE	synthetic	literal	join
+bare	join3	SELECT id,c.id FROM orders a INNER JOIN tags b ON a.state=b.k INNER JOIN regions c ON b.region_id=c.id WHERE DATE(a.created_at)='2024-02-29'	SOURCE_OUTSIDE_COMPARE_SHAPE	synthetic	literal	join
+case	join3	SELECT a.id,c.id FROM orders a INNER JOIN tags b ON a.state=b.k INNER JOIN regions A ON b.region_id=c.id WHERE DATE(a.created_at)='2024-02-29'	SOURCE_OUTSIDE_COMPARE_SHAPE	synthetic	literal	join
+expr	join3	SELECT a.id,c.id FROM orders a INNER JOIN tags b ON a.state+0=b.k INNER JOIN regions c ON b.region_id=c.id WHERE DATE(a.created_at)='2024-02-29'	SOURCE_OUTSIDE_COMPARE_SHAPE	synthetic	literal	join
+merged	self	SELECT e.id,m.id FROM staff e INNER JOIN staff e ON e.manager_id=m.id WHERE DATE(e.created_at)='2024-02-29'	SOURCE_OUTSIDE_COMPARE_SHAPE	synthetic	literal	join
+role	self	SELECT e.id,m.id FROM staff e INNER JOIN staff m ON e.manager_id=m.id WHERE DATE(m.created_at)='2024-02-29'	SOURCE_OUTSIDE_COMPARE_SHAPE	synthetic	literal	join
+same	self	SELECT e.id,e.id FROM staff e INNER JOIN staff m ON e.manager_id=e.id WHERE DATE(e.created_at)='2024-02-29'	SOURCE_OUTSIDE_COMPARE_SHAPE	synthetic	literal	join
+selfouter	self	SELECT e.id,m.id FROM staff e LEFT JOIN staff m ON e.manager_id=m.id WHERE DATE(e.created_at)='2024-02-29'	SOURCE_OUTSIDE_COMPARE_SHAPE	synthetic	literal	join
+unbound	self	SELECT id,m.id FROM staff e INNER JOIN staff m ON e.manager_id=m.id WHERE DATE(e.created_at)='2024-02-29'	SOURCE_OUTSIDE_COMPARE_SHAPE	synthetic	literal	join
+nullable	outer	SELECT a.id,b.k FROM orders a LEFT JOIN tags b ON a.state=b.k WHERE DATE(b.created_at)='2024-02-29'	SOURCE_OUTSIDE_COMPARE_SHAPE	synthetic	literal	join
+moved	outer	SELECT a.id,b.k FROM orders a LEFT JOIN tags b ON a.state=b.k AND DATE(a.created_at)='2024-02-29'	SOURCE_OUTSIDE_COMPARE_SHAPE	synthetic	literal	join
+or	outer	SELECT a.id,b.k FROM orders a LEFT JOIN tags b ON a.state=b.k WHERE DATE(a.created_at)='2024-02-29' OR a.id=1	SOURCE_OUTSIDE_COMPARE_SHAPE	synthetic	literal	join
+mixed	outer	SELECT a.id,b.k FROM orders a LEFT JOIN tags b ON a.state=b.k RIGHT JOIN regions c ON c.id=b.k WHERE DATE(a.created_at)='2024-02-29'	SOURCE_OUTSIDE_COMPARE_SHAPE	synthetic	literal	join
+twoleft	outer	SELECT a.id,b.k FROM orders a LEFT JOIN tags b ON a.state=b.k LEFT JOIN regions c ON c.id=b.k WHERE DATE(a.created_at)='2024-02-29'	SOURCE_OUTSIDE_COMPARE_SHAPE	synthetic	literal	join
+using	outer	SELECT a.id,b.k FROM orders a LEFT JOIN tags b USING(id) WHERE DATE(a.created_at)='2024-02-29'	SOURCE_OUTSIDE_COMPARE_SHAPE	synthetic	literal	join
+natural	outer	SELECT a.id,b.k FROM orders a NATURAL LEFT JOIN tags b WHERE DATE(a.created_at)='2024-02-29'	SOURCE_OUTSIDE_COMPARE_SHAPE	synthetic	literal	join
+not	exists	SELECT a.id FROM orders a WHERE NOT EXISTS (SELECT 1 FROM tags b WHERE b.k=a.state)	SOURCE_OUTSIDE_COMPARE_SHAPE	synthetic	literal	semi
+notin	exists	SELECT a.id FROM orders a WHERE a.state NOT IN (SELECT b.k FROM tags b)	SOURCE_OUTSIDE_COMPARE_SHAPE	synthetic	literal	semi
+star	exists	SELECT a.id FROM orders a WHERE EXISTS (SELECT * FROM tags b WHERE b.k=a.state)	SOURCE_OUTSIDE_COMPARE_SHAPE	synthetic	literal	semi
+extra	exists	SELECT a.id FROM orders a WHERE EXISTS (SELECT 1 FROM tags b WHERE b.k=a.state AND b.k>0)	SOURCE_OUTSIDE_COMPARE_SHAPE	synthetic	literal	semi
+multiple	exists	SELECT a.id FROM orders a WHERE EXISTS (SELECT 1 FROM tags b WHERE b.k=a.state AND b.region_id=a.id)	SOURCE_OUTSIDE_COMPARE_SHAPE	synthetic	literal	semi
+neq	exists	SELECT a.id FROM orders a WHERE EXISTS (SELECT 1 FROM tags b WHERE b.k>a.state)	SOURCE_OUTSIDE_COMPARE_SHAPE	synthetic	literal	semi
+aggregate	exists	SELECT a.id FROM orders a WHERE EXISTS (SELECT COUNT(*) FROM tags b WHERE b.k=a.state)	SOURCE_OUTSIDE_COMPARE_SHAPE	synthetic	literal	semi
+limit	exists	SELECT a.id FROM orders a WHERE EXISTS (SELECT 1 FROM tags b WHERE b.k=a.state LIMIT 1)	SOURCE_OUTSIDE_COMPARE_SHAPE	synthetic	literal	semi
+shadow	exists	SELECT a.id FROM orders a WHERE EXISTS (SELECT 1 FROM tags a WHERE b.k=a.state)	SOURCE_OUTSIDE_COMPARE_SHAPE	synthetic	literal	semi
+reserved	exists	SELECT a.id FROM orders a WHERE EXISTS (SELECT 1 FROM tags mpa_keys WHERE b.k=a.state)	SOURCE_OUTSIDE_COMPARE_SHAPE	synthetic	literal	semi
+uncorrelated	exists	SELECT a.id FROM orders a WHERE EXISTS (SELECT 1 FROM tags b WHERE b.k=b.region_id)	SOURCE_OUTSIDE_COMPARE_SHAPE	synthetic	literal	semi
+nested	exists	SELECT a.id FROM orders a WHERE EXISTS (SELECT 1 FROM tags b WHERE b.k=a.state AND EXISTS (SELECT 1 FROM staff s))	SOURCE_OUTSIDE_COMPARE_SHAPE	synthetic	literal	semi
