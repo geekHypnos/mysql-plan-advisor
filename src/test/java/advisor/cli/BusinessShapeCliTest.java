@@ -42,6 +42,18 @@ class BusinessShapeCliTest {
             }
         }
     }
+    @Test void everyBusinessFixtureRejectUsesTheStableCode()throws Exception{
+        var cli=new WorkloadOnlineCliTest();cli.dir=dir;
+        for(var line:Files.readAllLines(Path.of("benchmarks/business-sql/auto-optimize/business-v04.tsv"))){
+            var v=line.split("\t");
+            if(!"SOURCE_OUTSIDE_COMPARE_SHAPE".equals(v[3]))continue;
+            var calls=new ArrayList<String>();
+            var batch=cli.run("compare",null,v[2],true,calls,null,"--auto-optimize","--auto-shape",v[1]);
+            assertTrue(calls.isEmpty(),v[0]);
+            for(var item:List.of(batch.report().at("/items/0"),single(v[2],v[1])))
+                assertEquals(v[3],item.at("/verification/reasonCode").asText(),v[0]);
+        }
+    }
     @Test void sameEvidenceAcrossEntrances()throws Exception{
         var analysis=BusinessShapeTest.control();
         var trials=AutomaticTrials.run(1,i->AutomaticTrialsTest.ok());

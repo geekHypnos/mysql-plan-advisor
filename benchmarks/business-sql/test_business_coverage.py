@@ -21,7 +21,8 @@ class Coverage(unittest.TestCase):
         with TemporaryDirectory() as empty:
             with self.assertRaises(ValueError):
                 collect(Path(empty))
-        for obj in ({'_private': {}}, {'sql': 'SELECT 1'}, {'x': ['2024-02-29']},
+        for obj in ({'sql_text':'SELECT 1 FROM tags b'}, {'message':'SELECT z.id FROM orders a'},
+                    {'_private': {}}, {'sql': 'SELECT 1'}, {'x': ['2024-02-29']},
                     {'x': 'jdbc:mysql://localhost/private'}, {'x': {'password': 'secret'}}):
             with self.assertRaises(ValueError):
                 public(obj)

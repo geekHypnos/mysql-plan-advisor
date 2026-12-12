@@ -102,4 +102,22 @@ public class BusinessShapeTest {
         }
         rejects("exists");
     }
+    @Test void samePhysicalTablesAreNotCandidateAuthorization(){
+        var never=(java.sql.Connection)java.lang.reflect.Proxy.newProxyInstance(getClass().getClassLoader(),
+                new Class[]{java.sql.Connection.class},(p,m,args)->{throw new AssertionError("unexpected JDBC "+m);});
+        var sdk=new MysqlAdvisor();
+        String self="SELECT e.id,m.id FROM staff e INNER JOIN staff m ON e.manager_id=m.id WHERE "+DT.replace("a.","e.");
+        var prepared=sdk.prepareAutomatic(self,AnalyzeOptions.DEFAULT,AutomaticShape.Kind.self);
+        var target=options(prepared.extension(),true).choices().getFirst().sql();
+        for(String changed:List.of("SELECT e.id FROM staff e",
+                target.replace("e.manager_id=m.id","m.manager_id=e.id"),target.replace("e.id,m.id","m.id,e.id"),
+                target.replace("e.created_at","m.created_at"),target.replace("2024-03-01","2024-03-02"))){
+            assertThrows(IllegalArgumentException.class,()->prepared.explainGenerated(never,changed));
+        }
+        var exists=sdk.prepareAutomatic("SELECT a.id FROM orders a WHERE EXISTS (SELECT 1 FROM tags b WHERE b.k=a.state)",
+                AnalyzeOptions.DEFAULT,AutomaticShape.Kind.exists);
+        var sql=options(exists.extension(),false).choices().getFirst().sql();
+        for(String changed:List.of(sql.replace(" GROUP BY b.k",""),sql.replace("a.state","a.id"),sql.replace("b.k","b.region_id")))
+            assertThrows(IllegalArgumentException.class,()->exists.explainGenerated(never,changed));
+    }
 }

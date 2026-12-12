@@ -43,6 +43,10 @@ final class AutomaticComparison {
                     failure instanceof IllegalArgumentException?"SOURCE_OUTSIDE_COMPARE_SHAPE":"ONLINE_FAILURE";
             String detail=failure instanceof Rejected || failure instanceof WorkloadOnline.TargetRejected || failure instanceof AutomaticShape.Invalid?
                     failure.getMessage():"无法验证；请核对只读授权、输入列投影、完整参数和执行预算。";
+            if(failure instanceof ExplainRejectedException explain && !code.equals("TIMEOUT")){
+                code=explain.permissionDenied()?"EXPLAIN_PERMISSION_DENIED":"EXPLAIN_SERVER_REJECTED";
+                detail=explain.permissionDenied()?"服务器拒绝读取普通执行计划所需的权限。":"服务器拒绝了普通 EXPLAIN；未取得该计划。";
+            }
             AutomaticReport.decline(item,code,detail);
             item.set("verification",WorkloadOnline.stage("FAILED",code,detail));
             String why=failure instanceof AutomaticShape.Invalid bad?bad.detailCode():failure instanceof Rejected r?r.detailCode:null;

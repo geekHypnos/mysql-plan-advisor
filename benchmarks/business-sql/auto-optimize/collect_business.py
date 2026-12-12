@@ -46,8 +46,8 @@ def summarize(items):
 
 def public(data):
     raw = json.dumps(data, ensure_ascii=False)
-    require(not re.search(r'(?i)"(?:_private|sql|sourceSql|candidateSql|password|url|user|originalSql|query)"\s*:'
-                          r'|jdbc:|fixture-pass|2024-02-29|2024-03-01|/Users/|/Volumes/|/private/|SELECT [ae]\.', raw),
+    require(not re.search(r'(?i)"(?:_private|sql|sql_?text|sourceSql|candidateSql|password|url|user|originalSql|query)"\s*:'
+                          r'|jdbc:|fixture-pass|2024-02-29|2024-03-01|/Users/|/Volumes/|/private/|\bselect\s+[^"]*\bfrom\s+|\bdate\([ae]\.created_at\)', raw),
             'private data in public report')
     return data
 
@@ -89,7 +89,15 @@ def server(run, version, build, cases):
     require(meta['shadowRejected'] and meta['invalidDateRejected'] and meta['keyMismatchRejected']
             and meta['emptyAndNull'] and meta['mismatchRejected'], 'missing controls')
     require(set(meta['bags']) == GOOD, 'bag ids')
+    for name, code in [('invalid', 'DATE_INTEGRITY_UNKNOWN'), ('key-domain', 'SHAPE_PROOF_MISSING')]:
+        negative = public(read(run/(name+'.json')))
+        require(negative['verification']['reasonCode'] == code and 'order' not in negative['optimization']
+                and not negative['optimization']['decision'].get('winner'), name)
+        if name == 'key-domain':
+            require(negative['verification']['detailCode'] == 'KEY_DOMAIN_MISMATCH' and
+                    'originalPlan' not in negative, 'unproven key was explained')
     controls = {}
+    weights = []
     for kind in ('join3', 'self', 'outer', 'exists'):
         group = [c for c in cases if c['shape'] == kind]
         report = public(read(run/(kind+'.json')))
@@ -98,6 +106,7 @@ def server(run, version, build, cases):
         private = read(run/(kind+'-private.json'))['items']
         require(len(group) == report['optimizationCoverage']['importedTemplates'] ==
                 old['optimizationCoverage']['importedTemplates'], 'dropped denominator')
+        window = []
         for i, (case, item, prior, source, detail) in enumerate(zip(
                 group, report['items'], old['items'], digest, private, strict=True)):
             key = case['id']
@@ -107,6 +116,13 @@ def server(run, version, build, cases):
                     and 'order' not in prior['optimization'], 'baseline drift')
             row = dict(shape=kind, oldShape=case['baseline'], oldReason=prior['verification']['reasonCode'])
             controls[key] = row
+            require(item['totalSeconds'] == prior['totalSeconds'] == 100-i, 'ranking weight drift')
+            located = any(h.get('locations') for h in item['findings'])
+            outcome = dict(id=key, seconds=str(item['totalSeconds']), outcomes=[],
+                           reason=item['optimization']['decision']['reasonCode'])
+            if item['diagnosis']['status'] == 'COMPLETED':
+                outcome['outcomes'].append('located' if located else 'diagnosed')
+            window.append(outcome)
             if case['expected'] == REJECT:
                 opt = item['optimization']
                 require(item['verification']['reasonCode'] == REJECT and opt['decision']['reasonCode'] == REJECT
@@ -122,9 +138,21 @@ def server(run, version, build, cases):
             require(hashlib.sha256(bag.encode()).hexdigest() == meta['bags'][key], 'bag mismatch')
             row.update(resultRows=item['optimization']['resultRows'], equalResults=True,
                        workload=measure(item,case), single=measure(one,case))
+            outcome['outcomes'].append('recommended' if row['workload']['decision']=='RECOMMENDED' else 'measured')
+        weights.extend(window)
+        observed = summarize(window)
+        coverage = report['optimizationCoverage']
+        require(observed['importedSeconds'] == coverage['importedSeconds'], 'lost seconds')
+        for key, stage in coverage['stages'].items():
+            prefix = {'equalResults':'consistent', 'generated':'candidate'}.get(key, key)
+            require(observed[prefix+'Templates'] == stage['templates'] and
+                    observed[prefix+'Seconds'] == stage['seconds'], 'coverage drift: '+key)
     require(set(controls) == {c['id'] for c in cases}, 'missing cases')
     _, _, _, _, old_matrix = collect_trials(version, build)
-    return dict(controls=controls, newlyMeasured=sorted(GOOD), lost=[], mismatches=[],
+    summary = summarize(weights)
+    # Preserve decimal shares without silently rounding synthetic time weights.
+    coverage = {k: str(v) if isinstance(v, Decimal) else v for k,v in summary.items()}
+    return dict(controls=controls, syntheticCoverage=coverage, newlyMeasured=sorted(GOOD), lost=[], mismatches=[],
                 legacyWins=list(sorted(k for k,v in old_matrix.items() if v == 'RECOMMENDED')))
 
 
@@ -135,6 +163,7 @@ def collect(runs):
             {c['id'] for c in cases if c['expected'] != REJECT} == GOOD, 'invalid cases')
     require(all(c['source'] == 'synthetic' and c['parameters'] == 'literal' and
                 c['baseline'] == ('semi' if c['shape'] == 'exists' else 'join') for c in cases), 'fixture provenance')
+    require(all(any((runs/v).glob('run-*')) for v in VERSIONS), 'missing version')
     build = sha(JAR)
     servers = {}
     for version in VERSIONS:

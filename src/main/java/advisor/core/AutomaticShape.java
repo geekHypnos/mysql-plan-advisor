@@ -63,8 +63,10 @@ public final class AutomaticShape {
         }
     }
     static AutomaticShape parse(Kind kind,String sql){
-        require(sql!=null && sql.length()<=10000 && tokens(sql).size()<=512);
-        try{return new AutomaticShape(kind,parseAutomaticSource(sql));}
+        try{
+            require(sql!=null && sql.length()<=10000 && tokens(sql).size()<=512);
+            return new AutomaticShape(kind,parseAutomaticSource(sql));
+        }
         catch(Invalid | UnboundParameterException direct){throw direct;}
         catch(IllegalArgumentException outside){
             if(!kind.business())throw outside;
@@ -75,6 +77,7 @@ public final class AutomaticShape {
     public String table(){return left.getName();}
     public String dateTable(){return dateOwner==null?null:dateOwner.getName();}
     public String dateColumn(){return date;}
+    boolean business(){return kind.business();}
     public boolean ordered(){return kind==Kind.page;}
     private static void require(boolean ok){if(!ok)throw unsupported();}
     private Table table(PlainSelect p,boolean alias){

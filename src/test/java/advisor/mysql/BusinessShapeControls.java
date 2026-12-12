@@ -105,7 +105,14 @@ final class BusinessShapeControls {
                         assertTrue(one.at("/optimization/candidates/0/equalResults").asBoolean());
                         assertEquals(expected,bag(reader,test[2]));
                         assertEquals(expected,bag(reader,candidate));
-                        if(test[0].equals("correlated"))advisor.cli.BusinessMismatch.check(reader,test[2],candidate);
+                        if(test[0].equals("correlated")){
+                            advisor.cli.BusinessMismatch.check(reader,test[2],candidate);
+                            var handle=new advisor.core.MysqlAdvisor().prepareAutomatic(test[2],advisor.core.AnalyzeOptions.DEFAULT,
+                                    advisor.core.AutomaticShape.Kind.exists);
+                            handle.inspectAutomatic(con,false);
+                            assertThrows(IllegalArgumentException.class,()->handle.explainGenerated(con,candidate.replace(" GROUP BY b.k","")));
+                            assertNotNull(handle.explainGenerated(con,candidate));
+                        }
                         meta.withObjectProperty("bags").put(test[0],sha(String.join(";",expected).getBytes(StandardCharsets.UTF_8)));
                     }
                 }

@@ -377,16 +377,21 @@ public final class MysqlAdvisor {
         private final ParsedQuery parsed;
         private final AnalyzeOptions options;
         private final AutomaticShape extension;
+        // One fixed business target per source. Physical table equality alone loses roles and join edges.
+        private volatile String issuedBusinessSql;
         public AutomaticShape extension(){return extension;}
         private PreparedAnalysis(ParsedQuery parsed,AnalyzeOptions options){this(parsed,options,null);}
         private PreparedAnalysis(ParsedQuery parsed,AnalyzeOptions options,AutomaticShape extension){
             this.parsed=parsed;this.options=Objects.requireNonNull(options);this.extension=extension;
         }
         public String explainGenerated(Connection c,String sql)throws SQLException{
+            if(extension!=null && extension.business() && (issuedBusinessSql==null ||
+                    !statement(sql).equals(issuedBusinessSql)))throw SelectGuard.unsupported();
             var target=SelectGuard.parseForAnalysis(sql);
             if(!parsed.physicalTables().equals(target.physicalTables()))throw SelectGuard.unsupported();
             return ExplainReader.read(c,target);
         }
+        private static String statement(String sql){return sql.strip().replaceFirst(";$","").stripTrailing();}
         public boolean hasQualifiedTable(){
             return parsed.physicalTables().stream().anyMatch(t->t.contains("."));
         }
@@ -398,6 +403,7 @@ public final class MysqlAdvisor {
         }
         /** Planning only: the caller must establish date integrity separately in the same snapshot. */
         public AutomaticAnalysis inspectAutomatic(Connection c,boolean validDates)throws SQLException{
+            issuedBusinessSql=null;
             if(extension!=null && !extension.confirm(c))throw new IllegalArgumentException(extension.proofFailure());
             String json=ExplainReader.read(c,parsed);
             var md=MetadataReader.read(c,parsed.physicalTables(),parsed.ast().getGroupBy()!=null);
@@ -414,6 +420,8 @@ public final class MysqlAdvisor {
                 report=new AnalysisReport(findings,report.indexCandidates(),report.rewriteCandidates(),report.warnings(),
                         report.indexSuffixOmissions(),report.comparisonOnlyIndexReferences());
             }
+            if(extension!=null && extension.business() && alternatives.choices().size()==1)
+                issuedBusinessSql=statement(alternatives.choices().getFirst().sql());
             return new AutomaticAnalysis(new PlannedAnalysis(report,json,md.warnings().size()),alternatives);
         }
         public PlannedAnalysis inspect(Connection c) throws SQLException{return analyzeWithPlan(c,parsed,options);}
