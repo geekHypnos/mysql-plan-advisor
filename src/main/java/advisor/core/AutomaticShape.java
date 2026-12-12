@@ -11,7 +11,7 @@ import static advisor.core.SelectGuard.*;
 
 /** Opt-in families. Source tokens must match the guard rendering before any connection is opened. */
 public final class AutomaticShape {
-    public enum Kind { rows,group,join,semi,page,join3,self,outer }
+    public enum Kind { rows,group,join,semi,page,join3,self,outer,exists }
     private record Edge(QueryFacts.Ref from,QueryFacts.Ref to){}
     private final List<Edge> edges=new ArrayList<>();
     private Map<Column,QueryFacts.Ref> bindings;
@@ -28,7 +28,7 @@ public final class AutomaticShape {
         this.kind=kind;this.query=query;
         var q=query.ast();
         boolean businessJoin=kind==Kind.join3 || kind==Kind.self || kind==Kind.outer;
-        left=table(q,kind==Kind.join||kind==Kind.semi||businessJoin);
+        left=table(q,kind==Kind.join||kind==Kind.semi||businessJoin||kind==Kind.exists);
         require(q.getSelectItems().size()<=8 && q.getOffset()==null);
         if(kind!=Kind.group)require(q.getGroupBy()==null && q.getHaving()==null);
         if(kind!=Kind.join && !businessJoin)require(list(q.getJoins()).isEmpty());
@@ -38,6 +38,7 @@ public final class AutomaticShape {
             case join -> join(q);
             case join3,self,outer -> businessJoin(q);
             case semi -> semi(q);
+            case exists -> exists(q);
             case page -> page(q);
             default -> throw unsupported();
         }
@@ -189,8 +190,32 @@ public final class AutomaticShape {
                 sub.getWhere()==null && sub.getGroupBy()==null && sub.getHaving()==null && sub.getLimit()==null &&
                 sub.getOrderByElements()==null && list(sub.getJoins()).isEmpty());
         innerKey=column(sub.getSelectItem(0).getExpression(),right);
+        semiTarget("POSITIVE_IN_SEMIJOIN");
+    }
+    private void exists(PlainSelect q){
+        project(q,false);
+        require(q.getWhere() instanceof ExistsExpression);
+        var x=(ExistsExpression)q.getWhere();
+        require(!x.isNot() && x.getRightExpression() instanceof ParenthesedSelect);
+        var nested=((ParenthesedSelect)x.getRightExpression()).getSelect();
+        require(nested instanceof PlainSelect);
+        var sub=(PlainSelect)nested;
+        right=table(sub,true);
+        require(!alias(left).equalsIgnoreCase(alias(right)) && sub.getSelectItems().size()==1 &&
+                sub.getSelectItem(0).getAlias()==null && sub.getSelectItem(0).getExpression() instanceof LongValue n &&
+                n.toString().equals("1") && sub.getGroupBy()==null && sub.getHaving()==null && sub.getLimit()==null &&
+                sub.getOffset()==null && sub.getOrderByElements()==null && list(sub.getJoins()).isEmpty());
+        bindings=ColumnResolver.inspectSources(query).bindings();
+        var e=edge(sub.getWhere(),right);
+        require(e.from().owner().block()==0 && e.to().owner().block()==1 && e.from().owner().alias().equals(alias(left)));
+        edges.add(e);
+        key=e.from().node().getColumnName();
+        innerKey=e.to().node().getColumnName();
+        semiTarget("POSITIVE_EXISTS_SEMIJOIN");
+    }
+    private void semiTarget(String code){
         String k=alias(right)+"."+innerKey;
-        generate("POSITIVE_IN_SEMIJOIN","SELECT "+String.join(", ",projection)+" FROM "+table()+" "+alias(left)+
+        generate(code,"SELECT "+String.join(", ",projection)+" FROM "+table()+" "+alias(left)+
                 " INNER JOIN (SELECT "+k+" FROM "+right.getName()+" "+alias(right)+" GROUP BY "+k+
                 ") mpa_keys ON "+alias(left)+"."+key+" = mpa_keys."+innerKey,"两侧整数域，内键去重；NULL 等值不命中");
     }
@@ -212,7 +237,20 @@ public final class AutomaticShape {
     private void generate(String code,String sql,String reason){
         rule=code;requirement=reason;
         // Only fixed builders above may generate a target. Reject even a valid-looking new physical table.
-        require(parseForAnalysis(sql).physicalTables().equals(query.physicalTables()));
+        var target=parseForAnalysis(sql);
+        require(target.physicalTables().equals(query.physicalTables()));
+        if(kind==Kind.exists){
+            var q=target.ast();
+            require(q.getSelectItems().stream().map(i->expr(i.getExpression())).toList().equals(projection)
+                    && q.getJoins().size()==1 && q.getDistinct()==null && q.getWhere()==null);
+            var join=q.getJoins().getFirst();
+            var sub=(PlainSelect)((ParenthesedSelect)join.getRightItem()).getSelect();
+            var k=alias(right)+"."+innerKey;
+            require(join.isInner() && sub.getSelectItems().size()==1 && expr(sub.getSelectItem(0).getExpression()).equals(k)
+                    && sub.getGroupBy()!=null && sub.getGroupBy().getGroupByExpressionList().size()==1
+                    && sub.getGroupBy().getGroupByExpressionList().getFirst().toString().equals(k)
+                    && join.getOnExpressions().iterator().next().toString().equals(alias(left)+"."+key+" = mpa_keys."+innerKey));
+        }
         generated=sql;
     }
     boolean proven(Map<String,String> ddl){
@@ -254,13 +292,14 @@ public final class AutomaticShape {
     }
     public String proofFailure(){
         return switch(kind){
-            case join3,self,outer -> "请核对持久 InnoDB 表、限定列、同类型同符号整数连接键和 DATETIME 日期列。";
+            case join3,self,outer,exists -> "请核对持久 InnoDB 表、限定列、同类型同符号整数连接键和 DATETIME 日期列。";
             case page -> "未确认有界投影及非空整数单列唯一排序键；游标方案需客户端传入上页键。";
             case group -> "未确认持久表、整数分组键、COUNT 列非空或日期列类型。";
             default -> "未确认两张持久 InnoDB 表、有界投影、两侧整数连接键或日期类型。";
         };
     }
     OptimizationCandidates alternatives(SqlRules.Matches matches,MetadataReader md,boolean validDates){
+        if(kind==Kind.exists)return choice(rule,generated,query.extent(query.ast().getWhere()),edges.getFirst().from().owner().block(),requirement);
         if(generated!=null)return choice(rule,generated,new Evidence.Span(0,query.sql().length()),0,requirement);
         var warnings=new ArrayList<String>();
         if(validDates && matches.ranges().size()==1){

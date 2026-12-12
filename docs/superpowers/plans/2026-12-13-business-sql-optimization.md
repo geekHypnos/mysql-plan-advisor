@@ -82,10 +82,10 @@
 
 ### T5 相关 EXISTS（A06）
 
-- [ ] BusinessShapeTest.existsRemovesInnerDuplicatesOnly() 使用设计示例，结果 id 为 1、2、3、5；投影换成 a.state 后为 10×3、20×1。另测空内表、全 NULL、内外键相反书写顺序。
-- [ ] 增加 Kind.exists、private void exists(PlainSelect q)，记录唯一跨块等值边。沿用 semi 的去重构造，规则名 POSITIVE_EXISTS_SEMIJOIN；用实际 EXISTS 谓词 span 和外层块编号，不用整句位置代替。投影、表身份、去重键和关联边须重新核对。
-- [ ] 拒绝 NOT EXISTS、NOT IN、内层 SELECT *、多个相关条件、非等值、额外过滤、聚合、LIMIT、同名遮蔽、mpa_keys 冲突及混合类型。故意去掉 GROUP BY 的候选仅在测试内注入，断言 RESULT_MISMATCH 且 winner 为 null。
-- [ ] 执行 ./mvnw -o -Dtest=BusinessShapeTest,AutomaticShapeTest,QueryScopeTest,ColumnResolverTest test。
+- [x] BusinessShapeTest.existsRemovesInnerDuplicatesOnly() 使用设计示例，结果 id 为 1、2、3、5；投影换成 a.state 后为 10×3、20×1。另测空内表、全 NULL、内外键相反书写顺序。
+- [x] 增加 Kind.exists、private void exists(PlainSelect q)，记录唯一跨块等值边。沿用 semi 的去重构造，规则名 POSITIVE_EXISTS_SEMIJOIN；用实际 EXISTS 谓词 span 和外层块编号，不用整句位置代替。投影、表身份、去重键和关联边须重新核对。
+- [x] 拒绝 NOT EXISTS、NOT IN、内层 SELECT *、多个相关条件、非等值、额外过滤、聚合、LIMIT、同名遮蔽、mpa_keys 冲突及混合类型。故意去掉 GROUP BY 的候选仅在测试内注入，断言 RESULT_MISMATCH 且 winner 为 null。
+- [x] 执行 ./mvnw -o -Dtest=BusinessShapeTest,AutomaticShapeTest,QueryScopeTest,ColumnResolverTest test。
 
 ## M3：统一输出和发布
 

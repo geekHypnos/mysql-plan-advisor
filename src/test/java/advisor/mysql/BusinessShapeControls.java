@@ -49,7 +49,7 @@ final class BusinessShapeControls {
             var all=Files.readAllLines(cases).stream().skip(1).map(l->l.split("\t")).toList();
             assertEquals(all.size(),all.stream().map(x->x[0]).distinct().count());
             try(var con=DriverManager.getConnection(url,"businessreader","fixture-pass");var reader=con.createStatement()){
-                for(String kind:List.of("join3","self","outer")){
+                for(String kind:List.of("join3","self","outer","exists")){
                     var group=all.stream().filter(x->kind.equals(x[1])).toList();
                     var input=M.createObjectNode();var rows=input.putArray("classes");
                     var profile=M.createObjectNode().put("url",url).put("user","businessreader").put("sourceSchema","business04");
@@ -90,9 +90,18 @@ final class BusinessShapeControls {
                         var candidate=details.get(i).at("/_private/candidateSql/0").asText();
                         assertEquals(expected,bag(reader,test[2]));
                         assertEquals(expected,bag(reader,candidate));
+                        if(test[0].equals("correlated"))advisor.cli.BusinessMismatch.check(reader,test[2],candidate);
                         meta.withObjectProperty("bags").put(test[0],sha(String.join(";",expected).getBytes(StandardCharsets.UTF_8)));
                     }
                 }
+                var example=M.readTree(run.resolve("exists-private.json").toFile()).at("/items/0/_private");
+                admin.execute("DELETE FROM tags");
+                for(int i=0;i<2;i++){
+                    if(i==1)admin.execute("INSERT INTO tags VALUES(NULL,1),(NULL,2)");
+                    assertTrue(bag(reader,example.path("sourceSql").asText()).isEmpty());
+                    assertTrue(bag(reader,example.at("/candidateSql/0").asText()).isEmpty());
+                }
+                meta.put("emptyAndNull",true).put("mismatchRejected",true);
             }
             admin.execute("ALTER TABLE tags ADD created_at DATETIME");
             admin.execute("SET SESSION sql_mode=''");
@@ -108,7 +117,7 @@ final class BusinessShapeControls {
             var shape=new advisor.core.MysqlAdvisor().prepareAutomatic(self[2],advisor.core.AnalyzeOptions.DEFAULT,
                     advisor.core.AutomaticShape.Kind.self).extension();
             assertTrue(shape.confirm(admin.getConnection()));
-            admin.execute("CREATE TEMPORARY TABLE staff LIKE business04.staff");
+            admin.execute("CREATE TEMPORARY TABLE staff(id INT PRIMARY KEY,manager_id INT,created_at DATETIME(6)) ENGINE=InnoDB");
             try{assertFalse(shape.confirm(admin.getConnection()));}
             finally{admin.execute("DROP TEMPORARY TABLE staff");}
             meta.put("shadowRejected",true);

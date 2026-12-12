@@ -81,4 +81,19 @@ class BusinessShapeTest {
         }
         rejects("outer");
     }
+    @Test void existsRemovesInnerDuplicatesOnly()throws Exception{
+        String sql="SELECT a.id FROM orders a WHERE EXISTS (SELECT 1 FROM tags b WHERE b.k=a.state)";
+        assertThrows(IllegalArgumentException.class,()->parse("semi",sql));
+        for(String source:List.of(sql,sql.replace("b.k=a.state","a.state=b.k"))){
+            var shape=parse("exists",source);
+            var c=options(shape,false).choices().getFirst();
+            assertEquals("SELECT a.id FROM orders a INNER JOIN (SELECT b.k FROM tags b GROUP BY b.k) mpa_keys ON a.state = mpa_keys.k",c.sql());
+            var edit=c.edits().getFirst();
+            assertEquals("POSITIVE_EXISTS_SEMIJOIN",edit.rule());
+            assertEquals(0,edit.blockId());
+            assertEquals(source.substring(source.indexOf("EXISTS")),source.substring(edit.span().start(),edit.span().end()));
+            assertFalse(shape.proven(Map.of("orders",AutomaticShapeTest.DDL,"tags",TAG.replace("k INT","k INT UNSIGNED"))));
+        }
+        rejects("exists");
+    }
 }
