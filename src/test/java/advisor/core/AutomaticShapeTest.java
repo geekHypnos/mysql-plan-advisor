@@ -48,4 +48,8 @@ class AutomaticShapeTest {
                 PAGE.replace("id,state","id AS state"),PAGE.replace("id DESC","RAND()")))
             assertThrows(IllegalArgumentException.class,()->parse("page",sql),sql);
     }
+    @Test void dateOwner(){
+        assertEquals("orders",parse("join",JOIN).dateTable());
+        assertNull(parse("semi",SEMI).dateTable());
+    }
 }

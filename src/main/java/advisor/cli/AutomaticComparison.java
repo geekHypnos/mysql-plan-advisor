@@ -78,7 +78,7 @@ final class AutomaticComparison {
                 if(extension==null && !source.confirm(c))throw new Rejected("BOUNDED_TABLE_NOT_CONFIRMED","未确认有界列类型、DATETIME 或持久 InnoDB 表。");
                 String date=extension!=null?extension.dateColumn():source.dateColumn();
                 boolean ordered=extension!=null && extension.ordered();
-                boolean valid=date!=null && validDates(s,extension!=null?extension.table():source.table(),date);
+                boolean valid=date!=null && validDates(s,extension!=null?extension.dateTable():source.table(),date);
                 var analysis=prepared.inspectAutomatic(c,valid);
                 var item=AutomaticReport.planned(checkpoint.get(),analysis,include);
                 var opt=(ObjectNode)item.get("optimization");

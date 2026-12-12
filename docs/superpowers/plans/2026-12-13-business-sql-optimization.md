@@ -50,10 +50,10 @@
 
 ### T1 逻辑实例与列归属（A05）
 
-- [ ] 在 QueryScopeTest、ColumnResolverTest 加正反例：第二个 ON 可以引用已加入的 a 或 b，第一个 ON 不能引用 c；未知别名、无前缀列、别名只差大小写、内层遮蔽均不进入新形态。通用离线审核规范不变。
-- [ ] AutomaticShape 内部按需添加私有记录 Relation(int blockId, String alias, String table) 与 Edge(Relation from, String fromColumn, Relation to, String toColumn)。对新形态保留实例顺序和连接边，DDL 读取仍按物理表名汇总。优先沿用已有绑定对象；不得暴露 JSQLParser 类型为 SDK 公共接口。
-- [ ] 增加 dateTable()，旧形态返回原日期所有者；AutomaticComparison.run 调用 validDates 时使用 dateTable() 而非固定 extension.table()。无日期不发日期探测。
-- [ ] 执行 ./mvnw -o -Dtest=QueryScopeTest,ColumnResolverTest,AutomaticShapeTest,BorrowedConnectionTest test。旧 join 仍须拒绝外连接，旧 semi 仍须拒绝相关查询。
+- [x] 在 QueryScopeTest、ColumnResolverTest 加正反例：第二个 ON 可以引用已加入的 a 或 b，第一个 ON 不能引用 c；未知别名、无前缀列、别名只差大小写、内层遮蔽均不进入新形态。通用离线审核规范不变。
+- [x] AutomaticShape 内部按需添加私有记录 Relation(int blockId, String alias, String table) 与 Edge(Relation from, String fromColumn, Relation to, String toColumn)。对新形态保留实例顺序和连接边，DDL 读取仍按物理表名汇总。优先沿用已有绑定对象；不得暴露 JSQLParser 类型为 SDK 公共接口。
+- [x] 增加 dateTable()，旧形态返回原日期所有者；AutomaticComparison.run 调用 validDates 时使用 dateTable() 而非固定 extension.table()。无日期不发日期探测。
+- [x] 执行 ./mvnw -o -Dtest=QueryScopeTest,ColumnResolverTest,AutomaticShapeTest,BorrowedConnectionTest test。旧 join 仍须拒绝外连接，旧 semi 仍须拒绝相关查询。
 
 ### T2 三表 INNER JOIN（A05，首个可单独验收的增量）
 

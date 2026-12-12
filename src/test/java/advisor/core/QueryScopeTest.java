@@ -28,4 +28,8 @@ class QueryScopeTest {
         assertEquals(QueryFacts.Status.UNKNOWN,r.status());assertNull(r.owner());
     }
     @Test void siblingInvisible(){assertNull(last("select 1 from a where exists(select 1 from b i) and exists(select 1 from c where i.id=1)").owner());}
+    @Test void secondEdgeCanStartAtEitherVisibleInstance(){
+        for(String source:List.of("x","y"))
+            assertEquals(source,last("select 1 from a x inner join b y on x.id=y.id inner join c z on z.id="+source+".id").owner().alias());
+    }
 }

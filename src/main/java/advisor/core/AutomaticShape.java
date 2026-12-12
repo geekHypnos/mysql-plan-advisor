@@ -16,7 +16,7 @@ public final class AutomaticShape {
     private final Kind kind;
     private final Map<String,Set<String>> refs=new LinkedHashMap<>();
     private final Table left;
-    private Table right;
+    private Table right,dateOwner;
     private String key,innerKey,date,count;
     private boolean year;
     private final List<String> projection=new ArrayList<>();
@@ -43,6 +43,7 @@ public final class AutomaticShape {
     }
     ParsedQuery query(){return query;}
     public String table(){return left.getName();}
+    public String dateTable(){return dateOwner==null?null:dateOwner.getName();}
     public String dateColumn(){return date;}
     public boolean ordered(){return kind==Kind.page;}
     private static void require(boolean ok){if(!ok)throw unsupported();}
@@ -83,7 +84,8 @@ public final class AutomaticShape {
         require(year?kind==Kind.group && e.getRightExpression() instanceof LongValue:
                 "DATE".equalsIgnoreCase(f.getName()) && e.getRightExpression() instanceof StringValue);
         require(f.getParameters()!=null && f.getParameters().size()==1);
-        date=column(f.getParameters().getFirst(),left);
+        dateOwner=left;
+        date=column(f.getParameters().getFirst(),dateOwner);
     }
     private void group(PlainSelect q){
         require(q.getSelectItems().size()==2 && q.getGroupBy()!=null && q.getSelectItem(0).getAlias()==null);
@@ -173,7 +175,7 @@ public final class AutomaticShape {
         if(right!=null && !TableUniqueness.integer(tables.get(right.getName()),innerKey,false))return false;
         if(count!=null && !TableUniqueness.integer(main,count,true))return false;
         if(date!=null){
-            var domain=TableUniqueness.membershipDomain(main,date);
+            var domain=TableUniqueness.membershipDomain(tables.get(dateTable()),date);
             if(domain==null || !(domain.family().startsWith("DATETIME") || year && domain.family().equals("DATE")))return false;
         }
         return !ordered() || TableUniqueness.keys(main).stream().anyMatch(k->k.columns().size()==1 && key.equalsIgnoreCase(k.columns().getFirst()));
