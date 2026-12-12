@@ -2,7 +2,7 @@
 
 基线：[双版本验收](../benchmarks/business-sql/acceptance/2026-12-12-ddl-locations/README.md) · [逐项对照](../benchmarks/business-sql/acceptance/2026-12-12-ddl-locations/evidence-index.json)。下表保留原始差距，最新状态以本页进度表为准。P0 为自动优化主线，P1 为独立数据与发布能力，P2 为按需平台化。编号稳定，后续每项用“状态、提交、通过的测试、报告、剩余限制”更新，未验收不划掉。
 
-## 当前进度（自动优化源码发布版）
+## 当前进度（自动优化与运维扩展分开验收）
 
 [执行说明](../benchmarks/business-sql/auto-optimize/README.md) · [本次验收记录](../benchmarks/business-sql/acceptance/2026-12-12-auto-optimization/README.md)。下面的“支持”均指有约束的查询形态，而不是某个 SQL 大类的全部写法。
 
@@ -16,7 +16,20 @@
 |A09|隔离实验工具：固定日期四格、12 条别名连接、已有键覆盖对照，实测键选择、空间和耗时|仅限重建的合成数据，未测写入成本，不接受业务连接或任意索引 DDL|
 |A10|公开七天指纹与合成夹具分开统计，保留 Top N 以外及不可测的分母|缺少可授权的真实绑定样本和同源快照，不能给出一周真实节省量|
 
-B01–B06、B08 与 C01–C05 保持未交付，独立排期。其中 B07 的自动优化源码版见本次发布，后续版本仍须另行验收。尤其是原始慢日志采集、指纹聚合和历史趋势不等于导入 pt-query-digest 的 JSON 结果。未把全部 SOAR 功能宣称为行为等价。
+### 后续工作进度（不计入上一版验收）
+
+[实施方案、操作示例和验收口径](operations-plan.md)。已有自动优化版本与新增运维版本分开记录。固定 SOAR 规则的入口覆盖不代表行为完全一致。
+
+|编号|工作区证据|仍缺 / 发布条件|
+|---|---|---|
+|B01–03|SlowLogTest：轮转、坏记录、大小写、参数、分位数、私有 digest 回读|仅支持 FILE 子集；未覆盖 general log、抓包和全部 Percona 指纹语法|
+|B04|TrendTest：等长窗口、完整性、调用量和单次耗时拆分|不能自行证明采集连续或改写导致收益；缺授权业务样本|
+|B05、C05|AuditGateTest、AuditPolicyTest、verify_ci.py 通过|提供 CI 入口，未替仓库启用强制检查；无可执行插件|
+|B06|[8.0 两版 34 项回归通过](../benchmarks/business-sql/acceptance/2026-12-12-operations/README.md)，CompatibilityIT 已编写|8.4.4 镜像下载中，未验收；不视为全版本支持|
+|B07|[v0.2.0 已发布](https://github.com/geekHypnos/mysql-plan-advisor/releases/tag/v0.2.0)，提交 c7c1a3d，远端 1636 个文件对象逐项一致，无 JAR|仅自动优化版；运维扩展独立验收|
+|B08|五类命令可给出意图和位置，workload 显式 --control-facts；未伪造 SOAR 命中|新增语法必须附真实反例和期望语义|
+|C01–03|AdvisorServiceTest 和本地 Chromium verify_ui.py 通过|仅本机授权；无公网服务、组织角色和集中密钥托管|
+|C04|WatchTest：本地文件、状态、静默、确认与恢复|未接外部投递系统；不保证消息恰好送达一次|
 
 ## 实施前基线（保留原始缺口）
 

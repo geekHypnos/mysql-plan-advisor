@@ -15,6 +15,7 @@ import java.util.concurrent.Callable;
 
 @Command(name="workload",mixinStandardHelpOptions=true,description="按导入报告中的累计耗时排序并逐条审核；默认无 JDBC。")
 final class WorkloadCommand implements Callable<Integer>{
+    @Option(names="--control-facts",description="显示固定控制语句的意图和位置，不执行。") boolean controlFacts;
     @Option(names="--auto-shape",description="仅限自动 compare：rows/group/join/semi/page") advisor.core.AutomaticShape.Kind family;
     @Option(names="--auto-optimize",description="自动选择受限 SQL 候选；仅 compare 在隔离只读库实测。") boolean automatic;
     @Option(names="--digest",required=true) Path input;
@@ -131,6 +132,8 @@ final class WorkloadCommand implements Callable<Integer>{
                 if(excluded(item))item.putObject("indexAdvice").put("reasonCode",item.at("/diagnosis/reasonCode").asText());
                 else WorkloadIndexAdvice.offline(item,row.sample(),settings,soarPolicy);
             }
+            if(controlFacts && !excluded(item) && row.sample()!=null && row.sample().length()<10000)
+                WorkloadAnalyzer.control(row.sample()).ifPresent(c->item.set("control",json.valueToTree(c)));
             item.put("sourceClassPath","$.classes["+classIndex.get(row.checksum())+"]");
             item.put("sampleSource",row.sample()==null?"NONE":"example.query");
             item.put("firstSeen",row.firstSeen());item.put("lastSeen",row.lastSeen());
@@ -260,6 +263,7 @@ final class WorkloadCommand implements Callable<Integer>{
         for(var item:r.path("items")){
             out.printf("#%d %s：%s 次，累计 %s 秒，平均 %s ms，占比 %s%%。%n",item.path("rank").asInt(),item.path("checksum").asText(),
                     item.path("calls").asText(),item.path("totalSeconds").asText(),item.path("meanMs").asText("未知"),item.path("sharePct").asText("未知"));
+            if(item.has("control"))out.println("控制语句意图（未执行）："+item.get("control"));
             if(item.has("optimization"))AutomaticReport.print(item,out,false);
             if(item.path("fixedNoFindingDisplay").asText().equals("OK"))out.println("固定版无诊断显示：OK");
             for(String key:new String[]{"diagnosis","rewrite","verification"}){

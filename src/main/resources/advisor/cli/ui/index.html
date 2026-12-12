@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MySQL Plan Advisor · 实测报告</title><link rel="stylesheet" href="/app.css"><script src="/app.js" defer></script></head>
+<body><header><strong><span>▥</span> MySQL Plan Advisor</strong><small>只读报告</small></header>
+<main><h1>SQL 优化报告</h1><p>按累计耗时查看模板。耗时和检查行数使用实测中位数，缺少数据时显示 —。</p>
+<section><label>访问令牌<input type="password" id="token" autocomplete="off" maxlength="256"></label>
+<button id="connect">连接</button><label>实例<select id="instance" disabled></select></label>
+<button id="reload" disabled>刷新报告</button><button id="exit" disabled>断开</button></section>
+<p id="status" role="status">输入管理员分配的实例令牌。此页面不保存令牌、不执行 SQL。</p>
+<div id="results"></div></main></body></html>

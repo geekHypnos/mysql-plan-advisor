@@ -55,6 +55,28 @@ public final class WorkloadAnalyzer {
         if(m.group(1)!=null)try{Long.parseUnsignedLong(m.group(1));}catch(NumberFormatException e){return false;}
         return true;
     }
+    /** Factual intent only. Never imply that a session, transaction, lock or target exists. */
+    public record Control(String family,String target,boolean requestsSnapshot,Evidence.Span span){}
+    public static Optional<Control> control(String sql){
+        if(!fixedTerminal(sql))return Optional.empty();
+        String text=sql.strip().replaceFirst(";$","").stripTrailing();
+        String upper=text.toUpperCase(Locale.ROOT).replaceAll("\\s+"," ");
+        String kind=switch(upper.split(" ")[0]){
+            case "START","BEGIN" -> "BeginTransactionStmt";
+            case "COMMIT" -> "CommitStmt";
+            case "ROLLBACK" -> "RollbackStmt";
+            case "KILL" -> "KillStmt";
+            case "UNLOCK" -> "UnlockTablesStmt";
+            default -> throw new IllegalArgumentException();
+        };
+        String target=switch(kind){
+            case "KillStmt" -> upper.contains(" QUERY ")?"QUERY":"CONNECTION";
+            case "UnlockTablesStmt" -> "TABLE_LOCKS";
+            default -> "TRANSACTION";
+        };
+        int start=sql.indexOf(text);
+        return Optional.of(new Control(kind,target,upper.endsWith("CONSISTENT SNAPSHOT"),new Evidence.Span(start,start+text.length())));
+    }
     private Item inspect(WorkloadRanking.Row row){
         var c=row.template();
         String excluded=blacklist.skipReason(c);

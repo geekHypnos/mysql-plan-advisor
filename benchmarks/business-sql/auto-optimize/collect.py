@@ -110,7 +110,7 @@ def check_alias_proposals(index,version,build):
         require(keys==observed,'physical key drift: '+str(row['ordinal']))
 
 
-def collect(version,build,output):
+def collect_trials(version,build):
     root=ROOT/'target/auto-optimize'/version
     run=max(root.glob('run-*'),key=lambda f:f.stat().st_mtime_ns)
     meta=read(run/'meta.json')
@@ -147,6 +147,12 @@ def collect(version,build,output):
         require(decision['reasonCode']==code and not decision.get('winner'),name)
     verdicts={name:verify(opt) for name,opt in cases.items() if name not in rejects}
     require('NO_GAIN' in verdicts.values(),'missing no-gain control')
+    return meta,coverage,cases,negative,verdicts
+
+
+def collect(version,build,output):
+    root=ROOT/'target/auto-optimize'/version
+    meta,coverage,cases,negative,verdicts=collect_trials(version,build)
     index=index_cases(read(root/'index-experiment.json'),version,build)
     check_alias_proposals(index,version,build)
     path=output/(version+'-auto.json')

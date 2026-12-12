@@ -1,4 +1,6 @@
 # MySQL Plan Advisor (MVP)
+[实施方案与操作指南](docs/operations-plan.md) · [已完成和仍缺的能力](docs/optimization-backlog.md)
+
 ## 自动生成、比较和推荐 SQL
 
 在同一个隔离副本上比较程序生成的方案，不需要手填优化 SQL。下面的查询要求 orders.created_at 为 DATETIME、state 为整数、id 为有界列。把它保存为 query.sql：

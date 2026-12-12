@@ -24,7 +24,7 @@ public final class Main {
         return DriverManager.getConnection(url,properties);
     }
     static int run(String[] args,Reader in,PrintWriter out,PrintWriter err,Connector connector){
-        var cli=new CommandLine(new Root()).addSubcommand("workload",new WorkloadCommand(in,out,err,connector)).addSubcommand("analyze",new Analyze(in,out,connector)).addSubcommand("compare",new Compare(in,out,connector)).addSubcommand("inspect",new Inspect(out)).addSubcommand("verify",new Verify(in,out,connector));
+        var cli=new CommandLine(new Root()).addSubcommand("serve",new AdvisorService.CommandLineEntry(connector,out,err)).addSubcommand("watch",new WatchCommand(out,err)).addSubcommand("audit",new AuditCommand(out,err)).addSubcommand("slowlog",new SlowLogCommand(out,err)).addSubcommand("workload",new WorkloadCommand(in,out,err,connector)).addSubcommand("analyze",new Analyze(in,out,connector)).addSubcommand("compare",new Compare(in,out,connector)).addSubcommand("inspect",new Inspect(out)).addSubcommand("verify",new Verify(in,out,connector));
         cli.setOut(out).setErr(err);
         cli.setParameterExceptionHandler((e,a)->{err.println("参数错误；使用子命令 --help 查看用法。");return 2;});
         cli.setExecutionExceptionHandler((e,c,p)->{err.println(e instanceof UnboundParameterException ? e.getMessage() : e instanceof SQLTimeoutException || e instanceof SQLException se && se.getErrorCode()==3024?"验证超时；服务端是否停止尚未确认。":e instanceof SQLException?"数据库请求失败。":"分析失败：请检查输入。");return 1;});
