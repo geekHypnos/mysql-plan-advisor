@@ -1,0 +1,100 @@
+package advisor.mysql;
+
+import com.fasterxml.jackson.databind.JsonNode;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.*;
+import java.security.MessageDigest;
+import java.sql.*;
+import java.util.*;
+import static advisor.mysql.AutoOptimizeIT.*;
+import static advisor.mysql.WorkloadReleaseIT.*;
+import static org.junit.jupiter.api.Assertions.*;
+
+final class BusinessShapeControls {
+    static String sha(byte[] data)throws Exception{
+        return HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(data));
+    }
+    static List<String> bag(Statement reader,String sql)throws SQLException{
+        var rows=new ArrayList<String>();
+        try(var rs=reader.executeQuery(sql)){
+            while(rs.next()){
+                var row=new StringJoiner(",");
+                for(int i=1;i<=rs.getMetaData().getColumnCount();i++)row.add(Objects.toString(rs.getString(i),"NULL"));
+                rows.add(row.toString());
+            }
+        }
+        return rows.stream().sorted().toList();
+    }
+    static void check(Statement admin,String version,String fixture)throws Exception{
+        var schema=BASE.resolve("business-v04.sql");
+        var cases=BASE.resolve("business-v04.tsv");
+        String url=fixture.replace("/fixture","/business04");
+        var run=Files.createTempDirectory(Files.createDirectories(Path.of("target","business-v04",version)),"run-");
+        var meta=M.createObjectNode().put("jar",jarSha256()).put("version",version)
+                .put("schema",sha(Files.readAllBytes(schema))).put("cases",sha(Files.readAllBytes(cases)));
+        String old=System.getenv("MPA_V03_JAR");
+        if(old!=null){
+            String baseline=sha(Files.readAllBytes(Path.of(old)));
+            assertEquals("6a2f527898559b6c24dc5478637774902dd1db3916bbdaeea5486666cb73e1a3",baseline);
+            meta.put("baseline",baseline);
+        }
+        admin.execute("CREATE DATABASE business04");
+        admin.execute("USE business04");
+        try{
+            for(String sql:Files.readAllLines(schema))admin.execute(sql);
+            admin.execute("CREATE USER 'businessreader'@'%' IDENTIFIED BY 'fixture-pass'");
+            admin.execute("GRANT SELECT ON business04.* TO 'businessreader'@'%'");
+            for(String table:List.of("threads","events_statements_history"))
+                admin.execute("GRANT SELECT ON performance_schema."+table+" TO 'businessreader'@'%'");
+            var all=Files.readAllLines(cases).stream().skip(1).map(l->l.split("\t")).toList();
+            assertEquals(all.size(),all.stream().map(x->x[0]).distinct().count());
+            try(var con=DriverManager.getConnection(url,"businessreader","fixture-pass");var reader=con.createStatement()){
+                for(String kind:List.of("join3")){
+                    var group=all.stream().filter(x->kind.equals(x[1])).toList();
+                    var input=M.createObjectNode();var rows=input.putArray("classes");
+                    var profile=M.createObjectNode().put("url",url).put("user","businessreader").put("sourceSchema","business04");
+                    var samples=profile.putObject("samples");
+                    for(var test:group){
+                        var sql=test[2];var id=Integer.toHexString(160+rows.size()).toUpperCase(Locale.ROOT);
+                        add(rows,id,sql.replaceAll("'[^']*'|[0-9]+","?"),""+(100-rows.size()),1,sql);
+                        samples.putObject(id).put("schema","business04").put("sha256",sha(sql.getBytes(StandardCharsets.UTF_8)));
+                    }
+                    var digest=run.resolve(kind+"-digest.json");M.writeValue(digest.toFile(),input);
+                    var cfg=run.resolve(kind+"-profile.json");M.writeValue(cfg.toFile(),profile);
+                    var priv=run.resolve(kind+"-private.json");
+                    var args=new String[]{"workload","--mode","compare","--isolated-readonly","--password-stdin",
+                            "--top","100","--target-profile",cfg.toString(),"--digest",digest.toString(),"--auto-shape",kind};
+                    var full=new ArrayList<>(List.of(args));
+                    full.addAll(List.of("--include-sql","--private-report",priv.toString()));
+                    var report=cli(run,kind,0,full.toArray(String[]::new));
+                    assertEquals(group.size(),report.path("items").size());
+                    assertFalse(report.toString().contains("_private")||report.toString().contains("2024-02-29"));
+                    var details=M.readTree(priv.toFile()).path("items");
+                    if(old!=null){
+                        args[args.length-1]=group.getFirst()[6];
+                        packaged(old,run,kind+"-old",0,args);
+                    }
+                    for(int i=0;i<group.size();i++){
+                        var test=group.get(i);
+                        var item=report.path("items").get(i);
+                        var opt=item.path("optimization");
+                        assertEquals(Integer.toHexString(160+i).toUpperCase(Locale.ROOT),item.path("checksum").asText());
+                        if(test[3].equals("SOURCE_OUTSIDE_COMPARE_SHAPE")){
+                            assertFalse(opt.has("order"),test[0]);
+                            assertTrue(Set.of(test[3],"UNSUPPORTED_ONLINE_SHAPE").contains(opt.at("/decision/reasonCode").asText()),()->test[0]+opt);
+                            continue;
+                        }
+                        var expected=Arrays.stream(test[3].split(";")).sorted().toList();
+                        assertEquals(expected.size(),opt.path("resultRows").asInt(-1),()->test[0]+opt);
+                        assertTrue(opt.at("/candidates/0/equalResults").asBoolean());
+                        var candidate=details.get(i).at("/_private/candidateSql/0").asText();
+                        assertEquals(expected,bag(reader,test[2]));
+                        assertEquals(expected,bag(reader,candidate));
+                        meta.withObjectProperty("bags").put(test[0],sha(String.join(";",expected).getBytes(StandardCharsets.UTF_8)));
+                    }
+                }
+            }
+            M.writeValue(run.resolve("meta.json").toFile(),meta);
+        }finally{admin.execute("USE fixture");}
+    }
+}

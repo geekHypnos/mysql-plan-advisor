@@ -11,7 +11,10 @@ import static advisor.core.SelectGuard.*;
 
 /** Opt-in families. Source tokens must match the guard rendering before any connection is opened. */
 public final class AutomaticShape {
-    public enum Kind { rows,group,join,semi,page }
+    public enum Kind { rows,group,join,semi,page,join3 }
+    private record Edge(QueryFacts.Ref from,QueryFacts.Ref to){}
+    private final List<Edge> edges=new ArrayList<>();
+    private Map<Column,QueryFacts.Ref> bindings;
     private final ParsedQuery query;
     private final Kind kind;
     private final Map<String,Set<String>> refs=new LinkedHashMap<>();
@@ -24,14 +27,16 @@ public final class AutomaticShape {
     private AutomaticShape(Kind kind,ParsedQuery query){
         this.kind=kind;this.query=query;
         var q=query.ast();
-        left=table(q,kind==Kind.join||kind==Kind.semi);
+        boolean businessJoin=kind==Kind.join3;
+        left=table(q,kind==Kind.join||kind==Kind.semi||businessJoin);
         require(q.getSelectItems().size()<=8 && q.getOffset()==null);
         if(kind!=Kind.group)require(q.getGroupBy()==null && q.getHaving()==null);
-        if(kind!=Kind.join)require(list(q.getJoins()).isEmpty());
+        if(kind!=Kind.join && !businessJoin)require(list(q.getJoins()).isEmpty());
         if(kind!=Kind.page)require(q.getLimit()==null && q.getOrderByElements()==null);
         switch(kind){
             case group -> group(q);
             case join -> join(q);
+            case join3 -> businessJoin(q);
             case semi -> semi(q);
             case page -> page(q);
             default -> throw unsupported();
@@ -123,6 +128,47 @@ public final class AutomaticShape {
         innerKey=column(((EqualsTo)on).getRightExpression(),right);
         project(q,true);dateFilter(q);
     }
+    /** Use the resolver's per-ON visibility and logical owners; merge only physical DDL reads. */
+    private QueryFacts.Ref bound(Expression value){
+        require(value instanceof Column);
+        var c=(Column)value;
+        var ref=bindings.get(c);
+        require(c.getTable()!=null && ref!=null && ref.owner()!=null &&
+                ref.owner().alias().equals(c.getTable().getFullyQualifiedName()));
+        refs.get(ref.owner().table()).add(id(c.getColumnName()));
+        return ref;
+    }
+    private Edge edge(Expression on,Table added){
+        require(on instanceof EqualsTo);
+        var eq=(EqualsTo)on;
+        var a=bound(eq.getLeftExpression());
+        var b=bound(eq.getRightExpression());
+        boolean reverse=a.owner().alias().equals(alias(added));
+        require(reverse!=b.owner().alias().equals(alias(added)));
+        return reverse?new Edge(b,a):new Edge(a,b);
+    }
+    private void businessJoin(PlainSelect q){
+        require(list(q.getJoins()).size()==2);
+        bindings=ColumnResolver.inspectSources(query).bindings();
+        var names=new TreeSet<String>(String.CASE_INSENSITIVE_ORDER);
+        names.add(alias(left));
+        for(var j:q.getJoins()){
+            require(!j.isNatural() && !j.isCross() && !j.isSimple() && j.getRightItem() instanceof Table &&
+                    list(j.getUsingColumns()).isEmpty() && j.getOnExpressions().size()==1);
+            require(j.isInner() && !j.isLeft() && !j.isRight() && !j.isOuter());
+            var added=register((Table)j.getRightItem(),true);
+            require(names.add(alias(added)));
+            edges.add(edge(j.getOnExpressions().iterator().next(),added));
+        }
+        for(var item:q.getSelectItems()){
+            require(item.getAlias()==null);
+            bound(item.getExpression());
+        }
+        dateFilter(q);
+    }
+    private static String domain(Map<String,CreateTable> tables,QueryFacts.Ref ref){
+        return TableUniqueness.integerDomain(tables.get(ref.owner().table()),ref.node().getColumnName());
+    }
     private void semi(PlainSelect q){
         project(q,false);
         require(q.getWhere() instanceof InExpression);
@@ -171,8 +217,12 @@ public final class AutomaticShape {
             tables.put(name,(CreateTable)OfflineInput.mutation(text));
         }
         var main=tables.get(table());
-        if(!TableUniqueness.integer(main,key,ordered()))return false;
-        if(right!=null && !TableUniqueness.integer(tables.get(right.getName()),innerKey,false))return false;
+        for(var edge:edges){
+            var domain=domain(tables,edge.from());
+            if(domain==null || !domain.equals(domain(tables,edge.to())))return false;
+        }
+        if(edges.isEmpty() && !TableUniqueness.integer(main,key,ordered()))return false;
+        if(edges.isEmpty() && right!=null && !TableUniqueness.integer(tables.get(right.getName()),innerKey,false))return false;
         if(count!=null && !TableUniqueness.integer(main,count,true))return false;
         if(date!=null){
             var domain=TableUniqueness.membershipDomain(tables.get(dateTable()),date);
@@ -198,6 +248,7 @@ public final class AutomaticShape {
     }
     public String proofFailure(){
         return switch(kind){
+            case join3 -> "请核对持久 InnoDB 表、限定列、同类型同符号整数连接键和 DATETIME 日期列。";
             case page -> "未确认有界投影及非空整数单列唯一排序键；游标方案需客户端传入上页键。";
             case group -> "未确认持久表、整数分组键、COUNT 列非空或日期列类型。";
             default -> "未确认两张持久 InnoDB 表、有界投影、两侧整数连接键或日期类型。";
@@ -212,6 +263,12 @@ public final class AutomaticShape {
                 var ranges=SqlRewriter.range(query,m,md,warnings);
                 if(!ranges.isEmpty()){
                     var r=ranges.getFirst();
+                    if(!edges.isEmpty()){
+                        var span=query.extent(query.ast().getWhere());
+                        require(span.equals(r.sourceSpan()) && r.candidateSql().startsWith(query.sql().substring(0,span.start()))
+                                && r.candidateSql().endsWith(query.sql().substring(span.end()))
+                                && parseForAnalysis(r.candidateSql()).physicalTables().equals(query.physicalTables()));
+                    }
                     return choice(r.ruleCode(),r.candidateSql(),r.sourceSpan(),r.blockId(),r.preconditions().getFirst());
                 }
             }

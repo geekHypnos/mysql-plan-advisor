@@ -57,14 +57,14 @@
 
 ### T2 三表 INNER JOIN（A05，首个可单独验收的增量）
 
-- [ ] BusinessShapeTest.threeTableDate() 使用下列原文；先验证旧 join 拒绝，后验证新 join3 通过。期望投影多重集为 (1,1)×2、(2,1)×2、(3,2)×1。
+- [x] BusinessShapeTest.threeTableDate() 使用下列原文；先验证旧 join 拒绝，后验证新 join3 通过。期望投影多重集为 (1,1)×2、(2,1)×2、(3,2)×1。
 
     SELECT a.id,c.id FROM orders a INNER JOIN tags b ON a.state=b.k
     INNER JOIN regions c ON b.region_id=c.id WHERE DATE(a.created_at)='2024-02-29'
 
-- [ ] 增加 Kind.join3、private void join3(PlainSelect q)。在 AutomaticShape 构造函数同步更新别名要求、允许 JOIN 的分支和 switch；T3–T5 加新值时同样更新，exists 只允许子查询、不允许原文外层 JOIN。每条边必须从可见关系连到本次新增关系，接受等号反向；逐边查类型、符号与实际列。保留前述 ON 可见性反例，补混合符号、第三表视图、缺 DDL、断边、跨库、隐式逗号、第四表、两个日期谓词反例。
-- [ ] 使用原 DATE 匹配生成一条 C1；assertEquals("DATE_EQ_TO_RANGE", edit.rule())。断言仅 WHERE 原片段替换为从 2024-02-29（含）到 2024-03-01（不含）的范围，两个 ON 文本、别名、投影次序不变。原文 span 必须精确回指日期谓词。
-- [ ] 运行 ./mvnw -o -Dtest=BusinessShapeTest,AutomaticShapeTest,OptimizationCandidatesTest test。按 T6、T7 先跑 join3 子集（仅开发期可筛选，最终门禁禁止筛选）；通过后再扩展，不以子集替代最后验收。
+- [x] 增加 Kind.join3、private void join3(PlainSelect q)。在 AutomaticShape 构造函数同步更新别名要求、允许 JOIN 的分支和 switch；T3–T5 加新值时同样更新，exists 只允许子查询、不允许原文外层 JOIN。每条边必须从可见关系连到本次新增关系，接受等号反向；逐边查类型、符号与实际列。保留前述 ON 可见性反例，补混合符号、第三表视图、缺 DDL、断边、跨库、隐式逗号、第四表、两个日期谓词反例。
+- [x] 使用原 DATE 匹配生成一条 C1；assertEquals("DATE_EQ_TO_RANGE", edit.rule())。断言仅 WHERE 原片段替换为从 2024-02-29（含）到 2024-03-01（不含）的范围，两个 ON 文本、别名、投影次序不变。原文 span 必须精确回指日期谓词。
+- [x] 运行 ./mvnw -o -Dtest=BusinessShapeTest,AutomaticShapeTest,OptimizationCandidatesTest test。按 T6、T7 先跑 join3 子集（仅开发期可筛选，最终门禁禁止筛选）；通过后再扩展，不以子集替代最后验收。
 
 ## M2：逐个开放其他形态
 

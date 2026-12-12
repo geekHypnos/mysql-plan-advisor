@@ -17,9 +17,12 @@ import static advisor.mysql.WorkloadReleaseIT.*;
 
 class AutoOptimizeIT {
     static final Path BASE=Path.of("benchmarks/business-sql/auto-optimize");
-    private static JsonNode cli(Path run,String name,int exit,String... args)throws Exception{
+    static JsonNode cli(Path run,String name,int exit,String... args)throws Exception{
+        return packaged("target/mysql-plan-advisor-0.1-SNAPSHOT.jar",run,name,exit,args);
+    }
+    static JsonNode packaged(String jar,Path run,String name,int exit,String... args)throws Exception{
         var command=new ArrayList<>(List.of(Path.of(System.getProperty("java.home"),"bin","java").toString(),"-jar",
-                "target/mysql-plan-advisor-0.1-SNAPSHOT.jar"));
+                jar));
         command.addAll(List.of(args));
         command.addAll(List.of("--auto-optimize","--format","json"));
         Path file=run.resolve(name+".json");
@@ -104,6 +107,7 @@ class AutoOptimizeIT {
                 assertTrue(items.get(names.indexOf("placeholder")).toString().contains("UNBOUND_PARAMETER"));
                 assertTrue(items.get(names.indexOf("overflow")).toString().contains("RESULT_BUDGET_EXCEEDED"));
                 extensions(s,run,url);
+                BusinessShapeControls.check(s,version,url);
                 var negative=M.createObjectNode();
                 advisor.cli.ExperimentReader.controls(url,negative);
                 s.execute("CREATE TEMPORARY TABLE orders LIKE empty_set");

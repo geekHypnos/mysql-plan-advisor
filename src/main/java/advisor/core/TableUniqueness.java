@@ -45,6 +45,17 @@ final class TableUniqueness {
         }
         return false;
     }
+    static String integerDomain(CreateTable ddl,String name){
+        if(!integer(ddl,name,false))return null;
+        for(var c:ddl.getColumnDefinitions()){
+            if(!unquote(c.getColumnName()).equalsIgnoreCase(name))continue;
+            String type=c.getColDataType().getDataType().toUpperCase(Locale.ROOT).replace("INTEGER","INT");
+            var specs=SelectGuard.list(c.getColumnSpecs());
+            boolean unsigned=type.endsWith(" UNSIGNED") || !specs.isEmpty() && specs.getFirst().equalsIgnoreCase("UNSIGNED");
+            return type.replace(" UNSIGNED","")+(unsigned?" UNSIGNED":"");
+        }
+        return null;
+    }
     /** Equality for membership regrouping must have the same equivalence classes
      * as the join predicate. Never infer this for collated text, floating point or timestamps. */
     record MembershipDomain(String family,boolean notNull){}
