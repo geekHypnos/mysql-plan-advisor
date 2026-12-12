@@ -1,0 +1,31 @@
+{
+  "fixture" : "synthetic",
+  "transaction" : "REPEATABLE READ / CONSISTENT SNAPSHOT / READ ONLY",
+  "timing" : "未实测",
+  "validDateCases" : [ {
+    "table" : "day_indexed",
+    "comparison" : "multiset",
+    "originalTags" : [ 7, null, 7, 9 ],
+    "candidateTags" : [ 7, null, 7, 9 ]
+  }, {
+    "table" : "day_indexed",
+    "comparison" : "sequence",
+    "originalTags" : [ 7, null, 7, 9 ],
+    "candidateTags" : [ 7, null, 7, 9 ]
+  }, {
+    "table" : "day_scan",
+    "comparison" : "multiset",
+    "originalTags" : [ 7, null, 7, 9 ],
+    "candidateTags" : [ 7, null, 7, 9 ]
+  }, {
+    "table" : "day_scan",
+    "comparison" : "sequence",
+    "originalTags" : [ 7, null, 7, 9 ],
+    "candidateTags" : [ 7, null, 7, 9 ]
+  } ],
+  "invalidDateCounterexample" : {
+    "input" : "2024-03-00",
+    "originalTags" : [ ],
+    "candidateTags" : [ 4 ]
+  }
+}

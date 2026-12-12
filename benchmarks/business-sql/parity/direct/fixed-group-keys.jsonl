@@ -1,0 +1,6 @@
+{"code":"GRP.001","sql":"SELECT a FROM t WHERE a=1 GROUP BY a"}
+{"code":"OK","sql":"SELECT a FROM t WHERE b=1 GROUP BY a"}
+{"code":"OK","sql":"SELECT a FROM t WHERE a IN (1,2) GROUP BY a"}
+{"code":"OK","sql":"SELECT x.a FROM t x JOIN t y ON x.b=y.b WHERE y.a=1 GROUP BY x.a"}
+{"code":"GRP.001","sql":"SELECT x.a FROM t x JOIN t y ON x.b=y.b WHERE x.a=1 GROUP BY x.a"}
+{"code":"OK","sql":"SELECT a FROM t WHERE a=1 OR b=2 GROUP BY a"}

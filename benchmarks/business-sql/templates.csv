@@ -1,0 +1,5 @@
+template_id,schema_id,fingerprint_id,input_kind,source_basis,representative,calls,total_ms,online_guard,sql_hit,plan_hit,full_rewrite,basis
+S01,fixture,F01,合成复现SQL,发布验收脚本提供完整字面量SQL,release/2026-11-21-mvp/8.0.44/analyze.json,9,900,是,是,否,是,仅此功能样本：归档在线报告有YEAR诊断和完整候选而无计划Finding
+S02,fixture,F02,真实参数模板,模拟采集端确认占位符而非指纹,benchmarks/business-sql/fixtures/paged.sql,10,100,否,是,是,否,功能样本模拟已知参数来源：在线门禁拒绝；离线报告命中分页和全表扫描
+S03,fixture,F03,归一化指纹,模拟摘要只保留指纹,SELECT id FROM items WHERE id = ?,1,20,未评估,未评估,未评估,未评估,无原SQL或计划
+S04,fixture,F04,未知,无采集端说明,SELECT id FROM items WHERE created > ?,2,10,未评估,未评估,未评估,未评估,无法从问号反推原SQL或计划

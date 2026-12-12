@@ -1,0 +1,146 @@
+{
+  "standaloneRename": {
+    "statements": [
+      "ALTER TABLE a ADD x INT",
+      "RENAME TABLE a TO b"
+    ],
+    "fixedOutput": "ALTER TABLE `a` ADD x INT ;",
+    "localPreview": "ALTER TABLE a ADD x INT, RENAME TO b;",
+    "executed": false
+  },
+  "commit": "c12ae96ca63adac5eda38ca07b6d0fdf33a8552b",
+  "soarSha256": "a07b4750e2b5f9a650b8876f98eaa4787ebd4bfabdc60e520124ec157bc1469c",
+  "jarSha256": "b82d95a14e978d80d5450c56a485364074f64a32d4e102914c1b07ecdade89bd",
+  "cases": [
+    {
+      "explicitMultitablePreview": null,
+      "statements": [
+        "ALTER TABLE t ADD a INT"
+      ],
+      "fixedJsonALT002": false,
+      "fixedRewriteColumnsByTable": {
+        "t": [
+          "a"
+        ]
+      },
+      "localTargetOrdinals": {},
+      "localRewriteReason": "NOT_REQUESTED"
+    },
+    {
+      "explicitMultitablePreview": null,
+      "statements": [
+        "ALTER TABLE t ADD a INT",
+        "ALTER TABLE t ADD b INT"
+      ],
+      "fixedJsonALT002": false,
+      "fixedRewriteColumnsByTable": {
+        "t": [
+          "a",
+          "b"
+        ]
+      },
+      "localTargetOrdinals": {
+        "t": [
+          0,
+          1
+        ]
+      },
+      "localRewriteReason": "NOT_REQUESTED"
+    },
+    {
+      "explicitMultitablePreview": null,
+      "statements": [
+        "ALTER TABLE t ADD b INT",
+        "ALTER TABLE t ADD a INT",
+        "ALTER TABLE t ADD c INT"
+      ],
+      "fixedJsonALT002": false,
+      "fixedRewriteColumnsByTable": {
+        "t": [
+          "b",
+          "a",
+          "c"
+        ]
+      },
+      "localTargetOrdinals": {
+        "t": [
+          0,
+          1,
+          2
+        ]
+      },
+      "localRewriteReason": "NOT_REQUESTED"
+    },
+    {
+      "explicitMultitablePreview": [
+        "ALTER TABLE t ADD a INT;",
+        "ALTER TABLE u ADD b INT;"
+      ],
+      "statements": [
+        "ALTER TABLE t ADD a INT",
+        "ALTER TABLE u ADD b INT"
+      ],
+      "fixedJsonALT002": false,
+      "fixedRewriteColumnsByTable": {
+        "t": [
+          "a"
+        ],
+        "u": [
+          "b"
+        ]
+      },
+      "localTargetOrdinals": {},
+      "localRewriteReason": "NOT_REQUESTED"
+    },
+    {
+      "explicitMultitablePreview": "AMBIGUOUS_TABLE_IDENTITY",
+      "statements": [
+        "ALTER TABLE T ADD a INT",
+        "ALTER TABLE t ADD b INT"
+      ],
+      "fixedJsonALT002": false,
+      "fixedRewriteColumnsByTable": {
+        "t": [
+          "a",
+          "b"
+        ]
+      },
+      "localTargetOrdinals": {},
+      "localRewriteReason": "NOT_REQUESTED"
+    },
+    {
+      "explicitMultitablePreview": [
+        "ALTER TABLE t ADD a INT, ADD b INT;",
+        "ALTER TABLE u ADD x INT, ADD y INT;"
+      ],
+      "statements": [
+        "ALTER TABLE t ADD a INT",
+        "ALTER TABLE u ADD x INT",
+        "ALTER TABLE t ADD b INT",
+        "ALTER TABLE u ADD y INT"
+      ],
+      "fixedJsonALT002": false,
+      "fixedRewriteColumnsByTable": {
+        "t": [
+          "a",
+          "b"
+        ],
+        "u": [
+          "x",
+          "y"
+        ]
+      },
+      "localTargetOrdinals": {
+        "t": [
+          0,
+          2
+        ],
+        "u": [
+          1,
+          3
+        ]
+      },
+      "localRewriteReason": "NOT_REQUESTED"
+    }
+  ]
+}

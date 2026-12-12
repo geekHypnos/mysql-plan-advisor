@@ -63,21 +63,29 @@ public final class Main {
     @Command(name="compare",mixinStandardHelpOptions=true,description="在隔离 InnoDB 上自动诊断、改写和对照实测单表按年分组计数。")
     static class Compare extends Online implements Callable<Integer> {
         @Option(names="--isolated-readonly",required=true,description="确认目标是隔离副本并使用只读账号") boolean confirmed;
+        @Option(names="--auto-shape",description="隔离比较的可选形态：rows/group/join/semi/page") AutomaticShape.Kind family;
+        @Option(names="--auto-optimize",description="比较自动生成的有界单表候选。") boolean automatic;
         @Option(names="--save-json",description="将本次完整证据保存到新文件（不覆盖）") Path save;
         Compare(Reader in,PrintWriter out,Connector connector){super(in,out,connector);}
         public Integer call() throws Exception {
             if(!confirmed)throw new IllegalArgumentException();
-            String sql=Files.readString(file).strip().replaceFirst(";\\s*$","").strip();
+            if(family!=null && !automatic)return 2;
+            String sql=Files.readString(file);
+            if(!automatic)sql=sql.strip().replaceFirst(";\\s*$","").strip();
+            if(automatic)return AutomaticComparison.single(sql,url,user,this::open,out,format,save,family==null?AutomaticShape.Kind.rows:family);
             GroupedYearComparison.table(sql);
             try(var c=open()){
                 var r=GroupedYearComparison.compare(c,sql);
                 if(save!=null)Files.writeString(save,new ObjectMapper().writerWithDefaultPrettyPrinter().writeValueAsString(r),StandardOpenOption.CREATE_NEW);
                 if(format==Format.json)out.println(new ObjectMapper().writeValueAsString(r));
                 else{
-                    print(new AnalysisReport(r.diagnosis().findings(),r.diagnosis().indexCandidates(),java.util.List.of(),r.diagnosis().warnings()),format,out);
+                    print(new AnalysisReport(r.diagnosis().findings(),r.diagnosis().indexCandidates(),java.util.List.of(),r.diagnosis().warnings(),r.diagnosis().indexSuffixOmissions()),format,out);
+                    out.println(GroupedYearComparison.COUNTER_TEXT);
                     for(var side:java.util.List.of(r.original(),r.optimized())){
                         out.println((side==r.original()?"原 SQL：":"优化 SQL：")+side.sql());
                         out.printf("执行计划：%s；实际检查 %s 行；服务端耗时 %s ms（中位数）%n",side.accessPlan(),side.medianRowsExamined()==null?"未知":side.medianRowsExamined(),side.medianServerMs()==null?"未知":side.medianServerMs());
+                        var cts=side.counters();
+                        GroupedYearComparison.printCounters(out,cts.rowsExaminedSamples(),cts.serverMsSamples(),r.measuredPairs(),cts.reasons().toString());
                     }
                     out.printf("同一快照，逐行比较分组键和计数（忽略行序）；%d 组，%d 对计时：%s%n",r.groups(),r.measuredPairs(),r.verdict());
                     if(r.measuredSpeedup()!=null)out.printf("原耗时 / 改写耗时 = %.2f 倍（仅本次数据与环境）。%n",r.measuredSpeedup());
@@ -142,6 +150,7 @@ public final class Main {
                     for(var e:f.evidence())out.printf("  %s %s=%s (%s)%n",e.path()!=null?e.path():e.span(),e.metric(),e.value(),e.unit());
                     out.println("  建议："+f.recommendation());
                 }
+                for(var omission:r.indexSuffixOmissions())out.printf("查询块 %d 未追加 %s 索引列：%s%n",omission.queryBlock(),omission.clause(),omission.reasonCode());
                 for(var c:r.indexCandidates())out.printf("候选索引 %s(%s)：%s。%s%n",c.table(),c.displayColumns(),c.reason(),c.validation());
                 for(var c:r.rewriteCandidates())out.printf("[%s] %s (block=%d, span=%s)%n%s%n前提：%s%n验证：%s%n",c.status(),c.ruleCode(),c.blockId(),c.sourceSpan(),c.candidateSql(),String.join("；",c.preconditions()),String.join("；",c.validationSteps()));
                 for(var w:r.warnings())out.println("提示："+w);

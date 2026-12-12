@@ -1,0 +1,156 @@
+package advisor.cli;
+
+import advisor.core.*;
+import advisor.workload.*;
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.node.ObjectNode;
+import java.io.PrintWriter;
+import java.util.*;
+import static advisor.cli.WorkloadOnline.*;
+
+final class AutomaticReport {
+    private AutomaticReport(){}
+    static ObjectNode planned(ObjectNode base,MysqlAdvisor.AutomaticAnalysis analysis,boolean include){
+        var item=diagnosis(base,analysis.baseline(),include);
+        var opt=item.putObject("optimization");
+        opt.putObject("baseline").set("accessPlan",item.get("originalPlan"));
+        var options=analysis.alternatives();
+        opt.set("skips",JSON.valueToTree(options.skips()));
+        var rows=opt.putArray("candidates");
+        var legacy=item.putArray("candidates");
+        var privateSql=include?item.withObjectProperty("_private").putArray("candidateSql"):null;
+        for(var c:options.choices()){
+            var node=rows.addObject().put("id",c.id()).put("admitted",false).put("status","PENDING_VALIDATION");
+            node.set("edits",JSON.valueToTree(c.edits()));node.set("preconditions",JSON.valueToTree(c.preconditions()));
+            legacy.addObject().put("id",c.id()).put("executableDisplay",false);
+            if(include){
+                item.withObjectProperty("_private").withObjectProperty("candidatePaths").put(c.id(),"/candidateSql/"+privateSql.size());
+                privateSql.add(c.sql());
+            }
+        }
+        if(rows.isEmpty()){
+            var why=options.skips().getFirst();
+            item.set("rewrite",stage("NO_CANDIDATE",why.reasonCode(),why.reason()));
+            item.set("verification",stage("NOT_ATTEMPTED",why.reasonCode(),why.reason()));
+            decline(item,why.reasonCode(),why.reason());
+        }else{
+            item.set("rewrite",stage("COMPLETED","CANDIDATE_GENERATED","已生成候选；结果及收益以验证阶段为准。"));
+            item.set("verification",stage("NOT_ATTEMPTED","ANALYZE_ONLY","仅生成方案，不执行样本或候选。"));
+        }
+        return item;
+    }
+    static void decline(ObjectNode item,String code,String detail){
+        var opt=item.withObjectProperty("optimization");
+        opt.withArray("candidates");
+        if(!opt.has("baseline"))opt.putObject("baseline");
+        for(var candidate:opt.path("candidates")){
+            if("PENDING_VALIDATION".equals(candidate.path("status").asText()))
+                ((ObjectNode)candidate).put("status","NOT_MEASURED").put("reasonCode",code);
+        }
+        boolean partial=!opt.path("candidates").isEmpty() || Set.of("TIMEOUT","BATCH_BUDGET_EXHAUSTED","ONLINE_FAILURE","RESULT_WARNING","RESULT_BUDGET_EXCEEDED").contains(code);
+        opt.set("decision",stage(partial?"INCONCLUSIVE":"NO_ELIGIBLE_CANDIDATE",code,detail));
+    }
+    private static List<OptimizationDecision.Sample> metrics(ObjectNode node,List<GroupedYearComparison.Run> observations){
+        node.set("rounds",JSON.valueToTree(observations));
+        if(observations.size()==8){
+            if(observations.stream().allMatch(v->v.serverMs()!=null))
+                node.put("serverMsMedian",GroupedYearComparison.median(observations.stream().mapToDouble(v->v.serverMs()).toArray()));
+            if(observations.stream().allMatch(v->v.rowsExamined()!=null))
+                node.put("rowsExaminedMedian",GroupedYearComparison.median(observations.stream().mapToDouble(v->v.rowsExamined()).toArray()));
+        }
+        return observations.stream().map(r->new OptimizationDecision.Sample(r.rowsExamined(),r.serverMs(),r.reasonCode())).toList();
+    }
+    static void partial(ObjectNode item,AutomaticTrials trials){
+        observations(item,trials,false);
+    }
+    static void measured(ObjectNode item,AutomaticTrials trials){
+        observations(item,trials,true);
+    }
+    private static void observations(ObjectNode item,AutomaticTrials trials,boolean finished){
+        var opt=(ObjectNode)item.path("optimization");
+        opt.put("counterSource",GroupedYearComparison.SOURCE).put("counterScope","STATEMENT")
+                .put("warmupRounds",1).put("resultRows",trials.rowCount());
+        if(!opt.has("comparison"))opt.put("comparison","TYPED_UNORDERED_MULTISET");
+        opt.put("orderConvention","0=baseline,1..3=candidates; first row=warmup");
+        opt.set("metrics",JSON.valueToTree(GroupedYearComparison.METRICS));
+        opt.set("order",JSON.valueToTree(trials.order()));
+        var original=(ObjectNode)opt.get("baseline");
+        var before=metrics(original,trials.runs().getFirst());
+        var alternatives=new ArrayList<OptimizationDecision.Candidate>();
+        for(int i=1;i<trials.runs().size();i++){
+            var node=(ObjectNode)opt.path("candidates").get(i-1);
+            var readings=metrics(node,trials.runs().get(i));
+            String fail=trials.failures().get(i);
+            if(!finished && fail==null)continue;
+            if(fail==null)node.put("equalResults",true);
+            else if(fail.equals("RESULT_MISMATCH"))node.put("equalResults",false);
+            node.put("status",fail==null?"COMPARED":fail);
+            alternatives.add(new OptimizationDecision.Candidate(node.path("id").asText(),readings,fail));
+        }
+        if(!finished)return;
+        var d=OptimizationDecision.decide(before,alternatives);
+        opt.set("decision",JSON.valueToTree(d));
+        String code=trials.failures().containsValue("RESULT_MISMATCH")?"RESULT_MISMATCH":
+                d.status().equals("INCONCLUSIVE")?d.reasonCode():"MEASURED";
+        item.set("verification",stage("COMPLETED",code,d.explanation()));
+    }
+    static void finish(ObjectNode result,PtDigestReader.Digest digest){
+        var outcomes=new ArrayList<OptimizationCoverage.Outcome>();
+        var samples=new HashMap<String,String>();
+        for(var t:digest.classes())samples.put(t.checksum(),t.sample());
+        for(var raw:result.path("items")){
+            var item=(ObjectNode)raw;
+            String sql=samples.get(item.path("checksum").asText());
+            if(item.has("_private") && sql!=null)item.withObjectProperty("_private").put("sourceSql",sql);
+            if(!item.at("/optimization/decision").isObject()){
+                var stage=item.path("verification");
+                String code=stage.path("reasonCode").asText();
+                if(code.equals("OFFLINE_MODE")){
+                    String why=item.at("/diagnosis/reasonCode").asText();
+                    if(why.equals("NO_SAMPLE") || why.equals("POSSIBLY_TRUNCATED") || WorkloadCommand.excluded(item))
+                        stage=item.path("diagnosis");
+                    else if(sql==null || !sql.stripLeading().matches("(?is)SELECT\\b.*"))
+                        stage=stage("NOT_ATTEMPTED","OFFLINE_AUDIT_ONLY","该语句只做静态审核；自动验证仅支持受限 SELECT。");
+                    else stage=stage("NOT_ATTEMPTED","METADATA_REQUIRED","离线只诊断；需要独立样本证明及隔离库元数据。");
+                }
+                decline(item,stage.path("reasonCode").asText(),stage.path("explanation").asText());
+            }
+            var opt=item.path("optimization");var decision=opt.path("decision");
+            boolean admitted=false,equal=false,measured=false;
+            for(var c:opt.path("candidates")){
+                admitted|=c.path("admitted").asBoolean();
+                equal|=c.path("equalResults").asBoolean();
+                measured|=complete(c)&&complete(opt.path("baseline"));
+            }
+            outcomes.add(new OptimizationCoverage.Outcome(item.path("checksum").asText(),!item.path("findings").isEmpty(),
+                    !opt.path("candidates").isEmpty(),admitted,equal,measured,
+                    "RECOMMENDED".equals(decision.path("status").asText()),decision.path("reasonCode").asText()));
+        }
+        result.set("optimizationCoverage",JSON.valueToTree(OptimizationCoverage.summarize(digest,outcomes)));
+    }
+    private static boolean complete(JsonNode n){return n.hasNonNull("serverMsMedian")&&n.hasNonNull("rowsExaminedMedian");}
+    static void print(JsonNode item,PrintWriter out,boolean direct){
+        var opt=item.path("optimization");var decision=opt.path("decision");
+        out.printf("自动优化 [%s/%s] %s %s%n",decision.path("status").asText(),decision.path("reasonCode").asText(),decision.path("winner").asText(""),decision.path("explanation").asText());
+        if(opt.has("counterSource"))out.printf("仅当前快照；%s，预热 1 轮，正式至多 8 轮。计数来源 %s。%n",
+                opt.path("comparison").asText(),opt.path("counterSource").asText());
+        var before=opt.path("baseline");
+        if(before.has("accessPlan"))side("原文",before,out);
+        int pos=0;
+        for(var c:opt.path("candidates")){
+            String id=c.path("id").asText();
+            if(direct)out.printf("%s SQL：%s%n",id,item.at("/_private/candidateSql/"+pos).asText());
+            side(id,c,out);
+            pos++;
+        }
+        for(var row:decision.path("scores"))out.printf("%s [%s] 配对胜次 %s；耗时变化 %s ms，检查行数变化 %s%n",
+                row.path("id").asText(),row.path("reasonCode").asText(),row.path("wins").asText("未知"),
+                row.path("serverMsDelta").asText("未知"),row.path("rowsDelta").asText("未知"));
+        for(var skip:opt.path("skips"))out.printf("%s [%s] %s%n",skip.path("rule").asText(),skip.path("reasonCode").asText(),skip.path("reason").asText());
+    }
+    private static void side(String id,JsonNode node,PrintWriter out){
+        out.printf("%s 计划 %s；结果一致 %s；实际检查 %s 行，服务器耗时 %s ms（%d 轮）%n",id,node.path("accessPlan"),
+                node.path("equalResults").asText("—"),node.path("rowsExaminedMedian").asText("未知"),
+                node.path("serverMsMedian").asText("未知"),node.path("rounds").size());
+    }
+}

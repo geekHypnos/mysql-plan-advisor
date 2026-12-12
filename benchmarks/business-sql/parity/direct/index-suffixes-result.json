@@ -1,0 +1,6 @@
+{
+  "scenarios": 14,
+  "fixedColumnSetComparisons": 10,
+  "liveMysql": false,
+  "jarSha256": "597c42e5e007790f835104b46c07a85d8762b1ab4dec32ae5702cc21d6dde7ee"
+}

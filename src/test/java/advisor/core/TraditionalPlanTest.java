@@ -28,6 +28,13 @@ class TraditionalPlanTest {
         assertTrue(sdk.inspectTraditionalPlan(text,new TraditionalPlan.Options(Set.of(),Set.of(),0,0)).findings().isEmpty());
         assertThrows(IllegalArgumentException.class,()->new TraditionalPlan.Options(Set.of(),Set.of(),0,Double.NaN));
     }
+    @Test void emptyWarningTermsDoNotMatchMissingPlanCells(){
+        var opts=new TraditionalPlan.Options(Set.of("","PRIMARY"),Set.of("","ALL"),0,0);
+        var plan=sdk.inspectTraditionalPlan(header+"\n\tt0\t\tconst\t0\t0\t",opts);
+        assertTrue(plan.findings().isEmpty());
+        assertEquals(List.of("SELECT_TYPE","ACCESS_TYPE"),sdk.inspectTraditionalPlan(
+                header+"\nPRIMARY\tt1\tALL\tconst\t0\t0\t",opts).findings().stream().map(Finding::code).toList());
+    }
     @Test void nullTableAndNoTablesUsedAreStillEvidence(){
         var report=sdk.inspectTraditionalPlan(header+"\nSIMPLE\tNULL\tNULL\tNULL\tNULL\tNULL\tNo tables used");
         assertEquals("No tables used",report.rows().getFirst().get("extra"));

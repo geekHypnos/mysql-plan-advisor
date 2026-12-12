@@ -21,6 +21,7 @@ class TraditionalCaptureTest {
         warnings,new String[][]{{"Warning","1681","deprecated"},{"Note","1003","expanded SQL with private literal"}},
         cost,new String[][]{{"Last_query_cost","10000.50"}}));
     String fail;
+    SQLException failure=new SQLException("private server error");
     private Connection connection(){
         return proxy(Connection.class,(c,m,a)->{
             assertEquals("createStatement",m.getName());
@@ -28,7 +29,7 @@ class TraditionalCaptureTest {
                 if(op.getName().equals("close")){statements++;return null;}
                 assertEquals("executeQuery",op.getName());
                 String query=(String)argv[0];queries.add(query);
-                if(query.equals(fail))throw new SQLException("private server error");
+                if(query.equals(fail))throw failure;
                 var rows=Objects.requireNonNull(data.get(query),query);
                 String[] labels=query.equals(plan)?new String[]{"select_type","table","type","rows","ref","Extra"}:
                     query.equals(warnings)?new String[]{"Level","Code","Message"}:new String[]{"Variable_name","Value"};
@@ -70,6 +71,24 @@ class TraditionalCaptureTest {
         var r=run(false,true,10000.50);assertNull(r.session().warnings());assertEquals(List.of(plan,cost),queries);
         assertTrue(r.findings().stream().noneMatch(h->h.code().equals("HIGH_QUERY_COST")));
         data.put(cost,new String[][]{{"last_query_cost","0"}});assertEquals(0d,run(false,true,0).session().lastQueryCost());
+    }
+    @ParameterizedTest @ValueSource(strings={"timeout","08S01","HY008","70100","recoverable","wrapped","3024"})
+    void failedSessionNeverProceedsFromWarningsToCost(String type){
+        fail=warnings;
+        failure=switch(type){
+            case "timeout" -> new SQLTimeoutException();
+            case "recoverable" -> new SQLRecoverableException();
+            case "wrapped" -> new SQLException("driver wrapper",new SQLNonTransientConnectionException());
+            case "3024" -> new SQLException("query timed out","HY000",3024);
+            default -> new SQLException("session terminated",type);
+        };
+        assertThrows(SQLException.class,()->run(true,true,9999));
+        assertEquals(List.of(plan,warnings),queries);assertEquals(2,statements);assertEquals(1,results);
+    }
+    @Test void optionalCostTimeoutCannotBecomeSuccessfulCapture(){
+        fail=cost;failure=new SQLTimeoutException();
+        assertThrows(SQLTimeoutException.class,()->run(false,true,9999));
+        assertEquals(List.of(plan,cost),queries);
     }
     @Test void unavailableWarningsAreNotTheSameAsAnEmptyResult()throws Exception{
         fail=warnings;var d=run(true,true,9999).session();

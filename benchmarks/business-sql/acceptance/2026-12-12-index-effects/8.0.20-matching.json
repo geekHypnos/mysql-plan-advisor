@@ -1,0 +1,77 @@
+{
+  "mysql": "8.0.20",
+  "jarSha256": "569b926baec89da00f484a8a55792d5f645fb1afd99b7a424b1c1b7f37e5c757",
+  "ordinal": 148,
+  "matchingRows": {
+    "baseline": {
+      "indexes": [],
+      "plan": [
+        {
+          "block": 1,
+          "table": "x",
+          "access": "ALL",
+          "key": null
+        },
+        {
+          "block": 1,
+          "table": "y",
+          "access": "ALL",
+          "key": null
+        }
+      ],
+      "rowsExamined": 2006,
+      "serverMs": 0.569312,
+      "resultRows": 2,
+      "multisetSha256": "1cf926fd7836cc1a641791cdd9b3c1a88b8b7e3be1e870f0e20dd72b88205242"
+    },
+    "fixed": {
+      "indexes": [
+        "`sakila`.`tickets` `idx_a_b` (`a`,`b`)",
+        "`sakila`.`tickets` `idx_c_a` (`c`,`a`)"
+      ],
+      "plan": [
+        {
+          "block": 1,
+          "table": "y",
+          "access": "ref",
+          "key": "idx_a_b"
+        },
+        {
+          "block": 1,
+          "table": "x",
+          "access": "ref",
+          "key": "idx_c_a"
+        }
+      ],
+      "rowsExamined": 7,
+      "serverMs": 0.256107,
+      "resultRows": 2,
+      "multisetSha256": "1cf926fd7836cc1a641791cdd9b3c1a88b8b7e3be1e870f0e20dd72b88205242"
+    },
+    "physical": {
+      "indexes": [
+        "`sakila`.`tickets` `idx_a` (`a`)",
+        "`sakila`.`tickets` `idx_b` (`b`)",
+        "`sakila`.`tickets` `idx_c` (`c`)"
+      ],
+      "plan": [
+        {
+          "block": 1,
+          "table": "y",
+          "access": "ref",
+          "key": "idx_a"
+        },
+        {
+          "block": 1,
+          "table": "x",
+          "access": "ref",
+          "key": "idx_a"
+        }
+      ],
+      "rowsExamined": 24,
+      "serverMs": 0.238437,
+      "resultRows": 2,
+      "multisetSha256": "1cf926fd7836cc1a641791cdd9b3c1a88b8b7e3be1e870f0e20dd72b88205242"
+    }
+  }
+}

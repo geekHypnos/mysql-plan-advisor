@@ -1,0 +1,97 @@
+[
+  {
+    "sql": "USE db",
+    "exit": 0,
+    "registered": []
+  },
+  {
+    "sql": "USE db;",
+    "exit": 0,
+    "registered": []
+  },
+  {
+    "sql": "SHOW DATABASES",
+    "exit": 0,
+    "registered": []
+  },
+  {
+    "sql": "SHOW DATABASES;",
+    "exit": 0,
+    "registered": []
+  },
+  {
+    "sql": "SELECT 1",
+    "exit": 0,
+    "registered": []
+  },
+  {
+    "sql": "CREATE DATABASE db COLLATE 'latin1_bin'",
+    "exit": 0,
+    "registered": []
+  },
+  {
+    "sql": "CREATE DATABASE db COLLATE 'utf8mb4_bin'",
+    "exit": 0,
+    "registered": []
+  },
+  {
+    "sql": "CREATE DATABASE db COLLATE = \"latin1_bin\"",
+    "exit": 0,
+    "registered": []
+  },
+  {
+    "sql": "CREATE DATABASE db DEFAULT COLLATE latin1_bin",
+    "exit": 0,
+    "registered": []
+  },
+  {
+    "sql": "CREATE DATABASE db DEFAULT CHARACTER SET utf8mb4",
+    "exit": 0,
+    "registered": []
+  },
+  {
+    "sql": "CREATE DATABASE db /*!40100 DEFAULT COLLATE latin1_bin */",
+    "exit": 0,
+    "registered": []
+  },
+  {
+    "sql": "CREATE TABLE t(c int) DEFAULT COLLATE latin1_bin",
+    "exit": 0,
+    "registered": []
+  },
+  {
+    "sql": "CREATE TABLE t(c VARCHAR(10) COLLATE latin1_bin)",
+    "exit": 0,
+    "registered": []
+  },
+  {
+    "sql": "ALTER TABLE t DEFAULT COLLATE=utf8mb4_bin",
+    "exit": 0,
+    "registered": []
+  },
+  {
+    "sql": "ALTER TABLE t DEFAULT COLLATE=latin1_bin",
+    "exit": 0,
+    "registered": []
+  },
+  {
+    "sql": "CREATE TABLE t(c int) DEFAULT CHARACTER SET latin1",
+    "exit": 0,
+    "registered": [
+      [
+        "TBL.005",
+        "L4"
+      ]
+    ]
+  },
+  {
+    "sql": "ALTER TABLE t DEFAULT CHARACTER SET latin1",
+    "exit": 0,
+    "registered": [
+      [
+        "TBL.005",
+        "L4"
+      ]
+    ]
+  }
+]

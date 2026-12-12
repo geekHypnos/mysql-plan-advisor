@@ -1,0 +1,22 @@
+对照键（本表内部键）,行为,入口状态,固定版来源,本地入口或缺口,逐项验收
+I01,无字典 SELECT 单列提示,仅SDK,https://github.com/XiaoMi/soar/blob/c12ae96ca63adac5eda38ca07b6d0fdf33a8552b/advisor/index.go#L693,inspectIndexHints；不代表已可建索引,回放无环境夹具；已绑定表逐列标 SCHEMA_UNVERIFIED，不明表不得猜测。
+I02,无字典写语句读侧,仅SDK,https://github.com/XiaoMi/soar/blob/c12ae96ca63adac5eda38ca07b6d0fdf33a8552b/advisor/index.go#L693,inspectMutationIndexHints,UPDATE/DELETE 条件及 INSERT SELECT 来源有提示；仅 VALUES/SET 写目标不当成查找，不发 JDBC。
+I03,等值键组合,workload,https://github.com/XiaoMi/soar/blob/c12ae96ca63adac5eda38ca07b6d0fdf33a8552b/advisor/index.go#L182,在线 indexSuggestions → IndexAdvisor,两个 AND 等值列形成同一表的有序候选；跨表同名列及 OR 不得拼接。
+I04,范围列,workload,https://github.com/XiaoMi/soar/blob/c12ae96ca63adac5eda38ca07b6d0fdf33a8552b/advisor/index.go#L182,在线 IndexAdvisor,等值列在前再取可用范围，分别覆盖 >、>=、BETWEEN、首字符通配 LIKE 与多范围。
+I05,连接查找侧,workload,https://github.com/XiaoMi/soar/blob/c12ae96ca63adac5eda38ca07b6d0fdf33a8552b/advisor/index.go#L625,IndexAdvisor.prepare/peer,显式 ON、USING、LEFT/RIGHT、内连接分别断言具体表；不把不可定位的公共列派给两侧。
+I06,子查询和别名,workload,https://github.com/XiaoMi/soar/blob/c12ae96ca63adac5eda38ca07b6d0fdf33a8552b/advisor/index.go#L182,在线受 SelectGuard 限制；更宽的读侧仅 reviewQueryIndexes,自连接、相关子查询、UNION 分支；每个候选有 block/table 身份，不跨块合并。
+I07,GROUP BY 后缀,workload,https://github.com/XiaoMi/soar/blob/c12ae96ca63adac5eda38ca07b6d0fdf33a8552b/advisor/index.go#L182,IndexAdvisor + indexSuffixes,等值前缀可接分组键；不可用 WHERE、范围、重复键有对照。
+I08,ORDER BY 后缀,workload,https://github.com/XiaoMi/soar/blob/c12ae96ca63adac5eda38ca07b6d0fdf33a8552b/advisor/index.go#L182,IndexAdvisor + indexSuffixes,有无 WHERE、无 GROUP 与有 GROUP、ASC/DESC 混合分别比候选及拒绝原因。
+I09,写语句读侧有字典复核,仅SDK,https://github.com/XiaoMi/soar/blob/c12ae96ca63adac5eda38ca07b6d0fdf33a8552b/advisor/index.go#L89,reviewMutationIndexes,UPDATE JOIN、DELETE、INSERT/REPLACE SELECT 各核对源表；仅 VALUES 无动作；不 EXPLAIN 写语句。
+I10,补全列归属及类型,workload,https://github.com/XiaoMi/soar/blob/c12ae96ca63adac5eda38ca07b6d0fdf33a8552b/advisor/index.go#L753,ColumnResolver / MetadataReader,同名跨库、别名、同名临时表、缺权限与隐式转换，不能用错误字典出建议。
+I11,统计散粒度与过滤排序,仅SDK,https://github.com/XiaoMi/soar/blob/c12ae96ca63adac5eda38ca07b6d0fdf33a8552b/advisor/index.go#L894,sampleIndexCandidates / sampleMutationIndexCandidates,已知非 NULL 不同值与全表行数，断言分子分母、等值键排序、最低阈值两侧；空表/超预算不可填零。
+I12,主键/唯一键统计捷径,仅SDK,https://github.com/XiaoMi/soar/blob/c12ae96ca63adac5eda38ca07b6d0fdf33a8552b/advisor/index.go#L894,IndexSampler,非空单列唯一与可空、复合唯一对照，记录实际统计请求数，不错误证明散粒度 1。
+I13,列数与键长预算、类型及列前缀,workload,https://github.com/XiaoMi/soar/blob/c12ae96ca63adac5eda38ca07b6d0fdf33a8552b/advisor/index.go#L362,IndexAdvisor / IndexWidth；默认及配置未齐,同一列数上限、行格式、字符集字节数；测试刚好/超限、TEXT/BLOB、不可索引类型、整列和前缀区别。
+I14,候选间去重与已有索引覆盖,workload,https://github.com/XiaoMi/soar/blob/c12ae96ca63adac5eda38ca07b6d0fdf33a8552b/advisor/index.go#L479,IndexAdvisor；勿把同名当覆盖,完全重复、左前缀、逆序、截短前缀、不可见键；同列多条件只出一条，区分已有与拟议索引。
+I15,生成名称和解决已占用名,仅SDK,https://github.com/XiaoMi/soar/blob/c12ae96ca63adac5eda38ca07b6d0fdf33a8552b/advisor/index.go#L479,suggestedName / ExistingIndexReview,自定义前缀、64 字符及已占用含不可见键；接受不同后缀但需合法无冲突，不承诺预留。
+I16,ADD INDEX 完整文本,仅SDK,https://github.com/XiaoMi/soar/blob/c12ae96ca63adac5eda38ca07b6d0fdf33a8552b/advisor/index.go#L479,previewAddIndex；workload 只有候选列,schema、表、列序、前缀、标识符转义可解析；只预览，不执行。
+I17,移除被覆盖的旧索引,仅SDK,https://github.com/XiaoMi/soar/blob/c12ae96ca63adac5eda38ca07b6d0fdf33a8552b/advisor/index.go#L479,previewDropCoveredIndex；当前要求替代键已存在,分别报告已存在与拟议替代的有序方案；未复核依赖、唯一键、外键场景不直接 DROP。
+I18,检查现有重复键与模式扫描,仅SDK,https://github.com/XiaoMi/soar/blob/c12ae96ca63adac5eda38ca07b6d0fdf33a8552b/advisor/index.go#L1046,reviewExistingIndexes / reviewSchemaIndexes,多表跨页、等长与左前缀、方向、唯一约束；有错误的表单独标缺失，不漏表或建议删主键。
+I19,按表合并建议及稳定关联动态编号,缺失,https://github.com/XiaoMi/soar/blob/c12ae96ca63adac5eda38ca07b6d0fdf33a8552b/advisor/index.go#L949,workload 有结构化候选，无对标分组/DDL 对照输出,同名异库不聚合；一表两建议与多表序号，按 schema/table/列序/动作对齐，不以 IDX.001 作固定含义。
+I20,重复索引名诊断（创建环境错误 1061）,缺失,https://github.com/XiaoMi/soar/blob/c12ae96ca63adac5eda38ca07b6d0fdf33a8552b/cmd/soar/soar.go#L245,命名避撞不等于诊断输入 DDL,已有同名键 vs 仅同列异名；区分动态编号；不可在借用连接试建索引。
+I21,虚拟环境中的顺序 DDL 与字典演进,缺失,https://github.com/XiaoMi/soar/blob/c12ae96ca63adac5eda38ca07b6d0fdf33a8552b/cmd/soar/soar.go#L222,现有在线路径看当前定义；无批次顺序字典,固定 schema 快照上按顺序 CREATE/ALTER 后再给建议；源库无写入、未知历史要降级，不将 digest 排名当执行顺序。

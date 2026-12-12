@@ -7,10 +7,23 @@ import static advisor.core.ExistingIndexReport.*;
 final class ExistingIndexReview {
     static String previewAdd(Connection c,IndexCandidate candidate,String preferred)throws SQLException{
         // Validate the entire detached candidate before any metadata request.
-        String ddl=candidate.previewAddIndex(preferred);
+        candidate.previewAddIndex(preferred);
+        return candidate.previewAddIndex(allocate(preferred,occupied(c,candidate)));
+    }
+    static List<String> previewNames(Connection c,List<IndexCandidate> candidates,String prefix)throws SQLException{
+        if(candidates.isEmpty())return List.of();
+        var first=candidates.getFirst();var preferred=new ArrayList<String>();
+        for(var k:candidates){
+            if(!first.table().equals(k.table()))throw new IllegalArgumentException("批次必须是同一张表。");
+            String name=k.suggestedName(prefix);k.previewAddIndex(name);preferred.add(name);
+        }
+        var taken=occupied(c,first);
+        return preferred.stream().map(name->allocate(name,taken)).toList();
+    }
+    private static Set<String> occupied(Connection c,IndexCandidate candidate)throws SQLException{
         String[] target=candidate.table().split("\\.",-1);
         if(target.length!=2)throw new IllegalArgumentException("核对名称需要带 schema 的目标表。");
-        if(MetadataReader.persistentCatalogDefinition(c,target).isEmpty())
+        if(MetadataReader.checkedCatalogDefinition(c,target).isEmpty())
             throw new IllegalArgumentException("无法确认当前会话的持久基础表，不生成命名预览。");
         var occupied=new TreeSet<String>(String.CASE_INSENSITIVE_ORDER);
         try(var stmt=c.createStatement();var rows=stmt.executeQuery("SHOW INDEX FROM "+MetadataReader.quoteNames(target))){
@@ -21,11 +34,14 @@ final class ExistingIndexReview {
                 occupied.add(key);
             }
         }
-        if(!occupied.contains(preferred))return ddl;
+        return occupied;
+    }
+    private static String allocate(String preferred,Set<String> occupied){
+        if(occupied.add(preferred))return preferred;
         for(int n=2;;n++){
             String suffix="_"+n;
             String name=preferred.substring(0,Math.min(preferred.length(),64-suffix.length()))+suffix;
-            if(!occupied.contains(name))return candidate.previewAddIndex(name);
+            if(occupied.add(name))return name;
         }
     }
     static String previewDropCovered(Connection c,String table,String oldName,String retainedName,boolean dependenciesReviewed){
@@ -37,7 +53,7 @@ final class ExistingIndexReview {
         var names=table.split("\\.");
         var report=inspectNames(c,names);
         // Only the ordinary-key side may be removed. Never substitute a proposed ADD for an installed key.
-        boolean covered=report.overlaps().stream().anyMatch(o->o.kind()==Kind.LEFT_PREFIX &&
+        boolean covered=report.status()==Status.COMPLETE && report.overlaps().stream().anyMatch(o->o.kind()==Kind.LEFT_PREFIX &&
                 o.shorter().equals(oldName) && o.other().equals(retainedName));
         if(!covered)throw new IllegalArgumentException("未确认普通索引为指定已存在可见索引的严格左前缀。");
         return "ALTER TABLE "+MetadataReader.quoteNames(names)+" DROP INDEX "+MetadataReader.quoteNames(oldName);
@@ -71,9 +87,22 @@ final class ExistingIndexReview {
         return inspectNames(c,table.split("\\."));
     }
     static ExistingIndexReport inspectNames(Connection c,String... names){
+        try{return inspectPageTable(c,names);}
+        catch(SQLException sessionFailure){return readFailed(String.join(".",names));}
+    }
+    private static ExistingIndexReport readFailed(String table){
+        return new ExistingIndexReport(table,List.of(),List.of("无法完整读取索引字典；不使用部分结果。"),List.of(),Status.INDEX_READ_FAILED);
+    }
+    static ExistingIndexReport inspectPageTable(Connection c,String... names)throws SQLException{
         var table=String.join(".",names);
-        if(MetadataReader.persistentCatalogDefinition(c,names).isEmpty())
-            return new ExistingIndexReport(table,List.of(),List.of("未确认当前会话的持久基础表，不分析索引。"));
+        Optional<String> definition;
+        try{definition=MetadataReader.checkedCatalogDefinition(c,names);}
+        catch(SQLException unavailable){
+            TraditionalPlan.Capture.rethrowSessionFailure(unavailable);
+            return readFailed(table);
+        }
+        if(definition.isEmpty())
+            return new ExistingIndexReport(table,List.of(),List.of("未确认当前会话的持久基础表，不分析索引。"),List.of(),Status.PERSISTENT_TABLE_UNCONFIRMED);
         var keys=new TreeMap<String,Key>();
         var warnings=new ArrayList<String>();
         try(var s=c.createStatement();var rows=s.executeQuery("SHOW INDEX FROM "+MetadataReader.quoteNames(names))){
@@ -83,7 +112,8 @@ final class ExistingIndexReview {
                 keys.computeIfAbsent(name,Key::new).row(rows);
             }
         }catch(SQLException ex){
-            return new ExistingIndexReport(table,List.of(),List.of("无法完整读取索引；不使用部分结果。"));
+            TraditionalPlan.Capture.rethrowSessionFailure(ex);
+            return readFailed(table);
         }
         if(keys.isEmpty())warnings.add("当前账号未看到索引；不能据此证明表上没有索引。");
         for(var k:keys.values())if(!k.complete())warnings.add(k.name+"：不支持或不完整的索引定义，已跳过。");
@@ -104,7 +134,9 @@ final class ExistingIndexReview {
                 (k.ordinary()?overlaps:constraints).add(new Overlap(k.name,other.name,kind,left,right));
             }
         }
-        return new ExistingIndexReport(table,overlaps,warnings,constraints);
+        var ordinary=new TreeMap<String,List<Part>>();
+        parts.forEach((k,p)->{if(k.ordinary())ordinary.put(k.name,p);});
+        return new ExistingIndexReport(table,overlaps,warnings,constraints,warnings.isEmpty()?Status.COMPLETE:Status.PARTIAL,ordinary);
     }
     private static Kind overlap(List<Part> left,List<Part> right){
         if(left.size()>right.size())return null;

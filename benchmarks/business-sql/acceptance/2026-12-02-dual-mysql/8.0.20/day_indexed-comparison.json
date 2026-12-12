@@ -1,0 +1,174 @@
+{
+  "originalSql" : "SELECT tag FROM day_indexed WHERE DATE(dt)='2024-02-29'",
+  "candidateSql" : "SELECT tag FROM day_indexed WHERE (dt >= '2024-02-29' AND dt < '2024-03-01')",
+  "timing" : "未实测",
+  "originalPlan" : {
+    "query_block" : {
+      "select_id" : 1,
+      "cost_info" : {
+        "query_cost" : "0.85"
+      },
+      "table" : {
+        "table_name" : "day_indexed",
+        "access_type" : "ALL",
+        "rows_examined_per_scan" : 6,
+        "rows_produced_per_join" : 6,
+        "filtered" : "100.00",
+        "cost_info" : {
+          "read_cost" : "0.25",
+          "eval_cost" : "0.60",
+          "prefix_cost" : "0.85",
+          "data_read_per_join" : "144"
+        },
+        "used_columns" : [ "dt", "tag" ],
+        "attached_condition" : "(cast(`fixture`.`day_indexed`.`dt` as date) = '2024-02-29')"
+      }
+    }
+  },
+  "candidatePlan" : {
+    "query_block" : {
+      "select_id" : 1,
+      "cost_info" : {
+        "query_cost" : "2.06"
+      },
+      "table" : {
+        "table_name" : "day_indexed",
+        "access_type" : "range",
+        "possible_keys" : [ "ix_dt" ],
+        "key" : "ix_dt",
+        "used_key_parts" : [ "dt" ],
+        "key_length" : "9",
+        "rows_examined_per_scan" : 4,
+        "rows_produced_per_join" : 4,
+        "filtered" : "100.00",
+        "index_condition" : "((`fixture`.`day_indexed`.`dt` >= TIMESTAMP'2024-02-29 00:00:00') and (`fixture`.`day_indexed`.`dt` < TIMESTAMP'2024-03-01 00:00:00'))",
+        "cost_info" : {
+          "read_cost" : "1.66",
+          "eval_cost" : "0.40",
+          "prefix_cost" : "2.06",
+          "data_read_per_join" : "96"
+        },
+        "used_columns" : [ "dt", "tag" ]
+      }
+    }
+  },
+  "comparison" : {
+    "mode" : "FIELD_COMPARISON",
+    "reason" : "仅对照结构，不验证基础表身份、结果等价或实际性能。",
+    "original" : [ {
+      "path" : "root",
+      "metric" : "operator",
+      "value" : "QUERY_BLOCK",
+      "unit" : "enum"
+    }, {
+      "path" : "root/table",
+      "metric" : "operator",
+      "value" : "TABLE",
+      "unit" : "enum"
+    }, {
+      "path" : "root/table",
+      "metric" : "table_name",
+      "value" : "day_indexed",
+      "unit" : "name"
+    }, {
+      "path" : "root/table",
+      "metric" : "access_type",
+      "value" : "ALL",
+      "unit" : "enum"
+    }, {
+      "path" : "root/table",
+      "metric" : "rows_examined_per_scan",
+      "value" : 6,
+      "unit" : "rows/scan"
+    }, {
+      "path" : "root/table",
+      "metric" : "filtered",
+      "value" : 100.0,
+      "unit" : "percent"
+    } ],
+    "candidate" : [ {
+      "path" : "root",
+      "metric" : "operator",
+      "value" : "QUERY_BLOCK",
+      "unit" : "enum"
+    }, {
+      "path" : "root/table",
+      "metric" : "operator",
+      "value" : "TABLE",
+      "unit" : "enum"
+    }, {
+      "path" : "root/table",
+      "metric" : "table_name",
+      "value" : "day_indexed",
+      "unit" : "name"
+    }, {
+      "path" : "root/table",
+      "metric" : "access_type",
+      "value" : "range",
+      "unit" : "enum"
+    }, {
+      "path" : "root/table",
+      "metric" : "possible_keys",
+      "value" : "ix_dt",
+      "unit" : "name"
+    }, {
+      "path" : "root/table",
+      "metric" : "key",
+      "value" : "ix_dt",
+      "unit" : "name"
+    }, {
+      "path" : "root/table",
+      "metric" : "key_length",
+      "value" : "9",
+      "unit" : "text"
+    }, {
+      "path" : "root/table",
+      "metric" : "rows_examined_per_scan",
+      "value" : 4,
+      "unit" : "rows/scan"
+    }, {
+      "path" : "root/table",
+      "metric" : "filtered",
+      "value" : 100.0,
+      "unit" : "percent"
+    } ],
+    "fields" : [ {
+      "metric" : "access_type",
+      "original" : {
+        "path" : "root/table",
+        "metric" : "access_type",
+        "value" : "ALL",
+        "unit" : "enum"
+      },
+      "candidate" : {
+        "path" : "root/table",
+        "metric" : "access_type",
+        "value" : "range",
+        "unit" : "enum"
+      }
+    }, {
+      "metric" : "key",
+      "original" : null,
+      "candidate" : {
+        "path" : "root/table",
+        "metric" : "key",
+        "value" : "ix_dt",
+        "unit" : "name"
+      }
+    }, {
+      "metric" : "rows_examined_per_scan",
+      "original" : {
+        "path" : "root/table",
+        "metric" : "rows_examined_per_scan",
+        "value" : 6,
+        "unit" : "rows/scan"
+      },
+      "candidate" : {
+        "path" : "root/table",
+        "metric" : "rows_examined_per_scan",
+        "value" : 4,
+        "unit" : "rows/scan"
+      }
+    } ]
+  }
+}

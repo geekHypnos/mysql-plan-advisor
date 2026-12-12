@@ -30,10 +30,40 @@ class UpdateKeyReviewTest {
         assertEquals("tag",hits.getFirst().evidence().getFirst().value());
         assertEquals(java.util.List.of("SHOW CREATE TABLE `t`","SHOW CREATE TABLE `u`"),f.calls);
     }
+    @Test void quotedTargetsKeepOriginalEvidenceButBindTheSamePhysicalTable(){
+        f.ddl="CREATE TABLE `t` (`key` INT PRIMARY KEY, v INT)";
+        String sql="UPDATE `t` AS `a` JOIN t AS b ON a.`key`=b.`key` SET a.v=2, `b`.`key`=4";
+        var hits=f.sdk.prepareWorkloadMetadata(sql).inspect(f.connection());
+        assertEquals(1,hits.size());assertEquals("CLA.016",hits.getFirst().code());
+        var span=hits.getFirst().evidence().getFirst().span();
+        assertEquals("`b`.`key`",sql.substring(span.start(),span.end()));
+        assertEquals(java.util.List.of("SHOW CREATE TABLE `t`"),f.calls);
+    }
+    @Test void quotedSchemaWorksInSdkButIsNotRemappedByWorkload(){
+        f.ddl="CREATE TABLE t(id INT PRIMARY KEY,v INT)";
+        String sql="UPDATE `db`.`t` SET db.t.`ID`=2";
+        assertThrows(IllegalArgumentException.class,()->f.sdk.prepareWorkloadMetadata(sql));
+        for(String bad:java.util.List.of("UPDATE `t` `a` SET t.id=1","UPDATE `a.b` SET id=1",
+                "UPDATE t SET other.db.t.id=1","UPDATE `t` SET `id`=?"))
+            assertThrows(IllegalArgumentException.class,()->f.sdk.reviewUpdateKey(f.connection(),bad),bad);
+        assertTrue(f.calls.isEmpty());
+        assertEquals(1,f.sdk.reviewUpdateKey(f.connection(),sql).size());
+        assertEquals(java.util.List.of("SHOW CREATE TABLE `db`.`t`"),f.calls);
+    }
     @Test void samePhysicalKeyDoesNotMakeAnUnqualifiedSelfJoinTargetUnambiguous(){
         f.ddl="CREATE TABLE t(id INT PRIMARY KEY, v INT)";
         assertThrows(IllegalArgumentException.class,()->f.sdk.reviewUpdateKey(f.connection(),
                 "UPDATE t a JOIN t b USING(id) SET id=2"));
+        assertEquals(java.util.List.of("SHOW CREATE TABLE `t`"),f.calls);
+    }
+    @Test void fixedSetReadsDoNotEscapeScopeOrBindToShadowedPersistentTables(){
+        var limits=advisor.core.ReviewLimits.DEFAULT;
+        assertThrows(IllegalArgumentException.class,()->f.sdk.prepareWorkloadMetadata(
+                "UPDATE t SET v=(SELECT id FROM u)",limits,true));
+        assertTrue(f.calls.isEmpty());
+        f.temporary=true;
+        var audit=f.sdk.prepareWorkloadMetadata("UPDATE t SET v=id",limits,true);
+        assertThrows(IllegalArgumentException.class,()->audit.inspect(f.connection()));
         assertEquals(java.util.List.of("SHOW CREATE TABLE `t`"),f.calls);
     }
     @Test void failsClosedOnTemporaryOrMissingMetadata(){

@@ -44,7 +44,7 @@ final class WorkloadOnline {
             s.execute("SET SESSION max_execution_time=5000");
         }
     }
-    private static String masked(String sql){
+    static String masked(String sql){
         // Only for a candidate already validated by the local generators. Drop all
         // lexical trivia (including comments) and mask quoted or numeric literals.
         var p=net.sf.jsqlparser.parser.CCJSqlParserUtil.newParser(sql);var words=new StringJoiner(" ");
@@ -54,8 +54,11 @@ final class WorkloadOnline {
         return words.toString();
     }
     static ArrayNode accesses(String json){
+        return accesses(new MysqlAdvisor().parseExplain(json));
+    }
+    private static ArrayNode accesses(ExplainPlan plan){
         var a=JSON.createArrayNode();
-        new MysqlAdvisor().parseExplain(json).tableAccesses().forEach(n->{
+        plan.tableAccesses().forEach(n->{
             var row=a.addObject().put("path",n.path());
             n.accessType().ifPresent(v->row.put("access",v));n.chosenKey().ifPresent(v->row.put("index",v));
             n.estimatedRows().ifPresent(v->row.put("estimatedRowsPerScan",v));
@@ -63,9 +66,15 @@ final class WorkloadOnline {
         return a;
     }
     static ObjectNode diagnosis(ObjectNode base,MysqlAdvisor.PlannedAnalysis analysis,boolean include){
+        return diagnosis(base,analysis,include,null);
+    }
+    static ObjectNode diagnosis(ObjectNode base,MysqlAdvisor.PlannedAnalysis analysis,boolean include,TraditionalPlan.Options screen){
         var item=base.deepCopy();var a=analysis.report();var hits=(ArrayNode)item.get("findings");
         for(var f:a.findings()){
             var h=hits.addObject().put("code",f.code()).put("advice",f.recommendation());
+                                if(f.evidence().stream().anyMatch(e->e.metric().equals("duplicate_index_name")))
+                                    h.put("reasonCode","EXISTING_INDEX_NAME").put("basis","CURRENT_PERSISTENT_TABLE")
+                                        .put("upstreamLevel","L2").put("correspondingMysqlErrno",1061).put("executedDdl",false);
             // Only reviewed constant messages, not arbitrary echoes of a comparison operand.
             if(Set.of("FULL_TABLE_SCAN","INDEX_NOT_CHOSEN","LOW_FILTER_EFFICIENCY","FILESORT","TEMPORARY_TABLE",
                     "NON_SARGABLE_PREDICATE","LEADING_WILDCARD_LIKE","LARGE_OFFSET_PAGINATION").contains(f.code()))
@@ -78,9 +87,12 @@ final class WorkloadOnline {
             }
         }
         item.set("diagnosis",stage("COMPLETED","ESTIMATED_PLAN","已读取普通 EXPLAIN 和可用元数据；计划估算不等于实际扫描。"));
-        item.set("originalPlan",accesses(analysis.originalPlanJson()));
+        var plan=new MysqlAdvisor().parseExplain(analysis.originalPlanJson());
+        item.set("originalPlan",accesses(plan));
+        if(screen!=null)WorkloadPlan.screenJson(item,plan,screen);
         var privateData=include?item.putObject("_private"):null;
         if(include)try{privateData.set("originalPlan",JSON.readTree(analysis.originalPlanJson()));}catch(Exception e){throw new IllegalStateException(e);}
+        if(!a.indexSuffixOmissions().isEmpty())item.set("indexSuffixOmissions",JSON.valueToTree(a.indexSuffixOmissions()));
         item.set("indexSuggestions",JSON.valueToTree(a.indexCandidates()));
         var candidates=item.putArray("candidates");
         for(var k:a.rewriteCandidates()){
@@ -101,7 +113,9 @@ final class WorkloadOnline {
     static ObjectNode measure(ObjectNode item,GroupedYearComparison.Report r,boolean include){
         item.set("verification",stage("COMPLETED",!r.equalResults()?"RESULT_MISMATCH":r.measuredSpeedup()==null?"INCOMPLETE_COUNTERS":"MEASURED",r.verdict()));
         var m=item.putObject("measurement").put("equalResults",r.equalResults()).put("resultGroups",r.groups())
-                .put("measuredPairs",r.measuredPairs()).put("warmupPairs",1);
+                .put("measuredPairs",r.measuredPairs()).put("warmupPairs",r.warmupPairs()).put("pairOrder",r.pairOrder())
+                .put("counterSource",r.counterSource()).put("counterScope",r.counterScope());
+        m.set("metrics",JSON.valueToTree(r.metrics()));
         m.set("measuredSpeedup",JSON.valueToTree(r.measuredSpeedup()));
         var delta=m.putObject("changeAfterMinusBefore");
         difference(delta,"rowsExamined",r.original().medianRowsExamined(),r.optimized().medianRowsExamined());
@@ -111,6 +125,7 @@ final class WorkloadOnline {
             var out=m.putObject(key);out.set("accessPlan",JSON.valueToTree(side.accessPlan()));
             out.set("rowsExaminedMedian",JSON.valueToTree(side.medianRowsExamined()));out.set("serverMsMedian",JSON.valueToTree(side.medianServerMs()));
             out.set("rounds",JSON.valueToTree(side.measured()));
+            out.set("counters",JSON.valueToTree(side.counters()));
             if(include)((ObjectNode)item.get("_private")).set(key+"FullPlan",JSON.valueToTree(side.fullPlan()));
         }
         return item;
@@ -122,52 +137,161 @@ final class WorkloadOnline {
     }
     static int run(ObjectNode result,WorkloadRanking.Ranking ranking,WorkloadTarget profile,VerificationConnectionFactory factory,
                    boolean compare,boolean include,long end){
+        return run(result,ranking,profile,factory,compare,include,end,null,false,WorkloadSettings.DEFAULT,false,false,false,null,false,false,AutomaticShape.Kind.rows);
+    }
+    static int run(ObjectNode result,WorkloadRanking.Ranking ranking,WorkloadTarget profile,VerificationConnectionFactory factory,
+                   boolean compare,boolean include,long end,WorkloadRewrites rewrites,boolean indexAdvice,WorkloadSettings settings,boolean traditional,boolean trace,boolean profiling,WorkloadSampling sampling,boolean fixedPolicy,boolean automatic,AutomaticShape.Kind family){
         result.put("mode",compare?"compare":"analyze");var items=(ArrayNode)result.get("items");int exit=0;
         for(int i=0;i<items.size();i++){
             ObjectNode base=(ObjectNode)items.get(i);var t=ranking.rows().get(i).template();
+            if(sampling!=null)base.putObject("indexSample").put("reasonCode","NO_ADMITTED_READ_SOURCE");
+            if(profiling)base.putObject("profiling").put("upstreamCode","PRO.001").put("reasonCode","NO_ADMITTED_WARMUP");
+            if(trace)base.putObject("optimizerTrace").put("reasonCode","NOT_ADMITTED");
+            if(traditional)base.putObject("traditionalPlan").put("reasonCode","NOT_ADMITTED");
+            if(WorkloadCommand.excluded(base))continue;
             if(end-System.nanoTime()<=0){skip(base,"BATCH_BUDGET_EXHAUSTED","整批时限已到，不再建立连接。");exit=1;continue;}
-            var admission=profile.admit(t,!compare);
-            if(admission.rejection()!=null){var why=admission.rejection();skip(base,why.code(),why.message());continue;}
+            var admission=profile.admit(t,!compare&&!automatic,indexAdvice,settings,rewrites,fixedPolicy,family);
+            if(admission.rejection()!=null){var why=admission.rejection();skip(base,why.code(),why.message());
+                // A rejected COUNT can still explain null extension offline. No
+                // dictionary, SQL candidate or connection is authorized by this fallback.
+                if(rewrites!=null && ((compare && Set.of("OFFLINE_AUDIT_ONLY","UNSUPPORTED_ONLINE_SHAPE").contains(why.code()))
+                        || (rewrites.countOnly() && "UNSUPPORTED_ONLINE_SHAPE".equals(why.code()))))
+                    rewrites.preview(base,t.sample(),include,null);
+                continue;}
+            String explicitSql=compare&&rewrites!=null?t.sample().strip().replaceFirst(";\\s*$","").strip():null;
+            final CheckedRowQuery checked;
+            try{checked=explicitSql==null?null:CheckedRowQuery.parse(explicitSql);}
+            catch(IllegalArgumentException outside){
+                rewrites.preview(base,t.sample(),include,null);
+                base.set("verification",stage("NOT_ATTEMPTED","SOURCE_OUTSIDE_COMPARE_SHAPE","未执行：仅比较无排序、无截断的单表有界列投影。"));continue;
+            }
+            CheckedRowQuery autoSource=null;
+            if(automatic && compare && family==AutomaticShape.Kind.rows){
+                try{autoSource=CheckedRowQuery.parseAutomatic(t.sample());}
+                catch(IllegalArgumentException outside){
+                    skip(base,"SOURCE_OUTSIDE_COMPARE_SHAPE","未执行：自动实测要求有界单表列投影及受支持的过滤条件。");
+                    continue;
+                }
+            }
+            final CheckedRowQuery source=autoSource;
+            final int itemIndex=i;
             var checkpoint=new AtomicReference<>(base);
             try{
                 ObjectNode measured=WorkloadDeadline.run(end,factory,c->{
                     target(c,profile);
-                    if(admission.metadata()!=null){
+                    if(automatic)return AutomaticComparison.run(c,source,t.sample().stripTrailing().replaceFirst(";$",""),
+                            admission.prepared(),compare,include,checkpoint);
+                    if(admission.rewriteMetadataOnly() && admission.indexes()==null){
+                        var item=base.deepCopy();
+                        rewrites.preview(item,t.sample(),include,c,admission.metadataRewrite());
+                        if(indexAdvice)item.putObject("catalogIndexAdvice").put("reasonCode","UNSUPPORTED_INDEX_READ_SHAPE")
+                                .put("explanation","该样本已通过改写校验，但不在独立索引分析支持的语法内。");
+                        item.set("verification",stage("NOT_ATTEMPTED","REWRITE_METADATA_ONLY","仅为显式规则检查元数据；不对样本做 EXPLAIN，不执行样本或候选。"));
+                        return item;
+                    }
+                    if(checked!=null)return ExplicitRewriteComparison.run(c,itemIndex,explicitSql,checked,admission.prepared(),rewrites,include,profiling,checkpoint);
+                    if(admission.metadata()!=null||admission.indexes()!=null){
                         var item=base.deepCopy();
                         try{
                             var hits=(ArrayNode)item.get("findings");
-                            for(var f:admission.metadata().inspect(c)){
-                                var h=hits.addObject().put("code",f.code()).put("advice",f.recommendation());
-                                var locations=h.putArray("locations");
-                                for(var e:f.evidence())locations.addObject().put("source","example.query").put("metric",e.metric()).set("span",JSON.valueToTree(e.span()));
-                            }
-                            item.set("diagnosis",stage("COMPLETED","METADATA_ONLY","已按当前持久表定义审核；未执行写语句。"));
+                            if(admission.metadata()!=null)for(var f:admission.metadata().inspect(c))
+                                appendMetadataFinding(hits,f,settings.limits());
+                            item.set("diagnosis",stage("COMPLETED","METADATA_ONLY","已按当前持久表定义审核；未执行样本。"));
                         }catch(IllegalArgumentException missing){
                             item.set("diagnosis",stage("PARTIAL","METADATA_NOT_CONFIRMED","未能从当前会话的持久表定义证明前提；保留离线诊断。"));
                         }
-                        skip(item,"METADATA_ONLY","该审核只检查目标表定义，不生成或执行写语句。");
+                        if(admission.queryIndexOnly())skip(item,"INDEX_METADATA_ONLY","仅按当前表定义审核比较和索引；不对样本做 EXPLAIN，不执行样本或建议。");
+                        else skip(item,"METADATA_ONLY","该审核只检查目标表定义，不生成或执行写语句。");
+                        if(admission.indexes()!=null){
+                            var report=admission.indexes().inspectForWorkload(c);
+                            if(admission.queryIndexOnly())for(var f:report.findings()){
+                                var hit=item.withArray("findings").addObject().put("code",f.code()).put("advice",f.recommendation())
+                                        .put("basis","CURRENT_PERSISTENT_TABLE");
+                                var locations=hit.putArray("locations");
+                                for(var e:f.evidence()){
+                                    var loc=locations.addObject().put("source","example.query").put("metric",e.metric());
+                                    loc.set("span",JSON.valueToTree(e.span()));comparisonDomain(loc,e);
+                                }
+                            }
+                            WorkloadIndexAdvice.catalog(item,c,profile.url().substring(profile.url().lastIndexOf('/')+1),report,settings.ddl().indexPrefix());
+                            if(!report.indexSuffixOmissions().isEmpty())item.set("indexSuffixOmissions",JSON.valueToTree(report.indexSuffixOmissions()));
+                            if(!report.warnings().isEmpty()){
+                                ((ObjectNode)item.get("catalogIndexAdvice")).put("metadataWarningCount",report.warnings().size())
+                                        .put("reasonCode","PARTIAL_METADATA");
+                                if(admission.queryIndexOnly())item.set("diagnosis",stage("PARTIAL","PARTIAL_METADATA","部分索引元数据未确认；不把缺失的元数据当作没有索引。"));
+                            }
+                        }
+                        if(sampling!=null&&admission.indexes()!=null){
+                            if(admission.indexes().catalogOnly())item.putObject("indexSample").put("reasonCode","CATALOG_ONLY_ADMISSION");
+                            else sampling.capture(item,c,t.sample(),!admission.queryIndexOnly(),profile.url().substring(profile.url().lastIndexOf('/')+1),settings);
+                        }
+                        if(rewrites!=null){
+                            // An index-only admission does not grant a failed source/target
+                            // preflight a second chance through the generic SDK connection.
+                            boolean indexOnly=admission.indexes()!=null && !admission.rewriteMetadataOnly();
+                            var rewriteConnection=indexOnly && (admission.queryIndexOnly() || rewrites.writeProjectionOnly())?null:c;
+                            rewrites.preview(item,t.sample(),include,rewriteConnection,admission.metadataRewrite());
+                        }
+                        if(admission.rewriteMetadataOnly())item.set("verification",stage("NOT_ATTEMPTED","INDEX_AND_REWRITE_METADATA_ONLY",
+                                "已分别复核索引和改写所需的元数据，不执行样本、候选或索引 DDL。"));
                         return item;
                     }
                     String sql=t.sample().strip().replaceFirst(";\\s*$","").strip();boolean supported=true;
                     try{GroupedYearComparison.table(sql);}catch(IllegalArgumentException outside){supported=false;}
                     if(compare && supported){
-                        var r=GroupedYearComparison.compare(c,sql,admission.prepared(),a->checkpoint.set(diagnosis(base,a,include)));
+                        var r=GroupedYearComparison.compare(c,sql,admission.prepared(),a->checkpoint.set(diagnosis(base,a,include)),
+                                profiling?p->{var copy=checkpoint.get().deepCopy();copy.set("profiling",p);checkpoint.set(copy);}:null);
                         return measure(checkpoint.get().deepCopy(),r,include);
                     }
-                    var item=diagnosis(base,admission.prepared().inspect(c),include);checkpoint.set(item);
+                    MysqlAdvisor.PlannedAnalysis inspected;
+                    try{inspected=admission.prepared().inspect(c);}
+                    catch(SQLException failure){
+                        if(compare || !(failure instanceof ExplainRejectedException) || failure.getErrorCode()!=1267 ||
+                                Thread.currentThread().isInterrupted())throw failure;
+                        return collationFailure(base,admission.prepared().comparisonDefinitions(c));
+                    }
+                    var item=diagnosis(base,inspected,include,traditional?settings.explain():null);checkpoint.set(item.deepCopy());
+                    if(traditional){
+                        try{
+                            var plan=admission.prepared().traditional(c,settings.explain(),settings.capture());
+                            WorkloadPlan.attach(item,fixedPolicy?plan.withFixedGlossary(settings.explain()):plan,include);
+                        }
+                        catch(SQLException unavailable){
+                            TraditionalPlan.Capture.rethrowSessionFailure(unavailable);
+                            item.putObject("traditionalPlan").put("reasonCode","TRADITIONAL_EXPLAIN_UNAVAILABLE").put("upstreamCode","ERR.002");
+                        }
+                    }
+                    if(trace)WorkloadTrace.capture(c,admission.prepared(),item,include);
+                    if(sampling!=null)sampling.capture(item,c,t.sample(),false,profile.url().substring(profile.url().lastIndexOf('/')+1),settings);
+                    if(indexAdvice&&!compare){
+                        WorkloadIndexAdvice.catalog(item,c,profile.url().substring(profile.url().lastIndexOf('/')+1),inspected.report(),settings.ddl().indexPrefix());
+                        if(inspected.metadataWarningCount()>0)((ObjectNode)item.get("catalogIndexAdvice"))
+                                .put("metadataWarningCount",inspected.metadataWarningCount()).put("reasonCode","PARTIAL_METADATA");
+                    }
+                    if(rewrites!=null)rewrites.preview(item,t.sample(),include,c);
                     item.set("verification",stage("NOT_ATTEMPTED",compare?"OUTSIDE_COMPARE_WHITELIST":"ANALYZE_ONLY",
                         compare?"结果形态不在执行白名单内；保留计划和已有候选。":"分析模式不运行代表 SQL 或候选。"));
                     return item;
                 });
                 items.set(i,measured);
-                if("RESULT_MISMATCH".equals(measured.at("/verification/reasonCode").asText()))exit=1;
+                if("RESULT_MISMATCH".equals(measured.at("/verification/reasonCode").asText()) ||
+                        "EXPLAIN_COLLATION_CONFLICT".equals(measured.at("/diagnosis/reasonCode").asText()))exit=1;
+            }catch(GroupedYearComparison.BudgetExceeded budget){
+                var item=checkpoint.get().deepCopy();item.set("verification",stage("NOT_ATTEMPTED","RESULT_BUDGET_EXCEEDED","结果超过行数或字节预算；不比较截断结果，不推断等价或收益。"));items.set(i,item);
             }catch(TargetRejected e){
                 var item=base.deepCopy();skip(item,e.code,e.getMessage());items.set(i,item);exit=1;
             }catch(GroupedYearComparison.Rejected e){
                 var item=checkpoint.get().deepCopy();item.set("verification",stage("NOT_ATTEMPTED",e.code,e.getMessage()));items.set(i,item);
+            }catch(ExplainRejectedException e){
+                var item=checkpoint.get().deepCopy();
+                String code=e.permissionDenied()?"EXPLAIN_PERMISSION_DENIED":"EXPLAIN_SERVER_REJECTED";
+                String msg=e.permissionDenied()?"服务器拒绝读取普通执行计划所需的权限。":"服务器拒绝了普通 EXPLAIN；未取得该计划。";
+                skip(item,code,msg);
+                item.set("diagnosis",stage("FAILED",code,msg).put("upstreamCode","ERR.002").put("mysqlErrno",e.getErrorCode()));
+                items.set(i,item);exit=1;
             }catch(Exception e){
                 var item=checkpoint.get().deepCopy();
-                String code=e instanceof SQLTimeoutException?"TIMEOUT":"ONLINE_FAILURE";
+                String code=e instanceof SQLTimeoutException || automatic && e instanceof SQLException se && se.getErrorCode()==3024?"TIMEOUT":automatic && e instanceof SQLWarning?"RESULT_WARNING":"ONLINE_FAILURE";
                 if(!item.has("originalPlan"))skip(item,code,"在线步骤未完成；检查隔离目标、权限和时限。");
                 item.set("verification",stage("FAILED",code,"未完成真库验证；不推断结果一致或性能收益。"));
                 items.set(i,item);exit=1;
@@ -175,6 +299,55 @@ final class WorkloadOnline {
             }
         }
         return exit;
+    }
+    // Shared public rendering for findings that depend on confirmed table definitions.
+    static void appendMetadataFinding(ArrayNode hits,Finding f,ReviewLimits limits){
+        var h=hits.addObject().put("code",f.code()).put("advice",f.recommendation());
+        if(f.evidence().stream().anyMatch(e->e.metric().equals("duplicate_index_name")))
+            h.put("reasonCode","EXISTING_INDEX_NAME").put("basis","CURRENT_PERSISTENT_TABLE")
+                .put("upstreamLevel","L2").put("correspondingMysqlErrno",1061).put("executedDdl",false);
+        if("CLA.016".equals(f.code())){
+            boolean read=f.evidence().stream().anyMatch(e->"primary_key_read_in_set".equals(e.metric()));
+            h.put("reasonCode",read?"PRIMARY_KEY_READ_IN_SET":"PRIMARY_KEY_ASSIGNMENT")
+                .put("basis","CURRENT_PERSISTENT_TABLE").put("executed",false);
+        }
+        var locations=h.putArray("locations");
+        for(var e:f.evidence()){
+            var loc=locations.addObject().put("source","example.query").put("metric",e.metric());
+            loc.set("span",JSON.valueToTree(e.span()));
+            comparisonDomain(loc,e);
+            if("projectedLobColumns".equals(e.metric()) && e.value() instanceof Integer count){
+                loc.put("value",count).put("unit","columns");
+                int threshold=limits.get(ReviewLimits.Limit.LOB_COLUMNS);
+                h.put("basis","PROJECTED_PERSISTENT_TABLE").put("executedDdl",false).put("threshold",threshold)
+                        .put("message","按当前表定义推算，变更后有 "+count+" 个 TEXT/BLOB 列，超过阈值 "+threshold+"。");
+            }
+        }
+    }
+    private static final Set<String> COMPARISON_DOMAINS=Set.of("columnType","literalFamily","leftType","rightType",
+            "leftCharset","rightCharset","leftCollation","rightCollation");
+    private static void comparisonDomain(ObjectNode loc,Evidence e){
+        if(e.metric().equals("blockId") && e.value() instanceof Integer block)loc.put("value",block).put("unit","block");
+        if(COMPARISON_DOMAINS.contains(e.metric()) && e.value() instanceof String domain && domain.matches("[A-Za-z0-9_]{1,64}"))
+            loc.put("value",domain);
+    }
+    private static ObjectNode collationFailure(ObjectNode base,AnalysisReport definitions){
+        var item=base.deepCopy();var hits=item.withArray("findings");
+        for(var f:definitions.findings()){
+            if(!"ARG.003".equals(f.code()) || f.evidence().stream().noneMatch(e->
+                    "leftCollation".equals(e.metric()) || "leftCharset".equals(e.metric())))continue;
+            var h=hits.addObject().put("code",f.code()).put("basis","PERSISTENT_COLUMN_DEFINITIONS").put("advice",f.recommendation());
+            var loc=h.putArray("locations");
+            for(var e:f.evidence()){
+                var l=loc.addObject().put("source","example.query").put("metric",e.metric());
+                l.set("span",JSON.valueToTree(e.span()));
+                comparisonDomain(l,e);
+            }
+        }
+        var stage=stage("PARTIAL","EXPLAIN_COLLATION_CONFLICT","MySQL 因排序规则冲突未生成计划；仅报告可绑定的列定义差异，不推断扫描或根因位置。");
+        stage.put("upstreamCode","ERR.002").put("mysqlErrno",1267).put("metadataWarningCount",definitions.warnings().size());item.set("diagnosis",stage);
+        skip(item,"EXPLAIN_COLLATION_CONFLICT","缺少执行计划；未运行样本或候选。");
+        return item;
     }
     private static void skip(ObjectNode item,String code,String msg){
         item.set("rewrite",stage("NOT_ATTEMPTED",code,msg));

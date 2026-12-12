@@ -1,0 +1,283 @@
+{
+  "commit": "c12ae96ca63adac5eda38ca07b6d0fdf33a8552b",
+  "jarSha256": "2b353dc1f7597acf86b8c3279828d1f3203429f6ca8d25dc9818c9f51bafc14b",
+  "controls": [
+    {
+      "input": "CREATE TEMPORARY TABLE scratch(id INT)",
+      "checked": [
+        "ERR.000"
+      ],
+      "fixed": [
+        "ERR.000"
+      ],
+      "local": [
+        "ERR.000"
+      ]
+    },
+    {
+      "input": "DROP TEMPORARY TABLE scratch",
+      "checked": [
+        "ERR.000"
+      ],
+      "fixed": [
+        "ERR.000"
+      ],
+      "local": [
+        "ERR.000"
+      ]
+    },
+    {
+      "input": "CREATE FUNCTION f(x INT) RETURNS INT RETURN x",
+      "checked": [
+        "ERR.000"
+      ],
+      "fixed": [
+        "ERR.000"
+      ],
+      "local": [
+        "ERR.000"
+      ]
+    },
+    {
+      "input": "CREATE PROCEDURE p() SELECT 1",
+      "checked": [
+        "ERR.000"
+      ],
+      "fixed": [
+        "ERR.000"
+      ],
+      "local": [
+        "ERR.000"
+      ]
+    },
+    {
+      "input": "CREATE TRIGGER tr AFTER INSERT ON t FOR EACH ROW SET @n=1",
+      "checked": [
+        "ERR.000"
+      ],
+      "fixed": [
+        "ERR.000"
+      ],
+      "local": [
+        "ERR.000"
+      ]
+    },
+    {
+      "input": "SELECT a INTO @v FROM t",
+      "checked": [
+        "ERR.000"
+      ],
+      "fixed": [
+        "ERR.000"
+      ],
+      "local": [
+        "ERR.000"
+      ]
+    },
+    {
+      "input": "SELECT a INTO OUTFILE 'synthetic' FROM t",
+      "checked": [
+        "ERR.000"
+      ],
+      "fixed": [
+        "ERR.000"
+      ],
+      "local": [
+        "ERR.000"
+      ]
+    },
+    {
+      "input": "SELECT t.* AS nope FROM t",
+      "checked": [
+        "ERR.000"
+      ],
+      "fixed": [
+        "ERR.000"
+      ],
+      "local": [
+        "ERR.000"
+      ]
+    },
+    {
+      "input": "USE db\nSELECT a FROM t",
+      "checked": [
+        "ERR.000"
+      ],
+      "fixed": [
+        "ERR.000"
+      ],
+      "local": [
+        "ERR.000"
+      ]
+    },
+    {
+      "input": "SELECT 'CREATE TEMPORARY TABLE t' AS msg FROM t",
+      "checked": [
+        "ERR.000"
+      ],
+      "fixed": [],
+      "local": []
+    },
+    {
+      "input": "SELECT t.* FROM t",
+      "checked": [
+        "ERR.000"
+      ],
+      "fixed": [],
+      "local": []
+    },
+    {
+      "input": "SELECT a*b AS c FROM t",
+      "checked": [
+        "ERR.000"
+      ],
+      "fixed": [],
+      "local": []
+    },
+    {
+      "input": "SELECT `into` FROM t",
+      "checked": [
+        "ERR.000"
+      ],
+      "fixed": [],
+      "local": []
+    },
+    {
+      "input": "SELECT a /* INTO OUTFILE 'x' */ FROM t",
+      "checked": [
+        "ERR.000"
+      ],
+      "fixed": [],
+      "local": []
+    },
+    {
+      "input": "USE `temporary`",
+      "checked": [
+        "ERR.000"
+      ],
+      "fixed": [],
+      "local": []
+    },
+    {
+      "input": "CREATE TABLE t(id INT)",
+      "checked": [
+        "ERR.000"
+      ],
+      "fixed": [],
+      "local": []
+    },
+    {
+      "input": "SHOW TABLES",
+      "checked": [
+        "ERR.000"
+      ],
+      "fixed": [],
+      "local": []
+    },
+    {
+      "input": "SELECT * FROM t WHERE a=b=c",
+      "checked": [
+        "COL.001",
+        "RES.009"
+      ],
+      "fixed": [
+        "RES.009"
+      ],
+      "local": [
+        "RES.009"
+      ]
+    },
+    {
+      "input": "SELECT * FROM t WHERE (a=b)=c",
+      "checked": [
+        "COL.001"
+      ],
+      "fixed": [
+        "COL.001"
+      ],
+      "local": [
+        "COL.001"
+      ]
+    },
+    {
+      "input": "INSERT INTO dst(a) SELECT * FROM src",
+      "checked": [
+        "COL.001"
+      ],
+      "fixed": [
+        "COL.001"
+      ],
+      "local": [
+        "COL.001"
+      ]
+    },
+    {
+      "input": "INSERT INTO dst(a) SELECT COUNT(*) FROM src",
+      "checked": [
+        "COL.001"
+      ],
+      "fixed": [],
+      "local": []
+    },
+    {
+      "input": "CREATE VIEW v AS SELECT 1",
+      "checked": [
+        "KEY.002"
+      ],
+      "fixed": [
+        "KEY.002"
+      ],
+      "local": [
+        "KEY.002"
+      ]
+    },
+    {
+      "input": "CREATE OR REPLACE VIEW v AS SELECT 1",
+      "checked": [
+        "KEY.002"
+      ],
+      "fixed": [
+        "KEY.002"
+      ],
+      "local": [
+        "KEY.002"
+      ]
+    },
+    {
+      "input": "CREATE VIEW v AS SELECT 'unique key'",
+      "checked": [
+        "KEY.002"
+      ],
+      "fixed": [],
+      "local": []
+    },
+    {
+      "input": "CREATE TABLE t(a TEXT,b BLOB,c TEXT)",
+      "checked": [
+        "COL.007"
+      ],
+      "fixed": [],
+      "local": []
+    },
+    {
+      "input": "CREATE UNIQUE INDEX wrong ON t(a)",
+      "checked": [
+        "STA.003"
+      ],
+      "fixed": [],
+      "local": []
+    },
+    {
+      "input": "ALTER TABLE t ADD UNIQUE INDEX wrong(a)",
+      "checked": [
+        "STA.003"
+      ],
+      "fixed": [
+        "STA.003"
+      ],
+      "local": [
+        "STA.003"
+      ]
+    }
+  ]
+}

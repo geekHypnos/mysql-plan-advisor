@@ -1,0 +1,11 @@
+{"sql": "select count(col) from tbl group by 1", "fixed": "select count(*) from tbl group by 1"}
+{"sql": "select COUNT(tb.col) from tbl group by 1", "fixed": "select COUNT(tb.*) from tbl group by 1"}
+{"sql": "select count(col) as n from tbl", "fixed": "select count(*) as n from tbl"}
+{"sql": "select count(t.col) as n from tbl t", "fixed": "select count(t.*) as n from tbl as t"}
+{"sql": "select count(distinct col) from tbl", "fixed": "select count(distinct *) from tbl"}
+{"sql": "select count(1) from tbl", "fixed": "select count(1) from tbl"}
+{"sql": "select count(*) from tbl", "fixed": "select count(*) from tbl"}
+{"sql": "select count(col+1) from tbl", "fixed": "select count(col + 1) from tbl"}
+{"sql": "select count(a), count(b) from tbl", "fixed": "select count(*), count(*) from tbl"}
+{"sql": "select col from tbl group by col having count(v) > 1", "fixed": "select col from tbl group by col having count(*) > 1"}
+{"sql": "select 'count(col)' as label, count(col) from tbl", "fixed": "select 'count(col)' as label, count(*) from tbl"}

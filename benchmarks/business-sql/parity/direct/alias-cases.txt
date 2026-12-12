@@ -1,0 +1,52 @@
+SELECT col AS col FROM tbl
+SELECT col AS `col` FROM tbl
+SELECT `col` AS col FROM tbl
+SELECT `col` AS `col` FROM tbl
+SELECT col AS COL FROM tbl
+SELECT t.col AS col FROM tbl AS t
+SELECT t.col AS `col` FROM tbl AS t
+SELECT col AS 'col' FROM tbl
+SELECT col AS "col" FROM tbl
+SELECT (col) AS col FROM tbl
+SELECT col + 1 AS col FROM tbl
+SELECT 1 AS col FROM tbl
+SELECT col FROM tbl AS tbl
+SELECT col FROM tbl AS `tbl`
+SELECT col FROM `tbl` AS tbl
+SELECT col FROM db.tbl AS tbl
+SELECT col FROM tbl AS TBL
+SELECT col FROM (SELECT col FROM tbl) AS tbl
+SELECT col FROM (SELECT col AS `col` FROM tbl) AS x
+SELECT col FROM tbl UNION ALL SELECT col AS `col` FROM other_tbl
+SELECT col c FROM tbl t
+SELECT col col FROM tbl
+SELECT col `col` FROM tbl
+SELECT col AS `列` FROM tbl
+SELECT `列` AS `列` FROM tbl
+SELECT `a``b` AS `a``b` FROM tbl
+SELECT col AS `col ` FROM tbl
+SELECT COUNT(col) n FROM tbl
+SELECT 1 n FROM tbl
+SELECT 'x' n FROM tbl
+SELECT col FROM tbl JOIN second_table AS `second_table` ON tbl.id=second_table.id
+SELECT '* as x' AS note FROM tbl
+SELECT '*' AS note FROM tbl
+SELECT col FROM tbl WHERE col IN (SELECT col AS col FROM tbl2)
+UPDATE tbl AS tbl SET col=1 WHERE id=1
+UPDATE tbl t SET col=1 WHERE id=1
+DELETE t FROM tbl t WHERE t.id=1
+INSERT INTO tbl SELECT col AS col FROM src
+INSERT INTO tbl SELECT col c FROM src
+SELECT col AS other_col FROM tbl
+SELECT `a``b` AS 'a`b' FROM tbl
+SELECT `a``b` AS `a__b` FROM tbl
+SELECT `a``b` FROM tbl
+SELECT col FROM `a``b` AS `a``b`
+SELECT col FROM db.tbl tbl
+SELECT col FROM db.tbl AS `tbl`
+SELECT col FROM tbl AS t WHERE EXISTS (SELECT x FROM abc AS abc WHERE x=t.col)
+SELECT 'a``b' AS note FROM tbl
+SELECT col AS 'cOl' FROM tbl
+SELECT col AS 'co''l' FROM tbl
+SELECT `a'b` AS 'a''b' FROM tbl
+SELECT col FROM tbl WHERE col IN (SELECT b AS b FROM tbl2)

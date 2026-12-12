@@ -29,9 +29,9 @@ final class CreateOptionsRewrite {
     private static Options parse(String sql){
         if(sql==null || sql.contains("/*!") || sql.contains("/*+") || !(OfflineInput.single(sql) instanceof CreateTable t)
                 || SelectGuard.list(t.getColumnDefinitions()).isEmpty() || !SelectGuard.list(t.getCreateOptionsStrings()).isEmpty())throw unsupported();
-        return options(t);
+        return options(t,false);
     }
-    static Options options(CreateTable t){
+    static Options options(CreateTable t,boolean reviewPartition){
         Token token=t.getTable().getASTNode().jjtGetLastToken().next;
         if(token==null || !"(".equals(token.image))throw unsupported();
         int depth=0;
@@ -45,6 +45,10 @@ final class CreateOptionsRewrite {
         Token last=token;
         token=token.next;
         while(token!=null && token.kind!=0 && !";".equals(token.image)){
+            // Review only: table options end before a parsed partition layout.
+            // A rewrite must still consume and validate the entire suffix.
+            if(reviewPartition && "PARTITION".equalsIgnoreCase(token.image) && token.next!=null
+                    && "BY".equalsIgnoreCase(token.next.image) && PartitionDefinition.hasNativeOption(t))break;
             if("DEFAULT".equalsIgnoreCase(token.image)){
                 token=token.next;
                 if(token==null || !Set.of("CHARSET","CHARACTER","COLLATE").contains(token.image.toUpperCase(Locale.ROOT)))throw unsupported();

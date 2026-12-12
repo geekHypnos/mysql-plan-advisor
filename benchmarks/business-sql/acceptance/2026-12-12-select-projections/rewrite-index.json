@@ -1,0 +1,206 @@
+{
+  "alwaystrue": {
+    "ids": [
+      453,
+      457,
+      465,
+      485
+    ],
+    "source": "fixed-true"
+  },
+  "autoincrement": {
+    "ids": [
+      "autoincrement"
+    ],
+    "source": "ddl-effects"
+  },
+  "countstar": {
+    "ids": [
+      329,
+      333,
+      901,
+      902,
+      906,
+      918,
+      919,
+      920,
+      921,
+      922,
+      925,
+      926,
+      927,
+      929
+    ],
+    "source": "metadata-rewrites"
+  },
+  "delimiter": {
+    "ids": [
+      11,
+      12
+    ],
+    "source": "select-effects"
+  },
+  "distinctstar": {
+    "ids": [
+      594,
+      602,
+      903,
+      923,
+      924,
+      928,
+      929
+    ],
+    "source": "metadata-rewrites"
+  },
+  "dml2select": {
+    "ids": [
+      537,
+      543,
+      546,
+      552,
+      555,
+      573,
+      576
+    ],
+    "source": "preview-dml"
+  },
+  "dmlorderby": {
+    "ids": [
+      "dmlorderby"
+    ],
+    "source": "ddl-effects"
+  },
+  "having": {
+    "ids": [
+      218,
+      222,
+      226
+    ],
+    "source": "metadata-rewrites"
+  },
+  "innodb": {
+    "ids": [
+      "innodb"
+    ],
+    "source": "ddl-effects"
+  },
+  "innull": {
+    "ids": [
+      13,
+      14
+    ],
+    "source": "select-effects"
+  },
+  "insertcolumns": {
+    "ids": [
+      907,
+      908,
+      909,
+      910,
+      911,
+      912,
+      913,
+      914,
+      915,
+      916,
+      917
+    ],
+    "source": "metadata-rewrites"
+  },
+  "intwidth": {
+    "ids": [
+      "intwidth"
+    ],
+    "source": "ddl-effects"
+  },
+  "join2sub": {
+    "ids": [
+      17
+    ],
+    "source": "select-effects"
+  },
+  "mergealter": {
+    "ids": [
+      0,
+      1,
+      2
+    ],
+    "source": "mergealter"
+  },
+  "or2in": {
+    "ids": [
+      720,
+      734,
+      738,
+      742,
+      746
+    ],
+    "source": "metadata-rewrites"
+  },
+  "or2union": {
+    "ids": [
+      15,
+      16
+    ],
+    "source": "select-effects"
+  },
+  "orderbynull": {
+    "ids": [
+      1,
+      2
+    ],
+    "source": "select-effects"
+  },
+  "rmparenthesis": {
+    "ids": [
+      5,
+      6,
+      7,
+      8
+    ],
+    "source": "select-effects"
+  },
+  "standard": {
+    "ids": [
+      9,
+      10
+    ],
+    "source": "select-effects"
+  },
+  "star2columns": {
+    "ids": [
+      905,
+      914,
+      915,
+      916,
+      917,
+      923,
+      924,
+      928,
+      925,
+      926,
+      927,
+      929
+    ],
+    "source": "metadata-rewrites"
+  },
+  "sub2join": {
+    "ids": [
+      904
+    ],
+    "source": "metadata-rewrites"
+  },
+  "truncate": {
+    "ids": [
+      "truncate"
+    ],
+    "source": "ddl-effects"
+  },
+  "unionall": {
+    "ids": [
+      3,
+      4
+    ],
+    "source": "select-effects"
+  }
+}

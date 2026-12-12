@@ -1,0 +1,61 @@
+{
+  "commit": "c12ae96ca63adac5eda38ca07b6d0fdf33a8552b",
+  "archiveSha256": "6ceedf9131802e8c9ead51996caf7876217a2db3a83e069321ca8b7d724898c6",
+  "jarSha256": "cabaa4cf603e889210bc5b25efb6efebc94008861c50caf0a7d9ff29320e86c7",
+  "cases": [
+    {
+      "line": 329,
+      "inputSha256": "526cb9e7423ac4632287685ef1b4dc402d9e01fded523b2362c97d29212924e1",
+      "rule": "countstar",
+      "offlineReason": "AGGREGATE_GROUP_ORDINAL"
+    },
+    {
+      "line": 333,
+      "inputSha256": "f17f58303b96462ff8aab915080652801faa4f02fd5daeda80de5f272256da98",
+      "rule": "countstar",
+      "offlineReason": "UNRESOLVED_COUNT_QUALIFIER"
+    },
+    {
+      "line": 720,
+      "inputSha256": "c960999722fa180376923c92bae96b630bc0cadd7842a4f5453272bb20840357",
+      "rule": "or2in",
+      "offlineReason": "METADATA_REQUIRED"
+    },
+    {
+      "line": 725,
+      "inputSha256": "159f275bcdfb238022e9bb87647dd37efd27d264935866ee65606a7d9868ac5e",
+      "rule": "or2in",
+      "offlineReason": "RULE_PRECONDITION_NOT_MET"
+    },
+    {
+      "line": 730,
+      "inputSha256": "e3f5d4108fab77fed63a4dab4b86e2fb58e9994ec42f01ee0f2b24d84adf5715",
+      "rule": "or2in",
+      "offlineReason": "RULE_PRECONDITION_NOT_MET"
+    },
+    {
+      "line": 734,
+      "inputSha256": "4629ce8156ca267b2fe7ebc33ed7e43089aef0c471132d2ab734dea9250daa23",
+      "rule": "or2in",
+      "offlineReason": "METADATA_REQUIRED"
+    },
+    {
+      "line": 738,
+      "inputSha256": "84ebce6d6ad5dbc54cf29e63a45968097fe348815eb88848aea801cbae5b1a39",
+      "rule": "or2in",
+      "offlineReason": "METADATA_REQUIRED"
+    },
+    {
+      "line": 742,
+      "inputSha256": "c95239aa498cb6ed7be759ac8596c3b27799c95da39f29a13f9e89ff8a60ad8d",
+      "rule": "or2in",
+      "offlineReason": "METADATA_REQUIRED"
+    },
+    {
+      "line": 746,
+      "inputSha256": "98ebdde93512afbfb00eb96b8a999eb7d1750d49372f2e31a1c54da79adf3aaf",
+      "rule": "or2in",
+      "offlineReason": "METADATA_REQUIRED"
+    }
+  ]
+}

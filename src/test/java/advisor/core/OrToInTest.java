@@ -29,6 +29,13 @@ class OrToInTest {
             assertFalse(r.warnings().isEmpty());
         }
     }
+    @Test void borrowedConnectionUntouchedOnStructuralMiss(){
+        var borrowed=(java.sql.Connection)java.lang.reflect.Proxy.newProxyInstance(getClass().getClassLoader(),
+                new Class<?>[]{java.sql.Connection.class},(p,m,a)->{throw new AssertionError("unexpected JDBC: "+m.getName());});
+        for(String sql:List.of("SELECT id FROM t WHERE id=1 OR id IS NULL","SELECT id FROM t WHERE a=1 OR b=2",
+                "SELECT id FROM t WHERE a=1 UNION ALL SELECT id FROM u WHERE id=2 OR id IS NULL"))
+            assertTrue(assertThrows(IllegalArgumentException.class,()->OrToIn.rewrite(borrowed,sql)).getMessage().contains("未找到"));
+    }
     @Test void declinesMixedPredicatesOrInputs(){
         for(String where:List.of("id=1 OR v=2","id=1 OR id='2'","id=1 OR id=?","id=1 OR id>2","id=1 OR id=2 AND v=3"))
             assertTrue(report("select id from t where "+where,"int").rewriteCandidates().isEmpty(),where);

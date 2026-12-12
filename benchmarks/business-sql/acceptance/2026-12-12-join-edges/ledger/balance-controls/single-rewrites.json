@@ -1,0 +1,217 @@
+{
+ "commit": "c12ae96ca63adac5eda38ca07b6d0fdf33a8552b",
+ "jarSha256": "707590531c65e7d197c6a779d07033a377c2b2f8c028f476deb9b3ec103b84b9",
+ "soarBinarySha256": "a07b4750e2b5f9a650b8876f98eaa4787ebd4bfabdc60e520124ec157bc1469c",
+ "controls": [
+  {
+   "control": "innull:1",
+   "input": "SELECT a FROM t WHERE a IN (1,NULL)",
+   "upstream": "SELECT a FROM t WHERE a IN (1,NULL)",
+   "upstreamRepeat": "SELECT a FROM t WHERE a IN (1,NULL)",
+   "local": {
+    "status": "NO_APPLICABLE_REWRITE",
+    "steps": [
+     "innull:UPSTREAM_NO_OP"
+    ],
+    "candidate": null
+   },
+   "localRepeat": {
+    "status": "NO_APPLICABLE_REWRITE",
+    "steps": [
+     "innull:UPSTREAM_NO_OP"
+    ],
+    "candidate": null
+   },
+   "comparison": "UPSTREAM_IDENTITY_LOCAL_EXPLICIT_NO_OP"
+  },
+  {
+   "control": "innull:2",
+   "input": "SELECT a FROM t WHERE a IN (1,2)",
+   "upstream": "SELECT a FROM t WHERE a IN (1,2)",
+   "upstreamRepeat": "SELECT a FROM t WHERE a IN (1,2)",
+   "local": {
+    "status": "NO_APPLICABLE_REWRITE",
+    "steps": [
+     "innull:UPSTREAM_NO_OP"
+    ],
+    "candidate": null
+   },
+   "localRepeat": {
+    "status": "NO_APPLICABLE_REWRITE",
+    "steps": [
+     "innull:UPSTREAM_NO_OP"
+    ],
+    "candidate": null
+   },
+   "comparison": "UPSTREAM_IDENTITY_LOCAL_EXPLICIT_NO_OP"
+  },
+  {
+   "control": "or2union:1",
+   "input": "SELECT a FROM t WHERE a=1 OR b=2",
+   "upstream": "SELECT a FROM t WHERE a=1 OR b=2",
+   "upstreamRepeat": "SELECT a FROM t WHERE a=1 OR b=2",
+   "local": {
+    "status": "NO_APPLICABLE_REWRITE",
+    "steps": [
+     "or2union:UPSTREAM_NO_OP"
+    ],
+    "candidate": null
+   },
+   "localRepeat": {
+    "status": "NO_APPLICABLE_REWRITE",
+    "steps": [
+     "or2union:UPSTREAM_NO_OP"
+    ],
+    "candidate": null
+   },
+   "comparison": "UPSTREAM_IDENTITY_LOCAL_EXPLICIT_NO_OP"
+  },
+  {
+   "control": "or2union:2",
+   "input": "SELECT a FROM t WHERE a=1",
+   "upstream": "SELECT a FROM t WHERE a=1",
+   "upstreamRepeat": "SELECT a FROM t WHERE a=1",
+   "local": {
+    "status": "NO_APPLICABLE_REWRITE",
+    "steps": [
+     "or2union:UPSTREAM_NO_OP"
+    ],
+    "candidate": null
+   },
+   "localRepeat": {
+    "status": "NO_APPLICABLE_REWRITE",
+    "steps": [
+     "or2union:UPSTREAM_NO_OP"
+    ],
+    "candidate": null
+   },
+   "comparison": "UPSTREAM_IDENTITY_LOCAL_EXPLICIT_NO_OP"
+  },
+  {
+   "control": "join2sub:1",
+   "input": "SELECT a.k FROM a JOIN b ON a.k=b.k",
+   "upstream": "SELECT a.k FROM a JOIN b ON a.k=b.k",
+   "upstreamRepeat": "SELECT a.k FROM a JOIN b ON a.k=b.k",
+   "local": {
+    "status": "NO_APPLICABLE_REWRITE",
+    "steps": [
+     "join2sub:UPSTREAM_NO_OP"
+    ],
+    "candidate": null
+   },
+   "localRepeat": {
+    "status": "NO_APPLICABLE_REWRITE",
+    "steps": [
+     "join2sub:UPSTREAM_NO_OP"
+    ],
+    "candidate": null
+   },
+   "comparison": "UPSTREAM_IDENTITY_LOCAL_EXPLICIT_NO_OP"
+  },
+  {
+   "control": "join2sub:2",
+   "input": "SELECT k FROM a",
+   "upstream": "SELECT k FROM a",
+   "upstreamRepeat": "SELECT k FROM a",
+   "local": {
+    "status": "NO_APPLICABLE_REWRITE",
+    "steps": [
+     "join2sub:UPSTREAM_NO_OP"
+    ],
+    "candidate": null
+   },
+   "localRepeat": {
+    "status": "NO_APPLICABLE_REWRITE",
+    "steps": [
+     "join2sub:UPSTREAM_NO_OP"
+    ],
+    "candidate": null
+   },
+   "comparison": "UPSTREAM_IDENTITY_LOCAL_EXPLICIT_NO_OP"
+  },
+  {
+   "control": "standard:1",
+   "input": "SeLeCt  a   FrOm t WHERE k=2",
+   "upstream": "select a from t where k = 2",
+   "upstreamRepeat": "select a from t where k = 2",
+   "local": {
+    "status": "CANDIDATE_GENERATED",
+    "steps": [
+     "standard:CANDIDATE_GENERATED"
+    ],
+    "candidate": "SELECT a FROM t WHERE k = 2"
+   },
+   "localRepeat": {
+    "status": "NO_APPLICABLE_REWRITE",
+    "steps": [
+     "standard:RULE_PRECONDITION_NOT_MET"
+    ],
+    "candidate": null
+   },
+   "comparison": "LEXICAL"
+  },
+  {
+   "control": "standard:2",
+   "input": "select a from t where k = 2",
+   "upstream": "select a from t where k = 2",
+   "upstreamRepeat": "select a from t where k = 2",
+   "local": {
+    "status": "CANDIDATE_GENERATED",
+    "steps": [
+     "standard:CANDIDATE_GENERATED"
+    ],
+    "candidate": "SELECT a FROM t WHERE k = 2"
+   },
+   "localRepeat": {
+    "status": "NO_APPLICABLE_REWRITE",
+    "steps": [
+     "standard:RULE_PRECONDITION_NOT_MET"
+    ],
+    "candidate": null
+   },
+   "comparison": "LEXICAL"
+  },
+  {
+   "control": "delimiter:1",
+   "input": "SELECT a FROM t",
+   "upstream": "SELECT a FROM t;",
+   "upstreamRepeat": "SELECT a FROM t;",
+   "local": {
+    "status": "CANDIDATE_GENERATED",
+    "steps": [
+     "delimiter:CANDIDATE_GENERATED"
+    ],
+    "candidate": "SELECT a FROM t;"
+   },
+   "localRepeat": {
+    "status": "NO_APPLICABLE_REWRITE",
+    "steps": [
+     "delimiter:RULE_PRECONDITION_NOT_MET"
+    ],
+    "candidate": null
+   },
+   "comparison": "EXACT"
+  },
+  {
+   "control": "delimiter:2",
+   "input": "SELECT a FROM t;",
+   "upstream": "SELECT a FROM t;",
+   "upstreamRepeat": "SELECT a FROM t;",
+   "local": {
+    "status": "NO_APPLICABLE_REWRITE",
+    "steps": [
+     "delimiter:RULE_PRECONDITION_NOT_MET"
+    ],
+    "candidate": null
+   },
+   "localRepeat": {
+    "status": "NO_APPLICABLE_REWRITE",
+    "steps": [
+     "delimiter:RULE_PRECONDITION_NOT_MET"
+    ],
+    "candidate": null
+   },
+   "comparison": "NO_LOCAL_CANDIDATE"
+  }
+ ]
+}

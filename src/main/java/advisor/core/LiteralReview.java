@@ -57,9 +57,15 @@ final class LiteralReview {
     }
     static void precision(String sql,Expression e,List<Finding> hits){
         if(e instanceof ExpressionList<?> list){for(var item:list)precision(sql,item,hits);return;}
-        if(e instanceof SignedExpression s)e=s.getExpression(); // anchor the literal, not the unary operator
-        if(!(e instanceof DoubleValue))return;
-        var evidence=OfflineInput.fragment(sql,e);
+        var literal=e instanceof SignedExpression s?s.getExpression():e;
+        if(!(literal instanceof DoubleValue))return;
+        Evidence evidence;
+        if(literal.getASTNode()==null && e instanceof SignedExpression && e.getASTNode()!=null){
+            // In 5.2 the unary node can own both tokens with no back-pointer on the magnitude.
+            var number=e.getASTNode().jjtGetLastToken();
+            var span=new Evidence.Span(number.absoluteBegin-1,number.absoluteEnd-1);
+            evidence=Evidence.sql(span,"fragment",sql.substring(span.start(),span.end()),"sql");
+        }else evidence=OfflineInput.fragment(sql,literal);
         String text=(String)evidence.value();
         // JSqlParser uses DoubleValue for both: original spelling, not getValue(), distinguishes them.
         boolean approximate=text.indexOf('e')>=0 || text.indexOf('E')>=0;

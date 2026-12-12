@@ -6,7 +6,7 @@ import java.util.*;
 
 /** Separate observed plan vocabulary from rule findings; an explanation is not evidence of slowness. */
 final class TraditionalGlossary {
-    private record Term(String field,String name,String meaning){}
+    private record Term(String field,String name,String meaning,boolean nativeOnly){}
     private static final Map<String,Map<String,Term>> TERMS=load();
     private static Map<String,Map<String,Term>> load(){
         var result=new HashMap<String,Map<String,Term>>();
@@ -15,30 +15,44 @@ final class TraditionalGlossary {
             for(String line;(line=reader.readLine())!=null;){
                 if(line.isBlank() || line.startsWith("#"))continue;
                 String[] c=line.split("\\t",-1);
-                if(c.length!=3 || c[2].isBlank() || result.computeIfAbsent(c[0],k->new HashMap<>())
-                        .put(c[1],new Term(c[0],c[1],c[2]))!=null)throw new IOException("Invalid EXPLAIN term");
+                if((c.length!=3 && !(c.length==4 && c[3].equals("native"))) || c[2].isBlank() || result.computeIfAbsent(c[0],k->new HashMap<>())
+                        .put(c[1],new Term(c[0],c[1],c[2],c.length==4))!=null)throw new IOException("Invalid EXPLAIN term");
             }
         }catch(IOException ex){throw new ExceptionInInitializerError(ex);}
         return result;
     }
     static List<TraditionalPlan.Explanation> describe(List<Map<String,String>> rows,TraditionalPlan.Options options){
+        return describe(rows,options,false);
+    }
+    static List<TraditionalPlan.Explanation> describe(List<Map<String,String>> rows,TraditionalPlan.Options options,boolean fixed){
         var seen=new LinkedHashMap<Term,LinkedHashSet<String>>();
         for(int i=0;i<rows.size();i++){
             var row=rows.get(i);String path="rows["+i+"]";
             remember(seen,TERMS.get("select_type").get(row.get("select_type")),path);
             remember(seen,TERMS.get("type").get(row.get("type")),path);
             String extra=row.get("extra");
-            if(extra!=null)for(String part:parts(extra))remember(seen,extraTerm(part),path);
+            if(extra==null)continue;
+            if(!fixed){for(String part:parts(extra))remember(seen,extraTerm(part),path);continue;}
+            for(var term:TERMS.get("extra").values()){
+                if(term.nativeOnly || !extra.contains(term.name))continue;
+                if(term.name.equals("Impossible WHERE") && extra.contains("Impossible WHERE noticed after reading const tables"))continue;
+                if(term.name.equals("Using index") && extra.contains("Using index condition"))continue;
+                remember(seen,term,path);
+            }
         }
-        return seen.entrySet().stream().map(entry->{
+        var result=seen.entrySet().stream().filter(e->!fixed || !e.getKey().nativeOnly).map(entry->{
             var term=entry.getKey();
             boolean highlighted=switch(term.field){
-                case "select_type" -> options.selectTypes().contains(term.name);
+                case "select_type" -> !fixed && options.selectTypes().contains(term.name);
                 case "type" -> options.accessTypes().contains(term.name);
                 default -> options.extraHighlights().contains(term.name);
             };
             return new TraditionalPlan.Explanation(term.field,term.name,term.meaning,highlighted,List.copyOf(entry.getValue()));
-        }).toList();
+        });
+        if(fixed)result=result.sorted(Comparator.comparingInt((TraditionalPlan.Explanation e)->switch(e.field()){
+            case "select_type" -> 0;case "type" -> 1;default -> 2;
+        }).thenComparing(TraditionalPlan.Explanation::highlighted).thenComparing(e->e.term()+"**:"));
+        return result.toList();
     }
     private static void remember(Map<Term,LinkedHashSet<String>> seen,Term term,String path){
         if(term!=null)seen.computeIfAbsent(term,k->new LinkedHashSet<>()).add(path);

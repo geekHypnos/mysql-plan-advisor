@@ -1,0 +1,20 @@
+对照键（本表内部键）,行为,入口状态,固定版来源,本地入口或缺口,逐项验收
+P01,select_type 告警,仅SDK,https://github.com/XiaoMi/soar/blob/c12ae96ca63adac5eda38ca07b6d0fdf33a8552b/advisor/explainer.go#L42,inspectTraditionalPlan / explainTraditional,配置命中与关闭；按固定版区分 JSON 与传统计划，定位对应行。
+P02,access_type 告警,仅SDK,https://github.com/XiaoMi/soar/blob/c12ae96ca63adac5eda38ca07b6d0fdf33a8552b/advisor/explainer.go#L67,TraditionalPlanReader；workload 的全扫诊断不等价,自定义 ALL/index 白名单与非命中；JSON 转行保留节点路径。
+P03,ref 空值,仅SDK,https://github.com/XiaoMi/soar/blob/c12ae96ca63adac5eda38ca07b6d0fdf33a8552b/advisor/explainer.go#L113,TraditionalPlanReader,单行、多行第一行跳过与后续空 ref 分测。
+P04,rows 预计行数,仅SDK,https://github.com/XiaoMi/soar/blob/c12ae96ca63adac5eda38ca07b6d0fdf33a8552b/advisor/explainer.go#L130,TraditionalPlanReader,阈值前/等于/超过，阈值关闭；不与实际扫描行数混用。
+P05,filtered 百分比,仅SDK,https://github.com/XiaoMi/soar/blob/c12ae96ca63adac5eda38ca07b6d0fdf33a8552b/advisor/explainer.go#L150,TraditionalPlanReader；非 LOW_FILTER_EFFICIENCY,比较方向为 >=，覆盖第一行例外与关闭阈值。
+P06,EXP.000 计划解读及高亮,仅SDK,https://github.com/XiaoMi/soar/blob/c12ae96ca63adac5eda38ca07b6d0fdf33a8552b/advisor/explainer.go#L172,TraditionalGlossary / inspectTraditionalPlan,说明与告警分列，未知词保留；possible_keys/key_len/key/extra 空检查不造告警。
+P07,SHOW WARNINGS,仅SDK,https://github.com/XiaoMi/soar/blob/c12ae96ca63adac5eda38ca07b6d0fdf33a8552b/advisor/explainer.go#L172,explainTraditional 的 Capture,同一会话紧随 EXPLAIN；关闭无请求，权限不足与无警告区分。
+P08,last_query_cost,仅SDK,https://github.com/XiaoMi/soar/blob/c12ae96ca63adac5eda38ca07b6d0fdf33a8552b/advisor/explainer.go#L172,TraditionalPlanCapture,显示值、单位与严格超限告警；未采集不填零，不把 cost 当毫秒。
+P09,语法 ERR.000,workload,https://github.com/XiaoMi/soar/blob/c12ae96ca63adac5eda38ca07b6d0fdf33a8552b/cmd/soar/soar.go#L193,workload 有解析/无法审核状态；非固定解析器等价,合法未支持语法 vs 真语法错误；比最终报告及 KWR.001 抑制，不因关键词命中报已审完。
+P10,环境 ERR.001,缺失,https://github.com/XiaoMi/soar/blob/c12ae96ca63adac5eda38ca07b6d0fdf33a8552b/cmd/soar/soar.go#L254,连接降级不等于虚拟环境建表错误,虚拟表缺依赖 vs 普通连接失败；保留错误来源与优先级。
+P11,EXPLAIN ERR.002,workload,https://github.com/XiaoMi/soar/blob/c12ae96ca63adac5eda38ca07b6d0fdf33a8552b/cmd/soar/soar.go#L287,在线阶段失败有状态；未分齐错误类型,同样输入分别模拟语法失败、EXPLAIN 被拒、超时；只在对应阶段返回机器码及经过脱敏的原因。
+P12,重复键扫描 ERR.003,仅SDK,https://github.com/XiaoMi/soar/blob/c12ae96ca63adac5eda38ca07b6d0fdf33a8552b/advisor/index.go#L1046,reviewSchemaIndexes 错误/降级；未逐表对标,部分表不可见：保留已扫描结果，错误数与总范围可复核。
+P13,PRO.001 profiling,缺失,https://github.com/XiaoMi/soar/blob/c12ae96ca63adac5eda38ca07b6d0fdf33a8552b/cmd/soar/soar.go#L307,运行耗时不等于分阶段 profile,专用实例显式开启，支持则逐阶段展示；不支持或超时明确原因，默认无额外执行。
+P14,TRA.001 optimizer trace,缺失,https://github.com/XiaoMi/soar/blob/c12ae96ca63adac5eda38ca07b6d0fdf33a8552b/cmd/soar/soar.go#L325,普通 EXPLAIN 不是 trace,专用会话捕获本条 trace、截断标识；关闭/权限不足不复用上一条。
+P15,ignore-rules 及黑名单,缺失,https://github.com/XiaoMi/soar/blob/c12ae96ca63adac5eda38ca07b6d0fdf33a8552b/advisor/rules.go#L1161,未发现 workload 完整对标策略,精确码、前缀、OK 特例、SQL/指纹黑名单逐一比；保留排名和跳过原因。
+P16,冲突规则合并,缺失,https://github.com/XiaoMi/soar/blob/c12ae96ca63adac5eda38ca07b6d0fdf33a8552b/advisor/heuristic.go#L3676,部分语义共用，不等价于固定版最终报告,回放函数内每一对及多对同时命中，断言抑制顺序与编号；保留原始命中证据。
+P17,配置化阈值与 DDL 策略,仅SDK,https://github.com/XiaoMi/soar/blob/c12ae96ca63adac5eda38ca07b6d0fdf33a8552b/advisor/rules.go#L113,ReviewLimits / DdlReviewPolicy；workload 已有指纹阈值,固定版默认和逐项覆盖；测试 n-1/n/n+1、空名单、引擎/字符集/排序规则、键前缀；请求间隔离。
+P18,有序改写组合,仅SDK,https://github.com/XiaoMi/soar/blob/c12ae96ca63adac5eda38ca07b6d0fdf33a8552b/ast/rewrite.go#L280,rewriteSelect / rewriteStatement；并非固定版完整配置,按上游注册次序和配置执行，不用摘要顺序；审查每步 SQL、输入 span、幂等、前步拒绝与后步可执行条件。
+P19,groupbyconst 直接函数（未注册）,缺失,https://github.com/XiaoMi/soar/blob/c12ae96ca63adac5eda38ca07b6d0fdf33a8552b/ast/rewrite.go#L1266,不属于23个注册名，直接调用有行为,默认不得启用；独立调用对照常量分组、序数和空表，不得把非等价删分组当优化。

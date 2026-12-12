@@ -1,0 +1,96 @@
+{
+  "mysqlVersion": "8.0.20",
+  "command": "workload --mode analyze --soar-explain --soar-trace --soar-config [fixture]",
+  "fixture": "SoarParityIT.applyOnlyInDisposableFixture",
+  "traditionalPlan": {
+    "upstreamCode": "EXP.000",
+    "format": "TRADITIONAL",
+    "reasonCode": "CAPTURED",
+    "rowCount": 1,
+    "rows": [
+      {
+        "path": "rows[0]",
+        "id": 1,
+        "rows": 1,
+        "filtered": 100.0
+      }
+    ],
+    "findings": [
+      {
+        "code": "SELECT_TYPE",
+        "message": "查询块类型命中筛查配置。",
+        "locations": [
+          {
+            "source": "traditionalPlan",
+            "path": "rows[0]",
+            "metric": "select_type",
+            "unit": "enum"
+          }
+        ]
+      },
+      {
+        "code": "HIGH_FILTERED",
+        "message": "预计保留比例达到筛查阈值，不代表独立的性能问题。",
+        "locations": [
+          {
+            "source": "traditionalPlan",
+            "path": "rows[0]",
+            "metric": "filtered",
+            "unit": "percent",
+            "value": 100.0
+          }
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "field": "select_type",
+        "term": "SIMPLE",
+        "meaning": "单个查询块，没有子查询或 UNION。",
+        "highlighted": true,
+        "paths": [
+          "rows[0]"
+        ]
+      },
+      {
+        "field": "type",
+        "term": "ref",
+        "meaning": "按索引键等值查找，可以匹配多行。",
+        "highlighted": false,
+        "paths": [
+          "rows[0]"
+        ]
+      },
+      {
+        "field": "extra",
+        "term": "Using index",
+        "meaning": "可以从覆盖索引获取所需列，无需另行读取完整行。",
+        "highlighted": false,
+        "paths": [
+          "rows[0]"
+        ]
+      }
+    ],
+    "session": {
+      "unavailable": [],
+      "lastQueryCost": 0.349,
+      "warnings": [
+        {
+          "code": 1003
+        }
+      ]
+    }
+  },
+  "optimizerTrace": {
+    "upstreamCode": "TRA.001",
+    "reasonCode": "CAPTURED",
+    "missingBytes": 0,
+    "complete": true
+  },
+  "blacklistedStage": {
+    "status": "NOT_ATTEMPTED",
+    "reasonCode": "BLACKLISTED_FINGERPRINT",
+    "explanation": "按配置跳过此类 SQL；仍计入耗时排名，不生成建议、不访问数据库。"
+  },
+  "traceStepDocumentPresentInPrivateReport": true
+}

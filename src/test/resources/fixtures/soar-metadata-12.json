@@ -1,0 +1,74 @@
+[
+ {
+  "line": 218,
+  "rule": "having",
+  "sql": "SELECT state, COUNT(*) FROM Drivers GROUP BY state HAVING state IN ('GA', 'TX') ORDER BY state",
+  "fixed": "select state, COUNT(*) from Drivers where state in ('GA', 'TX') group by state order by state asc"
+ },
+ {
+  "line": 222,
+  "rule": "having",
+  "sql": "SELECT state, COUNT(*) FROM Drivers WHERE col =1 GROUP BY state HAVING state IN ('GA', 'TX') ORDER BY state",
+  "fixed": "select state, COUNT(*) from Drivers where (col = 1) and state in ('GA', 'TX') group by state order by state asc"
+ },
+ {
+  "line": 226,
+  "rule": "having",
+  "sql": "SELECT state, COUNT(*) FROM Drivers WHERE col =1 or col1 =2 GROUP BY state HAVING state IN ('GA', 'TX') ORDER BY state",
+  "fixed": "select state, COUNT(*) from Drivers where (col = 1 or col1 = 2) and state in ('GA', 'TX') group by state order by state asc"
+ },
+ {
+  "line": 329,
+  "rule": "countstar",
+  "sql": "SELECT count(col) FROM tbl GROUP BY 1;",
+  "fixed": "select count(*) from tbl group by 1"
+ },
+ {
+  "line": 333,
+  "rule": "countstar",
+  "sql": "SELECT COUNT(tb.col) FROM tbl GROUP BY 1;",
+  "fixed": "select COUNT(tb.*) from tbl group by 1"
+ },
+ {
+  "line": 594,
+  "rule": "distinctstar",
+  "sql": "SELECT DISTINCT * FROM film;",
+  "fixed": "SELECT * FROM film"
+ },
+ {
+  "line": 602,
+  "rule": "distinctstar",
+  "sql": "SELECT DISTINCT film.* FROM film;",
+  "fixed": "SELECT * FROM film"
+ },
+ {
+  "line": 720,
+  "rule": "or2in",
+  "sql": "select country_id from city where country_id = 1 or country_id = 2 or country_id = 3;",
+  "fixed": "select country_id from city where country_id in (1, 2, 3)"
+ },
+ {
+  "line": 734,
+  "rule": "or2in",
+  "sql": "select country_id from city where col1 = 1 or col2 = 1 or col2 = 2;",
+  "fixed": "select country_id from city where col1 = 1 or col2 in (1, 2)"
+ },
+ {
+  "line": 738,
+  "rule": "or2in",
+  "sql": "select country_id from city where col1 = 1 or col2 = 1 or col2 = 2 or col1 = 3;",
+  "fixed": "select country_id from city where col2 in (1, 2) or col1 in (1, 3)"
+ },
+ {
+  "line": 742,
+  "rule": "or2in",
+  "sql": "select country_id from city where (col1 = 1 or col2 = 1 or col2 = 2 ) or col1 = 3;",
+  "fixed": "select country_id from city where (col1 = 1 or col2 in (1, 2)) or col1 = 3"
+ },
+ {
+  "line": 746,
+  "rule": "or2in",
+  "sql": "select country_id from city where col1 = 1 or (col2 = 1 or col2 = 2 ) or col1 = 3;",
+  "fixed": "select country_id from city where (col2 in (1, 2)) or col1 in (1, 3)"
+ }
+]

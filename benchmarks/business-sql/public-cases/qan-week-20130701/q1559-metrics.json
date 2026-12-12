@@ -1,0 +1,20 @@
+{
+  "query_id": "9E437B2CBBB41257",
+  "metric_buckets": 1980,
+  "window_buckets": 2016,
+  "calls": 108822236,
+  "sum_ms": "11665774.599000",
+  "mean_ms": "0.107200",
+  "window_calls_per_sec": "179.931",
+  "top20_time_pct": "53.881",
+  "max_ms": "299.016000",
+  "rows_examined": 540503589,
+  "rows_sent": 540503589,
+  "rows_examined_per_call": "4.966849",
+  "buckets_with_equal_examined_and_sent": 1980,
+  "non_null_full_scan_buckets": 0,
+  "example_list_sizes": {
+    "1": 7
+  },
+  "unrelated_visual_explain_table": "sbtest1"
+}

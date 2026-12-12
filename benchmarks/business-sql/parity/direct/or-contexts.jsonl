@@ -1,0 +1,16 @@
+{"sql": "select id from t where active > 0 and (id = 1 or id = 2)", "fixed": "select id from t where active > 0 and (id in (1, 2))"}
+{"sql": "select id from t where (id = 1 or id = 2) and deleted is null", "fixed": "select id from t where (id in (1, 2)) and deleted is null"}
+{"sql": "select id from t where active > 0 or (id = 1 or id = 2)", "fixed": "select id from t where active > 0 or (id in (1, 2))"}
+{"sql": "select id from t where id = 1 or id = 2 or deleted is null", "fixed": "select id from t where id in (1, 2) or deleted is null"}
+{"sql": "select id from t where deleted is null or id = 1 or id = 2", "fixed": "select id from t where deleted is null or id in (1, 2)"}
+{"sql": "select id from t where price between 10 and 20 and (id = 1 or id = 2)", "fixed": "select id from t where price between 10 and 20 and (id in (1, 2))"}
+{"sql": "select id from t where id = 1 or deleted is null", "fixed": "select id from t where id = 1 or deleted is null"}
+{"sql": "select id from t where active > 0 and id = 1", "fixed": "select id from t where active > 0 and id = 1"}
+{"sql": "select id from t where (id = 1 or id = 2) and (region = 3 or region = 4)", "fixed": "select id from t where (id in (1, 2)) and (region in (3, 4))"}
+{"sql": "select id from t where a = 1 or b = 1 or c = 1 or a = 2", "fixed": "select id from t where a = 1 or b = 1 or c = 1 or a = 2"}
+{"sql": "select id from t where a = 1 or b = 1 or c = 1 or b = 2", "fixed": "select id from t where a = 1 or b = 1 or c = 1 or b = 2"}
+{"sql": "select id from t where a = 1 or b = 1 or c = 1 or c = 2", "fixed": "select id from t where a = 1 or b = 1 or c in (1, 2)"}
+{"sql": "select id from t where a = 1 or b = 1 or c = 1 or a = 2 or b = 2 or c = 2", "fixed": "select id from t where a = 1 or b = 1 or c = 1 or a = 2 or b = 2 or c = 2"}
+{"sql": "select id from t where a = 1 or b = 1 or a = 2", "fixed": "select id from t where b = 1 or a in (1, 2)"}
+{"sql": "select id from t where a = 1 or a = 2 or b = 1 or c = 1 or a = 3", "fixed": "select id from t where a in (1, 2) or b = 1 or c = 1 or a = 3"}
+{"sql": "select id from t where a = 1 or a = 2 or b = 1 or a = 3", "fixed": "select id from t where b = 1 or a in (1, 2, 3)"}

@@ -8,7 +8,7 @@ import net.sf.jsqlparser.statement.select.Join;
 /** Read the server's row type instead of reimplementing MySQL's common-column
  * ordering, RIGHT JOIN normalization, and invisible-column semantics. */
 final class MergedStarProjection {
-    static List<String> read(Connection c,List<Table> tables,List<Join> joins,Map<String,String> confirmed)throws SQLException{
+    static List<String> read(StarExpansion.Metadata metadata,List<Table> tables,List<Join> joins)throws SQLException{
         var used=new TreeSet<String>(String.CASE_INSENSITIVE_ORDER);
         var physical=new HashMap<String,List<Table>>();
         for(var t:tables){
@@ -34,8 +34,8 @@ final class MergedStarProjection {
                 }else if(!j.getOnExpressions().isEmpty())probe.append(" ON 1=1");
             }
         }
-        for(var t:tables)confirmed.computeIfAbsent(t.getFullyQualifiedName(),k->VisibleColumns.persistentName(c,t));
-        try(var st=c.createStatement();var rs=st.executeQuery(probe.append(" LIMIT 0").toString())){
+        tables.forEach(metadata::confirm);
+        try(var st=metadata.borrowed.createStatement();var rs=st.executeQuery(probe.append(" LIMIT 0").toString())){
             var md=rs.getMetaData();
             var result=new ArrayList<String>();
             for(int i=1,n=md.getColumnCount();i<=n;i++){

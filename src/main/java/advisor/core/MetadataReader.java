@@ -5,8 +5,8 @@ import net.sf.jsqlparser.schema.Column;
 import java.util.*;
 
 record MetadataReader(Map<String,Map<String,String>> types, Map<String,List<List<KeyPart>>> indexes,List<String> warnings,
-                      Map<String,Set<String>> nullableColumns,Map<String,Map<String,IndexWidth>> widths,Map<String,Set<String>> samplingKeys,
-                      Map<String,Map<String,TextDomain>> textDomains,Map<String,String> definitions) {
+                      Map<String,Set<String>> nullableColumns,Map<String,Map<String,IndexWidth>> widths,Map<String,SamplingKeys> samplingKeys,
+                      Map<String,Map<String,TextDomain>> textDomains,Map<String,String> definitions,Map<String,KeyBudget> keyBudgets) {
     record TextDomain(String charset,String collation){
         static final TextDomain UNKNOWN=new TextDomain(null,null);
         static boolean different(String a,String b){
@@ -14,6 +14,20 @@ record MetadataReader(Map<String,Map<String,String>> types, Map<String,List<List
         }
         boolean conflicts(TextDomain peer){return different(charset,peer.charset) || different(collation,peer.collation);}
     }
+    record KeyBudget(int part,int total,boolean confirmed){
+        static final KeyBudget UNKNOWN=new KeyBudget(767,768,false);
+        static KeyBudget from(String format,String page){
+            int total=switch(Objects.toString(page,"")){
+                case "4096"->768;case "8192"->1536;case "16384","32768","65536"->3072;default->0;};
+            if(total==0 || format==null)return UNKNOWN;
+            return switch(format.toUpperCase(Locale.ROOT)){
+                case "COMPACT","REDUNDANT"->new KeyBudget(767,total,true);
+                case "DYNAMIC","COMPRESSED"->new KeyBudget(total,total,true);
+                default->UNKNOWN;
+            };
+        }
+    }
+    record SamplingKeys(Set<String> nonNull,Set<String> nullable){}
     record BoundColumn(String name,String type,TextDomain text){}
     BoundColumn boundColumn(QueryFacts.Ref ref){
         if(ref==null || ref.status()!=QueryFacts.Status.BOUND || ref.owner()==null || ref.owner().table()==null)return null;
@@ -40,7 +54,7 @@ record MetadataReader(Map<String,Map<String,String>> types, Map<String,List<List
     }
     MetadataReader(Map<String,Map<String,String>> types,Map<String,List<List<String>>> indexes,List<String> warnings,
                    Map<String,Set<String>> nullable){
-        this(types,fullParts(indexes),warnings,nullable,Map.of(),Map.of(),Map.of(),Map.of());
+        this(types,fullParts(indexes),warnings,nullable,Map.of(),Map.of(),Map.of(),Map.of(),Map.of());
     }
     private static Map<String,List<List<KeyPart>>> fullParts(Map<String,List<List<String>>> keys){
         var out=new HashMap<String,List<List<KeyPart>>>();
@@ -60,27 +74,37 @@ record MetadataReader(Map<String,Map<String,String>> types, Map<String,List<List
     static MetadataReader read(Connection c,Set<String> tables,boolean grouped) {
         return read(c,tables,Purpose.ANALYZE,grouped);
     }
-    static MetadataReader forSampling(Connection c,Set<String> tables){return read(c,tables,Purpose.SAMPLE,false);}
+    static MetadataReader forSampling(Connection c,Set<String> tables)throws SQLException{return readChecked(c,tables,Purpose.SAMPLE,false);}
     static MetadataReader readColumns(Connection c,String table){return read(c,Set.of(table),Purpose.REWRITE,false);}
     static MetadataReader rewriteColumns(Connection c,Set<String> tables){return read(c,tables,Purpose.REWRITE,false);}
     static MetadataReader forComparisons(Connection c,Set<String> tables){return read(c,tables,Purpose.COMPARISON,false);}
     private static MetadataReader read(Connection c,Set<String> tables,Purpose purpose,boolean retainDefinitions){
+        try{return readChecked(c,tables,purpose,retainDefinitions);}
+        catch(SQLException impossible){throw new IllegalStateException("Unexpected checked metadata failure",impossible);}
+    }
+    private static MetadataReader readChecked(Connection c,Set<String> tables,Purpose purpose,boolean retainDefinitions)throws SQLException{
         boolean inspectUnique=purpose==Purpose.SAMPLE,includeIndexes=inspectUnique || purpose==Purpose.ANALYZE;
         boolean includeText=purpose!=Purpose.REWRITE;
         var types=new HashMap<String,Map<String,String>>();
         var definitions=new HashMap<String,String>();
         var indexes=new HashMap<String,List<List<KeyPart>>>();
         var widths=new HashMap<String,Map<String,IndexWidth>>();
+        var budgets=new HashMap<String,KeyBudget>();
         var nullable=new HashMap<String,Set<String>>();
         var warnings=new ArrayList<String>();
         var domains=new HashMap<String,Map<String,TextDomain>>();
-        var unique=new HashMap<String,Set<String>>();
+        var unique=new HashMap<String,SamplingKeys>();
         for(var name:new TreeSet<>(tables)){
             var parts=name.split("\\.",2);
             String schema=parts.length==2?parts[0]:null, table=parts[parts.length-1];
             // SHOW resolves the same session-local name as the user's statement.
             // information_schema alone cannot distinguish a shadowing temporary table.
-            var definition=persistentDefinition(c,parts);
+            Optional<String> definition;
+            try{definition=checkedPersistentDefinition(c,parts);}
+            catch(SQLException unavailable){
+                if(inspectUnique)TraditionalPlan.Capture.rethrowSessionFailure(unavailable);
+                definition=Optional.empty();
+            }
             if(definition.isEmpty()){
                 warnings.add(name+": 无法确认当前会话对象为持久基础表；跳过依赖该表元数据的诊断与建议");
                 continue;
@@ -96,6 +120,9 @@ record MetadataReader(Map<String,Map<String,String>> types, Map<String,List<List
                     "(SELECT cs.maxlen FROM information_schema.character_sets cs WHERE cs.character_set_name=c.character_set_name) END,"+
                     "CASE WHEN data_type IN ('enum','set','bit') THEN column_type END":"";
             if(includeText)sizes+=",character_set_name,collation_name";
+            if(includeIndexes)sizes+=",(SELECT t.row_format FROM information_schema.tables t WHERE t.table_schema=c.table_schema"+
+                    " AND t.table_name=c.table_name AND BINARY t.table_schema=BINARY c.table_schema"+
+                    " AND BINARY t.table_name=BINARY c.table_name AND t.engine='InnoDB'),@@innodb_page_size";
             try(var s=c.prepareStatement("SELECT column_name,data_type,is_nullable"+sizes+" FROM information_schema.columns c"+where)){
                 bindDictionaryIdentity(s,schema,table);
                 var cols=new HashMap<String,String>();
@@ -104,6 +131,7 @@ record MetadataReader(Map<String,Map<String,String>> types, Map<String,List<List
                 var text=new HashMap<String,TextDomain>();
                 var lengths=new HashMap<String,IndexWidth>();
                 try(var r=s.executeQuery()){while(r.next()){
+                    if(includeIndexes && cols.isEmpty())budgets.put(name,KeyBudget.from(r.getString(13),r.getString(14)));
                     String col=r.getString(1);
                     if(col==null || col.isBlank())throw new SQLException("missing column identity");
                     // Keep the name in scope even if its type is unknown; do not bind to another table.
@@ -118,14 +146,14 @@ record MetadataReader(Map<String,Map<String,String>> types, Map<String,List<List
                     if("YES".equalsIgnoreCase(isNullable))allowsNull.add(col);
                     if(inspectUnique && "NO".equalsIgnoreCase(isNullable))notNull.add(col);
                 }}
-                if(inspectUnique)samplingKeys(definition.get(),notNull).ifPresent(keys->unique.put(name,keys));
+                if(inspectUnique)samplingKeys(definition.get(),notNull,allowsNull).ifPresent(keys->unique.put(name,keys));
                 domains.put(name,Map.copyOf(text));
                 widths.put(name,Map.copyOf(lengths));
                 nullable.put(name,Set.copyOf(allowsNull));
                 if(cols.containsValue(""))warnings.add(name+": 部分列缺少类型元数据，不推断其比较类型");
                 if(cols.isEmpty())warnings.add(name+": 列元数据不可见");
                 else types.put(name,Map.copyOf(cols));
-            }catch(SQLException e){warnings.add(name+": 无法读取列元数据");}
+            }catch(SQLException e){if(inspectUnique)TraditionalPlan.Capture.rethrowSessionFailure(e);warnings.add(name+": 无法读取列元数据");}
             if(!includeIndexes)continue;
             try(var s=c.prepareStatement("SELECT index_name,column_name,sub_part,collation FROM information_schema.statistics"+where+
                     " AND index_type='BTREE' AND is_visible='YES' ORDER BY index_name,seq_in_index")){
@@ -138,15 +166,16 @@ record MetadataReader(Map<String,Map<String,String>> types, Map<String,List<List
                     key.add(new KeyPart(col,sub==null?null:Integer.valueOf(sub),r.getString(4)));
                 }}
                 indexes.put(name,List.copyOf(keys.values()));
-            }catch(SQLException e){warnings.add(name+": 无法读取索引元数据");}
+            }catch(SQLException e){if(inspectUnique)TraditionalPlan.Capture.rethrowSessionFailure(e);warnings.add(name+": 无法读取索引元数据");}
         }
-        return new MetadataReader(types,indexes,warnings,nullable,widths,unique,domains,Map.copyOf(definitions));
+        return new MetadataReader(types,indexes,warnings,nullable,widths,unique,domains,Map.copyOf(definitions),Map.copyOf(budgets));
     }
     private static void bindDictionaryIdentity(PreparedStatement st,String schema,String table)throws SQLException{
         st.setString(1,schema);st.setString(2,table);st.setString(3,schema);st.setString(4,table);
     }
     // Absence means even the local storage engine is unproven: don't probe its data.
-    private static Optional<Set<String>> samplingKeys(String ddl,Set<String> notNull){
+    private static Optional<SamplingKeys> samplingKeys(String ddl,Set<String> notNull,Set<String> allowsNull){
+        var nullable=new TreeSet<String>(String.CASE_INSENSITIVE_ORDER);
         var result=new TreeSet<String>(String.CASE_INSENSITIVE_ORDER);
         if(ddl.contains("/*!"))return Optional.empty();
         try{
@@ -154,8 +183,9 @@ record MetadataReader(Map<String,Map<String,String>> types, Map<String,List<List
                 for(var key:TableUniqueness.keys(table))if(key.columns().size()==1){
                     String col=key.columns().getFirst();
                     if(key.primary() || notNull.contains(col))result.add(col);
+                    else if(allowsNull.contains(col))nullable.add(col);
                 }
-                return Optional.of(result);
+                return Optional.of(new SamplingKeys(result,nullable));
             }
         }catch(IllegalArgumentException unsupported){/* No proof of local storage. */}
         return Optional.empty();
@@ -164,8 +194,12 @@ record MetadataReader(Map<String,Map<String,String>> types, Map<String,List<List
         return persistentDefinition(c,parts).isPresent();
     }
     static Optional<String> persistentDefinition(Connection c,String[] parts){
+        try{return checkedPersistentDefinition(c,parts);}
+        catch(SQLException unavailable){return Optional.empty();}
+    }
+    private static Optional<String> checkedPersistentDefinition(Connection c,String[] parts)throws SQLException{
         for(String part:parts)if(!validName(part) || !part.matches("[A-Za-z_][A-Za-z_0-9]*"))return Optional.empty();
-        return persistentCatalogDefinition(c,parts);
+        return checkedCatalogDefinition(c,parts);
     }
     static boolean validName(String s){
         return s!=null && !s.isEmpty() && s.length()<=64 && s.chars().noneMatch(ch->ch==0 || Character.isSurrogate((char)ch));
@@ -179,12 +213,16 @@ record MetadataReader(Map<String,Map<String,String>> types, Map<String,List<List
         return result.toString();
     }
     static Optional<String> persistentCatalogDefinition(Connection c,String... parts){
+        try{return checkedCatalogDefinition(c,parts);}
+        catch(SQLException unavailable){return Optional.empty();}
+    }
+    static Optional<String> checkedCatalogDefinition(Connection c,String... parts)throws SQLException{
         String qualified=quoteNames(parts);
         try(var s=c.createStatement();var r=s.executeQuery("SHOW CREATE TABLE "+qualified)){
             if(!r.next())return Optional.empty();
             String ddl=r.getString(2);
             // Deliberately not a DDL parser. TEMPORARY, VIEW and unknown forms fail closed.
             return Optional.ofNullable(ddl).filter(sddl->sddl.startsWith("CREATE TABLE "));
-        }catch(SQLException unavailable){return Optional.empty();}
+        }
     }
 }

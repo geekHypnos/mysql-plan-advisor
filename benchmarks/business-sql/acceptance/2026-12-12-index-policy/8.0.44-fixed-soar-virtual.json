@@ -1,0 +1,32 @@
+{
+  "mysql": "8.0.44",
+  "jarSha256": "5aec0366a3d14bed7f59a82c300b7b7ae7e14aea23671fef09c689e74161e442",
+  "soarSha256": "a07b4750e2b5f9a650b8876f98eaa4787ebd4bfabdc60e520124ec157bc1469c",
+  "steps": [
+    {
+      "afterStatement": 0,
+      "workloadCandidate": true,
+      "upstreamCandidate": true,
+      "unexpectedIndexAdvice": false,
+      "upstreamIndexCases": [
+        "ALTER TABLE `fixture`.`probe_t` add index `idx_state` (`state`) ;\n"
+      ]
+    },
+    {
+      "afterStatement": 1,
+      "workloadCandidate": false,
+      "upstreamCandidate": false,
+      "unexpectedIndexAdvice": false,
+      "upstreamIndexCases": []
+    },
+    {
+      "afterStatement": 2,
+      "workloadCandidate": true,
+      "upstreamCandidate": true,
+      "unexpectedIndexAdvice": false,
+      "upstreamIndexCases": [
+        "ALTER TABLE `fixture`.`probe_t` add index `idx_state` (`state`) ;\n"
+      ]
+    }
+  ]
+}

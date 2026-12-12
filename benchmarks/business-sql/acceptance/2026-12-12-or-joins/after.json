@@ -1,0 +1,301 @@
+{
+  "commit": "c12ae96ca63adac5eda38ca07b6d0fdf33a8552b",
+  "soarSha256": "a07b4750e2b5f9a650b8876f98eaa4787ebd4bfabdc60e520124ec157bc1469c",
+  "jarSha256": "3b227992c406574a853f24eeb695074bae0130ad36a4766fc0aac14fd086abf2",
+  "executed": false,
+  "matched": 20,
+  "rows": [
+    {
+      "line": 1,
+      "sql": "select x.id from t x join u y on x.id=y.id where x.k=1 or x.k=4",
+      "fixed": "select x.id from t as x join u as y on x.id = y.id where x.k in (1, 4)",
+      "expectedChange": true,
+      "local": [
+        "select x.id from t x join u y on x.id=y.id where x.k IN (1, 4)"
+      ],
+      "comparison": "DIFFERENT",
+      "standard": "select x.id from t as x join u as y on x.id = y.id where x.k in (1, 4)",
+      "steps": [
+        "or2in:CANDIDATE_GENERATED"
+      ],
+      "matched": true
+    },
+    {
+      "line": 2,
+      "sql": "select x.id from t x join u y on x.id=y.id where x.k=1 or y.k=4",
+      "fixed": "select x.id from t as x join u as y on x.id = y.id where x.k = 1 or y.k = 4",
+      "expectedChange": false,
+      "local": [],
+      "comparison": "DIFFERENT",
+      "standard": "select x.id from t as x join u as y on x.id = y.id where x.k = 1 or y.k = 4",
+      "steps": [
+        "or2in:RULE_PRECONDITION_NOT_MET"
+      ],
+      "matched": true
+    },
+    {
+      "line": 3,
+      "sql": "select x.id from t x left join u y on y.k=1 or y.k=4",
+      "fixed": "select x.id from t as x left join u as y on y.k = 1 or y.k = 4",
+      "expectedChange": false,
+      "local": [],
+      "comparison": "DIFFERENT",
+      "standard": "select x.id from t as x left join u as y on y.k = 1 or y.k = 4",
+      "steps": [
+        "or2in:RULE_PRECONDITION_NOT_MET"
+      ],
+      "matched": true
+    },
+    {
+      "line": 4,
+      "sql": "select x.id from t x left join u y on (y.k=1 or y.k=4)",
+      "fixed": "select x.id from t as x left join u as y on (y.k in (1, 4))",
+      "expectedChange": true,
+      "local": [
+        "select x.id from t x left join u y on (y.k IN (1, 4))"
+      ],
+      "comparison": "DIFFERENT",
+      "standard": "select x.id from t as x left join u as y on (y.k in (1, 4))",
+      "steps": [
+        "or2in:CANDIDATE_GENERATED"
+      ],
+      "matched": true
+    },
+    {
+      "line": 5,
+      "sql": "select x.id,y.id from t x left join u y on x.k=y.k and (y.active=1 or y.active=0)",
+      "fixed": "select x.id, y.id from t as x left join u as y on x.k = y.k and (y.active in (1, 0))",
+      "expectedChange": true,
+      "local": [
+        "select x.id,y.id from t x left join u y on x.k=y.k AND (y.active IN (1, 0))"
+      ],
+      "comparison": "DIFFERENT",
+      "standard": "select x.id, y.id from t as x left join u as y on x.k = y.k and (y.active in (1, 0))",
+      "steps": [
+        "or2in:CANDIDATE_GENERATED"
+      ],
+      "matched": true
+    },
+    {
+      "line": 6,
+      "sql": "select x.id,y.id from t x right join u y on x.k=y.k and (x.active=1 or x.active=0)",
+      "fixed": "select x.id, y.id from t as x right join u as y on x.k = y.k and (x.active in (1, 0))",
+      "expectedChange": true,
+      "local": [
+        "select x.id,y.id from t x right join u y on x.k=y.k AND (x.active IN (1, 0))"
+      ],
+      "comparison": "DIFFERENT",
+      "standard": "select x.id, y.id from t as x right join u as y on x.k = y.k and (x.active in (1, 0))",
+      "steps": [
+        "or2in:CANDIDATE_GENERATED"
+      ],
+      "matched": true
+    },
+    {
+      "line": 7,
+      "sql": "select x.id,y.id from t x left join u y on x.k=y.k and (y.active=1 or y.active=0) where x.id=1 or x.id=2",
+      "fixed": "select x.id, y.id from t as x left join u as y on x.k = y.k and (y.active in (1, 0)) where x.id in (1, 2)",
+      "expectedChange": true,
+      "local": [
+        "select x.id,y.id from t x left join u y on x.k=y.k AND (y.active IN (1, 0)) where x.id IN (1, 2)"
+      ],
+      "comparison": "DIFFERENT",
+      "standard": "select x.id, y.id from t as x left join u as y on x.k = y.k and (y.active in (1, 0)) where x.id in (1, 2)",
+      "steps": [
+        "or2in:CANDIDATE_GENERATED"
+      ],
+      "matched": true
+    },
+    {
+      "line": 8,
+      "sql": "select x.id,y.id from t x join t y on x.k=y.k where x.id=2 or x.id=3",
+      "fixed": "select x.id, y.id from t as x join t as y on x.k = y.k where x.id in (2, 3)",
+      "expectedChange": true,
+      "local": [
+        "select x.id,y.id from t x join t y on x.k=y.k where x.id IN (2, 3)"
+      ],
+      "comparison": "DIFFERENT",
+      "standard": "select x.id, y.id from t as x join t as y on x.k = y.k where x.id in (2, 3)",
+      "steps": [
+        "or2in:CANDIDATE_GENERATED"
+      ],
+      "matched": true
+    },
+    {
+      "line": 9,
+      "sql": "select x.id,y.id from t x join t y on x.k=y.k where x.id=2 or y.id=3",
+      "fixed": "select x.id, y.id from t as x join t as y on x.k = y.k where x.id = 2 or y.id = 3",
+      "expectedChange": false,
+      "local": [],
+      "comparison": "DIFFERENT",
+      "standard": "select x.id, y.id from t as x join t as y on x.k = y.k where x.id = 2 or y.id = 3",
+      "steps": [
+        "or2in:RULE_PRECONDITION_NOT_MET"
+      ],
+      "matched": true
+    },
+    {
+      "line": 10,
+      "sql": "select x.id from t x join u y using(id) where x.k=1 or x.k=4",
+      "fixed": "select x.id from t as x join u as y using (id) where x.k in (1, 4)",
+      "expectedChange": true,
+      "local": [
+        "select x.id from t x join u y using(id) where x.k IN (1, 4)"
+      ],
+      "comparison": "DIFFERENT",
+      "standard": "select x.id from t as x join u as y using (id) where x.k in (1, 4)",
+      "steps": [
+        "or2in:CANDIDATE_GENERATED"
+      ],
+      "matched": true
+    },
+    {
+      "line": 11,
+      "sql": "select x.id from t x join u y on x.id=y.id where x.k=1 or x.k=4 or y.active=0 or y.active=1",
+      "fixed": "select x.id from t as x join u as y on x.id = y.id where x.k in (1, 4) or y.active in (0, 1)",
+      "expectedChange": true,
+      "local": [
+        "select x.id from t x join u y on x.id=y.id where x.k IN (1, 4) OR y.active IN (0, 1)"
+      ],
+      "comparison": "DIFFERENT",
+      "standard": "select x.id from t as x join u as y on x.id = y.id where x.k in (1, 4) or y.active in (0, 1)",
+      "steps": [
+        "or2in:CANDIDATE_GENERATED"
+      ],
+      "matched": true
+    },
+    {
+      "line": 12,
+      "sql": "select x.id from t x join u y on x.id=y.id where (x.k=1 or x.k=4) or x.k=3",
+      "fixed": "select x.id from t as x join u as y on x.id = y.id where (x.k in (1, 4)) or x.k = 3",
+      "expectedChange": true,
+      "local": [
+        "select x.id from t x join u y on x.id=y.id where (x.k IN (1, 4)) OR x.k=3"
+      ],
+      "comparison": "DIFFERENT",
+      "standard": "select x.id from t as x join u as y on x.id = y.id where (x.k in (1, 4)) or x.k = 3",
+      "steps": [
+        "or2in:CANDIDATE_GENERATED"
+      ],
+      "matched": true
+    },
+    {
+      "line": 13,
+      "sql": "select x.id from t x left join u y on x.id=y.id where y.k in (1,2) or y.k=4",
+      "fixed": "select x.id from t as x left join u as y on x.id = y.id where y.k in (1, 2, 4)",
+      "expectedChange": true,
+      "local": [
+        "select x.id from t x left join u y on x.id=y.id where y.k IN (1, 2, 4)"
+      ],
+      "comparison": "DIFFERENT",
+      "standard": "select x.id from t as x left join u as y on x.id = y.id where y.k in (1, 2, 4)",
+      "steps": [
+        "or2in:CANDIDATE_GENERATED"
+      ],
+      "matched": true
+    },
+    {
+      "line": 14,
+      "sql": "select x.id from t x join u y on x.k=y.k where x.id=2 or x.id=2",
+      "fixed": "select x.id from t as x join u as y on x.k = y.k where x.id = 2",
+      "expectedChange": true,
+      "local": [
+        "select x.id from t x join u y on x.k=y.k where x.id = 2"
+      ],
+      "comparison": "DIFFERENT",
+      "standard": "select x.id from t as x join u as y on x.k = y.k where x.id = 2",
+      "steps": [
+        "or2in:CANDIDATE_GENERATED"
+      ],
+      "matched": true
+    },
+    {
+      "line": 15,
+      "sql": "select x.id from t x left join u y on x.k=y.k and (y.id=2 or y.id=3) left join t z on y.id=z.id and (z.k=1 or z.k=4) where x.id=1 or x.id=2",
+      "fixed": "select x.id from t as x left join u as y on x.k = y.k and (y.id in (2, 3)) left join t as z on y.id = z.id and (z.k in (1, 4)) where x.id in (1, 2)",
+      "expectedChange": true,
+      "local": [
+        "select x.id from t x left join u y on x.k=y.k AND (y.id IN (2, 3)) left join t z on y.id=z.id AND (z.k IN (1, 4)) where x.id IN (1, 2)"
+      ],
+      "comparison": "DIFFERENT",
+      "standard": "select x.id from t as x left join u as y on x.k = y.k and (y.id in (2, 3)) left join t as z on y.id = z.id and (z.k in (1, 4)) where x.id in (1, 2)",
+      "steps": [
+        "or2in:CANDIDATE_GENERATED"
+      ],
+      "matched": true
+    },
+    {
+      "line": 16,
+      "sql": "select x.id from t x join u y on x.id=y.id where y.k=1 or y.k=4 union all select x.id from u x join t y on x.id=y.id where y.active=0 or y.active=1",
+      "fixed": "select x.id from t as x join u as y on x.id = y.id where y.k in (1, 4) union all select x.id from u as x join t as y on x.id = y.id where y.active in (0, 1)",
+      "expectedChange": true,
+      "local": [
+        "select x.id from t x join u y on x.id=y.id where y.k IN (1, 4) union all select x.id from u x join t y on x.id=y.id where y.active IN (0, 1)"
+      ],
+      "comparison": "DIFFERENT",
+      "standard": "select x.id from t as x join u as y on x.id = y.id where y.k in (1, 4) union all select x.id from u as x join t as y on x.id = y.id where y.active in (0, 1)",
+      "steps": [
+        "or2in:CANDIDATE_GENERATED"
+      ],
+      "matched": true
+    },
+    {
+      "line": 17,
+      "sql": "select x.id from t x join u y on x.id=y.id where x.id=1 union all select x.id from u x join t y on x.id=y.id where x.id=2",
+      "fixed": "select x.id from t as x join u as y on x.id = y.id where x.id = 1 union all select x.id from u as x join t as y on x.id = y.id where x.id = 2",
+      "expectedChange": false,
+      "local": [],
+      "comparison": "DIFFERENT",
+      "standard": "select x.id from t as x join u as y on x.id = y.id where x.id = 1 union all select x.id from u as x join t as y on x.id = y.id where x.id = 2",
+      "steps": [
+        "or2in:RULE_PRECONDITION_NOT_MET"
+      ],
+      "matched": true
+    },
+    {
+      "line": 18,
+      "sql": "select x.id from t x cross join u y where x.k=1 or x.k=4",
+      "fixed": "select x.id from t as x join u as y where x.k in (1, 4)",
+      "expectedChange": true,
+      "local": [
+        "select x.id from t x cross join u y where x.k IN (1, 4)"
+      ],
+      "comparison": "DIFFERENT",
+      "standard": "select x.id from t as x join u as y where x.k in (1, 4)",
+      "steps": [
+        "or2in:CANDIDATE_GENERATED"
+      ],
+      "matched": true
+    },
+    {
+      "line": 19,
+      "sql": "select x.id from t x join u y on x.id=y.id where x.k=1 or y.id=3 or x.k=4",
+      "fixed": "select x.id from t as x join u as y on x.id = y.id where y.id = 3 or x.k in (1, 4)",
+      "expectedChange": true,
+      "local": [
+        "select x.id from t x join u y on x.id=y.id where y.id=3 OR x.k IN (1, 4)"
+      ],
+      "comparison": "DIFFERENT",
+      "standard": "select x.id from t as x join u as y on x.id = y.id where y.id = 3 or x.k in (1, 4)",
+      "steps": [
+        "or2in:CANDIDATE_GENERATED"
+      ],
+      "matched": true
+    },
+    {
+      "line": 20,
+      "sql": "select x.id from t x left join u y on (x.id=y.id and (y.k=1 or y.k=4)) where x.active=0 or x.active=1",
+      "fixed": "select x.id from t as x left join u as y on (x.id = y.id and (y.k in (1, 4))) where x.active in (0, 1)",
+      "expectedChange": true,
+      "local": [
+        "select x.id from t x left join u y on (x.id=y.id AND (y.k IN (1, 4))) where x.active IN (0, 1)"
+      ],
+      "comparison": "DIFFERENT",
+      "standard": "select x.id from t as x left join u as y on (x.id = y.id and (y.k in (1, 4))) where x.active in (0, 1)",
+      "steps": [
+        "or2in:CANDIDATE_GENERATED"
+      ],
+      "matched": true
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+[
+  {
+    "id": 21,
+    "rule": "standard",
+    "sql": "select (a+b)*id from t where id in(1,2)",
+    "fixed": "select (a + b) * id from t where id in (1, 2)"
+  },
+  {
+    "id": 22,
+    "rule": "standard",
+    "sql": "select x.`a+b` from (select a+b from t) x",
+    "fixed": "select x.`a+b` from (select a + b from t) as x"
+  },
+  {
+    "id": 23,
+    "rule": "standard",
+    "sql": "select (a+b)*id as total from t where id in(1,2)",
+    "fixed": "select (a + b) * id as total from t where id in (1, 2)"
+  },
+  {
+    "id": 24,
+    "rule": "standard",
+    "sql": "select count(*) from t where id in(1,2)",
+    "fixed": "select count(*) from t where id in (1, 2)"
+  },
+  {
+    "id": 25,
+    "rule": "standard",
+    "sql": "select a+b from t where id=1 union all select b+a from t where id=2",
+    "fixed": "select a + b from t where id = 1 union all select b + a from t where id = 2"
+  }
+]

@@ -1,0 +1,21 @@
+{
+  "jar_sha256": "2dabe214c2c03b63d20ea040fbac1c2d45368b37049965d058d2cd0326857f48",
+  "archive_sha256": "6ceedf9131802e8c9ead51996caf7876217a2db3a83e069321ca8b7d724898c6",
+  "replays": {
+    "soar": {
+      "rows": 349,
+      "sha256": "2af7f207e383611e7edd9b0b7f48b70e879acba54f9ff805b90a8adbebbe7f4f",
+      "identical_to": "benchmarks/business-sql/acceptance/2026-12-02-no-db/soar.csv"
+    },
+    "noenv": {
+      "rows": 85,
+      "sha256": "492db6bd78e384a1b6610e298d225e8883410dc8aa8bf8f6dcf0817f30224c40",
+      "identical_to": "benchmarks/business-sql/acceptance/2026-12-02-no-db/noenv.csv"
+    },
+    "rewrites": {
+      "rows": 90,
+      "sha256": "bee58c597822c820eb4159209aa410eedd3fce3a2fc4702724bf0e6c290008cd",
+      "identical_to": "benchmarks/business-sql/acceptance/2026-12-02-no-db/rewrites.csv"
+    }
+  }
+}

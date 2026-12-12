@@ -27,12 +27,12 @@ final class TraditionalPlanCapture {
         // Read warnings BEFORE session status; another statement can replace the diagnostics area.
         if(capture.warnings()){
             try{warnings=warnings(c);}
-            catch(SQLException ex){missing.add("warnings");}
+            catch(SQLException ex){TraditionalPlan.Capture.rethrowSessionFailure(ex);missing.add("warnings");}
         }
         Double cost=null;
         if(capture.lastQueryCost()){
             try{cost=cost(c);}
-            catch(SQLException ex){missing.add("lastQueryCost");}
+            catch(SQLException ex){TraditionalPlan.Capture.rethrowSessionFailure(ex);missing.add("lastQueryCost");}
         }
         var hits=new ArrayList<>(plan.findings());
         if(cost!=null && cost>capture.maxQueryCost()){

@@ -18,6 +18,23 @@ record IndexPredicate(Column column,boolean equality,List<?> values,Column peer)
                 inner.getSelectItem(0).getExpression() instanceof Column right)return new Membership(left,right);
         return null;
     }
+    static List<IndexPredicate> offlineParts(Expression e,boolean fixedNoEnv){
+        // IndexAdvise counts tuple elements (including NULL), not distinct usable
+        // lookups. Its first syntactic range consumes the no-environment range slot.
+        if(fixedNoEnv && e instanceof InExpression in && !in.isNot() && in.getLeftExpression() instanceof Column c &&
+                in.getRightExpression() instanceof ParenthesedExpressionList<?> list && !list.isEmpty() &&
+                list.stream().anyMatch(NullValue.class::isInstance) && list.stream().allMatch(v->v instanceof NullValue || literal(v)))
+            return List.of(new IndexPredicate(c,list.size()==1,list,null));
+        if(fixedNoEnv && e instanceof Between b && b.getLeftExpression() instanceof Column c &&
+                descending(b.getBetweenExpressionStart(),b.getBetweenExpressionEnd()))
+            return List.of(new IndexPredicate(c,false,List.of(b.getBetweenExpressionStart(),b.getBetweenExpressionEnd()),null));
+        // Pinned SOAR treats patterns other than leading % as hints, not proven ranges.
+        if(e instanceof LikeExpression l && l.getLeftExpression() instanceof Column c &&
+                l.getRightExpression() instanceof StringValue pattern &&
+                (l.getEscape()==null ? !pattern.getValue().startsWith("%") : LikePrefix.of(l)==LikePrefix.FIXED))
+            return List.of(new IndexPredicate(c,false,List.of(pattern),null));
+        return parts(e);
+    }
     static List<IndexPredicate> parts(Expression e){
         if(e instanceof InExpression in && !in.isNot() && in.getLeftExpression() instanceof Column c &&
                 in.getRightExpression() instanceof ParenthesedExpressionList<?> list){
@@ -32,10 +49,19 @@ record IndexPredicate(Column column,boolean equality,List<?> values,Column peer)
             if(literal(lo) && literal(hi) && !descending(lo,hi))
                 return List.of(new IndexPredicate(c,false,List.of(lo,hi),null));
         }
+        // Truth tests can match multiple distinct values, including NULL for IS NOT.
+        if(e instanceof IsBooleanExpression b && b.getLeftExpression() instanceof Column c)
+            return List.of(new IndexPredicate(c,false,List.of(),null));
         if(e instanceof IsNullExpression n && n.getLeftExpression() instanceof Column c)
             return List.of(new IndexPredicate(c,!n.isNot(),List.of(),null));
         if(e instanceof LikeExpression l && !l.isNot() && l.getLeftExpression() instanceof Column c && LikePrefix.of(l)==LikePrefix.FIXED)
             return List.of(new IndexPredicate(c,false,List.of(l.getRightExpression()),null));
+        if(e instanceof CosineSimilarity eq){
+            var l=eq.getLeftExpression();var r=eq.getRightExpression();
+            if(l instanceof Column col && r instanceof NullValue)return List.of(new IndexPredicate(col,true,List.of(),null));
+            if(r instanceof Column col && l instanceof NullValue)return List.of(new IndexPredicate(col,true,List.of(),null));
+            var parts=new ArrayList<IndexPredicate>(2);side(parts,l,r,true);side(parts,r,l,true);return parts;
+        }
         if(e instanceof EqualsTo || e instanceof GreaterThan || e instanceof GreaterThanEquals || e instanceof MinorThan ||
                 e instanceof MinorThanEquals || e instanceof NotEqualsTo){
             var b=(BinaryExpression)e;var parts=new ArrayList<IndexPredicate>(2);

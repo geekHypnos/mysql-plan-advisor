@@ -17,7 +17,8 @@ final class ChainedComparison {
     private static final Set<String> BOUNDARY=Set.of("AND","OR",")",";","GROUP","HAVING","ORDER","LIMIT");
     private record Chain(int start,int middleEnd,int end){}
 
-    static List<Finding> review(String sql,Function<String,List<Finding>> entry){
+    static List<Finding> review(String sql,Function<String,List<Finding>> entry){return review(sql,entry,false);}
+    static List<Finding> review(String sql,Function<String,List<Finding>> entry,boolean fixedPolicy){
         try{return entry.apply(sql);}
         catch(IllegalArgumentException original){
             if(!(original.getCause() instanceof JSQLParserException) || sql.contains("/*!") || sql.contains("/*+"))throw original;
@@ -45,7 +46,7 @@ final class ChainedComparison {
                     if(hit.code().equals("RES.009"))confirmed.add(span);
                     Object value=e.value();
                     if(value.equals(grouped.substring(e.span().start(),e.span().end())))value=sql.substring(start,end);
-                    evidence.add(Evidence.sql(span,e.metric(),value,e.unit()));
+                    evidence.add(Evidence.sql(span,fixedPolicy&&hit.code().equals("RES.009")?"ungrouped_equality_chain":e.metric(),value,e.unit()));
                 }
                 findings.add(new Finding(hit.code(),hit.severity(),hit.message(),evidence,hit.recommendation()));
             }

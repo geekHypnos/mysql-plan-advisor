@@ -1,0 +1,154 @@
+{
+  "mysql": "8.0.20",
+  "jarSha256": "5b8fb2cb3fe4fc83f5aff7913f6ad2f577c50fde15aef568478febda7e28fa9a",
+  "cases": [
+    {
+      "line": 537,
+      "candidate": "SELECT * FROM city JOIN country using (country_id) WHERE city.city_id = 1",
+      "equalReadProjection": true,
+      "previewRows": 1,
+      "fixtureAffectedRows": 2,
+      "fixtureDataRestored": true,
+      "columnLabels": [
+        "country_id",
+        "city_id",
+        "city",
+        "last_update",
+        "country"
+      ],
+      "jdbcTypes": [
+        4,
+        4,
+        12,
+        93,
+        12
+      ]
+    },
+    {
+      "line": 543,
+      "candidate": "SELECT * FROM city AS a1 JOIN country AS a2 WHERE a1.country_id=a2.country_id",
+      "equalReadProjection": true,
+      "previewRows": 3,
+      "fixtureAffectedRows": 5,
+      "fixtureDataRestored": true,
+      "columnLabels": [
+        "city_id",
+        "country_id",
+        "city",
+        "last_update",
+        "country_id",
+        "country"
+      ],
+      "jdbcTypes": [
+        4,
+        4,
+        12,
+        93,
+        4,
+        12
+      ]
+    },
+    {
+      "line": 546,
+      "candidate": "SELECT * FROM city AS a1 JOIN country AS a2 WHERE a1.country_id=a2.country_id",
+      "equalReadProjection": true,
+      "previewRows": 3,
+      "fixtureAffectedRows": 5,
+      "fixtureDataRestored": true,
+      "columnLabels": [
+        "city_id",
+        "country_id",
+        "city",
+        "last_update",
+        "country_id",
+        "country"
+      ],
+      "jdbcTypes": [
+        4,
+        4,
+        12,
+        93,
+        4,
+        12
+      ]
+    },
+    {
+      "line": 552,
+      "candidate": "SELECT * FROM city JOIN country USING(country_id) WHERE city.city_id=10",
+      "equalReadProjection": true,
+      "previewRows": 1,
+      "fixtureAffectedRows": 2,
+      "fixtureDataRestored": true,
+      "columnLabels": [
+        "country_id",
+        "city_id",
+        "city",
+        "last_update",
+        "country"
+      ],
+      "jdbcTypes": [
+        4,
+        4,
+        12,
+        93,
+        12
+      ]
+    },
+    {
+      "line": 555,
+      "candidate": "SELECT * FROM city JOIN country ON city.country_id = country.country_id JOIN address ON city.city_id = address.city_id WHERE city.city_id=10",
+      "equalReadProjection": true,
+      "previewRows": 2,
+      "fixtureAffectedRows": 2,
+      "fixtureDataRestored": true,
+      "columnLabels": [
+        "city_id",
+        "country_id",
+        "city",
+        "last_update",
+        "country_id",
+        "country",
+        "address_id",
+        "city_id"
+      ],
+      "jdbcTypes": [
+        4,
+        4,
+        12,
+        93,
+        4,
+        12,
+        4,
+        4
+      ]
+    },
+    {
+      "line": 573,
+      "candidate": "SELECT 10 FROM dual",
+      "equalReadProjection": true,
+      "previewRows": 1,
+      "fixtureAffectedRows": 1,
+      "fixtureDataRestored": true,
+      "columnLabels": [
+        "10"
+      ],
+      "jdbcTypes": [
+        -5
+      ]
+    },
+    {
+      "line": 576,
+      "candidate": "SELECT 10 FROM dual",
+      "equalReadProjection": true,
+      "previewRows": 1,
+      "fixtureAffectedRows": 1,
+      "fixtureDataRestored": true,
+      "columnLabels": [
+        "10"
+      ],
+      "jdbcTypes": [
+        -5
+      ]
+    }
+  ]
+}

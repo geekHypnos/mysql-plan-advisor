@@ -1,0 +1,406 @@
+{
+  "mysql": "8.0.20",
+  "jarSha256": "864d9ea6b4a6e4491312d33a24d88a3d12222d1b9f111e001f639a99e9bd08f3",
+  "fixtureSha256": "9e1065610164d10f0d9f0691cbed6cbfe421122e3d317b00f81b04925ca9214e",
+  "soarSha256": "a07b4750e2b5f9a650b8876f98eaa4787ebd4bfabdc60e520124ec157bc1469c",
+  "cases": [
+    {
+      "id": 1,
+      "rule": "orderbynull",
+      "reason": "CANDIDATE_GENERATED",
+      "ordered": false,
+      "matchesFixed": true,
+      "originalRows": 4,
+      "outputRows": 4,
+      "nullRows": 1,
+      "outcome": "SAME_LABELS_TYPES_AND_ROWS",
+      "candidate": "SELECT a,COUNT(*) AS n FROM t GROUP BY a ORDER BY NULL",
+      "labels": [
+        "a",
+        "n"
+      ],
+      "jdbcTypes": [
+        4,
+        -5
+      ]
+    },
+    {
+      "id": 2,
+      "rule": "orderbynull",
+      "reason": "RULE_PRECONDITION_NOT_MET",
+      "ordered": true,
+      "matchesFixed": true,
+      "originalRows": 4,
+      "outputRows": 4,
+      "nullRows": 1,
+      "outcome": "SAME_LABELS_TYPES_AND_ROWS",
+      "labels": [
+        "a",
+        "n"
+      ],
+      "jdbcTypes": [
+        4,
+        -5
+      ]
+    },
+    {
+      "id": 3,
+      "rule": "unionall",
+      "reason": "CANDIDATE_GENERATED",
+      "ordered": false,
+      "matchesFixed": true,
+      "originalRows": 5,
+      "outputRows": 12,
+      "nullRows": 2,
+      "outcome": "DUPLICATES_PRESERVED_NOT_EQUIVALENT",
+      "candidate": "SELECT a FROM t UNION ALL SELECT a FROM u",
+      "labels": [
+        "a"
+      ],
+      "jdbcTypes": [
+        4
+      ]
+    },
+    {
+      "id": 4,
+      "rule": "unionall",
+      "reason": "RULE_PRECONDITION_NOT_MET",
+      "ordered": false,
+      "matchesFixed": true,
+      "originalRows": 12,
+      "outputRows": 12,
+      "nullRows": 2,
+      "outcome": "SAME_LABELS_TYPES_AND_ROWS",
+      "labels": [
+        "a"
+      ],
+      "jdbcTypes": [
+        4
+      ]
+    },
+    {
+      "id": 5,
+      "rule": "rmparenthesis",
+      "reason": "CANDIDATE_GENERATED",
+      "ordered": true,
+      "matchesFixed": true,
+      "originalRows": 2,
+      "outputRows": 2,
+      "nullRows": 0,
+      "outcome": "SAME_LABELS_TYPES_AND_ROWS",
+      "candidate": "SELECT id FROM t WHERE (a=1 OR a=2) AND b=3 ORDER BY id",
+      "labels": [
+        "id"
+      ],
+      "jdbcTypes": [
+        4
+      ]
+    },
+    {
+      "id": 6,
+      "rule": "rmparenthesis",
+      "reason": "RULE_PRECONDITION_NOT_MET",
+      "ordered": true,
+      "matchesFixed": true,
+      "originalRows": 2,
+      "outputRows": 2,
+      "nullRows": 0,
+      "outcome": "SAME_LABELS_TYPES_AND_ROWS",
+      "labels": [
+        "id"
+      ],
+      "jdbcTypes": [
+        4
+      ]
+    },
+    {
+      "id": 7,
+      "rule": "rmparenthesis",
+      "reason": "CANDIDATE_GENERATED",
+      "ordered": true,
+      "matchesFixed": true,
+      "originalRows": 9,
+      "outputRows": 9,
+      "nullRows": 0,
+      "outcome": "SAME_LABELS_TYPES_AND_ROWS",
+      "candidate": "SELECT t.id FROM t LEFT JOIN u ON t.a=u.a AND (u.b=3 OR u.b=4) ORDER BY t.id,u.id",
+      "labels": [
+        "id"
+      ],
+      "jdbcTypes": [
+        4
+      ]
+    },
+    {
+      "id": 8,
+      "rule": "rmparenthesis",
+      "reason": "CANDIDATE_GENERATED",
+      "ordered": true,
+      "matchesFixed": true,
+      "originalRows": 2,
+      "outputRows": 2,
+      "nullRows": 0,
+      "outcome": "SAME_LABELS_TYPES_AND_ROWS",
+      "candidate": "SELECT id FROM t WHERE a IN (SELECT a FROM u WHERE b=3) ORDER BY id",
+      "labels": [
+        "id"
+      ],
+      "jdbcTypes": [
+        4
+      ]
+    },
+    {
+      "id": 9,
+      "rule": "standard",
+      "reason": "CANDIDATE_GENERATED",
+      "ordered": true,
+      "matchesFixed": true,
+      "originalRows": 3,
+      "outputRows": 3,
+      "nullRows": 1,
+      "outcome": "SAME_LABELS_TYPES_AND_ROWS",
+      "candidate": "SELECT id, 'a;b' AS msg, `a` FROM t WHERE b = 3 ORDER BY id",
+      "labels": [
+        "id",
+        "msg",
+        "a"
+      ],
+      "jdbcTypes": [
+        4,
+        12,
+        4
+      ]
+    },
+    {
+      "id": 10,
+      "rule": "standard",
+      "reason": "RULE_PRECONDITION_NOT_MET",
+      "ordered": true,
+      "matchesFixed": true,
+      "originalRows": 7,
+      "outputRows": 7,
+      "nullRows": 0,
+      "outcome": "SAME_LABELS_TYPES_AND_ROWS",
+      "labels": [
+        "id",
+        "msg"
+      ],
+      "jdbcTypes": [
+        4,
+        12
+      ]
+    },
+    {
+      "id": 11,
+      "rule": "delimiter",
+      "reason": "CANDIDATE_GENERATED",
+      "ordered": true,
+      "matchesFixed": true,
+      "originalRows": 7,
+      "outputRows": 7,
+      "nullRows": 0,
+      "outcome": "SAME_LABELS_TYPES_AND_ROWS",
+      "candidate": "SELECT id, 'a;b' AS msg FROM t ORDER BY id;",
+      "labels": [
+        "id",
+        "msg"
+      ],
+      "jdbcTypes": [
+        4,
+        12
+      ]
+    },
+    {
+      "id": 12,
+      "rule": "delimiter",
+      "reason": "RULE_PRECONDITION_NOT_MET",
+      "ordered": true,
+      "matchesFixed": true,
+      "originalRows": 7,
+      "outputRows": 7,
+      "nullRows": 0,
+      "outcome": "SAME_LABELS_TYPES_AND_ROWS",
+      "labels": [
+        "id",
+        "msg"
+      ],
+      "jdbcTypes": [
+        4,
+        12
+      ]
+    },
+    {
+      "id": 13,
+      "rule": "innull",
+      "reason": "UPSTREAM_NO_OP",
+      "ordered": false,
+      "matchesFixed": true,
+      "originalRows": 2,
+      "outputRows": 2,
+      "nullRows": 0,
+      "outcome": "SAME_LABELS_TYPES_AND_ROWS",
+      "labels": [
+        "id"
+      ],
+      "jdbcTypes": [
+        4
+      ]
+    },
+    {
+      "id": 14,
+      "rule": "innull",
+      "reason": "UPSTREAM_NO_OP",
+      "ordered": false,
+      "matchesFixed": true,
+      "originalRows": 0,
+      "outputRows": 0,
+      "nullRows": 0,
+      "outcome": "SAME_LABELS_TYPES_AND_ROWS",
+      "labels": [
+        "id"
+      ],
+      "jdbcTypes": [
+        4
+      ]
+    },
+    {
+      "id": 15,
+      "rule": "or2union",
+      "reason": "UPSTREAM_NO_OP",
+      "ordered": false,
+      "matchesFixed": true,
+      "originalRows": 4,
+      "outputRows": 4,
+      "nullRows": 0,
+      "outcome": "SAME_LABELS_TYPES_AND_ROWS",
+      "labels": [
+        "id"
+      ],
+      "jdbcTypes": [
+        4
+      ]
+    },
+    {
+      "id": 16,
+      "rule": "or2union",
+      "reason": "UPSTREAM_NO_OP",
+      "ordered": false,
+      "matchesFixed": true,
+      "originalRows": 4,
+      "outputRows": 4,
+      "nullRows": 0,
+      "outcome": "SAME_LABELS_TYPES_AND_ROWS",
+      "labels": [
+        "id"
+      ],
+      "jdbcTypes": [
+        4
+      ]
+    },
+    {
+      "id": 17,
+      "rule": "join2sub",
+      "reason": "UPSTREAM_NO_OP",
+      "ordered": false,
+      "matchesFixed": true,
+      "originalRows": 6,
+      "outputRows": 6,
+      "nullRows": 0,
+      "outcome": "SAME_LABELS_TYPES_AND_ROWS",
+      "labels": [
+        "a"
+      ],
+      "jdbcTypes": [
+        4
+      ]
+    }
+  ],
+  "sqlMode": "ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION",
+  "charset": "utf8mb4",
+  "collation": "utf8mb4_0900_ai_ci",
+  "formatLabels": [
+    {
+      "id": 21,
+      "local": "SELECT (a+b)*id FROM t WHERE id IN (1, 2)",
+      "fixedErrno": 0,
+      "localErrno": 0,
+      "rows": 2,
+      "sourceLabels": [
+        "(a+b)*id"
+      ],
+      "fixedLabels": [
+        "(a + b) * id"
+      ],
+      "localLabels": [
+        "(a+b)*id"
+      ],
+      "sameLabelsTypesAndRows": true
+    },
+    {
+      "id": 22,
+      "local": "SELECT x.`a+b` FROM (SELECT a+b FROM t) x",
+      "fixedErrno": 1054,
+      "localErrno": 0,
+      "rows": 7,
+      "sourceLabels": [
+        "a+b"
+      ],
+      "fixedLabels": [],
+      "localLabels": [
+        "a+b"
+      ],
+      "sameLabelsTypesAndRows": true
+    },
+    {
+      "id": 23,
+      "local": "SELECT (a + b) * id AS total FROM t WHERE id IN (1, 2)",
+      "fixedErrno": 0,
+      "localErrno": 0,
+      "rows": 2,
+      "sourceLabels": [
+        "total"
+      ],
+      "fixedLabels": [
+        "total"
+      ],
+      "localLabels": [
+        "total"
+      ],
+      "sameLabelsTypesAndRows": true
+    },
+    {
+      "id": 24,
+      "local": "SELECT count(*) FROM t WHERE id IN (1, 2)",
+      "fixedErrno": 0,
+      "localErrno": 0,
+      "rows": 1,
+      "sourceLabels": [
+        "count(*)"
+      ],
+      "fixedLabels": [
+        "count(*)"
+      ],
+      "localLabels": [
+        "count(*)"
+      ],
+      "sameLabelsTypesAndRows": true
+    },
+    {
+      "id": 25,
+      "local": "SELECT a+b FROM t WHERE id = 1 UNION ALL SELECT b+a FROM t WHERE id = 2",
+      "fixedErrno": 0,
+      "localErrno": 0,
+      "rows": 2,
+      "sourceLabels": [
+        "a+b"
+      ],
+      "fixedLabels": [
+        "a + b"
+      ],
+      "localLabels": [
+        "a+b"
+      ],
+      "sameLabelsTypesAndRows": true
+    }
+  ]
+}

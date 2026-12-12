@@ -1,0 +1,60 @@
+{
+  "commit": "c12ae96ca63adac5eda38ca07b6d0fdf33a8552b",
+  "orderedIds": [
+    "KWR.001",
+    "ERR.000",
+    "SUB.001",
+    "ARG.005",
+    "JOI.006",
+    "SUB.004",
+    "KEY.007",
+    "KEY.002",
+    "JOI.002",
+    "JOI.008",
+    "JOI.007"
+  ],
+  "subsets": 2048,
+  "keptJsonLinesSha256": "9018ac930ab6ef6d8650cf90999903905fb6b9d57a4fa4d1895d5232bb316fb7",
+  "sqlControls": [
+    {
+      "sql": "create table tb (a text)",
+      "ignoreWinners": false,
+      "fixedCodes": [
+        "CLA.011",
+        "COL.005",
+        "KEY.007",
+        "TBL.002"
+      ]
+    },
+    {
+      "sql": "select * from (select id from tbl limit 3) as foo",
+      "ignoreWinners": false,
+      "fixedCodes": [
+        "CLA.001",
+        "COL.001",
+        "RES.002",
+        "SUB.001"
+      ]
+    },
+    {
+      "sql": "create table tb (a text)",
+      "ignoreWinners": true,
+      "fixedCodes": [
+        "CLA.011",
+        "COL.005",
+        "KEY.002",
+        "TBL.002"
+      ]
+    },
+    {
+      "sql": "select * from (select id from tbl limit 3) as foo",
+      "ignoreWinners": true,
+      "fixedCodes": [
+        "CLA.001",
+        "COL.001",
+        "JOI.006",
+        "RES.002"
+      ]
+    }
+  ]
+}

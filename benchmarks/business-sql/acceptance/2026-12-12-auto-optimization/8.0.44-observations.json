@@ -1,0 +1,470 @@
+{
+  "mysql": "8.0.44",
+  "jarSha256": "864d9ea6b4a6e4491312d33a24d88a3d12222d1b9f111e001f639a99e9bd08f3",
+  "buildErrors": {
+    "mysql": "8.0.44",
+    "fixedSoarSha256": "a07b4750e2b5f9a650b8876f98eaa4787ebd4bfabdc60e520124ec157bc1469c",
+    "cases": [
+      {
+        "fixedCode": "ERR.001",
+        "fixedSeverity": "L0",
+        "cleanup": "REMOVED",
+        "local": {
+          "statementIndex": 1,
+          "causeCode": "REFERENCED_TABLE_UNAVAILABLE",
+          "observedServerError": true,
+          "basis": "DISPOSABLE_MYSQL_DDL_EXECUTION",
+          "mysqlErrno": 1824,
+          "sqlState": "HY000",
+          "code": "ERR.001",
+          "severity": "L0",
+          "reasonCode": "VIRTUAL_BUILD_ERROR"
+        }
+      },
+      {
+        "fixedCode": "IDX.001",
+        "fixedSeverity": "L2",
+        "cleanup": "REMOVED",
+        "local": {
+          "statementIndex": 1,
+          "observedServerError": true,
+          "basis": "DISPOSABLE_MYSQL_DDL_EXECUTION",
+          "mysqlErrno": 1061,
+          "sqlState": "42000",
+          "code": "IDX.001",
+          "severity": "L2",
+          "reasonCode": "DUPLICATE_INDEX_NAME"
+        }
+      },
+      {
+        "fixedCode": "ERR.001",
+        "fixedSeverity": "L0",
+        "cleanup": "REMOVED",
+        "local": {
+          "statementIndex": 1,
+          "observedServerError": true,
+          "basis": "DISPOSABLE_MYSQL_DDL_EXECUTION",
+          "mysqlErrno": 1064,
+          "sqlState": "42000",
+          "code": "ERR.001",
+          "severity": "L0",
+          "reasonCode": "VIRTUAL_BUILD_ERROR"
+        },
+        "fixedOfflineCode": "ERR.000",
+        "fixedOnlineContainsParserCode": false
+      }
+    ]
+  },
+  "profiling": {
+    "upstreamCode": "PRO.001",
+    "source": "originalWarmup",
+    "reasonCode": "CAPTURED",
+    "stages": [
+      {
+        "stage": "starting",
+        "seconds": 4.2e-05
+      },
+      {
+        "stage": "checking permissions",
+        "seconds": 3e-06
+      },
+      {
+        "stage": "Opening tables",
+        "seconds": 8.6e-05
+      },
+      {
+        "stage": "init",
+        "seconds": 3e-06
+      },
+      {
+        "stage": "System lock",
+        "seconds": 3e-06
+      },
+      {
+        "stage": "optimizing",
+        "seconds": 2.6e-05
+      },
+      {
+        "stage": "statistics",
+        "seconds": 3.9e-05
+      },
+      {
+        "stage": "preparing",
+        "seconds": 1e-05
+      },
+      {
+        "stage": "Creating tmp table",
+        "seconds": 6.1e-05
+      },
+      {
+        "stage": "executing",
+        "seconds": 0.000128
+      },
+      {
+        "stage": "end",
+        "seconds": 8e-06
+      },
+      {
+        "stage": "query end",
+        "seconds": 2e-06
+      },
+      {
+        "stage": "waiting for handler commit",
+        "seconds": 8e-06
+      },
+      {
+        "stage": "closing tables",
+        "seconds": 6e-06
+      },
+      {
+        "stage": "freeing items",
+        "seconds": 2.4e-05
+      },
+      {
+        "stage": "cleaning up",
+        "seconds": 5e-06
+      }
+    ]
+  },
+  "groupPreview": {
+    "executable": false,
+    "reasonCode": "SEMANTICS_CHANGE_PREVIEW",
+    "maskedSql": "SELECT count ( * ) FROM probe_rows WHERE ? = ?",
+    "preconditions": [
+      "仅复现未注册上游函数：删除常量或投影序号分组可改变结果行数，尤其是空表聚合。不可自动应用。"
+    ],
+    "locations": [
+      {
+        "start": 42,
+        "end": 61
+      }
+    ]
+  },
+  "explicit": {
+    "equalResults": true,
+    "measuredPairs": 8,
+    "warmupPairs": 1,
+    "pairOrder": "ALTERNATING_OPTIMIZED_FIRST",
+    "counterSource": "performance_schema.events_statements_history",
+    "counterScope": "STATEMENT",
+    "metrics": {
+      "serverMs": {
+        "column": "TIMER_WAIT",
+        "sourceUnit": "ps",
+        "unit": "ms/statement"
+      },
+      "rowsExamined": {
+        "column": "ROWS_EXAMINED",
+        "sourceUnit": "rows",
+        "unit": "rows/statement"
+      }
+    },
+    "measuredSpeedup": 1.3366241111420403,
+    "changeAfterMinusBefore": {
+      "rowsExamined": 0.0,
+      "rowsExaminedPct": 0.0,
+      "serverMs": -0.05320950000000002,
+      "serverMsPct": -25.18465051886737
+    },
+    "before": {
+      "accessPlan": [
+        {
+          "key": "idx_bucket",
+          "access": "range",
+          "table": "probe_rows",
+          "path": "root/table",
+          "estimatedRows": "3"
+        }
+      ],
+      "rowsExaminedMedian": 3.0,
+      "serverMsMedian": 0.2112775,
+      "rounds": [
+        {
+          "rowsExamined": 3,
+          "serverMs": 0.220966,
+          "reasonCode": null
+        },
+        {
+          "rowsExamined": 3,
+          "serverMs": 0.139421,
+          "reasonCode": null
+        },
+        {
+          "rowsExamined": 3,
+          "serverMs": 0.540517,
+          "reasonCode": null
+        },
+        {
+          "rowsExamined": 3,
+          "serverMs": 0.26305,
+          "reasonCode": null
+        },
+        {
+          "rowsExamined": 3,
+          "serverMs": 0.201589,
+          "reasonCode": null
+        },
+        {
+          "rowsExamined": 3,
+          "serverMs": 0.269801,
+          "reasonCode": null
+        },
+        {
+          "rowsExamined": 3,
+          "serverMs": 0.15988,
+          "reasonCode": null
+        },
+        {
+          "rowsExamined": 3,
+          "serverMs": 0.166172,
+          "reasonCode": null
+        }
+      ],
+      "counters": {
+        "status": "COMPLETE",
+        "rowsExaminedSamples": 8,
+        "serverMsSamples": 8,
+        "reasons": []
+      }
+    },
+    "after": {
+      "accessPlan": [
+        {
+          "key": "idx_bucket",
+          "access": "range",
+          "table": "probe_rows",
+          "path": "root/table",
+          "estimatedRows": "3"
+        }
+      ],
+      "rowsExaminedMedian": 3.0,
+      "serverMsMedian": 0.158068,
+      "rounds": [
+        {
+          "rowsExamined": 3,
+          "serverMs": 0.130213,
+          "reasonCode": null
+        },
+        {
+          "rowsExamined": 3,
+          "serverMs": 0.229257,
+          "reasonCode": null
+        },
+        {
+          "rowsExamined": 3,
+          "serverMs": 0.132963,
+          "reasonCode": null
+        },
+        {
+          "rowsExamined": 3,
+          "serverMs": 0.16863,
+          "reasonCode": null
+        },
+        {
+          "rowsExamined": 3,
+          "serverMs": 0.152755,
+          "reasonCode": null
+        },
+        {
+          "rowsExamined": 3,
+          "serverMs": 0.164672,
+          "reasonCode": null
+        },
+        {
+          "rowsExamined": 3,
+          "serverMs": 0.163381,
+          "reasonCode": null
+        },
+        {
+          "rowsExamined": 3,
+          "serverMs": 0.142921,
+          "reasonCode": null
+        }
+      ],
+      "counters": {
+        "status": "COMPLETE",
+        "rowsExaminedSamples": 8,
+        "serverMsSamples": 8,
+        "reasons": []
+      }
+    },
+    "resultRows": 3,
+    "candidatePath": "$.items[0].candidates[1]",
+    "comparison": "COLUMN_LABEL_TYPE_AND_UNORDERED_ROW_MULTISET"
+  },
+  "collation": {
+    "status": "PARTIAL",
+    "reasonCode": "EXPLAIN_COLLATION_CONFLICT",
+    "explanation": "MySQL 因排序规则冲突未生成计划；仅报告可绑定的列定义差异，不推断扫描或根因位置。",
+    "upstreamCode": "ERR.002",
+    "mysqlErrno": 1267,
+    "metadataWarningCount": 0
+  },
+  "verification": {
+    "status": "COMPLETED",
+    "reasonCode": "MEASURED",
+    "explanation": "结果一致，本次实测改写更快。"
+  },
+  "measurement": {
+    "equalResults": true,
+    "resultGroups": 2,
+    "measuredPairs": 8,
+    "warmupPairs": 1,
+    "pairOrder": "ALTERNATING_OPTIMIZED_FIRST",
+    "counterSource": "performance_schema.events_statements_history",
+    "counterScope": "STATEMENT",
+    "metrics": {
+      "rowsExamined": {
+        "column": "ROWS_EXAMINED",
+        "sourceUnit": "rows",
+        "unit": "rows/statement"
+      },
+      "serverMs": {
+        "column": "TIMER_WAIT",
+        "sourceUnit": "ps",
+        "unit": "ms/statement"
+      }
+    },
+    "measuredSpeedup": 1.0983846801847135,
+    "changeAfterMinusBefore": {
+      "rowsExamined": -2.0,
+      "rowsExaminedPct": -40.0,
+      "serverMs": -0.024000500000000008,
+      "serverMsPct": -8.957215259791154
+    },
+    "before": {
+      "accessPlan": [
+        {
+          "path": "root/grouping_operation/table",
+          "table": "trips",
+          "access": "ALL",
+          "key": "无",
+          "estimatedRows": "5"
+        }
+      ],
+      "rowsExaminedMedian": 5.0,
+      "serverMsMedian": 0.267946,
+      "rounds": [
+        {
+          "rowsExamined": 5,
+          "serverMs": 0.210798,
+          "reasonCode": null
+        },
+        {
+          "rowsExamined": 5,
+          "serverMs": 0.375304,
+          "reasonCode": null
+        },
+        {
+          "rowsExamined": 5,
+          "serverMs": 0.267258,
+          "reasonCode": null
+        },
+        {
+          "rowsExamined": 5,
+          "serverMs": 0.298593,
+          "reasonCode": null
+        },
+        {
+          "rowsExamined": 5,
+          "serverMs": 0.646813,
+          "reasonCode": null
+        },
+        {
+          "rowsExamined": 5,
+          "serverMs": 0.268634,
+          "reasonCode": null
+        },
+        {
+          "rowsExamined": 5,
+          "serverMs": 0.206006,
+          "reasonCode": null
+        },
+        {
+          "rowsExamined": 5,
+          "serverMs": 0.223549,
+          "reasonCode": null
+        }
+      ],
+      "counters": {
+        "status": "COMPLETE",
+        "rowsExaminedSamples": 8,
+        "serverMsSamples": 8,
+        "reasons": []
+      }
+    },
+    "after": {
+      "accessPlan": [
+        {
+          "path": "root/grouping_operation/table",
+          "table": "trips",
+          "access": "range",
+          "key": "ix_day",
+          "estimatedRows": "3"
+        }
+      ],
+      "rowsExaminedMedian": 3.0,
+      "serverMsMedian": 0.2439455,
+      "rounds": [
+        {
+          "rowsExamined": 3,
+          "serverMs": 0.2733,
+          "reasonCode": null
+        },
+        {
+          "rowsExamined": 3,
+          "serverMs": 0.387304,
+          "reasonCode": null
+        },
+        {
+          "rowsExamined": 3,
+          "serverMs": 0.216674,
+          "reasonCode": null
+        },
+        {
+          "rowsExamined": 3,
+          "serverMs": 0.246675,
+          "reasonCode": null
+        },
+        {
+          "rowsExamined": 3,
+          "serverMs": 0.373554,
+          "reasonCode": null
+        },
+        {
+          "rowsExamined": 3,
+          "serverMs": 0.241216,
+          "reasonCode": null
+        },
+        {
+          "rowsExamined": 3,
+          "serverMs": 0.177214,
+          "reasonCode": null
+        },
+        {
+          "rowsExamined": 3,
+          "serverMs": 0.220341,
+          "reasonCode": null
+        }
+      ],
+      "counters": {
+        "status": "COMPLETE",
+        "rowsExaminedSamples": 8,
+        "serverMsSamples": 8,
+        "reasons": []
+      }
+    }
+  },
+  "independent": [
+    {
+      "side": "before",
+      "rowsExamined": 5,
+      "serverMs": 0.258716
+    },
+    {
+      "side": "after",
+      "rowsExamined": 3,
+      "serverMs": 0.133879
+    }
+  ]
+}

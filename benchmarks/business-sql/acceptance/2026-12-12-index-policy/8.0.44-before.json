@@ -1,0 +1,416 @@
+{
+  "mysql": "8.0.44",
+  "jarSha256": "aed3d006fce468d670b1274b5dfa339dbebb63cfb7322a06bd45c564a0c42866",
+  "soarSha256": "a07b4750e2b5f9a650b8876f98eaa4787ebd4bfabdc60e520124ec157bc1469c",
+  "cases": [
+    {
+      "ordinal": 130,
+      "control": false,
+      "sqlSha256": "4d9a87f633465e3e8b45aedaeffc3ab26c946bad5c59855e0343fe471f7f05f8",
+      "sql": "SELECT t.id FROM tickets t JOIN peers p ON t.a=p.a WHERE t.b=1 AND p.c=2",
+      "offlineHints": {
+        "basis": "OFFLINE_READ_SIDE",
+        "compatibilityBasis": "FIXED_EMPTY_DEFAULT_DATABASE",
+        "suggestions": [
+          {
+            "table": "tickets",
+            "status": "SCHEMA_UNVERIFIED",
+            "executed": false,
+            "validation": "固定版无默认库时保留列的表别名；本预览使用 FROM 中的表名，不把别名当作 DDL 目标。只由 SQL 推得可能的单列索引；须确认当前会话的持久表、列类型/键宽、已有索引和选择性，在隔离库比较计划与写入成本。",
+            "sources": [
+              {
+                "queryBlock": 0,
+                "alias": "t"
+              }
+            ],
+            "ddlPreview": "ALTER TABLE `tickets` ADD INDEX `idx_a` (`a`)",
+            "nameStatus": "NAME_NOT_CATALOG_CHECKED",
+            "fixedReferenceTargets": [
+              {
+                "target": "t",
+                "comparisonOnly": true,
+                "executed": false,
+                "ddlPreview": "ALTER TABLE `t` ADD INDEX `idx_a` (`a`)"
+              }
+            ],
+            "columns": [
+              "a"
+            ],
+            "locations": [
+              {
+                "source": "example.query",
+                "metric": "join_equality",
+                "span": {
+                  "start": 43,
+                  "end": 46
+                }
+              }
+            ]
+          },
+          {
+            "table": "peers",
+            "status": "SCHEMA_UNVERIFIED",
+            "executed": false,
+            "validation": "固定版无默认库时保留列的表别名；本预览使用 FROM 中的表名，不把别名当作 DDL 目标。只由 SQL 推得可能的单列索引；须确认当前会话的持久表、列类型/键宽、已有索引和选择性，在隔离库比较计划与写入成本。",
+            "sources": [
+              {
+                "queryBlock": 0,
+                "alias": "p"
+              }
+            ],
+            "ddlPreview": "ALTER TABLE `peers` ADD INDEX `idx_a` (`a`)",
+            "nameStatus": "NAME_NOT_CATALOG_CHECKED",
+            "fixedReferenceTargets": [
+              {
+                "target": "p",
+                "comparisonOnly": true,
+                "executed": false,
+                "ddlPreview": "ALTER TABLE `p` ADD INDEX `idx_a` (`a`)"
+              }
+            ],
+            "columns": [
+              "a"
+            ],
+            "locations": [
+              {
+                "source": "example.query",
+                "metric": "join_equality",
+                "span": {
+                  "start": 47,
+                  "end": 50
+                }
+              }
+            ]
+          },
+          {
+            "table": "tickets",
+            "status": "SCHEMA_UNVERIFIED",
+            "executed": false,
+            "validation": "固定版无默认库时保留列的表别名；本预览使用 FROM 中的表名，不把别名当作 DDL 目标。只由 SQL 推得可能的单列索引；须确认当前会话的持久表、列类型/键宽、已有索引和选择性，在隔离库比较计划与写入成本。",
+            "sources": [
+              {
+                "queryBlock": 0,
+                "alias": "t"
+              }
+            ],
+            "ddlPreview": "ALTER TABLE `tickets` ADD INDEX `idx_b` (`b`)",
+            "nameStatus": "NAME_NOT_CATALOG_CHECKED",
+            "fixedReferenceTargets": [
+              {
+                "target": "t",
+                "comparisonOnly": true,
+                "executed": false,
+                "ddlPreview": "ALTER TABLE `t` ADD INDEX `idx_b` (`b`)"
+              }
+            ],
+            "columns": [
+              "b"
+            ],
+            "locations": [
+              {
+                "source": "example.query",
+                "metric": "where_equality",
+                "span": {
+                  "start": 57,
+                  "end": 60
+                }
+              }
+            ]
+          },
+          {
+            "table": "peers",
+            "status": "SCHEMA_UNVERIFIED",
+            "executed": false,
+            "validation": "固定版无默认库时保留列的表别名；本预览使用 FROM 中的表名，不把别名当作 DDL 目标。只由 SQL 推得可能的单列索引；须确认当前会话的持久表、列类型/键宽、已有索引和选择性，在隔离库比较计划与写入成本。",
+            "sources": [
+              {
+                "queryBlock": 0,
+                "alias": "p"
+              }
+            ],
+            "ddlPreview": "ALTER TABLE `peers` ADD INDEX `idx_c` (`c`)",
+            "nameStatus": "NAME_NOT_CATALOG_CHECKED",
+            "fixedReferenceTargets": [
+              {
+                "target": "p",
+                "comparisonOnly": true,
+                "executed": false,
+                "ddlPreview": "ALTER TABLE `p` ADD INDEX `idx_c` (`c`)"
+              }
+            ],
+            "columns": [
+              "c"
+            ],
+            "locations": [
+              {
+                "source": "example.query",
+                "metric": "where_equality",
+                "span": {
+                  "start": 67,
+                  "end": 70
+                }
+              }
+            ]
+          }
+        ],
+        "reasonCode": "UNVERIFIED_HINTS"
+      },
+      "comparison": {
+        "status": "MISMATCH",
+        "missing": [
+          "`sakila`.`peers` `idx_a` (`a`)",
+          "`sakila`.`peers` `idx_c` (`c`)",
+          "`sakila`.`tickets` `idx_a` (`a`)",
+          "`sakila`.`tickets` `idx_b` (`b`)"
+        ],
+        "extra": [
+          "`sakila`.`peers` `idx_a_c` (`a`,`c`)",
+          "`sakila`.`tickets` `idx_a_b` (`a`,`b`)"
+        ],
+        "reason": ""
+      },
+      "catalogReason": "CATALOG_CHECKED",
+      "diagnosisReason": "ESTIMATED_PLAN",
+      "verificationReason": "ANALYZE_ONLY",
+      "catalogTables": [
+        {
+          "table": "sakila.peers",
+          "upstreamDisplayCode": "IDX.001",
+          "actions": [
+            {
+              "type": "ADD_INDEX",
+              "executed": false,
+              "columns": [
+                "a",
+                "c"
+              ],
+              "prefixLengths": {},
+              "sources": [
+                {
+                  "queryBlock": 0,
+                  "alias": "p"
+                }
+              ],
+              "ddlPreview": "ALTER TABLE `sakila`.`peers` ADD INDEX `idx_a_c` (`a`, `c`)",
+              "reasonCode": "CATALOG_CHECKED"
+            }
+          ],
+          "combinedDdlPreview": "ALTER TABLE `sakila`.`peers` ADD INDEX `idx_a_c` (`a`, `c`)"
+        },
+        {
+          "table": "sakila.tickets",
+          "upstreamDisplayCode": "IDX.002",
+          "actions": [
+            {
+              "type": "ADD_INDEX",
+              "executed": false,
+              "columns": [
+                "a",
+                "b"
+              ],
+              "prefixLengths": {},
+              "sources": [
+                {
+                  "queryBlock": 0,
+                  "alias": "t"
+                }
+              ],
+              "ddlPreview": "ALTER TABLE `sakila`.`tickets` ADD INDEX `idx_a_b` (`a`, `b`)",
+              "reasonCode": "CATALOG_CHECKED"
+            }
+          ],
+          "combinedDdlPreview": "ALTER TABLE `sakila`.`tickets` ADD INDEX `idx_a_b` (`a`, `b`)"
+        }
+      ],
+      "upstreamIndexCases": [
+        "ALTER TABLE `sakila`.`peers` add index `idx_a` (`a`), add index `idx_c` (`c`) ;\n",
+        "ALTER TABLE `sakila`.`tickets` add index `idx_a` (`a`), add index `idx_b` (`b`) ;\n"
+      ]
+    },
+    {
+      "ordinal": 135,
+      "control": false,
+      "sqlSha256": "4bd9abc3e02a10124df8d303d2ec36dea9216c28896f7399d1c4747c630ce614",
+      "sql": "UPDATE tickets t JOIN peers p ON t.a=p.a SET t.c=9 WHERE p.b=1",
+      "offlineHints": {
+        "basis": "OFFLINE_READ_SIDE",
+        "compatibilityBasis": "FIXED_EMPTY_DEFAULT_DATABASE",
+        "suggestions": [
+          {
+            "table": "tickets",
+            "status": "SCHEMA_UNVERIFIED",
+            "executed": false,
+            "validation": "固定版无默认库时保留列的表别名；本预览使用 FROM 中的表名，不把别名当作 DDL 目标。只由 SQL 推得可能的单列索引；须确认当前会话的持久表、列类型/键宽、已有索引和选择性，在隔离库比较计划与写入成本。",
+            "sources": [
+              {
+                "queryBlock": 0,
+                "alias": "t"
+              }
+            ],
+            "ddlPreview": "ALTER TABLE `tickets` ADD INDEX `idx_a` (`a`)",
+            "nameStatus": "NAME_NOT_CATALOG_CHECKED",
+            "fixedReferenceTargets": [
+              {
+                "target": "t",
+                "comparisonOnly": true,
+                "executed": false,
+                "ddlPreview": "ALTER TABLE `t` ADD INDEX `idx_a` (`a`)"
+              }
+            ],
+            "columns": [
+              "a"
+            ],
+            "locations": [
+              {
+                "source": "example.query",
+                "metric": "join_equality",
+                "span": {
+                  "start": 33,
+                  "end": 36
+                }
+              }
+            ]
+          },
+          {
+            "table": "peers",
+            "status": "SCHEMA_UNVERIFIED",
+            "executed": false,
+            "validation": "固定版无默认库时保留列的表别名；本预览使用 FROM 中的表名，不把别名当作 DDL 目标。只由 SQL 推得可能的单列索引；须确认当前会话的持久表、列类型/键宽、已有索引和选择性，在隔离库比较计划与写入成本。",
+            "sources": [
+              {
+                "queryBlock": 0,
+                "alias": "p"
+              }
+            ],
+            "ddlPreview": "ALTER TABLE `peers` ADD INDEX `idx_a` (`a`)",
+            "nameStatus": "NAME_NOT_CATALOG_CHECKED",
+            "fixedReferenceTargets": [
+              {
+                "target": "p",
+                "comparisonOnly": true,
+                "executed": false,
+                "ddlPreview": "ALTER TABLE `p` ADD INDEX `idx_a` (`a`)"
+              }
+            ],
+            "columns": [
+              "a"
+            ],
+            "locations": [
+              {
+                "source": "example.query",
+                "metric": "join_equality",
+                "span": {
+                  "start": 37,
+                  "end": 40
+                }
+              }
+            ]
+          },
+          {
+            "table": "peers",
+            "status": "SCHEMA_UNVERIFIED",
+            "executed": false,
+            "validation": "固定版无默认库时保留列的表别名；本预览使用 FROM 中的表名，不把别名当作 DDL 目标。只由 SQL 推得可能的单列索引；须确认当前会话的持久表、列类型/键宽、已有索引和选择性，在隔离库比较计划与写入成本。",
+            "sources": [
+              {
+                "queryBlock": 0,
+                "alias": "p"
+              }
+            ],
+            "ddlPreview": "ALTER TABLE `peers` ADD INDEX `idx_b` (`b`)",
+            "nameStatus": "NAME_NOT_CATALOG_CHECKED",
+            "fixedReferenceTargets": [
+              {
+                "target": "p",
+                "comparisonOnly": true,
+                "executed": false,
+                "ddlPreview": "ALTER TABLE `p` ADD INDEX `idx_b` (`b`)"
+              }
+            ],
+            "columns": [
+              "b"
+            ],
+            "locations": [
+              {
+                "source": "example.query",
+                "metric": "where_equality",
+                "span": {
+                  "start": 57,
+                  "end": 60
+                }
+              }
+            ]
+          }
+        ],
+        "reasonCode": "UNVERIFIED_HINTS"
+      },
+      "comparison": {
+        "status": "MISMATCH",
+        "missing": [
+          "`sakila`.`peers` `idx_a` (`a`)",
+          "`sakila`.`peers` `idx_b` (`b`)"
+        ],
+        "extra": [
+          "`sakila`.`peers` `idx_a_b` (`a`,`b`)"
+        ],
+        "reason": ""
+      },
+      "catalogReason": "CATALOG_CHECKED",
+      "diagnosisReason": "METADATA_ONLY",
+      "verificationReason": "METADATA_ONLY",
+      "catalogTables": [
+        {
+          "table": "sakila.peers",
+          "upstreamDisplayCode": "IDX.001",
+          "actions": [
+            {
+              "type": "ADD_INDEX",
+              "executed": false,
+              "columns": [
+                "a",
+                "b"
+              ],
+              "prefixLengths": {},
+              "sources": [
+                {
+                  "queryBlock": 0,
+                  "alias": "p"
+                }
+              ],
+              "ddlPreview": "ALTER TABLE `sakila`.`peers` ADD INDEX `idx_a_b` (`a`, `b`)",
+              "reasonCode": "CATALOG_CHECKED"
+            }
+          ],
+          "combinedDdlPreview": "ALTER TABLE `sakila`.`peers` ADD INDEX `idx_a_b` (`a`, `b`)"
+        },
+        {
+          "table": "sakila.tickets",
+          "upstreamDisplayCode": "IDX.002",
+          "actions": [
+            {
+              "type": "ADD_INDEX",
+              "executed": false,
+              "columns": [
+                "a"
+              ],
+              "prefixLengths": {},
+              "sources": [
+                {
+                  "queryBlock": 0,
+                  "alias": "t"
+                }
+              ],
+              "ddlPreview": "ALTER TABLE `sakila`.`tickets` ADD INDEX `idx_a` (`a`)",
+              "reasonCode": "CATALOG_CHECKED"
+            }
+          ],
+          "combinedDdlPreview": "ALTER TABLE `sakila`.`tickets` ADD INDEX `idx_a` (`a`)"
+        }
+      ],
+      "upstreamIndexCases": [
+        "ALTER TABLE `sakila`.`peers` add index `idx_a` (`a`), add index `idx_b` (`b`) ;\n",
+        "ALTER TABLE `sakila`.`tickets` add index `idx_a` (`a`) ;\n"
+      ]
+    }
+  ]
+}

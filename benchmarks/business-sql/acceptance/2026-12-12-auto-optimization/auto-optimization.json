@@ -1,0 +1,63 @@
+{
+  "jarSha256": "864d9ea6b4a6e4491312d33a24d88a3d12222d1b9f111e001f639a99e9bd08f3",
+  "sourceTreeSha256": "b867047f217f2f3ce5afddc42bebef57178e51efc15be7c674b682f671bbcc3c",
+  "servers": {
+    "8.0.20": {
+      "sha256": "a03f49cd2a057db87a2c63f6e065dfd27a4438b2118e090b3d1feb1a69f05190",
+      "dataSha256": "b994c50b49cd4d9fd2c26b48b230184f3afc9baef3d45daf33f546a883117138",
+      "decisions": {
+        "date": "RECOMMENDED",
+        "or": "NO_GAIN",
+        "both": "NO_GAIN",
+        "empty": "RECOMMENDED",
+        "bag": "NO_GAIN",
+        "unindexed": "NO_GAIN",
+        "group:year": "RECOMMENDED",
+        "group:day": "RECOMMENDED",
+        "group:nonnull": "NO_GAIN",
+        "group:having": "RECOMMENDED",
+        "group:empty": "NO_GAIN",
+        "group:nulls": "NO_GAIN",
+        "join:inner": "NO_GAIN",
+        "semi:semi": "NO_GAIN",
+        "semi:semi_null": "NO_GAIN",
+        "page:page": "NO_GAIN"
+      },
+      "syntheticControls": 23,
+      "indexCases": 14
+    },
+    "8.0.44": {
+      "sha256": "3590c0e82e8141264e3b02fdce8ca0887d0b56f020b35d5bb72a35b2914f88b1",
+      "dataSha256": "b994c50b49cd4d9fd2c26b48b230184f3afc9baef3d45daf33f546a883117138",
+      "decisions": {
+        "date": "RECOMMENDED",
+        "or": "NO_GAIN",
+        "both": "NO_GAIN",
+        "empty": "RECOMMENDED",
+        "bag": "NO_GAIN",
+        "unindexed": "NO_GAIN",
+        "group:year": "RECOMMENDED",
+        "group:day": "RECOMMENDED",
+        "group:nonnull": "NO_GAIN",
+        "group:having": "RECOMMENDED",
+        "group:empty": "NO_GAIN",
+        "group:nulls": "NO_GAIN",
+        "join:inner": "NO_GAIN",
+        "semi:semi": "NO_GAIN",
+        "semi:semi_null": "NO_GAIN",
+        "page:page": "NO_GAIN"
+      },
+      "syntheticControls": 23,
+      "indexCases": 14
+    }
+  },
+  "fixtureHashes": {
+    "schema.sql": "3fe19be58da83a0d17d56644d884d3277b67d3a08dfc43971c218e3acf2e1b77",
+    "controls.tsv": "77fcd3c2192120ea1c62f440b014e47a3f32e4bbf386fee1145e193b7e6c30fd",
+    "extended.tsv": "3fcc7c9f18f2d589f3d475af5cecf1e075ff76ffb612f55e8f36eaf146c8b7fe",
+    "baseline.json": "68e9ba2c3a263b51197397427acb545fdffa096965bdf385f4d7918d5c55dc25",
+    "after.json": "ae1945bbdf9c4a5b6e4691fbf0178314531484f05c5434f763d138ae5230b65d"
+  },
+  "syntheticOnly": true,
+  "weeklySavings": null
+}

@@ -4,7 +4,7 @@
 
 ## 环境与门禁
 
-本次在使用外置数据盘的独立 Colima 测试实例上运行，已分别核对宿主机和虚拟机挂载。已有镜像 8.0.20 为 linux/amd64，8.0.44 为 linux/arm64；不横比两版本的绝对耗时。
+专用 Colima 配置 mysqlqa 的系统盘和独立 Docker 数据盘经宿主机 df 核实均在外盘 /dev/disk6s1，启动时约 127 GiB 可用。虚拟机 findmnt 显示 /var/lib/docker 为 /dev/vdb1[/docker]、/var/lib/containerd 为 /dev/vdb1[/containerd]，两者共用外盘上的 datadisk。未使用内盘默认实例或其他业务实例。已有镜像 8.0.20 为 linux/amd64，8.0.44 为 linux/arm64；不横比两版本的绝对耗时。
 
 完整 `./mvnw -o -Pit verify`：1,561 项无库测试 + 7 项真库集成测试，零失败、错误或跳过。[构建摘要](suite.txt)、[JAR SHA-256、退出码与版本](manifest.json)。两版本的三项混合模板均按原位输出：UPDATE 有诊断但不执行、YEAR 查询有改写及实测、无样本模板给出原因。每版 inspect/analyze/verify 成功返回 0，故意超时返回 1。
 

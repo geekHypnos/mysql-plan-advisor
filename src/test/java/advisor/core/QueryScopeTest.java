@@ -5,6 +5,14 @@ import static org.junit.jupiter.api.Assertions.*;
 class QueryScopeTest {
     static QueryFacts facts(String sql){return ColumnResolver.resolve(SelectGuard.parse(sql),Map.of("a",Set.of("id","created_at"),"b",Set.of("id","bid"),"c",Set.of("id")));}
     static QueryFacts.Ref last(String sql){return facts(sql).refs().getLast();}
+    @Test void collectPhysicalTablesNotDerivedAliasesOrColumnQualifiers(){
+        var q=SelectGuard.parse("SELECT x.k FROM (SELECT t.k FROM (SELECT k FROM db.t) t) x JOIN u a ON a.k=x.k");
+        assertEquals(Set.of("db.t","u"),q.physicalTables());
+        var same=SelectGuard.parse("SELECT t.k FROM (SELECT t.k FROM (SELECT k FROM t) t) t");
+        assertEquals(Set.of("t"),same.physicalTables());
+        assertEquals("TABLE_NOT_DECLARED",new OrderedIndexProbe(0,"SELECT 1 FROM (SELECT 1 FROM t) t",AnalyzeOptions.DEFAULT)
+                .review(List.of("CREATE TABLE u(k INT)")).reasonCode());
+    }
     @Test void laterTableInvisible(){assertEquals("UNKNOWN",last("select 1 from a join b on a.id=c.id join c on 1=1").status().name());}
     @Test void precedingOperandVisible(){assertEquals("a",last("select 1 from a join b on a.id=b.id join c on c.id=a.id").owner().alias());}
     @Test void commaPrecedence(){assertNull(last("select 1 from a,b join c on c.id=a.id").owner());}

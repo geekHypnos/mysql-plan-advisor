@@ -11,6 +11,21 @@ class ReviewLimitsTest {
         var hits=sql.startsWith("SELECT")?sdk.reviewSql(sql,limits):sdk.reviewMutationSql(sql,limits);
         return hits.stream().anyMatch(h->h.code().equals(code));
     }
+    @Test void fixedBatchLimitCountsValuesRowsAndAssignmentFormNotColumns(){
+        for(String verb:List.of("INSERT","REPLACE"))for(var c:Map.of(" SET a=1,b=2",1,"(a,b) VALUES(1,2)",1,
+                "(a,b) VALUES(1,2),(3,4)",2,"(a) SELECT a FROM u",0).entrySet()){
+            String sql=verb+" INTO t"+c.getKey();
+            for(int max:List.of(0,1,2)){
+                var hits=sdk.reviewMutationSql(sql,DdlReviewPolicy.DEFAULT,new ReviewLimits(Map.of(VALUES_ROWS,max)),true)
+                        .stream().filter(f->f.code().equals("ARG.012")).toList();
+                assertEquals(c.getValue()>max?1:0,hits.size(),sql);
+                if(!hits.isEmpty()){
+                    var ev=hits.getFirst().evidence().stream().filter(e->e.metric().equals("input_row_count")).findFirst().orElseThrow();
+                    assertEquals(c.getValue(),ev.value());
+                }
+            }
+        }
+    }
     @Test void strictThresholdPerRequestAndNoDefaultDrift(){
         Object[][] cases={
             {"SELECT 1",FINGERPRINT_BYTES,"CLA.012",8},
@@ -53,6 +68,20 @@ class ReviewLimitsTest {
                 "CREATE TABLE t(a int,CHECK (a IN (1,2)))",
                 "INSERT INTO t(b) SELECT b FROM u WHERE a IN (SELECT x FROM v)"))
             assertFalse(hit(sql,limits,"ARG.005"));
+    }
+    @Test void fixedRuleInKeepsLastMatchingSiblingAndItsEvidenceNotEveryNativeWarning(){
+        var limits=new ReviewLimits(Map.of(IN_ITEMS,2));
+        String prefix="SELECT a FROM t WHERE ";
+        for(String[] c:new String[][]{{"a IN (1,2,NULL)","ARG.004","a IN (1,2,NULL)"},
+                {"b IN (1,NULL) OR a IN (1,2,3)","ARG.005","a IN (1,2,3)"},
+                {"a IN (1,2,3) OR b IN (1,NULL)","ARG.004","b IN (1,NULL)"}}){
+            String sql=prefix+c[0];
+            var hits=sdk.reviewSql(sql,limits,true).stream().filter(f->Set.of("ARG.004","ARG.005").contains(f.code())).toList();
+            assertEquals(List.of(c[1]),hits.stream().map(Finding::code).toList());
+            var span=hits.getFirst().evidence().getFirst().span();
+            assertEquals(c[2],sql.substring(span.start(),span.end()));
+        }
+        assertTrue(hit(prefix+"a IN (1,2,NULL)",limits,"ARG.005"));
     }
     @Test void callerCannotMutatePolicyAndInvalidLimitsFailEarly(){
         var mutable=new HashMap<ReviewLimits.Limit,Integer>();mutable.put(TABLE_COLUMNS,0);

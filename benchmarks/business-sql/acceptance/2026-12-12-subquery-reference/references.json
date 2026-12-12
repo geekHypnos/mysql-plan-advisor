@@ -1,0 +1,638 @@
+{
+  "commit": "c12ae96ca63adac5eda38ca07b6d0fdf33a8552b",
+  "jarSha256": "569b926baec89da00f484a8a55792d5f645fb1afd99b7a424b1c1b7f37e5c757",
+  "formatterSha256": "a07b4750e2b5f9a650b8876f98eaa4787ebd4bfabdc60e520124ec157bc1469c",
+  "references": {
+    "subquery-join.jsonl": "c86b337c4f7089bf4303793f16af480c6ed58d39efd24d168f8c61412427efea",
+    "subquery-contexts.jsonl": "a29064201b3eda46553960406386ba2dae5ec14a56342f320f9bdf11df888ae3"
+  },
+  "executed": false,
+  "cases": [
+    {
+      "line": 1,
+      "changed": true,
+      "fixed": "select t1.* from t1, t2 where t1.id = t2.id",
+      "local": [
+        "SELECT t1.* FROM t1, t2 WHERE t1.id = t2.id"
+      ],
+      "step": {
+        "rule": "sub2join",
+        "inputVersion": 0,
+        "inputSource": "example.query",
+        "spanConvention": "UTF16_HALF_OPEN",
+        "reasonCode": "CANDIDATE_GENERATED",
+        "outputVersion": 1,
+        "explanation": "仅对照固定版回调；假设列字典完整，未读取表结构，不能执行或作为优化收益。固定版不对内表去重，重复键可能增加结果行数。外层未限定列及部分内层条件保留原拼写，合并后可能出现列名歧义。",
+        "locations": [
+          {
+            "start": 23,
+            "end": 48
+          }
+        ]
+      }
+    },
+    {
+      "line": 2,
+      "changed": true,
+      "fixed": "select t1.* from t1 where t1.id = t2.id",
+      "local": [
+        "SELECT t1.* FROM t1 WHERE t1.id = t2.id"
+      ],
+      "step": {
+        "rule": "sub2join",
+        "inputVersion": 0,
+        "inputSource": "example.query",
+        "spanConvention": "UTF16_HALF_OPEN",
+        "reasonCode": "CANDIDATE_GENERATED",
+        "outputVersion": 1,
+        "explanation": "仅对照固定版回调；假设列字典完整，未读取表结构，不能执行或作为优化收益。NOT IN 被替换为等号，但内表未加入 FROM，产生作用域外引用，不是反连接。外层未限定列及部分内层条件保留原拼写，合并后可能出现列名歧义。",
+        "locations": [
+          {
+            "start": 23,
+            "end": 52
+          }
+        ]
+      }
+    },
+    {
+      "line": 3,
+      "changed": false,
+      "fixed": "select * from t1 where not exists (select id from t2 where t1.id = t2.id)",
+      "local": [],
+      "step": {
+        "rule": "sub2join",
+        "inputVersion": 0,
+        "inputSource": "example.query",
+        "spanConvention": "UTF16_HALF_OPEN",
+        "reasonCode": "RULE_PRECONDITION_NOT_MET",
+        "explanation": "固定版 sub2join 不转换 EXISTS 或 NOT EXISTS，保留原文。"
+      }
+    },
+    {
+      "line": 4,
+      "changed": true,
+      "fixed": "select t1.id from t1, t2 where t1.id = t2.id",
+      "local": [
+        "SELECT t1.id FROM t1, t2 WHERE t1.id = t2.id"
+      ],
+      "step": {
+        "rule": "sub2join",
+        "inputVersion": 0,
+        "inputSource": "example.query",
+        "spanConvention": "UTF16_HALF_OPEN",
+        "reasonCode": "CANDIDATE_GENERATED",
+        "outputVersion": 1,
+        "explanation": "仅对照固定版回调；假设列字典完整，未读取表结构，不能执行或作为优化收益。固定版不对内表去重，重复键可能增加结果行数。外层未限定列及部分内层条件保留原拼写，合并后可能出现列名歧义。",
+        "locations": [
+          {
+            "start": 24,
+            "end": 49
+          }
+        ]
+      }
+    },
+    {
+      "line": 5,
+      "changed": true,
+      "fixed": "select t1.id from t1, t2 where t1.id = t2.id",
+      "local": [
+        "SELECT t1.id FROM t1, t2 WHERE t1.id = t2.id"
+      ],
+      "step": {
+        "rule": "sub2join",
+        "inputVersion": 0,
+        "inputSource": "example.query",
+        "spanConvention": "UTF16_HALF_OPEN",
+        "reasonCode": "CANDIDATE_GENERATED",
+        "outputVersion": 1,
+        "explanation": "仅对照固定版回调；假设列字典完整，未读取表结构，不能执行或作为优化收益。固定版不对内表去重，重复键可能增加结果行数。外层未限定列及部分内层条件保留原拼写，合并后可能出现列名歧义。",
+        "locations": [
+          {
+            "start": 27,
+            "end": 58
+          }
+        ]
+      }
+    },
+    {
+      "line": 6,
+      "changed": true,
+      "fixed": "select t1.* from t1, t2 where t1.id = t2.id",
+      "local": [
+        "SELECT t1.* FROM t1, t2 WHERE t1.id = t2.id"
+      ],
+      "step": {
+        "rule": "sub2join",
+        "inputVersion": 0,
+        "inputSource": "example.query",
+        "spanConvention": "UTF16_HALF_OPEN",
+        "reasonCode": "CANDIDATE_GENERATED",
+        "outputVersion": 1,
+        "explanation": "仅对照固定版回调；假设列字典完整，未读取表结构，不能执行或作为优化收益。固定版不对内表去重，重复键可能增加结果行数。外层未限定列及部分内层条件保留原拼写，合并后可能出现列名歧义。",
+        "locations": [
+          {
+            "start": 26,
+            "end": 54
+          }
+        ]
+      }
+    },
+    {
+      "line": 7,
+      "changed": true,
+      "fixed": "select t1.id as x from t1, t2 where t1.id = t2.id",
+      "local": [
+        "SELECT t1.id AS x FROM t1, t2 WHERE t1.id = t2.id"
+      ],
+      "step": {
+        "rule": "sub2join",
+        "inputVersion": 0,
+        "inputSource": "example.query",
+        "spanConvention": "UTF16_HALF_OPEN",
+        "reasonCode": "CANDIDATE_GENERATED",
+        "outputVersion": 1,
+        "explanation": "仅对照固定版回调；假设列字典完整，未读取表结构，不能执行或作为优化收益。固定版不对内表去重，重复键可能增加结果行数。外层未限定列及部分内层条件保留原拼写，合并后可能出现列名歧义。",
+        "locations": [
+          {
+            "start": 29,
+            "end": 54
+          }
+        ]
+      }
+    },
+    {
+      "line": 8,
+      "changed": true,
+      "fixed": "select distinct t1.id from t1, t2 where t1.id = t2.id",
+      "local": [
+        "SELECT DISTINCT t1.id FROM t1, t2 WHERE t1.id = t2.id"
+      ],
+      "step": {
+        "rule": "sub2join",
+        "inputVersion": 0,
+        "inputSource": "example.query",
+        "spanConvention": "UTF16_HALF_OPEN",
+        "reasonCode": "CANDIDATE_GENERATED",
+        "outputVersion": 1,
+        "explanation": "仅对照固定版回调；假设列字典完整，未读取表结构，不能执行或作为优化收益。固定版不对内表去重，重复键可能增加结果行数。外层未限定列及部分内层条件保留原拼写，合并后可能出现列名歧义。",
+        "locations": [
+          {
+            "start": 33,
+            "end": 67
+          }
+        ]
+      }
+    },
+    {
+      "line": 9,
+      "changed": true,
+      "fixed": "select t1.id from t1, t2 where t1.id = t2.id and t2.id > 2",
+      "local": [
+        "SELECT t1.id FROM t1, t2 WHERE t1.id = t2.id AND t2.id > 2"
+      ],
+      "step": {
+        "rule": "sub2join",
+        "inputVersion": 0,
+        "inputSource": "example.query",
+        "spanConvention": "UTF16_HALF_OPEN",
+        "reasonCode": "CANDIDATE_GENERATED",
+        "outputVersion": 1,
+        "explanation": "仅对照固定版回调；假设列字典完整，未读取表结构，不能执行或作为优化收益。固定版不对内表去重，重复键可能增加结果行数。外层未限定列及部分内层条件保留原拼写，合并后可能出现列名歧义。",
+        "locations": [
+          {
+            "start": 24,
+            "end": 62
+          }
+        ]
+      }
+    },
+    {
+      "line": 10,
+      "changed": true,
+      "fixed": "select t1.id from t1, t2 where id > 1 and t1.id = t2.id and t2.id > 2",
+      "local": [
+        "SELECT t1.id FROM t1, t2 WHERE id > 1 AND t1.id = t2.id AND t2.id > 2"
+      ],
+      "step": {
+        "rule": "sub2join",
+        "inputVersion": 0,
+        "inputSource": "example.query",
+        "spanConvention": "UTF16_HALF_OPEN",
+        "reasonCode": "CANDIDATE_GENERATED",
+        "outputVersion": 1,
+        "explanation": "仅对照固定版回调；假设列字典完整，未读取表结构，不能执行或作为优化收益。固定版不对内表去重，重复键可能增加结果行数。外层未限定列及部分内层条件保留原拼写，合并后可能出现列名歧义。",
+        "locations": [
+          {
+            "start": 35,
+            "end": 73
+          }
+        ]
+      }
+    },
+    {
+      "line": 11,
+      "changed": true,
+      "fixed": "select t1.id from t1, t2 where t1.id = t2.id and id < 9 and t2.id > 2",
+      "local": [
+        "SELECT t1.id FROM t1, t2 WHERE t1.id = t2.id AND id < 9 AND t2.id > 2"
+      ],
+      "step": {
+        "rule": "sub2join",
+        "inputVersion": 0,
+        "inputSource": "example.query",
+        "spanConvention": "UTF16_HALF_OPEN",
+        "reasonCode": "CANDIDATE_GENERATED",
+        "outputVersion": 1,
+        "explanation": "仅对照固定版回调；假设列字典完整，未读取表结构，不能执行或作为优化收益。固定版不对内表去重，重复键可能增加结果行数。外层未限定列及部分内层条件保留原拼写，合并后可能出现列名歧义。",
+        "locations": [
+          {
+            "start": 24,
+            "end": 62
+          }
+        ]
+      }
+    },
+    {
+      "line": 12,
+      "changed": true,
+      "fixed": "select t1.id from t1, t2 where t1.id = t2.id and t2.id = 1 or t2.id = 2",
+      "local": [
+        "SELECT t1.id FROM t1, t2 WHERE t1.id = t2.id AND t2.id = 1 OR t2.id = 2"
+      ],
+      "step": {
+        "rule": "sub2join",
+        "inputVersion": 0,
+        "inputSource": "example.query",
+        "spanConvention": "UTF16_HALF_OPEN",
+        "reasonCode": "CANDIDATE_GENERATED",
+        "outputVersion": 1,
+        "explanation": "仅对照固定版回调；假设列字典完整，未读取表结构，不能执行或作为优化收益。固定版不对内表去重，重复键可能增加结果行数。固定版追加内层 OR 条件时没有补括号，AND 和 OR 的优先级可能改变结果。外层未限定列及部分内层条件保留原拼写，合并后可能出现列名歧义。",
+        "locations": [
+          {
+            "start": 24,
+            "end": 68
+          }
+        ]
+      }
+    },
+    {
+      "line": 13,
+      "changed": true,
+      "fixed": "select t1.id from t1, t2 where t1.id = t2.id and id is not null",
+      "local": [
+        "SELECT t1.id FROM t1, t2 WHERE t1.id = t2.id AND id IS NOT NULL"
+      ],
+      "step": {
+        "rule": "sub2join",
+        "inputVersion": 0,
+        "inputSource": "example.query",
+        "spanConvention": "UTF16_HALF_OPEN",
+        "reasonCode": "CANDIDATE_GENERATED",
+        "outputVersion": 1,
+        "explanation": "仅对照固定版回调；假设列字典完整，未读取表结构，不能执行或作为优化收益。固定版不对内表去重，重复键可能增加结果行数。外层未限定列及部分内层条件保留原拼写，合并后可能出现列名歧义。",
+        "locations": [
+          {
+            "start": 24,
+            "end": 70
+          }
+        ]
+      }
+    },
+    {
+      "line": 14,
+      "changed": true,
+      "fixed": "select t1.id from t1, t2 where t1.id = t2.id and id between 1 and 3",
+      "local": [
+        "SELECT t1.id FROM t1, t2 WHERE t1.id = t2.id AND id BETWEEN 1 AND 3"
+      ],
+      "step": {
+        "rule": "sub2join",
+        "inputVersion": 0,
+        "inputSource": "example.query",
+        "spanConvention": "UTF16_HALF_OPEN",
+        "reasonCode": "CANDIDATE_GENERATED",
+        "outputVersion": 1,
+        "explanation": "仅对照固定版回调；假设列字典完整，未读取表结构，不能执行或作为优化收益。固定版不对内表去重，重复键可能增加结果行数。外层未限定列及部分内层条件保留原拼写，合并后可能出现列名歧义。",
+        "locations": [
+          {
+            "start": 24,
+            "end": 74
+          }
+        ]
+      }
+    },
+    {
+      "line": 15,
+      "changed": true,
+      "fixed": "select t1.id from t1, t2 where t1.id = t2.id and t2.id in (1, 2)",
+      "local": [
+        "SELECT t1.id FROM t1, t2 WHERE t1.id = t2.id AND t2.id IN (1, 2)"
+      ],
+      "step": {
+        "rule": "sub2join",
+        "inputVersion": 0,
+        "inputSource": "example.query",
+        "spanConvention": "UTF16_HALF_OPEN",
+        "reasonCode": "CANDIDATE_GENERATED",
+        "outputVersion": 1,
+        "explanation": "仅对照固定版回调；假设列字典完整，未读取表结构，不能执行或作为优化收益。固定版不对内表去重，重复键可能增加结果行数。外层未限定列及部分内层条件保留原拼写，合并后可能出现列名歧义。",
+        "locations": [
+          {
+            "start": 24,
+            "end": 67
+          }
+        ]
+      }
+    },
+    {
+      "line": 16,
+      "changed": true,
+      "fixed": "select t1.id from t1, t2 where t1.id = t2.id order by id asc",
+      "local": [
+        "SELECT t1.id FROM t1, t2 WHERE t1.id = t2.id ORDER BY id ASC"
+      ],
+      "step": {
+        "rule": "sub2join",
+        "inputVersion": 0,
+        "inputSource": "example.query",
+        "spanConvention": "UTF16_HALF_OPEN",
+        "reasonCode": "CANDIDATE_GENERATED",
+        "outputVersion": 1,
+        "explanation": "仅对照固定版回调；假设列字典完整，未读取表结构，不能执行或作为优化收益。固定版不对内表去重，重复键可能增加结果行数。外层未限定列及部分内层条件保留原拼写，合并后可能出现列名歧义。",
+        "locations": [
+          {
+            "start": 24,
+            "end": 49
+          }
+        ]
+      }
+    },
+    {
+      "line": 17,
+      "changed": true,
+      "fixed": "select t1.id from t1, t2 where t1.id = t2.id order by t1.id desc",
+      "local": [
+        "SELECT t1.id FROM t1, t2 WHERE t1.id = t2.id ORDER BY t1.id DESC"
+      ],
+      "step": {
+        "rule": "sub2join",
+        "inputVersion": 0,
+        "inputSource": "example.query",
+        "spanConvention": "UTF16_HALF_OPEN",
+        "reasonCode": "CANDIDATE_GENERATED",
+        "outputVersion": 1,
+        "explanation": "仅对照固定版回调；假设列字典完整，未读取表结构，不能执行或作为优化收益。固定版不对内表去重，重复键可能增加结果行数。外层未限定列及部分内层条件保留原拼写，合并后可能出现列名歧义。",
+        "locations": [
+          {
+            "start": 24,
+            "end": 49
+          }
+        ]
+      }
+    },
+    {
+      "line": 18,
+      "changed": true,
+      "fixed": "select t1.id from t1 where t1.id = t2.id and t2.id > 2",
+      "local": [
+        "SELECT t1.id FROM t1 WHERE t1.id = t2.id AND t2.id > 2"
+      ],
+      "step": {
+        "rule": "sub2join",
+        "inputVersion": 0,
+        "inputSource": "example.query",
+        "spanConvention": "UTF16_HALF_OPEN",
+        "reasonCode": "CANDIDATE_GENERATED",
+        "outputVersion": 1,
+        "explanation": "仅对照固定版回调；假设列字典完整，未读取表结构，不能执行或作为优化收益。NOT IN 被替换为等号，但内表未加入 FROM，产生作用域外引用，不是反连接。外层未限定列及部分内层条件保留原拼写，合并后可能出现列名歧义。",
+        "locations": [
+          {
+            "start": 24,
+            "end": 66
+          }
+        ]
+      }
+    },
+    {
+      "line": 19,
+      "changed": false,
+      "fixed": "select * from t1 where exists (select 1 from t2 where t1.id = t2.id)",
+      "local": [],
+      "step": {
+        "rule": "sub2join",
+        "inputVersion": 0,
+        "inputSource": "example.query",
+        "spanConvention": "UTF16_HALF_OPEN",
+        "reasonCode": "RULE_PRECONDITION_NOT_MET",
+        "explanation": "固定版 sub2join 不转换 EXISTS 或 NOT EXISTS，保留原文。"
+      }
+    },
+    {
+      "line": 20,
+      "changed": true,
+      "fixed": "select t1.id from t1 as o, t2 as i where t1.id = t2.id",
+      "local": [
+        "SELECT t1.id FROM t1 AS o, t2 AS i WHERE t1.id = t2.id"
+      ],
+      "step": {
+        "rule": "sub2join",
+        "inputVersion": 0,
+        "inputSource": "example.query",
+        "spanConvention": "UTF16_HALF_OPEN",
+        "reasonCode": "CANDIDATE_GENERATED",
+        "outputVersion": 1,
+        "explanation": "仅对照固定版回调；假设列字典完整，未读取表结构，不能执行或作为优化收益。固定版不对内表去重，重复键可能增加结果行数。固定版按表名补列前缀，可能绕过别名而产生无效引用。外层未限定列及部分内层条件保留原拼写，合并后可能出现列名歧义。",
+        "locations": [
+          {
+            "start": 31,
+            "end": 65
+          }
+        ]
+      }
+    },
+    {
+      "line": 21,
+      "changed": true,
+      "fixed": "select o.* from t1 as o, t2 as i where t1.id = t2.id and t2.id > 1",
+      "local": [
+        "SELECT o.* FROM t1 AS o, t2 AS i WHERE t1.id = t2.id AND t2.id > 1"
+      ],
+      "step": {
+        "rule": "sub2join",
+        "inputVersion": 0,
+        "inputSource": "example.query",
+        "spanConvention": "UTF16_HALF_OPEN",
+        "reasonCode": "CANDIDATE_GENERATED",
+        "outputVersion": 1,
+        "explanation": "仅对照固定版回调；假设列字典完整，未读取表结构，不能执行或作为优化收益。固定版不对内表去重，重复键可能增加结果行数。固定版按表名补列前缀，可能绕过别名而产生无效引用。外层未限定列及部分内层条件保留原拼写，合并后可能出现列名歧义。",
+        "locations": [
+          {
+            "start": 27,
+            "end": 73
+          }
+        ]
+      }
+    },
+    {
+      "line": 22,
+      "changed": true,
+      "fixed": "select t1.* from t1, t2 where t1.id = t2.id and t2.id = 'private_fixture'",
+      "local": [
+        "SELECT t1.* FROM t1, t2 WHERE t1.id = t2.id AND t2.id = 'private_fixture'"
+      ],
+      "step": {
+        "rule": "sub2join",
+        "inputVersion": 0,
+        "inputSource": "example.query",
+        "spanConvention": "UTF16_HALF_OPEN",
+        "reasonCode": "CANDIDATE_GENERATED",
+        "outputVersion": 1,
+        "explanation": "仅对照固定版回调；假设列字典完整，未读取表结构，不能执行或作为优化收益。固定版不对内表去重，重复键可能增加结果行数。外层未限定列及部分内层条件保留原拼写，合并后可能出现列名歧义。",
+        "locations": [
+          {
+            "start": 23,
+            "end": 75
+          }
+        ]
+      }
+    },
+    {
+      "line": 23,
+      "changed": true,
+      "fixed": "select t1.* from t1, t2 where (t1.id = t2.id) and id > 2",
+      "local": [
+        "SELECT t1.* FROM t1, t2 WHERE (t1.id = t2.id) AND id > 2"
+      ],
+      "step": {
+        "rule": "sub2join",
+        "inputVersion": 0,
+        "inputSource": "example.query",
+        "spanConvention": "UTF16_HALF_OPEN",
+        "reasonCode": "CANDIDATE_GENERATED",
+        "outputVersion": 1,
+        "explanation": "仅对照固定版回调；假设列字典完整，未读取表结构，不能执行或作为优化收益。固定版不对内表去重，重复键可能增加结果行数。外层未限定列及部分内层条件保留原拼写，合并后可能出现列名歧义。",
+        "locations": [
+          {
+            "start": 24,
+            "end": 49
+          }
+        ]
+      }
+    },
+    {
+      "line": 24,
+      "changed": true,
+      "fixed": "select t1.* from t1, t2 where t1.id = t2.id and t2.id > 1 and t2.id < 5",
+      "local": [
+        "SELECT t1.* FROM t1, t2 WHERE t1.id = t2.id AND t2.id > 1 AND t2.id < 5"
+      ],
+      "step": {
+        "rule": "sub2join",
+        "inputVersion": 0,
+        "inputSource": "example.query",
+        "spanConvention": "UTF16_HALF_OPEN",
+        "reasonCode": "CANDIDATE_GENERATED",
+        "outputVersion": 1,
+        "explanation": "仅对照固定版回调；假设列字典完整，未读取表结构，不能执行或作为优化收益。固定版不对内表去重，重复键可能增加结果行数。外层未限定列及部分内层条件保留原拼写，合并后可能出现列名歧义。",
+        "locations": [
+          {
+            "start": 23,
+            "end": 68
+          }
+        ]
+      }
+    },
+    {
+      "line": 25,
+      "changed": true,
+      "fixed": "select t1.id from t1, t2 where t1.id = t2.id and t2.id = 1",
+      "local": [
+        "SELECT t1.id FROM t1, t2 WHERE t1.id = t2.id AND t2.id = 1"
+      ],
+      "step": {
+        "rule": "sub2join",
+        "inputVersion": 0,
+        "inputSource": "example.query",
+        "spanConvention": "UTF16_HALF_OPEN",
+        "reasonCode": "CANDIDATE_GENERATED",
+        "outputVersion": 1,
+        "explanation": "仅对照固定版回调；假设列字典完整，未读取表结构，不能执行或作为优化收益。固定版不对内表去重，重复键可能增加结果行数。外层未限定列及部分内层条件保留原拼写，合并后可能出现列名歧义。",
+        "locations": [
+          {
+            "start": 24,
+            "end": 60
+          }
+        ]
+      }
+    },
+    {
+      "line": 26,
+      "changed": true,
+      "fixed": "select t1.id from t1, t2 where t1.id = t2.id and t2.id != 3",
+      "local": [
+        "SELECT t1.id FROM t1, t2 WHERE t1.id = t2.id AND t2.id != 3"
+      ],
+      "step": {
+        "rule": "sub2join",
+        "inputVersion": 0,
+        "inputSource": "example.query",
+        "spanConvention": "UTF16_HALF_OPEN",
+        "reasonCode": "CANDIDATE_GENERATED",
+        "outputVersion": 1,
+        "explanation": "仅对照固定版回调；假设列字典完整，未读取表结构，不能执行或作为优化收益。固定版不对内表去重，重复键可能增加结果行数。外层未限定列及部分内层条件保留原拼写，合并后可能出现列名歧义。",
+        "locations": [
+          {
+            "start": 24,
+            "end": 61
+          }
+        ]
+      }
+    },
+    {
+      "line": 27,
+      "changed": true,
+      "fixed": "select t1.id from t1, t2 where t1.id = t2.id and id is null",
+      "local": [
+        "SELECT t1.id FROM t1, t2 WHERE t1.id = t2.id AND id IS NULL"
+      ],
+      "step": {
+        "rule": "sub2join",
+        "inputVersion": 0,
+        "inputSource": "example.query",
+        "spanConvention": "UTF16_HALF_OPEN",
+        "reasonCode": "CANDIDATE_GENERATED",
+        "outputVersion": 1,
+        "explanation": "仅对照固定版回调；假设列字典完整，未读取表结构，不能执行或作为优化收益。固定版不对内表去重，重复键可能增加结果行数。外层未限定列及部分内层条件保留原拼写，合并后可能出现列名歧义。",
+        "locations": [
+          {
+            "start": 24,
+            "end": 66
+          }
+        ]
+      }
+    },
+    {
+      "line": 28,
+      "changed": true,
+      "fixed": "select t1.id from t1, t2 where t1.id = t2.id and t2.id = 2 or t2.id = 1",
+      "local": [
+        "SELECT t1.id FROM t1, t2 WHERE t1.id = t2.id AND t2.id = 2 OR t2.id = 1"
+      ],
+      "step": {
+        "rule": "sub2join",
+        "inputVersion": 0,
+        "inputSource": "example.query",
+        "spanConvention": "UTF16_HALF_OPEN",
+        "reasonCode": "CANDIDATE_GENERATED",
+        "outputVersion": 1,
+        "explanation": "仅对照固定版回调；假设列字典完整，未读取表结构，不能执行或作为优化收益。固定版不对内表去重，重复键可能增加结果行数。固定版追加内层 OR 条件时没有补括号，AND 和 OR 的优先级可能改变结果。外层未限定列及部分内层条件保留原拼写，合并后可能出现列名歧义。",
+        "locations": [
+          {
+            "start": 24,
+            "end": 68
+          }
+        ]
+      }
+    }
+  ]
+}

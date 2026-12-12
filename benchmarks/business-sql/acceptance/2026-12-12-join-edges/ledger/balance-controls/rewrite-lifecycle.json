@@ -1,0 +1,846 @@
+{
+ "commit": "c12ae96ca63adac5eda38ca07b6d0fdf33a8552b",
+ "jarSha256": "707590531c65e7d197c6a779d07033a377c2b2f8c028f476deb9b3ec103b84b9",
+ "soarSha256": "a07b4750e2b5f9a650b8876f98eaa4787ebd4bfabdc60e520124ec157bc1469c",
+ "liveMysql": false,
+ "cases": [
+  {
+   "rule": "dml2select",
+   "sql": "UPDATE t SET a=2 WHERE id=1",
+   "disabled": {
+    "reason": "OFFLINE_MODE",
+    "steps": [],
+    "outputs": []
+   },
+   "first": {
+    "reason": "CANDIDATE_GENERATED",
+    "steps": [
+     "CANDIDATE_GENERATED"
+    ],
+    "outputs": [
+     "SELECT * FROM t WHERE id=1"
+    ]
+   },
+   "repeat": {
+    "reason": "NO_APPLICABLE_REWRITE",
+    "steps": [
+     "STATEMENT_TYPE_NOT_APPLICABLE"
+    ],
+    "outputs": []
+   },
+   "control": "SELECT a FROM t",
+   "negative": {
+    "reason": "NO_APPLICABLE_REWRITE",
+    "steps": [
+     "STATEMENT_TYPE_NOT_APPLICABLE"
+    ],
+    "outputs": []
+   },
+   "upstream": "select * from t where id = 1",
+   "comparison": "LEXICAL"
+  },
+  {
+   "rule": "star2columns",
+   "sql": "SELECT * FROM t",
+   "disabled": {
+    "reason": "OFFLINE_MODE",
+    "steps": [],
+    "outputs": []
+   },
+   "first": {
+    "reason": "NO_APPLICABLE_REWRITE",
+    "steps": [
+     "METADATA_REQUIRED"
+    ],
+    "outputs": []
+   },
+   "repeat": {
+    "reason": "NO_APPLICABLE_REWRITE",
+    "steps": [
+     "METADATA_REQUIRED"
+    ],
+    "outputs": []
+   },
+   "control": "SELECT a FROM t",
+   "negative": {
+    "reason": "NO_APPLICABLE_REWRITE",
+    "steps": [
+     "RULE_PRECONDITION_NOT_MET"
+    ],
+    "outputs": []
+   },
+   "upstream": "SELECT * FROM t",
+   "comparison": "NO_LOCAL_CANDIDATE"
+  },
+  {
+   "rule": "insertcolumns",
+   "sql": "INSERT INTO t VALUES (123)",
+   "disabled": {
+    "reason": "OFFLINE_MODE",
+    "steps": [],
+    "outputs": []
+   },
+   "first": {
+    "reason": "NO_APPLICABLE_REWRITE",
+    "steps": [
+     "METADATA_REQUIRED"
+    ],
+    "outputs": []
+   },
+   "repeat": {
+    "reason": "NO_APPLICABLE_REWRITE",
+    "steps": [
+     "METADATA_REQUIRED"
+    ],
+    "outputs": []
+   },
+   "control": "SELECT a FROM t",
+   "negative": {
+    "reason": "NO_APPLICABLE_REWRITE",
+    "steps": [
+     "STATEMENT_TYPE_NOT_APPLICABLE"
+    ],
+    "outputs": []
+   },
+   "upstream": "INSERT INTO t VALUES (123)",
+   "comparison": "NO_LOCAL_CANDIDATE"
+  },
+  {
+   "rule": "having",
+   "sql": "SELECT a FROM t GROUP BY a HAVING a=1",
+   "disabled": {
+    "reason": "OFFLINE_MODE",
+    "steps": [],
+    "outputs": []
+   },
+   "first": {
+    "reason": "CANDIDATE_GENERATED",
+    "steps": [
+     "CANDIDATE_GENERATED"
+    ],
+    "outputs": [
+     "SELECT a FROM t WHERE a=1 GROUP BY a"
+    ]
+   },
+   "repeat": {
+    "reason": "NO_APPLICABLE_REWRITE",
+    "steps": [
+     "RULE_PRECONDITION_NOT_MET"
+    ],
+    "outputs": []
+   },
+   "control": "SELECT a FROM t",
+   "negative": {
+    "reason": "NO_APPLICABLE_REWRITE",
+    "steps": [
+     "RULE_PRECONDITION_NOT_MET"
+    ],
+    "outputs": []
+   },
+   "upstream": "select a from t where a = 1 group by a",
+   "comparison": "LEXICAL"
+  },
+  {
+   "rule": "orderbynull",
+   "sql": "SELECT a FROM t GROUP BY a",
+   "disabled": {
+    "reason": "OFFLINE_MODE",
+    "steps": [],
+    "outputs": []
+   },
+   "first": {
+    "reason": "CANDIDATE_GENERATED",
+    "steps": [
+     "CANDIDATE_GENERATED"
+    ],
+    "outputs": [
+     "SELECT a FROM t GROUP BY a ORDER BY NULL"
+    ]
+   },
+   "repeat": {
+    "reason": "NO_APPLICABLE_REWRITE",
+    "steps": [
+     "RULE_PRECONDITION_NOT_MET"
+    ],
+    "outputs": []
+   },
+   "control": "SELECT a FROM t",
+   "negative": {
+    "reason": "NO_APPLICABLE_REWRITE",
+    "steps": [
+     "RULE_PRECONDITION_NOT_MET"
+    ],
+    "outputs": []
+   },
+   "upstream": "select a from t group by a order by null",
+   "comparison": "LEXICAL",
+   "withoutConsent": {
+    "reason": "NO_APPLICABLE_REWRITE",
+    "steps": [
+     "SEMANTIC_CONSENT_REQUIRED"
+    ],
+    "outputs": []
+   }
+  },
+  {
+   "rule": "unionall",
+   "sql": "SELECT a FROM t UNION SELECT a FROM u",
+   "disabled": {
+    "reason": "OFFLINE_MODE",
+    "steps": [],
+    "outputs": []
+   },
+   "first": {
+    "reason": "CANDIDATE_GENERATED",
+    "steps": [
+     "CANDIDATE_GENERATED"
+    ],
+    "outputs": [
+     "SELECT a FROM t UNION ALL SELECT a FROM u"
+    ]
+   },
+   "repeat": {
+    "reason": "NO_APPLICABLE_REWRITE",
+    "steps": [
+     "RULE_PRECONDITION_NOT_MET"
+    ],
+    "outputs": []
+   },
+   "control": "SELECT a FROM t",
+   "negative": {
+    "reason": "NO_APPLICABLE_REWRITE",
+    "steps": [
+     "RULE_PRECONDITION_NOT_MET"
+    ],
+    "outputs": []
+   },
+   "upstream": "select a from t union all select a from u",
+   "comparison": "LEXICAL",
+   "withoutConsent": {
+    "reason": "NO_APPLICABLE_REWRITE",
+    "steps": [
+     "SEMANTIC_CONSENT_REQUIRED"
+    ],
+    "outputs": []
+   }
+  },
+  {
+   "rule": "or2in",
+   "sql": "SELECT a FROM t WHERE a=1 OR a=2",
+   "disabled": {
+    "reason": "OFFLINE_MODE",
+    "steps": [],
+    "outputs": []
+   },
+   "first": {
+    "reason": "CANDIDATE_GENERATED",
+    "steps": [
+     "CANDIDATE_GENERATED"
+    ],
+    "outputs": [
+     "SELECT a FROM t WHERE a IN (1, 2)"
+    ]
+   },
+   "repeat": {
+    "reason": "NO_APPLICABLE_REWRITE",
+    "steps": [
+     "RULE_PRECONDITION_NOT_MET"
+    ],
+    "outputs": []
+   },
+   "control": "SELECT a FROM t",
+   "negative": {
+    "reason": "NO_APPLICABLE_REWRITE",
+    "steps": [
+     "RULE_PRECONDITION_NOT_MET"
+    ],
+    "outputs": []
+   },
+   "upstream": "select a from t where a in (1, 2)",
+   "comparison": "LEXICAL"
+  },
+  {
+   "rule": "innull",
+   "sql": "SELECT a FROM t WHERE a IN (1,NULL)",
+   "disabled": {
+    "reason": "OFFLINE_MODE",
+    "steps": [],
+    "outputs": []
+   },
+   "first": {
+    "reason": "NO_APPLICABLE_REWRITE",
+    "steps": [
+     "UPSTREAM_NO_OP"
+    ],
+    "outputs": []
+   },
+   "repeat": {
+    "reason": "NO_APPLICABLE_REWRITE",
+    "steps": [
+     "UPSTREAM_NO_OP"
+    ],
+    "outputs": []
+   },
+   "control": "SELECT a FROM t",
+   "negative": {
+    "reason": "NO_APPLICABLE_REWRITE",
+    "steps": [
+     "UPSTREAM_NO_OP"
+    ],
+    "outputs": []
+   },
+   "upstream": "SELECT a FROM t WHERE a IN (1,NULL)",
+   "comparison": "NO_LOCAL_CANDIDATE"
+  },
+  {
+   "rule": "or2union",
+   "sql": "SELECT a FROM t WHERE a=1 OR b=2",
+   "disabled": {
+    "reason": "OFFLINE_MODE",
+    "steps": [],
+    "outputs": []
+   },
+   "first": {
+    "reason": "NO_APPLICABLE_REWRITE",
+    "steps": [
+     "UPSTREAM_NO_OP"
+    ],
+    "outputs": []
+   },
+   "repeat": {
+    "reason": "NO_APPLICABLE_REWRITE",
+    "steps": [
+     "UPSTREAM_NO_OP"
+    ],
+    "outputs": []
+   },
+   "control": "SELECT a FROM t",
+   "negative": {
+    "reason": "NO_APPLICABLE_REWRITE",
+    "steps": [
+     "UPSTREAM_NO_OP"
+    ],
+    "outputs": []
+   },
+   "upstream": "SELECT a FROM t WHERE a=1 OR b=2",
+   "comparison": "NO_LOCAL_CANDIDATE"
+  },
+  {
+   "rule": "dmlorderby",
+   "sql": "UPDATE t SET a=2 WHERE id=1 ORDER BY b",
+   "disabled": {
+    "reason": "OFFLINE_MODE",
+    "steps": [],
+    "outputs": []
+   },
+   "first": {
+    "reason": "CANDIDATE_GENERATED",
+    "steps": [
+     "CANDIDATE_GENERATED"
+    ],
+    "outputs": [
+     "UPDATE t SET a=2 WHERE id=1 "
+    ]
+   },
+   "repeat": {
+    "reason": "NO_APPLICABLE_REWRITE",
+    "steps": [
+     "RULE_PRECONDITION_NOT_MET"
+    ],
+    "outputs": []
+   },
+   "control": "SELECT a FROM t",
+   "negative": {
+    "reason": "NO_APPLICABLE_REWRITE",
+    "steps": [
+     "STATEMENT_TYPE_NOT_APPLICABLE"
+    ],
+    "outputs": []
+   },
+   "upstream": "update t set a = 2 where id = 1",
+   "comparison": "LEXICAL",
+   "withoutConsent": {
+    "reason": "NO_APPLICABLE_REWRITE",
+    "steps": [
+     "SEMANTIC_CONSENT_REQUIRED"
+    ],
+    "outputs": []
+   }
+  },
+  {
+   "rule": "sub2join",
+   "sql": "SELECT a FROM t WHERE a IN (SELECT b FROM u)",
+   "disabled": {
+    "reason": "OFFLINE_MODE",
+    "steps": [],
+    "outputs": []
+   },
+   "first": {
+    "reason": "NO_APPLICABLE_REWRITE",
+    "steps": [
+     "METADATA_REQUIRED"
+    ],
+    "outputs": []
+   },
+   "repeat": {
+    "reason": "NO_APPLICABLE_REWRITE",
+    "steps": [
+     "METADATA_REQUIRED"
+    ],
+    "outputs": []
+   },
+   "control": "SELECT a FROM t",
+   "negative": {
+    "reason": "NO_APPLICABLE_REWRITE",
+    "steps": [
+     "RULE_PRECONDITION_NOT_MET"
+    ],
+    "outputs": []
+   },
+   "upstream": "SELECT a FROM t WHERE a IN (SELECT b FROM u)",
+   "comparison": "NO_LOCAL_CANDIDATE"
+  },
+  {
+   "rule": "join2sub",
+   "sql": "SELECT t.a FROM t JOIN u ON t.a=u.a",
+   "disabled": {
+    "reason": "OFFLINE_MODE",
+    "steps": [],
+    "outputs": []
+   },
+   "first": {
+    "reason": "NO_APPLICABLE_REWRITE",
+    "steps": [
+     "UPSTREAM_NO_OP"
+    ],
+    "outputs": []
+   },
+   "repeat": {
+    "reason": "NO_APPLICABLE_REWRITE",
+    "steps": [
+     "UPSTREAM_NO_OP"
+    ],
+    "outputs": []
+   },
+   "control": "SELECT a FROM t",
+   "negative": {
+    "reason": "NO_APPLICABLE_REWRITE",
+    "steps": [
+     "UPSTREAM_NO_OP"
+    ],
+    "outputs": []
+   },
+   "upstream": "SELECT t.a FROM t JOIN u ON t.a=u.a",
+   "comparison": "NO_LOCAL_CANDIDATE"
+  },
+  {
+   "rule": "distinctstar",
+   "sql": "SELECT DISTINCT * FROM t",
+   "disabled": {
+    "reason": "OFFLINE_MODE",
+    "steps": [],
+    "outputs": []
+   },
+   "first": {
+    "reason": "CANDIDATE_GENERATED",
+    "steps": [
+     "CANDIDATE_GENERATED"
+    ],
+    "outputs": [
+     "SELECT * FROM t"
+    ]
+   },
+   "repeat": {
+    "reason": "NO_APPLICABLE_REWRITE",
+    "steps": [
+     "RULE_PRECONDITION_NOT_MET"
+    ],
+    "outputs": []
+   },
+   "control": "SELECT a FROM t",
+   "negative": {
+    "reason": "NO_APPLICABLE_REWRITE",
+    "steps": [
+     "RULE_PRECONDITION_NOT_MET"
+    ],
+    "outputs": []
+   },
+   "upstream": "SELECT * FROM t",
+   "comparison": "EXACT"
+  },
+  {
+   "rule": "standard",
+   "sql": "SeLeCt  a  FrOm t",
+   "disabled": {
+    "reason": "OFFLINE_MODE",
+    "steps": [],
+    "outputs": []
+   },
+   "first": {
+    "reason": "CANDIDATE_GENERATED",
+    "steps": [
+     "CANDIDATE_GENERATED"
+    ],
+    "outputs": [
+     "SELECT a FROM t"
+    ]
+   },
+   "repeat": {
+    "reason": "NO_APPLICABLE_REWRITE",
+    "steps": [
+     "RULE_PRECONDITION_NOT_MET"
+    ],
+    "outputs": []
+   },
+   "control": "SELECT a FROM t",
+   "negative": {
+    "reason": "NO_APPLICABLE_REWRITE",
+    "steps": [
+     "RULE_PRECONDITION_NOT_MET"
+    ],
+    "outputs": []
+   },
+   "upstream": "select a from t",
+   "comparison": "LEXICAL"
+  },
+  {
+   "rule": "mergealter",
+   "sql": [
+    "ALTER TABLE t ADD a INT",
+    "ALTER TABLE t ADD b INT"
+   ],
+   "disabled": {
+    "reason": "NOT_REQUESTED",
+    "steps": [],
+    "outputs": []
+   },
+   "first": {
+    "reason": "CANDIDATE_GENERATED",
+    "steps": [],
+    "outputs": [
+     "ALTER TABLE t ADD a INT, ADD b INT;"
+    ]
+   },
+   "repeat": {
+    "reason": "NO_REPEATED_TARGET",
+    "steps": [],
+    "outputs": []
+   },
+   "control": [
+    "ALTER TABLE t ADD a INT",
+    "ALTER TABLE u ADD b INT"
+   ],
+   "negative": {
+    "reason": "NO_REPEATED_TARGET",
+    "steps": [],
+    "outputs": []
+   },
+   "upstream": "ALTER TABLE `t` ADD a INT, ADD b INT ;",
+   "comparison": "DIFFERENT"
+  },
+  {
+   "rule": "alwaystrue",
+   "sql": "SELECT a FROM t WHERE 1=1 AND a=1",
+   "disabled": {
+    "reason": "OFFLINE_MODE",
+    "steps": [],
+    "outputs": []
+   },
+   "first": {
+    "reason": "CANDIDATE_GENERATED",
+    "steps": [
+     "CANDIDATE_GENERATED"
+    ],
+    "outputs": [
+     "SELECT a FROM t WHERE a=1"
+    ]
+   },
+   "repeat": {
+    "reason": "NO_APPLICABLE_REWRITE",
+    "steps": [
+     "RULE_PRECONDITION_NOT_MET"
+    ],
+    "outputs": []
+   },
+   "control": "SELECT a FROM t",
+   "negative": {
+    "reason": "NO_APPLICABLE_REWRITE",
+    "steps": [
+     "RULE_PRECONDITION_NOT_MET"
+    ],
+    "outputs": []
+   },
+   "upstream": "select a from t where a = 1",
+   "comparison": "LEXICAL"
+  },
+  {
+   "rule": "countstar",
+   "sql": "SELECT COUNT(a) FROM t",
+   "disabled": {
+    "reason": "OFFLINE_MODE",
+    "steps": [],
+    "outputs": []
+   },
+   "first": {
+    "reason": "NO_APPLICABLE_REWRITE",
+    "steps": [
+     "METADATA_REQUIRED"
+    ],
+    "outputs": []
+   },
+   "repeat": {
+    "reason": "NO_APPLICABLE_REWRITE",
+    "steps": [
+     "METADATA_REQUIRED"
+    ],
+    "outputs": []
+   },
+   "control": "SELECT a FROM t",
+   "negative": {
+    "reason": "NO_APPLICABLE_REWRITE",
+    "steps": [
+     "RULE_PRECONDITION_NOT_MET"
+    ],
+    "outputs": []
+   },
+   "upstream": "select COUNT(*) from t",
+   "comparison": "NO_LOCAL_CANDIDATE"
+  },
+  {
+   "rule": "innodb",
+   "sql": "CREATE TABLE t(a INT) ENGINE=MyISAM",
+   "disabled": {
+    "reason": "OFFLINE_MODE",
+    "steps": [],
+    "outputs": []
+   },
+   "first": {
+    "reason": "CANDIDATE_GENERATED",
+    "steps": [
+     "CANDIDATE_GENERATED"
+    ],
+    "outputs": [
+     "CREATE TABLE t(a INT) ENGINE=InnoDB"
+    ]
+   },
+   "repeat": {
+    "reason": "NO_APPLICABLE_REWRITE",
+    "steps": [
+     "RULE_PRECONDITION_NOT_MET"
+    ],
+    "outputs": []
+   },
+   "control": "SELECT a FROM t",
+   "negative": {
+    "reason": "NO_APPLICABLE_REWRITE",
+    "steps": [
+     "STATEMENT_TYPE_NOT_APPLICABLE"
+    ],
+    "outputs": []
+   },
+   "upstream": "",
+   "comparison": "NO_OUTPUT",
+   "withoutConsent": {
+    "reason": "NO_APPLICABLE_REWRITE",
+    "steps": [
+     "SEMANTIC_CONSENT_REQUIRED"
+    ],
+    "outputs": []
+   }
+  },
+  {
+   "rule": "autoincrement",
+   "sql": "CREATE TABLE t(id INT AUTO_INCREMENT PRIMARY KEY) AUTO_INCREMENT=10",
+   "disabled": {
+    "reason": "OFFLINE_MODE",
+    "steps": [],
+    "outputs": []
+   },
+   "first": {
+    "reason": "CANDIDATE_GENERATED",
+    "steps": [
+     "CANDIDATE_GENERATED"
+    ],
+    "outputs": [
+     "CREATE TABLE t(id INT AUTO_INCREMENT PRIMARY KEY) AUTO_INCREMENT=1"
+    ]
+   },
+   "repeat": {
+    "reason": "NO_APPLICABLE_REWRITE",
+    "steps": [
+     "RULE_PRECONDITION_NOT_MET"
+    ],
+    "outputs": []
+   },
+   "control": "SELECT a FROM t",
+   "negative": {
+    "reason": "NO_APPLICABLE_REWRITE",
+    "steps": [
+     "STATEMENT_TYPE_NOT_APPLICABLE"
+    ],
+    "outputs": []
+   },
+   "upstream": "",
+   "comparison": "NO_OUTPUT",
+   "withoutConsent": {
+    "reason": "NO_APPLICABLE_REWRITE",
+    "steps": [
+     "SEMANTIC_CONSENT_REQUIRED"
+    ],
+    "outputs": []
+   }
+  },
+  {
+   "rule": "intwidth",
+   "sql": "CREATE TABLE t(a INT(5))",
+   "disabled": {
+    "reason": "OFFLINE_MODE",
+    "steps": [],
+    "outputs": []
+   },
+   "first": {
+    "reason": "CANDIDATE_GENERATED",
+    "steps": [
+     "CANDIDATE_GENERATED"
+    ],
+    "outputs": [
+     "CREATE TABLE t(a INT(10))"
+    ]
+   },
+   "repeat": {
+    "reason": "NO_APPLICABLE_REWRITE",
+    "steps": [
+     "RULE_PRECONDITION_NOT_MET"
+    ],
+    "outputs": []
+   },
+   "control": "SELECT a FROM t",
+   "negative": {
+    "reason": "NO_APPLICABLE_REWRITE",
+    "steps": [
+     "STATEMENT_TYPE_NOT_APPLICABLE"
+    ],
+    "outputs": []
+   },
+   "upstream": "",
+   "comparison": "NO_OUTPUT",
+   "withoutConsent": {
+    "reason": "NO_APPLICABLE_REWRITE",
+    "steps": [
+     "SEMANTIC_CONSENT_REQUIRED"
+    ],
+    "outputs": []
+   }
+  },
+  {
+   "rule": "truncate",
+   "sql": "DELETE FROM t",
+   "disabled": {
+    "reason": "OFFLINE_MODE",
+    "steps": [],
+    "outputs": []
+   },
+   "first": {
+    "reason": "CANDIDATE_GENERATED",
+    "steps": [
+     "CANDIDATE_GENERATED"
+    ],
+    "outputs": [
+     "TRUNCATE TABLE t"
+    ]
+   },
+   "repeat": {
+    "reason": "UNSUPPORTED_REWRITE_INPUT",
+    "steps": [],
+    "outputs": []
+   },
+   "control": "SELECT a FROM t",
+   "negative": {
+    "reason": "NO_APPLICABLE_REWRITE",
+    "steps": [
+     "STATEMENT_TYPE_NOT_APPLICABLE"
+    ],
+    "outputs": []
+   },
+   "upstream": "truncate table t",
+   "comparison": "LEXICAL",
+   "withoutConsent": {
+    "reason": "NO_APPLICABLE_REWRITE",
+    "steps": [
+     "SEMANTIC_CONSENT_REQUIRED"
+    ],
+    "outputs": []
+   }
+  },
+  {
+   "rule": "rmparenthesis",
+   "sql": "SELECT a FROM t WHERE (a=1)",
+   "disabled": {
+    "reason": "OFFLINE_MODE",
+    "steps": [],
+    "outputs": []
+   },
+   "first": {
+    "reason": "CANDIDATE_GENERATED",
+    "steps": [
+     "CANDIDATE_GENERATED"
+    ],
+    "outputs": [
+     "SELECT a FROM t WHERE a=1"
+    ]
+   },
+   "repeat": {
+    "reason": "NO_APPLICABLE_REWRITE",
+    "steps": [
+     "RULE_PRECONDITION_NOT_MET"
+    ],
+    "outputs": []
+   },
+   "control": "SELECT a FROM t",
+   "negative": {
+    "reason": "NO_APPLICABLE_REWRITE",
+    "steps": [
+     "RULE_PRECONDITION_NOT_MET"
+    ],
+    "outputs": []
+   },
+   "upstream": "select a from t where a = 1",
+   "comparison": "LEXICAL"
+  },
+  {
+   "rule": "delimiter",
+   "sql": "SELECT a FROM t",
+   "disabled": {
+    "reason": "OFFLINE_MODE",
+    "steps": [],
+    "outputs": []
+   },
+   "first": {
+    "reason": "CANDIDATE_GENERATED",
+    "steps": [
+     "CANDIDATE_GENERATED"
+    ],
+    "outputs": [
+     "SELECT a FROM t;"
+    ]
+   },
+   "repeat": {
+    "reason": "NO_APPLICABLE_REWRITE",
+    "steps": [
+     "RULE_PRECONDITION_NOT_MET"
+    ],
+    "outputs": []
+   },
+   "control": "SELECT a FROM t;",
+   "negative": {
+    "reason": "NO_APPLICABLE_REWRITE",
+    "steps": [
+     "RULE_PRECONDITION_NOT_MET"
+    ],
+    "outputs": []
+   },
+   "upstream": "SELECT a FROM t;",
+   "comparison": "EXACT"
+  }
+ ]
+}

@@ -14,6 +14,18 @@ class JoinAndDistinctReviewTest {
         assertTrue(certain.message().contains("多个显式"));
     }
     @ParameterizedTest @CsvSource(delimiter='|',quoteCharacter='~',value={
+        "SELECT COUNT(CONCAT(a,b)) FROM t|true|false",
+        "SELECT COUNT(DISTINCT a,b) FROM t|true|true",
+        "SELECT COUNT(a /* , */) FROM t|false|false",
+        "SELECT COUNT(CAST(a AS CHAR)) FROM t|true|false",
+        "SELECT COUNT(',') FROM t|true|false"})
+    void countCommaIsOnlyACompatibilityHeuristic(String sql,boolean fixed,boolean nativeExpected){
+        for(boolean policy:new boolean[]{true,false}){
+            var hits=OfflineReview.review(sql,ReviewLimits.DEFAULT,policy).stream().filter(f->f.code().equals("DIS.002")).toList();
+            assertEquals((policy?fixed:nativeExpected)?1:0,hits.size());
+        }
+    }
+    @ParameterizedTest @CsvSource(delimiter='|',quoteCharacter='~',value={
         "select a.id from a,b,c,d,e,f|JOI.005|true","select a.id from a,b,c,d,e|JOI.005|false",
         "select a.id from a,b,c,d,e,a x|JOI.005|false",
         "select a.id from d1.a join d2.b on a.id=b.id|JOI.008|true",

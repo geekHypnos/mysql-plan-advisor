@@ -17,6 +17,35 @@ class DmlOrderRewriteTest {
         assertEquals("ORDER BY t.id DESC, s ASC",c.evidence().getFirst().value());
         assertEquals("PENDING_VALIDATION",c.status());
     }
+    @Test void directExistsCanLoseItsOwnPureOrderingWithoutTouchingDeeperQueries(){
+        String start="DELETE FROM t WHERE EXISTS (SELECT 1 FROM u WHERE u.k=t.k AND EXISTS (SELECT 1 FROM v ORDER BY v.z LIMIT 1) ";
+        String sql=start+"ORDER BY u.k DESC) ORDER BY t.k;";
+        var c=sdk.removeDmlOrderBy(sql,true);
+        assertEquals(start+") ;",c.candidateSql());
+        assertEquals(java.util.List.of("ORDER BY u.k DESC","ORDER BY t.k"),c.evidence().stream().map(Evidence::value).toList());
+    }
+    @Test void booleanSiblingsAndMembershipKeepTheirOwnOrderingBoundaries(){
+        String sql="UPDATE t SET flag=? WHERE (a IN (SELECT k FROM u ORDER BY u.k) OR "+
+                "NOT EXISTS (SELECT 1 FROM v ORDER BY v.z)) AND NOT EXISTS (SELECT k FROM w ORDER BY k LIMIT 1) ORDER BY id";
+        var c=sdk.removeDmlOrderBy(sql,true);
+        assertEquals("UPDATE t SET flag=? WHERE (a IN (SELECT k FROM u ) OR "+
+                "NOT EXISTS (SELECT 1 FROM v )) AND NOT EXISTS (SELECT k FROM w ORDER BY k LIMIT 1) ",c.candidateSql());
+        assertEquals(java.util.List.of("ORDER BY u.k","ORDER BY v.z","ORDER BY id"),c.evidence().stream().map(Evidence::value).toList());
+    }
+    @Test void scalarAndFunctionOrderingStayUntouchedNextToEligibleSibling(){
+        String sql="DELETE FROM t WHERE a=(SELECT k FROM u ORDER BY z) AND EXISTS (SELECT 1 FROM v ORDER BY rand()) "+
+                "AND a NOT IN (SELECT k FROM w ORDER BY k)";
+        assertEquals(sql.replace("w ORDER BY k","w "),sdk.removeDmlOrderBy(sql,true).candidateSql());
+    }
+    @Test void innerOnlyOrdering(){
+        var c=sdk.removeDmlOrderBy("UPDATE t SET a=1 WHERE NOT EXISTS (SELECT 1 FROM u ORDER BY k)",true);
+        assertEquals("UPDATE t SET a=1 WHERE NOT EXISTS (SELECT 1 FROM u )",c.candidateSql());
+    }
+    @ParameterizedTest @ValueSource(strings={"SELECT 1 FROM u ORDER BY k LIMIT 1","SELECT 1 FROM u ORDER BY rand()",
+            "SELECT 1 FROM u ORDER BY ?","SELECT 1 FROM u ORDER BY k FOR UPDATE"})
+    void innerOrderingNotAdmitted(String inner){
+        assertThrows(IllegalArgumentException.class,()->sdk.removeDmlOrderBy("DELETE FROM t WHERE EXISTS ("+inner+")",true));
+    }
     @Test void contractRequired(){
         assertThrows(IllegalArgumentException.class,()->sdk.removeDmlOrderBy("update t set id=id+1 order by id desc",false));
     }

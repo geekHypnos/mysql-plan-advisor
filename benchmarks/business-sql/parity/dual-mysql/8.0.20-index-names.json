@@ -1,0 +1,15 @@
+{
+  "mysql": "8.0.20",
+  "nameOccupied": true,
+  "differentNameSameColumnsFlagged": false,
+  "workloadExecutedDdl": false,
+  "conditionalSteps": [
+    "DECLARED_TABLE",
+    "INDEX_ADDED",
+    "INDEX_DROPPED",
+    "INDEX_ADDED",
+    "INDEX_RENAMED",
+    "DUPLICATE_INDEX_NAME"
+  ],
+  "correspondingMysqlErrno": 1061
+}

@@ -1,0 +1,139 @@
+{
+  "mysql": "8.0.20",
+  "jarSha256": "275479884b9973a9b0ed0f44f7e3d9a3e7d4e84a4f9e09f76b3533c3571345fd",
+  "soarSha256": "a07b4750e2b5f9a650b8876f98eaa4787ebd4bfabdc60e520124ec157bc1469c",
+  "cases": [
+    {
+      "table": "ipk",
+      "checksum": "1",
+      "fixedUniqueShortcut": true,
+      "fixedEnteredCardinalityRoutine": false,
+      "defaultPolicy": {
+        "assumptions": [],
+        "serverObservedAggregateQueries": 0,
+        "reportedAggregateRequests": 0,
+        "counts": [],
+        "uniqueColumns": [
+          {
+            "table": "ipk",
+            "column": "k"
+          }
+        ]
+      },
+      "explicitFixedPolicy": {
+        "assumptions": [],
+        "serverObservedAggregateQueries": 0,
+        "reportedAggregateRequests": 0,
+        "counts": [],
+        "uniqueColumns": [
+          {
+            "table": "ipk",
+            "column": "k"
+          }
+        ]
+      }
+    },
+    {
+      "table": "iuk",
+      "checksum": "2",
+      "fixedUniqueShortcut": true,
+      "fixedEnteredCardinalityRoutine": false,
+      "defaultPolicy": {
+        "assumptions": [],
+        "serverObservedAggregateQueries": 0,
+        "reportedAggregateRequests": 0,
+        "counts": [],
+        "uniqueColumns": [
+          {
+            "table": "iuk",
+            "column": "k"
+          }
+        ]
+      },
+      "explicitFixedPolicy": {
+        "assumptions": [],
+        "serverObservedAggregateQueries": 0,
+        "reportedAggregateRequests": 0,
+        "counts": [],
+        "uniqueColumns": [
+          {
+            "table": "iuk",
+            "column": "k"
+          }
+        ]
+      }
+    },
+    {
+      "table": "inul",
+      "checksum": "3",
+      "fixedUniqueShortcut": true,
+      "fixedEnteredCardinalityRoutine": false,
+      "defaultPolicy": {
+        "assumptions": [],
+        "serverObservedAggregateQueries": 1,
+        "reportedAggregateRequests": 1,
+        "counts": [
+          {
+            "table": "inul",
+            "column": "k",
+            "rows": 4,
+            "distinctNonNull": 2,
+            "percent": 50.0
+          }
+        ],
+        "uniqueColumns": []
+      },
+      "explicitFixedPolicy": {
+        "assumptions": [
+          {
+            "table": "inul",
+            "column": "k",
+            "rankingPercent": 100,
+            "basis": "SOAR_C12AE96_NULLABLE_SINGLE_UNIQUE",
+            "measured": false
+          }
+        ],
+        "serverObservedAggregateQueries": 0,
+        "reportedAggregateRequests": 0,
+        "counts": [],
+        "uniqueColumns": []
+      }
+    },
+    {
+      "table": "ipair",
+      "checksum": "4",
+      "fixedUniqueShortcut": false,
+      "fixedEnteredCardinalityRoutine": true,
+      "defaultPolicy": {
+        "assumptions": [],
+        "serverObservedAggregateQueries": 1,
+        "reportedAggregateRequests": 1,
+        "counts": [
+          {
+            "table": "ipair",
+            "column": "k",
+            "rows": 4,
+            "distinctNonNull": 2,
+            "percent": 50.0
+          }
+        ],
+        "uniqueColumns": []
+      },
+      "explicitFixedPolicy": {
+        "assumptions": [],
+        "serverObservedAggregateQueries": 1,
+        "reportedAggregateRequests": 1,
+        "counts": [
+          {
+            "table": "ipair",
+            "column": "k",
+            "rows": 4,
+            "distinctNonNull": 2,
+            "percent": 50.0
+          }
+        ],
+        "uniqueColumns": []
+      }
+    }
+  ]
+}

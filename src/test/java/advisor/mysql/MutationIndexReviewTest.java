@@ -17,6 +17,12 @@ class MutationIndexReviewTest {
     }
     AnalysisReport review(String sql){return sdk.reviewMutationIndexes(f.connection(),sql,AnalyzeOptions.DEFAULT);}
     List<String> targets(String sql){return review(sql).indexCandidates().stream().map(c->c.table()+":"+String.join(",",c.columns())).toList();}
+    @ParameterizedTest @ValueSource(strings={"IS TRUE","IS FALSE","IS NOT TRUE","IS NOT FALSE"})
+    void booleanTruthTestUsesOnlyBoundColumn(String op){
+        assertEquals(List.of("t:tenant"),targets("DELETE FROM t WHERE tenant "+op));
+        assertTrue(targets("DELETE FROM t WHERE payload "+op).isEmpty());
+        assertTrue(f.queries.stream().noneMatch(q->q.startsWith("DELETE ") || q.startsWith("EXPLAIN")));
+    }
     @Test void returnsTypedCompositeAndSuppressesExistingPrefixWithoutExecutingTheWrite(){
         String sql="UPDATE fixture.t SET payload='?' WHERE tenant=1 AND created>=2";
         assertEquals(List.of("fixture.t:tenant,created"),targets(sql));
@@ -25,6 +31,14 @@ class MutationIndexReviewTest {
         f.indexRows=List.of(new String[]{"ix","tenant",null,"A"},new String[]{"ix","created",null,"D"});
         assertTrue(targets(sql).isEmpty());assertEquals(0,f.closed);
         assertTrue(targets("DELETE FROM t WHERE payload=2").isEmpty(),"varchar vs numeric lookup");
+    }
+    @Test void mysqlNullSafeEqualityUsesBoundTypesAndNullabilityWithoutExecuting(){
+        assertEquals(List.of("t:tenant,created"),targets("DELETE FROM t WHERE created>1 AND 7 <=> tenant"));
+        assertEquals(List.of("t:tenant"),targets("DELETE FROM t WHERE tenant <=> NULL"));
+        assertTrue(targets("DELETE FROM t WHERE payload <=> 3").isEmpty());
+        f.columnRows.get(1)[2]="NO";
+        assertTrue(targets("DELETE FROM t WHERE NULL <=> tenant").isEmpty());
+        assertTrue(f.queries.stream().noneMatch(q->q.startsWith("DELETE ") || q.startsWith("EXPLAIN")));
     }
     @Test void usingDeleteAndUnionBranchesOnlyReadOneDictionaryPerSource(){
         assertEquals(List.of("old:id","orders:tenant"),targets("DELETE FROM x USING orders x LEFT JOIN old y USING(id) WHERE x.tenant=1"));

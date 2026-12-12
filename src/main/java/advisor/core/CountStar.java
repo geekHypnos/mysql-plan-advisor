@@ -3,7 +3,10 @@ package advisor.core;
 import java.sql.*;
 import java.util.*;
 import java.util.regex.Pattern;
-import net.sf.jsqlparser.expression.Function;
+import net.sf.jsqlparser.expression.*;
+import net.sf.jsqlparser.expression.operators.conditional.AndExpression;
+import net.sf.jsqlparser.expression.operators.relational.IsNullExpression;
+import net.sf.jsqlparser.expression.operators.relational.ParenthesedExpressionList;
 import net.sf.jsqlparser.schema.*;
 import net.sf.jsqlparser.statement.select.*;
 
@@ -12,20 +15,34 @@ final class CountStar {
     private static final String ID="[A-Za-z_][A-Za-z_0-9]*", WS="[ \\t\\r\\n]*";
     // No whitespace before '(' (MySQL function resolution), quotes, comments or expressions.
     private static final Pattern SIMPLE=Pattern.compile("(?i)COUNT\\("+WS+"(?:"+ID+WS+"\\."+WS+"){0,2}"+ID+WS+"\\)");
-    private record Match(Evidence function,Evidence argument,Table owner,String column,boolean anonymous){
+    private record Match(Evidence function,Evidence argument,Table owner,String column,boolean anonymous,Evidence filterProof){
         String spelling(){return (String)function.value();}
     }
     static boolean safeLabel(String label){return label!=null && label.length()<=256 && SIMPLE.matcher(label).matches();}
 
     static OfflineSqlCandidate expand(Connection c,String sql)throws SQLException{
+        return expandWith(new StarExpansion.Metadata(c),sql);
+    }
+    static OfflineSqlCandidate expandWith(StarExpansion.Metadata metadata,String sql)throws SQLException{
+        var prepared=prepare(sql,false);
+        if(metadata.borrowed==null)throw new IllegalArgumentException("该规则需要当前会话的表元数据；离线不推断。");
+        return prepared.apply(metadata);
+    }
+    static StarExpansion.Prepared prepare(String sql,boolean localOnly){
+        var sources=new ArrayList<Table>();
         var matches=new ArrayList<Match>();
-        var branches=SelectGuard.predicateBranches(sql,true);
-        boolean skippedOuter=false;
+        List<PlainSelect> branches;
+        try{branches=SelectGuard.predicateBranches(sql,true);}
+        catch(UnboundParameterException bad){throw bad;}
+        catch(IllegalArgumentException bad){explainOrdinal(sql);throw bad;}
+        boolean skippedOuter=false,alreadyStar=false;
         // All branches, including the last union operand, are validated before the
         // first JDBC request. Only top-level COUNT projections are candidates.
         for(var p:branches){
             if(ColumnResolver.resolve(new ParsedQuery(sql,p),Map.of()).blockCount()!=1)throw unsupported();
-            if(p.getSelectItems().stream().noneMatch(i->i.getExpression() instanceof Function f && "COUNT".equalsIgnoreCase(f.getName())))continue;
+            boolean counts=p.getSelectItems().stream().anyMatch(i->i.getExpression() instanceof Function f && "COUNT".equalsIgnoreCase(f.getName()));
+            if(!counts && !localOnly)continue;
+            if(localOnly && p.getLimit()!=null)throw unsupported();
             if(!(p.getFromItem() instanceof Table first))throw unsupported();
             var tables=new ArrayList<Table>();tables.add(first);
             var active=new ArrayList<Table>();active.add(first);
@@ -40,36 +57,80 @@ final class CountStar {
                 active.add(right);tables.add(right);
             }
             StarExpansion.checkNames(tables);
+            // The workload grants metadata access only for a fully local statement,
+            // including uncounted join operands and UNION branches without a COUNT.
+            if(localOnly){
+                tables.forEach(StarExpansion::requireLocal);
+                sources.addAll(tables);
+            }
+            if(!counts)continue;
+            var filtered=new IdentityHashMap<Table,Map<String,Evidence>>();
+            nonNullFilters(sql,p.getWhere(),tables,filtered);
             for(var item:p.getSelectItems()){
                 if(!(item.getExpression() instanceof Function f) || !"COUNT".equalsIgnoreCase(f.getName()))continue;
                 var fun=OfflineInput.fragment(sql,f);String raw=(String)fun.value();
-                if(raw.matches("(?i)COUNT\\("+WS+"\\*"+WS+"\\)"))continue;
+                if(raw.matches("(?i)COUNT\\("+WS+"\\*"+WS+"\\)")){alreadyStar=true;continue;}
                 if(!SIMPLE.matcher(raw).matches() || f.getParameters()==null || f.getParameters().size()!=1 ||
                         !(f.getParameters().getFirst() instanceof Column col) || col.getTable()==null && tables.size()!=1 ||
                         !SelectGuard.tokens(raw).equals(SelectGuard.tokens("COUNT("+col.getFullyQualifiedName()+")")))throw unsupported();
                 var owner=col.getTable()==null?first:StarExpansion.bind(col.getTable(),tables);
-                if(nullExtended.contains(owner)){skippedOuter=true;continue;}
-                matches.add(new Match(fun,OfflineInput.fragment(sql,col),owner,col.getColumnName(),item.getAlias()==null));
+                var proof=filtered.getOrDefault(owner,Map.of()).get(col.getColumnName().toLowerCase(Locale.ROOT));
+                if(proof==null && nullExtended.contains(owner)){skippedOuter=true;continue;}
+                matches.add(new Match(fun,OfflineInput.fragment(sql,col),owner,col.getColumnName(),item.getAlias()==null,proof));
             }
         }
         if(matches.isEmpty()){
             if(skippedOuter)throw new IllegalArgumentException("COUNT 的列来自外连接可补 NULL 的一侧，基础列 NOT NULL 不足以改写。");
+            if(alreadyStar)throw new IllegalArgumentException("计数投影已经使用 COUNT(*)，没有需要替换的列参数。");
             throw unsupported();
         }
+        return metadata->{
+            sources.forEach(metadata::confirm);
+            return build(metadata.borrowed,sql,matches,metadata);
+        };
+    }
+    // WHERE is evaluated after null extension. Never infer this from ON, OR, or another block.
+    private static void nonNullFilters(String sql,Expression e,List<Table> tables,Map<Table,Map<String,Evidence>> out){
+        if(e instanceof AndExpression a){
+            nonNullFilters(sql,a.getLeftExpression(),tables,out);nonNullFilters(sql,a.getRightExpression(),tables,out);
+        }else if(e instanceof ParenthesedExpressionList<?> p && p.size()==1)nonNullFilters(sql,p.getFirst(),tables,out);
+        else if(e instanceof IsNullExpression n && n.isNot() && n.getLeftExpression() instanceof Column c){
+            if(c.getTable()==null && tables.size()!=1)return;
+            var owner=c.getTable()==null?tables.getFirst():StarExpansion.bind(c.getTable(),tables);
+            var span=OfflineInput.fragment(sql,n).span();
+            out.computeIfAbsent(owner,k->new HashMap<>()).putIfAbsent(c.getColumnName().toLowerCase(Locale.ROOT),
+                    Evidence.sql(span,"non_null_filter",sql.substring(span.start(),span.end()),"sql"));
+        }
+    }
+    // Recognize only the complete single-table, single-column COUNT ... GROUP BY 1 form.
+    // A numeric ordinal is not always invalid: it may refer to a non-aggregate projection.
+    private static void explainOrdinal(String sql){
+        if(!(OfflineInput.single(sql) instanceof PlainSelect p) || p.getSelectItems().size()!=1 ||
+                !(p.getFromItem() instanceof Table table) || table.getSchemaName()!=null ||
+                !(p.getSelectItem(0).getExpression() instanceof Function f) || !"COUNT".equalsIgnoreCase(f.getName()) ||
+                f.getParameters()==null || f.getParameters().size()!=1 || !(f.getParameters().getFirst() instanceof Column col) ||
+                col.getTable()!=null && col.getTable().getSchemaName()!=null || p.getGroupBy()==null)return;
+        var input=SelectGuard.tokens(sql);if(!input.isEmpty() && input.getLast().equals(";"))input.removeLast();
+        String owner=table.getAlias()==null?table.getName():table.getAlias().getName();
+        String from=table.getName()+(table.getAlias()==null?"":(table.getAlias().isUseAs()?" AS ":" ")+owner);
+        if(input.equals(SelectGuard.tokens("SELECT COUNT("+col.getFullyQualifiedName()+") FROM "+from+" GROUP BY 1")))
+            throw new InvalidCountGrouping(col.getTable()!=null && !owner.equalsIgnoreCase(col.getTable().getName()));
+    }
+    private static OfflineSqlCandidate build(Connection c,String sql,List<Match> matches,StarExpansion.Metadata metadata)throws SQLException{
         var byPhysical=new LinkedHashMap<String,List<Match>>();
         for(var m:matches)byPhysical.computeIfAbsent(m.owner.getFullyQualifiedName(),k->new ArrayList<>()).add(m);
         var quoted=new HashMap<String,String>();
         var proven=new HashMap<String,Set<String>>();
         for(var group:byPhysical.entrySet()){
             var targets=group.getValue();
-            String table=VisibleColumns.persistentName(c,targets.getFirst().owner);
+            String table=metadata.confirm(targets.getFirst().owner);
             var names=new LinkedHashMap<String,String>();
             for(var m:targets)names.putIfAbsent(m.column.toLowerCase(Locale.ROOT),m.column);
             quoted.put(group.getKey(),table);
             proven.put(group.getKey(),nonNullColumns(c,table,names.values()));
         }
-        var eligible=matches.stream().filter(m->proven.get(m.owner.getFullyQualifiedName()).contains(m.column)).toList();
-        if(eligible.isEmpty())throw new IllegalArgumentException("无法确认基础列为 NOT NULL；COUNT(列) 与 COUNT(*) 可能不同。");
+        var eligible=matches.stream().filter(m->m.filterProof!=null || proven.get(m.owner.getFullyQualifiedName()).contains(m.column)).toList();
+        if(eligible.isEmpty())throw new IllegalArgumentException("无法证明基础列非空，按列计数与按行计数可能不同。");
         var bySource=new LinkedHashMap<String,List<Match>>();
         for(var m:eligible)if(m.anonymous){
             String table=quoted.get(m.owner.getFullyQualifiedName());
@@ -84,8 +145,12 @@ final class CountStar {
             candidate.replace(m.argument.span().start(),m.argument.span().end(),"*");
         }
         SelectGuard.predicateBranches(candidate.toString(),true);
-        return new OfflineSqlCandidate("countstar",candidate.toString(),"PENDING_VALIDATION",eligible.stream().map(Match::argument).toList(),
-                List.of("只替换已确认 NOT NULL 且不受外连接补 NULL 影响的基础列；保持输出标签。表结构改变后须重新确认。"));
+        var evidence=new LinkedHashSet<Evidence>();
+        eligible.forEach(m->evidence.add(m.argument));
+        eligible.forEach(m->{if(m.filterProof!=null)evidence.add(m.filterProof);});
+        return new OfflineSqlCandidate("countstar",candidate.toString(),"PENDING_VALIDATION",List.copyOf(evidence),
+                List.of("只改写能证明在计数时非空的列：基础列非空且不被外连接补空，或同一查询块 WHERE 明确排除了该列的 NULL；保持输出标签。"));
+
     }
     private static Set<String> nonNullColumns(Connection c,String table,Collection<String> names)throws SQLException{
         var projection=new StringJoiner(", ");names.forEach(n->projection.add(VisibleColumns.quote(n)));

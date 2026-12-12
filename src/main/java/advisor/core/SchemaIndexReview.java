@@ -38,7 +38,7 @@ final class SchemaIndexReview {
         boolean more=names.size()>limit;
         if(more)names.removeLast();
         var reports=new ArrayList<ExistingIndexReport>();
-        for(String name:names)reports.add(ExistingIndexReview.inspectNames(c,schema,name));
+        for(String name:names)reports.add(ExistingIndexReview.inspectPageTable(c,schema,name));
         return new SchemaIndexPage(schema,reports,more?names.getLast():null,
                 names.isEmpty()?List.of("本页没有可见基础表；不证明库为空或没有重复索引。"):List.of());
     }

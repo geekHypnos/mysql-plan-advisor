@@ -3,42 +3,114 @@ package advisor.core;
 import java.sql.*;
 import java.util.*;
 import net.sf.jsqlparser.schema.Table;
+import net.sf.jsqlparser.schema.Column;
+import net.sf.jsqlparser.expression.Function;
 import net.sf.jsqlparser.statement.select.*;
 
 /** Bind projection wildcards before reading any metadata. Never execute the supplied query. */
 final class StarExpansion {
+    @FunctionalInterface interface Prepared extends MysqlAdvisor.PreparedLocalRewrite {
+        OfflineSqlCandidate apply(Metadata metadata)throws SQLException;
+        default OfflineSqlCandidate build(Connection c)throws SQLException{return apply(new Metadata(c));}
+    }
     private record Projection(Evidence fragment,List<Table> sources,boolean mergedBare) {}
     private record Block(PlainSelect ast,List<Table> tables,List<Projection> stars) {}
     private record Replacement(Evidence fragment,List<String> columns) {}
     private record Layout(int width,List<Replacement> changes) {}
     // Request-local. SQL spelling is intentionally case-sensitive; do not conflate schemas.
     static final class Metadata {
-        private final Connection borrowed;
-        private final Map<String,String> confirmed=new HashMap<>();
+        final Connection borrowed;
+        private final Map<String,String> definitions=new HashMap<>();
         private final Map<String,List<String>> columns=new HashMap<>();
         Metadata(Connection borrowed){this.borrowed=borrowed;}
+        String definition(Table t){
+            return definitions.computeIfAbsent(t.getFullyQualifiedName(),name->
+                    MetadataReader.persistentDefinition(borrowed,name.split("\\."))
+                        .orElseThrow(()->new IllegalArgumentException("无法确认当前会话的持久基础表。")));
+        }
+        String confirm(Table t){
+            definition(t);
+            return VisibleColumns.quotedName(t.getFullyQualifiedName().split("\\."));
+        }
         List<String> columns(Table table)throws SQLException{
             String name=table.getFullyQualifiedName();
             var names=columns.get(name);
             if(names==null){
-                names=VisibleColumns.readResolved(borrowed,confirmed.computeIfAbsent(name,k->VisibleColumns.persistentName(borrowed,table)));
+                names=VisibleColumns.readResolved(borrowed,confirm(table));
                 columns.put(name,names);
             }
             return names;
         }
     }
     static OfflineSqlCandidate expand(Connection borrowed,String sql) throws SQLException {
+        return expandWith(new Metadata(borrowed),sql);
+    }
+    static OfflineSqlCandidate expandWith(Metadata metadata,String sql)throws SQLException{
+        Connection borrowed=metadata.borrowed;
+        var prepared=prepareSelect(sql,false,borrowed!=null);
+        if(borrowed==null)throw new IllegalArgumentException("展开星号需要当前会话的可见列元数据。");
+        return prepared.apply(metadata);
+    }
+    static MysqlAdvisor.PreparedLocalRewrite prepareLocal(String sql){return prepareSelect(sql,true,true);}
+    private static Prepared prepareSelect(String sql,boolean localOnly,boolean requireBound){
         if(!(OfflineInput.single(sql) instanceof Select source))throw unsupported();
-        return expandBody(borrowed,sql,0,source,0);
+        return prepareProjection(sql,source,localOnly,requireBound).orElseThrow(()->new IllegalArgumentException("当前投影没有需要展开的星号。"));
+    }
+    static Optional<Prepared> prepareProjection(String sql,Select source,boolean localOnly,boolean requireBound){
+        var blocks=prepare(sql,sql,source,requireBound);
+        var tables=localOnly?localTables(blocks):List.<Table>of();
+        if(blocks.stream().allMatch(b->b.stars().isEmpty()))return Optional.empty();
+        return Optional.of(metadata->{
+            confirmLocal(tables,metadata);
+            return build(sql,0,0,blocks,metadata);
+        });
+    }
+    @FunctionalInterface interface PreparedWidth{int resolve(Metadata metadata)throws SQLException;}
+    static PreparedWidth prepareLocalWidth(String sql,String suffix,Select source){
+        var blocks=prepare(sql,suffix,source,true);
+        var tables=localTables(blocks);
+        return m->{confirmLocal(tables,m);return resolve(blocks,m).width();};
+    }
+    record WriteSource(int width,Optional<OfflineSqlCandidate> expanded){}
+    @FunctionalInterface interface PreparedWriteSource{WriteSource resolve(Metadata metadata)throws SQLException;}
+    static PreparedWriteSource prepareLocalBody(String sql,int start,Select source){
+        var blocks=prepare(sql,sql.substring(start),source,true);
+        var tables=localTables(blocks);
+        return metadata->{
+            confirmLocal(tables,metadata);
+            var layout=resolve(blocks,metadata);
+            return new WriteSource(layout.width(),layout.changes().isEmpty()?Optional.empty():
+                    Optional.of(render(sql,start,blocks,layout)));
+        };
+    }
+    private static void confirmLocal(List<Table> tables,Metadata m){
+        for(var t:tables)m.confirm(t);
+    }
+    static void requireLocal(Table t){
+        if(!MetadataReader.validName(t.getName()) || !SelectGuard.id(t.getName()).equals(t.getFullyQualifiedName()))throw unsupported();
+    }
+    private static List<Table> localTables(List<Block> blocks){
+        var tables=new LinkedHashMap<String,Table>();
+        for(var block:blocks)for(var t:block.tables()){
+            requireLocal(t);
+            tables.putIfAbsent(t.getName(),t);
+        }
+        return List.copyOf(tables.values());
     }
     // The branch nodes came from the full statement. Keep all evidence and edits in
     // those coordinates, even when a write prefix contains another occurrence of a name.
     static OfflineSqlCandidate expandBody(Connection borrowed,String sql,int start,Select source,int targetColumns) throws SQLException {
-        var blocks=prepare(sql,sql.substring(start),source);
+        var blocks=prepare(sql,sql.substring(start),source,true);
         if(blocks.stream().allMatch(b->b.stars().isEmpty()))throw unsupported();
-        Layout layout=resolve(blocks,new Metadata(borrowed));
+        return build(sql,start,targetColumns,blocks,new Metadata(borrowed));
+    }
+    private static OfflineSqlCandidate build(String sql,int start,int targetColumns,List<Block> blocks,Metadata metadata)throws SQLException{
+        Layout layout=resolve(blocks,metadata);
         if(targetColumns>0 && layout.width()!=targetColumns)
             throw new IllegalArgumentException("展开后的来源列数与显式目标列数不一致。");
+        return render(sql,start,blocks,layout);
+    }
+    private static OfflineSqlCandidate render(String sql,int start,List<Block> blocks,Layout layout){
         var candidate=new StringBuilder();int copied=0;
         for(var change:layout.changes()){
             var span=change.fragment().span();
@@ -60,12 +132,12 @@ final class StarExpansion {
         throw unsupported();
     }
     static int sourceWidth(String sql,String suffix,Select source,Metadata metadata)throws SQLException{
-        return resolve(prepare(sql,suffix,source),metadata).width();
+        return resolve(prepare(sql,suffix,source,true),metadata).width();
     }
-    private static List<Block> prepare(String sql,String suffix,Select source){
+    private static List<Block> prepare(String sql,String suffix,Select source,boolean requireBound){
         var blocks=new ArrayList<Block>();
         int end=sql.length()-suffix.length(),known=-1;
-        for(var p:SelectGuard.starBranches(suffix,source)){
+        for(var p:SelectGuard.starBranches(suffix,source,requireBound)){
             if(ColumnResolver.resolve(new ParsedQuery(sql,p),Map.of()).blockCount()!=1)throw unsupported();
             var tables=new ArrayList<Table>();
             if(p.getFromItem()!=null)tables.add(base(p.getFromItem()));
@@ -77,6 +149,11 @@ final class StarExpansion {
             checkNames(tables);
             var projections=new ArrayList<Projection>();
             for(var item:p.getSelectItems()){
+                if(item.getExpression() instanceof Function f && f.getParameters()!=null &&
+                        f.getParameters().getFirst() instanceof Column c){
+                    if(c.getTable()==null){if(tables.size()!=1)throw unsupported();}
+                    else bind(c.getTable(),tables);
+                }
                 if(!(item.getExpression() instanceof AllColumns star))continue;
                 if(tables.isEmpty() || item.getAlias()!=null)throw unsupported();
                 boolean bare=!(star instanceof AllTableColumns);
@@ -105,7 +182,7 @@ final class StarExpansion {
             for(var projection:block.stars()){
                 var cols=new ArrayList<String>();
                 if(projection.mergedBare()){
-                    cols.addAll(MergedStarProjection.read(metadata.borrowed,block.tables(),block.ast().getJoins(),metadata.confirmed));
+                    cols.addAll(MergedStarProjection.read(metadata,block.tables(),block.ast().getJoins()));
                 }else for(var t:projection.sources()){
                     String qualifier=qualifier(t);
                     for(String name:metadata.columns(t))cols.add(qualifier+"."+name);

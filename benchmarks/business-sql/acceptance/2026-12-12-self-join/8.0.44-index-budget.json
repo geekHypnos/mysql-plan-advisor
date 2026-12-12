@@ -1,0 +1,915 @@
+{
+  "mysql": "8.0.44",
+  "jarSha256": "baa5804cf1468a0cb902ae31332ad9b594dc6093ac69eca686a4036fcf5d744c",
+  "thresholds": {
+    "49": {
+      "maxRowsPerTable": 4,
+      "minDistinctPercent": 49.0,
+      "reasonCode": "SAMPLED",
+      "aggregateRequests": 1,
+      "fixedPolicyAssumptions": [],
+      "counts": [
+        {
+          "table": "ranked",
+          "column": "a",
+          "rows": 4,
+          "distinctNonNull": 2,
+          "percent": 50.0
+        },
+        {
+          "table": "ranked",
+          "column": "b",
+          "rows": 4,
+          "distinctNonNull": 4,
+          "percent": 100.0
+        }
+      ],
+      "uniqueColumns": [],
+      "warnings": [],
+      "rankedAdvice": {
+        "basis": "CURRENT_PERSISTENT_TABLE",
+        "tables": [
+          {
+            "table": "fixture.ranked",
+            "upstreamDisplayCode": "IDX.001",
+            "actions": [
+              {
+                "type": "ADD_INDEX",
+                "executed": false,
+                "columns": [
+                  "b",
+                  "a"
+                ],
+                "prefixLengths": {},
+                "sources": [
+                  {
+                    "queryBlock": 0,
+                    "alias": "ranked"
+                  }
+                ],
+                "ddlPreview": "ALTER TABLE `fixture`.`ranked` ADD INDEX `qa_b_a` (`b`, `a`)",
+                "reasonCode": "CATALOG_CHECKED"
+              }
+            ],
+            "combinedDdlPreview": "ALTER TABLE `fixture`.`ranked` ADD INDEX `qa_b_a` (`b`, `a`)"
+          }
+        ],
+        "reasonCode": "CATALOG_CHECKED"
+      }
+    },
+    "50": {
+      "maxRowsPerTable": 4,
+      "minDistinctPercent": 50.0,
+      "reasonCode": "SAMPLED",
+      "aggregateRequests": 1,
+      "fixedPolicyAssumptions": [],
+      "counts": [
+        {
+          "table": "ranked",
+          "column": "a",
+          "rows": 4,
+          "distinctNonNull": 2,
+          "percent": 50.0
+        },
+        {
+          "table": "ranked",
+          "column": "b",
+          "rows": 4,
+          "distinctNonNull": 4,
+          "percent": 100.0
+        }
+      ],
+      "uniqueColumns": [],
+      "warnings": [],
+      "rankedAdvice": {
+        "basis": "CURRENT_PERSISTENT_TABLE",
+        "tables": [
+          {
+            "table": "fixture.ranked",
+            "upstreamDisplayCode": "IDX.001",
+            "actions": [
+              {
+                "type": "ADD_INDEX",
+                "executed": false,
+                "columns": [
+                  "b",
+                  "a"
+                ],
+                "prefixLengths": {},
+                "sources": [
+                  {
+                    "queryBlock": 0,
+                    "alias": "ranked"
+                  }
+                ],
+                "ddlPreview": "ALTER TABLE `fixture`.`ranked` ADD INDEX `qa_b_a` (`b`, `a`)",
+                "reasonCode": "CATALOG_CHECKED"
+              }
+            ],
+            "combinedDdlPreview": "ALTER TABLE `fixture`.`ranked` ADD INDEX `qa_b_a` (`b`, `a`)"
+          }
+        ],
+        "reasonCode": "CATALOG_CHECKED"
+      }
+    },
+    "51": {
+      "maxRowsPerTable": 4,
+      "minDistinctPercent": 51.0,
+      "reasonCode": "PARTIAL",
+      "aggregateRequests": 1,
+      "fixedPolicyAssumptions": [],
+      "counts": [
+        {
+          "table": "ranked",
+          "column": "a",
+          "rows": 4,
+          "distinctNonNull": 2,
+          "percent": 50.0
+        },
+        {
+          "table": "ranked",
+          "column": "b",
+          "rows": 4,
+          "distinctNonNull": 4,
+          "percent": 100.0
+        }
+      ],
+      "uniqueColumns": [],
+      "warnings": [
+        "ranked.a：隔离样本非 NULL 不同值占比 50.0% 低于显式阈值 51.0%。"
+      ],
+      "rankedAdvice": {
+        "basis": "CURRENT_PERSISTENT_TABLE",
+        "tables": [
+          {
+            "table": "fixture.ranked",
+            "upstreamDisplayCode": "IDX.001",
+            "actions": [
+              {
+                "type": "ADD_INDEX",
+                "executed": false,
+                "columns": [
+                  "b"
+                ],
+                "prefixLengths": {},
+                "sources": [
+                  {
+                    "queryBlock": 0,
+                    "alias": "ranked"
+                  }
+                ],
+                "ddlPreview": "ALTER TABLE `fixture`.`ranked` ADD INDEX `qa_b` (`b`)",
+                "reasonCode": "CATALOG_CHECKED"
+              }
+            ],
+            "combinedDdlPreview": "ALTER TABLE `fixture`.`ranked` ADD INDEX `qa_b` (`b`)"
+          }
+        ],
+        "reasonCode": "CATALOG_CHECKED"
+      }
+    }
+  },
+  "unmeasured": {
+    "A2": [
+      "empty_t：空表，未评估选择性。"
+    ],
+    "A3": [
+      "over_budget：超过行数上限，不将截断的行外推到整表。"
+    ]
+  },
+  "ddl": {
+    "A4": {
+      "type": "ADD_INDEX",
+      "executed": false,
+      "columns": [
+        "label"
+      ],
+      "prefixLengths": {
+        "label": 191
+      },
+      "sources": [
+        {
+          "queryBlock": 0,
+          "alias": "wide_t"
+        }
+      ],
+      "ddlPreview": "ALTER TABLE `fixture`.`wide_t` ADD INDEX `qa_label_2` (`label`(191))",
+      "reasonCode": "CATALOG_CHECKED"
+    },
+    "A5": {
+      "type": "ADD_INDEX",
+      "executed": false,
+      "columns": [
+        "short_label"
+      ],
+      "prefixLengths": {},
+      "sources": [
+        {
+          "queryBlock": 0,
+          "alias": "wide_t"
+        }
+      ],
+      "ddlPreview": "ALTER TABLE `fixture`.`wide_t` ADD INDEX `qa_short_label` (`short_label`)",
+      "reasonCode": "CATALOG_CHECKED"
+    },
+    "A6": {
+      "type": "ADD_INDEX",
+      "executed": false,
+      "columns": [
+        "memo"
+      ],
+      "prefixLengths": {
+        "memo": 191
+      },
+      "sources": [
+        {
+          "queryBlock": 0,
+          "alias": "wide_t"
+        }
+      ],
+      "ddlPreview": "ALTER TABLE `fixture`.`wide_t` ADD INDEX `qa_memo` (`memo`(191))",
+      "reasonCode": "CATALOG_CHECKED"
+    },
+    "A7": {
+      "type": "ADD_INDEX",
+      "executed": false,
+      "columns": [
+        "payload"
+      ],
+      "prefixLengths": {
+        "payload": 765
+      },
+      "sources": [
+        {
+          "queryBlock": 0,
+          "alias": "wide_t"
+        }
+      ],
+      "ddlPreview": "ALTER TABLE `fixture`.`wide_t` ADD INDEX `qa_payload` (`payload`(765))",
+      "reasonCode": "CATALOG_CHECKED"
+    }
+  },
+  "configuredSampling": [
+    {
+      "fixedOverBudget": false,
+      "requestedRows": 4,
+      "serverFiveRowGuards": 1,
+      "serverFiveRowAggregates": 0,
+      "config": {
+        "min-cardinality": 49,
+        "max-total-rows": 8
+      },
+      "fourRows": {
+        "maxRowsPerTable": 4,
+        "minDistinctPercent": 49.0,
+        "reasonCode": "SAMPLED",
+        "aggregateRequests": 1,
+        "fixedPolicyAssumptions": [],
+        "counts": [
+          {
+            "table": "ranked",
+            "column": "a",
+            "rows": 4,
+            "distinctNonNull": 2,
+            "percent": 50.0
+          },
+          {
+            "table": "ranked",
+            "column": "b",
+            "rows": 4,
+            "distinctNonNull": 4,
+            "percent": 100.0
+          }
+        ],
+        "uniqueColumns": [],
+        "warnings": [],
+        "rowGuardRequests": 1,
+        "rankedAdvice": {
+          "basis": "CURRENT_PERSISTENT_TABLE",
+          "tables": [
+            {
+              "table": "fixture.ranked",
+              "upstreamDisplayCode": "IDX.001",
+              "actions": [
+                {
+                  "type": "ADD_INDEX",
+                  "executed": false,
+                  "columns": [
+                    "b",
+                    "a"
+                  ],
+                  "prefixLengths": {},
+                  "sources": [
+                    {
+                      "queryBlock": 0,
+                      "alias": "ranked"
+                    }
+                  ],
+                  "ddlPreview": "ALTER TABLE `fixture`.`ranked` ADD INDEX `idx_b_a` (`b`, `a`)",
+                  "reasonCode": "CATALOG_CHECKED"
+                }
+              ],
+              "combinedDdlPreview": "ALTER TABLE `fixture`.`ranked` ADD INDEX `idx_b_a` (`b`, `a`)"
+            }
+          ],
+          "reasonCode": "CATALOG_CHECKED"
+        }
+      },
+      "fiveRows": {
+        "maxRowsPerTable": 4,
+        "minDistinctPercent": 49.0,
+        "reasonCode": "PARTIAL",
+        "aggregateRequests": 0,
+        "fixedPolicyAssumptions": [],
+        "counts": [],
+        "uniqueColumns": [],
+        "warnings": [
+          "over_budget：超过有效采样上限 4 行，未计算散粒度。"
+        ],
+        "rowGuardRequests": 1,
+        "rankedAdvice": {
+          "basis": "CURRENT_PERSISTENT_TABLE",
+          "tables": [
+            {
+              "table": "fixture.over_budget",
+              "upstreamDisplayCode": "IDX.001",
+              "actions": [
+                {
+                  "type": "ADD_INDEX",
+                  "executed": false,
+                  "columns": [
+                    "a"
+                  ],
+                  "prefixLengths": {},
+                  "sources": [
+                    {
+                      "queryBlock": 0,
+                      "alias": "over_budget"
+                    }
+                  ],
+                  "ddlPreview": "ALTER TABLE `fixture`.`over_budget` ADD INDEX `idx_a` (`a`)",
+                  "reasonCode": "CATALOG_CHECKED"
+                }
+              ],
+              "combinedDdlPreview": "ALTER TABLE `fixture`.`over_budget` ADD INDEX `idx_a` (`a`)"
+            }
+          ],
+          "reasonCode": "CATALOG_CHECKED"
+        }
+      }
+    },
+    {
+      "fixedOverBudget": false,
+      "requestedRows": 8,
+      "serverFiveRowGuards": 1,
+      "serverFiveRowAggregates": 0,
+      "config": {
+        "min-cardinality": 51,
+        "max-total-rows": 4
+      },
+      "fourRows": {
+        "maxRowsPerTable": 4,
+        "minDistinctPercent": 51.0,
+        "reasonCode": "PARTIAL",
+        "aggregateRequests": 1,
+        "fixedPolicyAssumptions": [],
+        "counts": [
+          {
+            "table": "ranked",
+            "column": "a",
+            "rows": 4,
+            "distinctNonNull": 2,
+            "percent": 50.0
+          },
+          {
+            "table": "ranked",
+            "column": "b",
+            "rows": 4,
+            "distinctNonNull": 4,
+            "percent": 100.0
+          }
+        ],
+        "uniqueColumns": [],
+        "warnings": [
+          "ranked.a：隔离样本非 NULL 不同值占比 50.0% 低于显式阈值 51.0%。"
+        ],
+        "rowGuardRequests": 1,
+        "rankedAdvice": {
+          "basis": "CURRENT_PERSISTENT_TABLE",
+          "tables": [
+            {
+              "table": "fixture.ranked",
+              "upstreamDisplayCode": "IDX.001",
+              "actions": [
+                {
+                  "type": "ADD_INDEX",
+                  "executed": false,
+                  "columns": [
+                    "b"
+                  ],
+                  "prefixLengths": {},
+                  "sources": [
+                    {
+                      "queryBlock": 0,
+                      "alias": "ranked"
+                    }
+                  ],
+                  "ddlPreview": "ALTER TABLE `fixture`.`ranked` ADD INDEX `idx_b` (`b`)",
+                  "reasonCode": "CATALOG_CHECKED"
+                }
+              ],
+              "combinedDdlPreview": "ALTER TABLE `fixture`.`ranked` ADD INDEX `idx_b` (`b`)"
+            }
+          ],
+          "reasonCode": "CATALOG_CHECKED"
+        }
+      },
+      "fiveRows": {
+        "maxRowsPerTable": 4,
+        "minDistinctPercent": 51.0,
+        "reasonCode": "PARTIAL",
+        "aggregateRequests": 0,
+        "fixedPolicyAssumptions": [],
+        "counts": [],
+        "uniqueColumns": [],
+        "warnings": [
+          "over_budget：超过有效采样上限 4 行，未计算散粒度。"
+        ],
+        "rowGuardRequests": 1,
+        "rankedAdvice": {
+          "basis": "CURRENT_PERSISTENT_TABLE",
+          "tables": [
+            {
+              "table": "fixture.over_budget",
+              "upstreamDisplayCode": "IDX.001",
+              "actions": [
+                {
+                  "type": "ADD_INDEX",
+                  "executed": false,
+                  "columns": [
+                    "a"
+                  ],
+                  "prefixLengths": {},
+                  "sources": [
+                    {
+                      "queryBlock": 0,
+                      "alias": "over_budget"
+                    }
+                  ],
+                  "ddlPreview": "ALTER TABLE `fixture`.`over_budget` ADD INDEX `idx_a` (`a`)",
+                  "reasonCode": "CATALOG_CHECKED"
+                }
+              ],
+              "combinedDdlPreview": "ALTER TABLE `fixture`.`over_budget` ADD INDEX `idx_a` (`a`)"
+            }
+          ],
+          "reasonCode": "CATALOG_CHECKED"
+        }
+      }
+    },
+    {
+      "fixedOverBudget": true,
+      "requestedRows": 8,
+      "serverFiveRowGuards": 1,
+      "serverFiveRowAggregates": 0,
+      "config": {
+        "min-cardinality": 50,
+        "max-total-rows": 4
+      },
+      "fourRows": {
+        "maxRowsPerTable": 4,
+        "minDistinctPercent": 50.0,
+        "reasonCode": "SAMPLED",
+        "aggregateRequests": 1,
+        "fixedPolicyAssumptions": [],
+        "counts": [
+          {
+            "table": "ranked",
+            "column": "a",
+            "rows": 4,
+            "distinctNonNull": 2,
+            "percent": 50.0
+          },
+          {
+            "table": "ranked",
+            "column": "b",
+            "rows": 4,
+            "distinctNonNull": 4,
+            "percent": 100.0
+          }
+        ],
+        "uniqueColumns": [],
+        "warnings": [],
+        "rowGuardRequests": 1,
+        "rankedAdvice": {
+          "basis": "CURRENT_PERSISTENT_TABLE",
+          "tables": [
+            {
+              "table": "fixture.ranked",
+              "upstreamDisplayCode": "IDX.001",
+              "actions": [
+                {
+                  "type": "ADD_INDEX",
+                  "executed": false,
+                  "columns": [
+                    "b",
+                    "a"
+                  ],
+                  "prefixLengths": {},
+                  "sources": [
+                    {
+                      "queryBlock": 0,
+                      "alias": "ranked"
+                    }
+                  ],
+                  "ddlPreview": "ALTER TABLE `fixture`.`ranked` ADD INDEX `idx_b_a` (`b`, `a`)",
+                  "reasonCode": "CATALOG_CHECKED"
+                }
+              ],
+              "combinedDdlPreview": "ALTER TABLE `fixture`.`ranked` ADD INDEX `idx_b_a` (`b`, `a`)"
+            }
+          ],
+          "reasonCode": "CATALOG_CHECKED"
+        }
+      },
+      "fiveRows": {
+        "maxRowsPerTable": 4,
+        "minDistinctPercent": 50.0,
+        "reasonCode": "PARTIAL",
+        "aggregateRequests": 0,
+        "fixedPolicyAssumptions": [
+          {
+            "table": "over_budget",
+            "column": "a",
+            "rankingPercent": 50,
+            "basis": "SOAR_C12AE96_OVER_MAX_TOTAL_ROWS",
+            "measured": false
+          }
+        ],
+        "counts": [],
+        "uniqueColumns": [],
+        "warnings": [
+          "over_budget：超过有效采样上限 4 行，未计算散粒度。"
+        ],
+        "rowGuardRequests": 1,
+        "rankedAdvice": {
+          "basis": "CURRENT_PERSISTENT_TABLE",
+          "tables": [
+            {
+              "table": "fixture.over_budget",
+              "upstreamDisplayCode": "IDX.001",
+              "actions": [
+                {
+                  "type": "ADD_INDEX",
+                  "executed": false,
+                  "columns": [
+                    "a"
+                  ],
+                  "prefixLengths": {},
+                  "sources": [
+                    {
+                      "queryBlock": 0,
+                      "alias": "over_budget"
+                    }
+                  ],
+                  "ddlPreview": "ALTER TABLE `fixture`.`over_budget` ADD INDEX `idx_a` (`a`)",
+                  "reasonCode": "CATALOG_CHECKED"
+                }
+              ],
+              "combinedDdlPreview": "ALTER TABLE `fixture`.`over_budget` ADD INDEX `idx_a` (`a`)"
+            }
+          ],
+          "reasonCode": "CATALOG_CHECKED"
+        }
+      }
+    },
+    {
+      "fixedOverBudget": true,
+      "requestedRows": 8,
+      "serverFiveRowGuards": 1,
+      "serverFiveRowAggregates": 0,
+      "config": {
+        "min-cardinality": 51,
+        "max-total-rows": 4
+      },
+      "fourRows": {
+        "maxRowsPerTable": 4,
+        "minDistinctPercent": 51.0,
+        "reasonCode": "PARTIAL",
+        "aggregateRequests": 1,
+        "fixedPolicyAssumptions": [],
+        "counts": [
+          {
+            "table": "ranked",
+            "column": "a",
+            "rows": 4,
+            "distinctNonNull": 2,
+            "percent": 50.0
+          },
+          {
+            "table": "ranked",
+            "column": "b",
+            "rows": 4,
+            "distinctNonNull": 4,
+            "percent": 100.0
+          }
+        ],
+        "uniqueColumns": [],
+        "warnings": [
+          "ranked.a：隔离样本非 NULL 不同值占比 50.0% 低于显式阈值 51.0%。"
+        ],
+        "rowGuardRequests": 1,
+        "rankedAdvice": {
+          "basis": "CURRENT_PERSISTENT_TABLE",
+          "tables": [
+            {
+              "table": "fixture.ranked",
+              "upstreamDisplayCode": "IDX.001",
+              "actions": [
+                {
+                  "type": "ADD_INDEX",
+                  "executed": false,
+                  "columns": [
+                    "b"
+                  ],
+                  "prefixLengths": {},
+                  "sources": [
+                    {
+                      "queryBlock": 0,
+                      "alias": "ranked"
+                    }
+                  ],
+                  "ddlPreview": "ALTER TABLE `fixture`.`ranked` ADD INDEX `idx_b` (`b`)",
+                  "reasonCode": "CATALOG_CHECKED"
+                }
+              ],
+              "combinedDdlPreview": "ALTER TABLE `fixture`.`ranked` ADD INDEX `idx_b` (`b`)"
+            }
+          ],
+          "reasonCode": "CATALOG_CHECKED"
+        }
+      },
+      "fiveRows": {
+        "maxRowsPerTable": 4,
+        "minDistinctPercent": 51.0,
+        "reasonCode": "PARTIAL",
+        "aggregateRequests": 0,
+        "fixedPolicyAssumptions": [
+          {
+            "table": "over_budget",
+            "column": "a",
+            "rankingPercent": 50,
+            "basis": "SOAR_C12AE96_OVER_MAX_TOTAL_ROWS",
+            "measured": false
+          }
+        ],
+        "counts": [],
+        "uniqueColumns": [],
+        "warnings": [
+          "over_budget：超过有效采样上限 4 行，未计算散粒度。"
+        ],
+        "rowGuardRequests": 1,
+        "rankedAdvice": {
+          "basis": "CURRENT_PERSISTENT_TABLE",
+          "tables": [],
+          "reasonCode": "NO_CATALOG_CANDIDATE"
+        }
+      }
+    },
+    {
+      "fixedOverBudget": true,
+      "requestedRows": 8,
+      "serverFiveRowGuards": 1,
+      "serverFiveRowAggregates": 1,
+      "config": {
+        "min-cardinality": 50,
+        "max-total-rows": 5
+      },
+      "fourRows": {
+        "maxRowsPerTable": 5,
+        "minDistinctPercent": 50.0,
+        "reasonCode": "SAMPLED",
+        "aggregateRequests": 1,
+        "fixedPolicyAssumptions": [],
+        "counts": [
+          {
+            "table": "ranked",
+            "column": "a",
+            "rows": 4,
+            "distinctNonNull": 2,
+            "percent": 50.0
+          },
+          {
+            "table": "ranked",
+            "column": "b",
+            "rows": 4,
+            "distinctNonNull": 4,
+            "percent": 100.0
+          }
+        ],
+        "uniqueColumns": [],
+        "warnings": [],
+        "rowGuardRequests": 1,
+        "rankedAdvice": {
+          "basis": "CURRENT_PERSISTENT_TABLE",
+          "tables": [
+            {
+              "table": "fixture.ranked",
+              "upstreamDisplayCode": "IDX.001",
+              "actions": [
+                {
+                  "type": "ADD_INDEX",
+                  "executed": false,
+                  "columns": [
+                    "b",
+                    "a"
+                  ],
+                  "prefixLengths": {},
+                  "sources": [
+                    {
+                      "queryBlock": 0,
+                      "alias": "ranked"
+                    }
+                  ],
+                  "ddlPreview": "ALTER TABLE `fixture`.`ranked` ADD INDEX `idx_b_a` (`b`, `a`)",
+                  "reasonCode": "CATALOG_CHECKED"
+                }
+              ],
+              "combinedDdlPreview": "ALTER TABLE `fixture`.`ranked` ADD INDEX `idx_b_a` (`b`, `a`)"
+            }
+          ],
+          "reasonCode": "CATALOG_CHECKED"
+        }
+      },
+      "fiveRows": {
+        "maxRowsPerTable": 5,
+        "minDistinctPercent": 50.0,
+        "reasonCode": "SAMPLED",
+        "aggregateRequests": 1,
+        "fixedPolicyAssumptions": [],
+        "counts": [
+          {
+            "table": "over_budget",
+            "column": "a",
+            "rows": 5,
+            "distinctNonNull": 3,
+            "percent": 60.0
+          }
+        ],
+        "uniqueColumns": [],
+        "warnings": [],
+        "rowGuardRequests": 1,
+        "rankedAdvice": {
+          "basis": "CURRENT_PERSISTENT_TABLE",
+          "tables": [
+            {
+              "table": "fixture.over_budget",
+              "upstreamDisplayCode": "IDX.001",
+              "actions": [
+                {
+                  "type": "ADD_INDEX",
+                  "executed": false,
+                  "columns": [
+                    "a"
+                  ],
+                  "prefixLengths": {},
+                  "sources": [
+                    {
+                      "queryBlock": 0,
+                      "alias": "over_budget"
+                    }
+                  ],
+                  "ddlPreview": "ALTER TABLE `fixture`.`over_budget` ADD INDEX `idx_a` (`a`)",
+                  "reasonCode": "CATALOG_CHECKED"
+                }
+              ],
+              "combinedDdlPreview": "ALTER TABLE `fixture`.`over_budget` ADD INDEX `idx_a` (`a`)"
+            }
+          ],
+          "reasonCode": "CATALOG_CHECKED"
+        }
+      }
+    },
+    {
+      "fixedOverBudget": true,
+      "requestedRows": 8,
+      "serverFiveRowGuards": 1,
+      "serverFiveRowAggregates": 1,
+      "config": {
+        "min-cardinality": 51,
+        "max-total-rows": 5
+      },
+      "fourRows": {
+        "maxRowsPerTable": 5,
+        "minDistinctPercent": 51.0,
+        "reasonCode": "PARTIAL",
+        "aggregateRequests": 1,
+        "fixedPolicyAssumptions": [],
+        "counts": [
+          {
+            "table": "ranked",
+            "column": "a",
+            "rows": 4,
+            "distinctNonNull": 2,
+            "percent": 50.0
+          },
+          {
+            "table": "ranked",
+            "column": "b",
+            "rows": 4,
+            "distinctNonNull": 4,
+            "percent": 100.0
+          }
+        ],
+        "uniqueColumns": [],
+        "warnings": [
+          "ranked.a：隔离样本非 NULL 不同值占比 50.0% 低于显式阈值 51.0%。"
+        ],
+        "rowGuardRequests": 1,
+        "rankedAdvice": {
+          "basis": "CURRENT_PERSISTENT_TABLE",
+          "tables": [
+            {
+              "table": "fixture.ranked",
+              "upstreamDisplayCode": "IDX.001",
+              "actions": [
+                {
+                  "type": "ADD_INDEX",
+                  "executed": false,
+                  "columns": [
+                    "b"
+                  ],
+                  "prefixLengths": {},
+                  "sources": [
+                    {
+                      "queryBlock": 0,
+                      "alias": "ranked"
+                    }
+                  ],
+                  "ddlPreview": "ALTER TABLE `fixture`.`ranked` ADD INDEX `idx_b` (`b`)",
+                  "reasonCode": "CATALOG_CHECKED"
+                }
+              ],
+              "combinedDdlPreview": "ALTER TABLE `fixture`.`ranked` ADD INDEX `idx_b` (`b`)"
+            }
+          ],
+          "reasonCode": "CATALOG_CHECKED"
+        }
+      },
+      "fiveRows": {
+        "maxRowsPerTable": 5,
+        "minDistinctPercent": 51.0,
+        "reasonCode": "SAMPLED",
+        "aggregateRequests": 1,
+        "fixedPolicyAssumptions": [],
+        "counts": [
+          {
+            "table": "over_budget",
+            "column": "a",
+            "rows": 5,
+            "distinctNonNull": 3,
+            "percent": 60.0
+          }
+        ],
+        "uniqueColumns": [],
+        "warnings": [],
+        "rowGuardRequests": 1,
+        "rankedAdvice": {
+          "basis": "CURRENT_PERSISTENT_TABLE",
+          "tables": [
+            {
+              "table": "fixture.over_budget",
+              "upstreamDisplayCode": "IDX.001",
+              "actions": [
+                {
+                  "type": "ADD_INDEX",
+                  "executed": false,
+                  "columns": [
+                    "a"
+                  ],
+                  "prefixLengths": {},
+                  "sources": [
+                    {
+                      "queryBlock": 0,
+                      "alias": "over_budget"
+                    }
+                  ],
+                  "ddlPreview": "ALTER TABLE `fixture`.`over_budget` ADD INDEX `idx_a` (`a`)",
+                  "reasonCode": "CATALOG_CHECKED"
+                }
+              ],
+              "combinedDdlPreview": "ALTER TABLE `fixture`.`over_budget` ADD INDEX `idx_a` (`a`)"
+            }
+          ],
+          "reasonCode": "CATALOG_CHECKED"
+        }
+      }
+    }
+  ],
+  "installedByFixtureAdmin": {
+    "qa_label_2": 191,
+    "qa_memo": 191,
+    "qa_payload": 765,
+    "qa_short_label": 0
+  }
+}

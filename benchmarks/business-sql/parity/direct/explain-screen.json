@@ -1,0 +1,400 @@
+[
+ {
+  "input": {
+   "Selects": [
+    "SUBQUERY"
+   ],
+   "Accesses": [
+    "ALL",
+    "index"
+   ],
+   "MaxRows": 10,
+   "MaxFiltered": 80,
+   "Rows": [
+    {
+     "TableName": "t0",
+     "SelectType": "PRIMARY",
+     "AccessType": "ALL",
+     "Ref": [],
+     "Rows": 9,
+     "Filtered": 100
+    },
+    {
+     "TableName": "t1",
+     "SelectType": "SUBQUERY",
+     "AccessType": "index",
+     "Ref": [
+      "const"
+     ],
+     "Rows": 10,
+     "Filtered": 79
+    },
+    {
+     "TableName": "t2",
+     "SelectType": "SIMPLE",
+     "AccessType": "ref",
+     "Ref": [],
+     "Rows": 11,
+     "Filtered": 80
+    },
+    {
+     "TableName": "t3",
+     "SelectType": "SUBQUERY",
+     "AccessType": "ALL",
+     "Ref": [
+      "t1.id"
+     ],
+     "Rows": 1,
+     "Filtered": 81
+    }
+   ]
+  },
+  "upstream": {
+   "t0": [
+    "Scalability:"
+   ],
+   "t1": [
+    "SelectType:SUBQUERY",
+    "Scalability:",
+    "Rows:10"
+   ],
+   "t2": [
+    "Ref:null",
+    "Rows:11",
+    "Filtered:80.00%"
+   ],
+   "t3": [
+    "SelectType:SUBQUERY",
+    "Scalability:",
+    "Filtered:81.00%"
+   ]
+  }
+ },
+ {
+  "input": {
+   "Selects": [
+    "SUBQUERY"
+   ],
+   "Accesses": [
+    "ALL",
+    "index"
+   ],
+   "MaxRows": 10,
+   "MaxFiltered": 80,
+   "Plan": {
+    "query_block": {
+     "nested_loop": [
+      {
+       "table": {
+        "table_name": "t0",
+        "access_type": "ALL",
+        "ref": [],
+        "rows_examined_per_scan": 9,
+        "filtered": "100.000"
+       }
+      },
+      {
+       "table": {
+        "table_name": "t1",
+        "access_type": "index",
+        "ref": [
+         "const"
+        ],
+        "rows_examined_per_scan": 10,
+        "filtered": "79.000"
+       }
+      },
+      {
+       "table": {
+        "table_name": "t2",
+        "access_type": "ref",
+        "ref": [],
+        "rows_examined_per_scan": 11,
+        "filtered": "80.000"
+       }
+      },
+      {
+       "table": {
+        "table_name": "t3",
+        "access_type": "ALL",
+        "ref": [
+         "t1.id"
+        ],
+        "rows_examined_per_scan": 1,
+        "filtered": "81.000"
+       }
+      }
+     ]
+    }
+   }
+  },
+  "upstream": {
+   "t0": [
+    "Scalability:O(n)"
+   ],
+   "t1": [
+    "Scalability:O(n)",
+    "Rows:10"
+   ],
+   "t2": [
+    "Ref:null",
+    "Rows:11",
+    "Filtered:80.00%"
+   ],
+   "t3": [
+    "Scalability:O(n)",
+    "Filtered:81.00%"
+   ]
+  }
+ },
+ {
+  "input": {
+   "Selects": [
+    "SIMPLE"
+   ],
+   "Accesses": [
+    "ALL"
+   ],
+   "MaxRows": 10,
+   "MaxFiltered": 80,
+   "Rows": [
+    {
+     "TableName": "t0",
+     "SelectType": "SIMPLE",
+     "AccessType": "ALL",
+     "Ref": [],
+     "Rows": 10,
+     "Filtered": 80
+    }
+   ]
+  },
+  "upstream": {
+   "t0": [
+    "SelectType:SIMPLE",
+    "Scalability:",
+    "Ref:null",
+    "Rows:10",
+    "Filtered:80.00%"
+   ]
+  }
+ },
+ {
+  "input": {
+   "Selects": [
+    "SIMPLE"
+   ],
+   "Accesses": [
+    "ALL"
+   ],
+   "MaxRows": 10,
+   "MaxFiltered": 80,
+   "Plan": {
+    "query_block": {
+     "table": {
+      "table_name": "t0",
+      "access_type": "ALL",
+      "ref": [],
+      "rows_examined_per_scan": 10,
+      "filtered": "80.000"
+     }
+    }
+   }
+  },
+  "upstream": {
+   "t0": [
+    "Scalability:O(n)",
+    "Ref:null",
+    "Rows:10",
+    "Filtered:80.00%"
+   ]
+  }
+ },
+ {
+  "input": {
+   "Selects": [],
+   "Accesses": [],
+   "MaxRows": 0,
+   "MaxFiltered": 0.001,
+   "Rows": [
+    {
+     "TableName": "t0",
+     "SelectType": "SIMPLE",
+     "AccessType": "ALL",
+     "Ref": [],
+     "Rows": 10,
+     "Filtered": 80
+    }
+   ]
+  },
+  "upstream": {
+   "t0": [
+    "Ref:null"
+   ]
+  }
+ },
+ {
+  "input": {
+   "Selects": [],
+   "Accesses": [],
+   "MaxRows": 0,
+   "MaxFiltered": 0.001,
+   "Plan": {
+    "query_block": {
+     "table": {
+      "table_name": "t0",
+      "access_type": "ALL",
+      "ref": [],
+      "rows_examined_per_scan": 10,
+      "filtered": "80.000"
+     }
+    }
+   }
+  },
+  "upstream": {
+   "t0": [
+    "Ref:null"
+   ]
+  }
+ },
+ {
+  "input": {
+   "Selects": [
+    ""
+   ],
+   "Accesses": [
+    ""
+   ],
+   "MaxRows": 0,
+   "MaxFiltered": 0,
+   "Rows": [
+    {
+     "TableName": "t0",
+     "SelectType": "SIMPLE",
+     "AccessType": "ALL",
+     "Ref": [],
+     "Rows": 10,
+     "Filtered": 80
+    }
+   ]
+  },
+  "upstream": {
+   "t0": [
+    "Ref:null"
+   ]
+  }
+ },
+ {
+  "input": {
+   "Selects": [
+    ""
+   ],
+   "Accesses": [
+    ""
+   ],
+   "MaxRows": 0,
+   "MaxFiltered": 0,
+   "Plan": {
+    "query_block": {
+     "table": {
+      "table_name": "t0",
+      "access_type": "ALL",
+      "ref": [],
+      "rows_examined_per_scan": 10,
+      "filtered": "80.000"
+     }
+    }
+   }
+  },
+  "upstream": {
+   "t0": [
+    "Ref:null"
+   ]
+  }
+ },
+ {
+  "input": {
+   "Selects": [
+    "simple"
+   ],
+   "Accesses": [
+    "REF"
+   ],
+   "MaxRows": 11,
+   "MaxFiltered": 0.002,
+   "Rows": [
+    {
+     "TableName": "t0",
+     "SelectType": "SIMPLE",
+     "AccessType": "ref",
+     "Ref": [
+      "const"
+     ],
+     "Rows": 10,
+     "Filtered": 0.002
+    }
+   ]
+  },
+  "upstream": {
+   "t0": [
+    "Filtered:0.00%"
+   ]
+  }
+ },
+ {
+  "input": {
+   "Selects": [
+    "simple"
+   ],
+   "Accesses": [
+    "REF"
+   ],
+   "MaxRows": 11,
+   "MaxFiltered": 0.002,
+   "Plan": {
+    "query_block": {
+     "table": {
+      "table_name": "t0",
+      "access_type": "ref",
+      "ref": [
+       "const"
+      ],
+      "rows_examined_per_scan": 10,
+      "filtered": "0.002"
+     }
+    }
+   }
+  },
+  "upstream": {
+   "t0": [
+    "Filtered:0.00%"
+   ]
+  }
+ },
+ {
+  "input": {
+   "Selects": [
+    "",
+    "PRIMARY"
+   ],
+   "Accesses": [
+    "",
+    "ALL"
+   ],
+   "MaxRows": 0,
+   "MaxFiltered": 0,
+   "Rows": [
+    {
+     "TableName": "t0",
+     "SelectType": "",
+     "AccessType": "",
+     "Ref": [
+      "const"
+     ],
+     "Rows": 0,
+     "Filtered": 0
+    }
+   ]
+  },
+  "upstream": {}
+ }
+]

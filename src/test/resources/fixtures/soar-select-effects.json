@@ -1,0 +1,159 @@
+{
+  "commit": "c12ae96ca63adac5eda38ca07b6d0fdf33a8552b",
+  "soarSha256": "a07b4750e2b5f9a650b8876f98eaa4787ebd4bfabdc60e520124ec157bc1469c",
+  "cases": [
+    {
+      "id": 1,
+      "rule": "orderbynull",
+      "sql": "SELECT a,COUNT(*) AS n FROM t GROUP BY a",
+      "fixed": "select a, COUNT(*) as n from t group by a order by null",
+      "ordered": false,
+      "originalRows": 4,
+      "expectCandidate": true
+    },
+    {
+      "id": 2,
+      "rule": "orderbynull",
+      "sql": "SELECT a,COUNT(*) AS n FROM t GROUP BY a ORDER BY a DESC",
+      "fixed": "select a, COUNT(*) as n from t group by a order by a desc",
+      "ordered": true,
+      "originalRows": 4,
+      "expectCandidate": false
+    },
+    {
+      "id": 3,
+      "rule": "unionall",
+      "sql": "SELECT a FROM t UNION SELECT a FROM u",
+      "fixed": "select a from t union all select a from u",
+      "ordered": false,
+      "originalRows": 5,
+      "expectCandidate": true
+    },
+    {
+      "id": 4,
+      "rule": "unionall",
+      "sql": "SELECT a FROM t UNION ALL SELECT a FROM u",
+      "fixed": "select a from t union all select a from u",
+      "ordered": false,
+      "originalRows": 12,
+      "expectCandidate": false
+    },
+    {
+      "id": 5,
+      "rule": "rmparenthesis",
+      "sql": "SELECT id FROM t WHERE ((a=1 OR a=2) AND (b=3)) ORDER BY id",
+      "fixed": "select id from t where ((a = 1 or a = 2) and b = 3) order by id asc",
+      "ordered": true,
+      "originalRows": 2,
+      "expectCandidate": true
+    },
+    {
+      "id": 6,
+      "rule": "rmparenthesis",
+      "sql": "SELECT id FROM t WHERE NOT (a=1 OR b=3) ORDER BY id",
+      "fixed": "select id from t where not (a = 1 or b = 3) order by id asc",
+      "ordered": true,
+      "originalRows": 2,
+      "expectCandidate": false
+    },
+    {
+      "id": 7,
+      "rule": "rmparenthesis",
+      "sql": "SELECT t.id FROM t LEFT JOIN u ON ((t.a=u.a) AND (u.b=3 OR u.b=4)) ORDER BY t.id,u.id",
+      "fixed": "select t.id from t left join u on (t.a = u.a and (u.b = 3 or u.b = 4)) order by t.id asc, u.id asc",
+      "ordered": true,
+      "originalRows": 9,
+      "expectCandidate": true
+    },
+    {
+      "id": 8,
+      "rule": "rmparenthesis",
+      "sql": "SELECT id FROM t WHERE (a IN (SELECT a FROM u WHERE (b=3))) ORDER BY id",
+      "fixed": "select id from t where a in (select a from u where b = 3) order by id asc",
+      "ordered": true,
+      "originalRows": 2,
+      "expectCandidate": true
+    },
+    {
+      "id": 9,
+      "rule": "standard",
+      "sql": "SeLeCt  id, 'a;b' AS msg, `a` FROM t WHERE b=3 ORDER BY id",
+      "fixed": "select id, 'a;b' as msg, a from t where b = 3 order by id asc",
+      "ordered": true,
+      "originalRows": 3,
+      "expectCandidate": true
+    },
+    {
+      "id": 10,
+      "rule": "standard",
+      "sql": "SeLeCt /* note */ id, 'a;b' AS msg FROM t ORDER BY id",
+      "fixed": "select id, 'a;b' as msg from t order by id asc",
+      "ordered": true,
+      "originalRows": 7,
+      "expectCandidate": false
+    },
+    {
+      "id": 11,
+      "rule": "delimiter",
+      "sql": "SELECT id, 'a;b' AS msg FROM t ORDER BY id",
+      "fixed": "SELECT id, 'a;b' AS msg FROM t ORDER BY id;",
+      "ordered": true,
+      "originalRows": 7,
+      "expectCandidate": true
+    },
+    {
+      "id": 12,
+      "rule": "delimiter",
+      "sql": "SELECT id, 'a;b' AS msg FROM t ORDER BY id;",
+      "fixed": "SELECT id, 'a;b' AS msg FROM t ORDER BY id;",
+      "ordered": true,
+      "originalRows": 7,
+      "expectCandidate": false
+    },
+    {
+      "id": 13,
+      "rule": "innull",
+      "sql": "SELECT id FROM t WHERE a IN (1,NULL)",
+      "fixed": "SELECT id FROM t WHERE a IN (1,NULL)",
+      "ordered": false,
+      "originalRows": 2,
+      "expectCandidate": false
+    },
+    {
+      "id": 14,
+      "rule": "innull",
+      "sql": "SELECT id FROM t WHERE a NOT IN (1,NULL)",
+      "fixed": "SELECT id FROM t WHERE a NOT IN (1,NULL)",
+      "ordered": false,
+      "originalRows": 0,
+      "expectCandidate": false
+    },
+    {
+      "id": 15,
+      "rule": "or2union",
+      "sql": "SELECT id FROM t WHERE a=1 OR b=3",
+      "fixed": "SELECT id FROM t WHERE a=1 OR b=3",
+      "ordered": false,
+      "originalRows": 4,
+      "expectCandidate": false
+    },
+    {
+      "id": 16,
+      "rule": "or2union",
+      "sql": "SELECT id FROM t WHERE a=1 OR a=2",
+      "fixed": "SELECT id FROM t WHERE a=1 OR a=2",
+      "ordered": false,
+      "originalRows": 4,
+      "expectCandidate": false
+    },
+    {
+      "id": 17,
+      "rule": "join2sub",
+      "sql": "SELECT t.a FROM t JOIN u ON t.a=u.a",
+      "fixed": "SELECT t.a FROM t JOIN u ON t.a=u.a",
+      "ordered": false,
+      "originalRows": 6,
+      "expectCandidate": false
+    }
+  ]
+}

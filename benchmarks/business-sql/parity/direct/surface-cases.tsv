@@ -1,0 +1,34 @@
+standard	;	select  a,b  from t where id in(1,2)
+standard	;	select id from t where(a=1 or b=2)
+standard	;	select a from t where a=1 and(b=1 or b=2)
+standard	;	select a from t where a=1 or(b=1 and c=2)
+standard	;	insert into t(a,b) values(1,2),(3,4)
+standard	;	select id from t where id not in(1,2)
+standard	;	select a from t join u on(t.id=u.id)
+standard	;	select count(*) as n from t where id in(1,2)
+standard	;	select a from t where a in(select a from u)
+standard	;	select  `Mixed`  from  CaseTable where a='UP'
+standard	;	select x.id,y.id from t x left join u y on x.id=y.id where y.k=1
+standard	;	select a from t order by a limit 1 offset 5
+standard	;	select 'semi;colon' as note
+standard	;	select (a+b)*c from t
+standard	;	update t set k=1 where(id=1 or id=2)
+standard	;	delete from t where id in(2,3)
+standard	;	select 1
+standard	;	select id from t where (a=1)and(b=2)
+standard	;	select x.id from (select id from t) x
+standard	;	select id from t union all select id from u
+delimiter	;	SELECT 1
+delimiter	;	SELECT 1;
+delimiter	//	SELECT 1
+delimiter	//	SELECT 1;
+delimiter	$$	SELECT 1;
+delimiter	$$	SELECT 'a;b' AS v
+delimiter	//	SELECT '//' AS v
+delimiter	$$	SELECT '$$' AS v
+delimiter	//	SELECT 1//
+delimiter	$$	SELECT 1$$
+standard,delimiter	//	select  id from t where id in(1,2);
+standard,delimiter	;	select id from t where(id=1 or id=2)
+standard,delimiter	$$	select 1
+standard,delimiter	//	select  a,b from t where id in(1,2)

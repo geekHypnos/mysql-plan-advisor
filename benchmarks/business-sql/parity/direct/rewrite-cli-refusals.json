@@ -1,0 +1,51 @@
+{
+  "commit": "c12ae96ca63adac5eda38ca07b6d0fdf33a8552b",
+  "archiveSha256": "6ceedf9131802e8c9ead51996caf7876217a2db3a83e069321ca8b7d724898c6",
+  "soarBinarySha256": "a07b4750e2b5f9a650b8876f98eaa4787ebd4bfabdc60e520124ec157bc1469c",
+  "jarSha256": "e989f95878c0805a873ad410fa5bb1a4a91e7661d9b67a1882bc6b4c1406cf45",
+  "counts": {
+    "CLI_ERROR": 2,
+    "DIFFERENT": 11,
+    "EXACT": 4,
+    "LEXICAL": 34,
+    "NO_LOCAL_CANDIDATE": 31,
+    "NO_OUTPUT": 8
+  },
+  "scope": "Fixed CLI errors only; local outcomes observed on the same fixture inputs, no database execution.",
+  "fixtures": [
+    {
+      "line": 598,
+      "callback": "TestRewriteDistinctStar",
+      "rules": [
+        "distinctstar"
+      ],
+      "inputSha256": "0488730e9c115a4478de2ede431a2fa03f2aa5b158719a14482617954c03f37a",
+      "upstreamVsInput": "CLI_ERROR",
+      "exitCode": 1,
+      "fixedStdout": "At SQL 1 : line 1 column 23 near \"SELECT COUNT(DISTINCT *) FROM film\" (total length 34)",
+      "localReason": "NO_APPLICABLE_REWRITE",
+      "localSteps": [
+        "distinctstar:RULE_PRECONDITION_NOT_MET"
+      ],
+      "candidateSql": [],
+      "comparison": "CLI_ERROR"
+    },
+    {
+      "line": 633,
+      "callback": "TestMergeAlterTables",
+      "rules": [
+        "mergealter"
+      ],
+      "inputSha256": "9984227d310efbc961a76199ec6570937fd8f25831da1400078b3c5b9d37c937",
+      "upstreamVsInput": "CLI_ERROR",
+      "exitCode": 1,
+      "fixedStdout": "At SQL 9 : line 1 column 28 near \"ALTER TABLE t1 RENAME COLUMN a TO b\" (total length 35)",
+      "localReason": "ORDERED_INPUT_REFUSED",
+      "localSteps": [
+        "mergealter:ORDERED_STATEMENT_UNSUPPORTED@ordered-ddl[17]"
+      ],
+      "candidateSql": [],
+      "comparison": "CLI_ERROR"
+    }
+  ]
+}

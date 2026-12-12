@@ -4,6 +4,7 @@ import json
 import os
 from pathlib import Path
 import secrets
+import socket
 import subprocess as sp
 import tempfile
 import time
@@ -13,20 +14,42 @@ def run(*args, data=None, timeout=120):
     if proc.returncode: raise RuntimeError(f"{Path(args[0]).name} exited {proc.returncode}")
     return proc.stdout.strip()
 
+def verify_disks(home,storage,volume):
+    for relative in ("_lima/colima-mysqlqa/disk","_lima/_disks/colima-mysqlqa/datadisk"):
+        disk=(storage/relative).resolve(strict=True)
+        if not disk.is_relative_to(volume) or not disk.is_file() or disk.stat().st_dev!=volume.stat().st_dev:
+            raise ValueError("disk outside expected volume")
+        if not (home/relative).samefile(disk):raise ValueError("runtime is not using the specified external disk")
+
 def external_engine():
     home=Path(os.environ["COLIMA_HOME"]).resolve()
-    if home.parts[1:2]!=("Volumes",) or len(home.parts)<4:
+    storage=Path(os.environ.get("MYSQLQA_STORAGE_HOME",str(home))).resolve(strict=True)
+    if storage.parts[1:2]!=("Volumes",) or len(storage.parts)<4:
         raise ValueError("expected a dedicated external COLIMA_HOME")
-    volume=Path(*home.parts[:3])
+    volume=Path(*storage.parts[:3])
     if not os.path.ismount(volume): raise ValueError("external volume is not mounted")
-    for disk in (home/"_lima/colima-mysqlqa/disk",home/"_lima/_disks/colima-mysqlqa/datadisk"):
-        if not disk.is_file() or disk.resolve().stat().st_dev!=volume.stat().st_dev:raise ValueError("disk outside expected volume")
+    verify_disks(home,storage,volume)
     if os.environ.get("DOCKER_CONTEXT") or os.environ.get("DOCKER_HOST")!="unix://"+str(home/"mysqlqa/docker.sock"):
         raise ValueError("refusing unexpected Docker endpoint")
     if run("docker","info","--format","{{.Name}} {{.DockerRootDir}}")!="colima-mysqlqa /var/lib/docker":raise ValueError("unexpected daemon")
     for path in ("docker","containerd"):
         src=run("colima","ssh","-p","mysqlqa","--","findmnt","-n","-o","SOURCE","-T","/var/lib/"+path)
         if src!="/dev/vdb1[/"+path+"]":raise ValueError("unexpected guest storage: "+src)
+
+def wait_for_forward(port,version):
+    # The guest can already run SELECT while the host forward is still starting.
+    # Probe only the unauthenticated greeting; never retry a workload execution.
+    prefix=b"\x00\x0a"+version.encode("ascii")+b"\x00"
+    for _ in range(20):
+        try:
+            with socket.create_connection(("127.0.0.1",int(port)),timeout=1) as sock:
+                with sock.makefile("rb") as stream:
+                    greeting=stream.read(3+len(prefix))
+            if greeting[3:]==prefix:return
+            if greeting:raise ValueError("unexpected MySQL handshake")
+        except OSError:pass
+        time.sleep(0.5)
+    raise RuntimeError("MySQL host forwarding unavailable")
 
 def save(path, obj): path.write_text(json.dumps(obj,ensure_ascii=False,indent=2)+"\n")
 def trial(version,platform,out):
@@ -57,6 +80,7 @@ def trial(version,platform,out):
               "UPDATE performance_schema.setup_consumers SET ENABLED='YES' WHERE NAME IN ('events_statements_current','events_statements_history');",True)
         if mysql("SELECT COUNT(*) FROM trips;")!="300004":raise ValueError("incorrect fixture size")
         port=run("docker","port",container,"3306/tcp").split(":")[-1]
+        wait_for_forward(port,version)
         with tempfile.TemporaryDirectory() as tmp:
             d=Path(tmp);profile=d/"profile.json";digest=d/"digest.json";private=d/"private.json"
             save(profile,dict(url="jdbc:mysql://127.0.0.1:"+port+"/main_year",user="reader",sourceSchema="main_year",

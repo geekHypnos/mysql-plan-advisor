@@ -1,0 +1,734 @@
+{
+  "soarSha256": "a07b4750e2b5f9a650b8876f98eaa4787ebd4bfabdc60e520124ec157bc1469c",
+  "archiveSha256": "6ceedf9131802e8c9ead51996caf7876217a2db3a83e069321ca8b7d724898c6",
+  "jarSha256": "2c67a0f468a53f1a81dd57fb536558cc269854cab07cb0bb15a78dd105889cd2",
+  "rows": [
+    {
+      "kind": "SELECT",
+      "inputSha256": "70f0fd2eb7e18a27963005ea5f7d38a9d76ac1bf7c56bde641ed7f24f30fa6d3",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "SELECT UNION",
+      "inputSha256": "3a39766d86bbe5cbaae66e269dadf3ef75d6f1d25fdcfe21cc38d222b8fe3a74",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "SELECT INTO OUTFILE",
+      "inputSha256": "d7a576a213f43a4f217cc9a396a150467e6cf3fea46d152a575499d2733a8a15",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "INSERT VALUES",
+      "inputSha256": "c69848c71de0ebf0a5763cfa5995995123761b2634b3d654356974c76436745a",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "INSERT SELECT",
+      "inputSha256": "8fe60dfe3a6938514f21781ebf3e39719bde4c32bcc69ac236f434f45f56f7e6",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "INSERT ON DUPLICATE KEY UPDATE",
+      "inputSha256": "8796d1246716da2ab88b73cd1c5c1ca46757eca421af3e92b4d9cb464f360b43",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "REPLACE VALUES",
+      "inputSha256": "a19b29313ed8e28d6db335dec6b2256439cc3a768a3e7f981a829d63ec90ed7f",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "UPDATE",
+      "inputSha256": "d6e7f2a05b0c60e82d8223d4d56a76f2c1e588ac3dc23316b61abca9495ed31f",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "UPDATE JOIN",
+      "inputSha256": "48112c968e45cc6db64b3848a023910562a2dce520c77959521a9ee155202318",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "DELETE",
+      "inputSha256": "71d184a9c20bdb477d0b846a1a6cd6a5493707e94a67f6fbfbed015a7bc347a5",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "DELETE JOIN",
+      "inputSha256": "ef16ee9d9123dede7506d6bbb729de189297d85b2e9fd2e07693fbd18586ae6c",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "LOAD DATA INFILE",
+      "inputSha256": "01ade2d6439df3fe1ae39f0814ff59816c03f626a4550076afe457e5afdb706c",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "USE (client delimiter)",
+      "inputSha256": "9ec4143239f1452fe78c5f2d6c2a5bb1228d45880be547f3342891d9db4b95ac",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "SHOW DATABASES (client delimiter)",
+      "inputSha256": "0e247706bf6e791fbf4af8c8e7658af5ffc45c63179871202d8f91551ee03161",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "CREATE TABLE",
+      "inputSha256": "4c4b99c3f3f5480fc3221748a2d2830f9f77a32810ee810b6cc3d855eea1c16a",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "CREATE TEMPORARY TABLE",
+      "inputSha256": "7560c4356c879f978c18d4e595e69afd958090d7458935c83a0c8c5ecd4acc97",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "ALTER TABLE",
+      "inputSha256": "b6dbbc8a0c0b7bcb5cfee738fd6510c2cf52076b69e684c535418f82051086c1",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "CREATE INDEX",
+      "inputSha256": "19e07382302a84e29901719fa0dab275f494e219400418f692c531d799d30b7b",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "CREATE UNIQUE INDEX",
+      "inputSha256": "959fba4fd58dcd9a73c1db80a332b02b38eaf848397acb1ba596dfaf4b276d32",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "CREATE DATABASE",
+      "inputSha256": "03a776b4e6fb630b5fafa394bf810cca9421369398e8b9eb53b1913531772690",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "CREATE VIEW",
+      "inputSha256": "76adc0590c706fb1ccb584f303bec0bbc2ae615471f738bbb3384b1bcccc03aa",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "CREATE TRIGGER",
+      "inputSha256": "02b631da1a15ab376e3fa1efcdfa3e6575c5ca47f6c7b04e00eaf51097057430",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "CREATE PROCEDURE",
+      "inputSha256": "b6f167bf7adc0adfaa415734a62f21bf356fc13ff008654dcef7f7a03b01326b",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "CREATE FUNCTION",
+      "inputSha256": "6672d1a74dd5dd4b6e8921275283a2b25bdcf4f4c8090950c704e896f9276161",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "TRUNCATE TABLE",
+      "inputSha256": "86c72a55ee9b2244300bb804f973285bd6d560d203e9a33f2b9bba32082c1cc6",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "DROP TABLE",
+      "inputSha256": "cd0ad32e2a4c9df720b389d3970ea3922b95c316734cda39faebff4691ffbd96",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "DROP DATABASE",
+      "inputSha256": "e859a3f062d512d2a9093248335a0fe1cbcbc198c89952d83b06fbce5d442ad5",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "DROP SCHEMA",
+      "inputSha256": "3d347a2005b4343c25e93c9a015f1d2a3a11d5449ba9c9dde28502ec1f238070",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "DROP VIEW",
+      "inputSha256": "6d3c9ec0ed9eca692abd9f42dd848fb7d289ab0160c5f3b50b8b02b756bfd5a2",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "ALTER VIEW",
+      "inputSha256": "5de2efc4a48abeec0e363a1cf64e4639cbb5eb28c1632d395394f4986bc4893d",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "ANALYZE TABLE",
+      "inputSha256": "e42f70982a208bef93b2a42ef3678273c4a3d8fffb85c840c5b451a4e2debc6d",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "DROP INDEX",
+      "inputSha256": "4bd08551e91fb99446178c98cfe3a30073a80045f8f2144905ee02a5758461e3",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "CREATE OR REPLACE VIEW",
+      "inputSha256": "3b0891caa4f8f3a96dd8d1bbe5d542b6ebbd60d479b67a19dd698a3c1877651b",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "CREATE SCHEMA",
+      "inputSha256": "41f5499abc6c00f2cf991c71b3d168e93b2b7f92e20ac80c978b8b14dc845172",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "CREATE TABLE LIKE",
+      "inputSha256": "08182a46f8eb948eaad94f663c34c0a03f3fec3696564871da67dd88d08264fd",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "CREATE TABLE AS SELECT",
+      "inputSha256": "dc5194b2790faf0f652a3257dbf3b94198d68fc4f2966a95607cb44e1e7a9370",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "REPLACE SELECT",
+      "inputSha256": "800ae0417f830eeefac20c321be9ef264f5e88d529d5ee937286b08f1cfcc7c0",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "INSERT SET",
+      "inputSha256": "5a48452f2b2f7b3300b461be399a7e6782bbaa7e7b2665e703fb050d745379c5",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "REPLACE SET",
+      "inputSha256": "49e4a3b5cc31ade044fcd22693655d046a1a151d385241da28ad8f9e454b0c00",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "SELECT INTO DUMPFILE",
+      "inputSha256": "ba354b57ef549aedcb8cddfe50a70bd657e56de2c2bd45d5149b37fce8968480",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "SELECT UNION ALL",
+      "inputSha256": "89a2b495d4c271d9c94ce6527743c24cfcea2161e75d81a26153a52b3a02cb58",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "CREATE FULLTEXT INDEX",
+      "inputSha256": "b47e1de5866156b2350bd2828d473e85657bef197c47b59a2995e6a27754d0c0",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "CREATE TABLE LIKE (target name)",
+      "inputSha256": "4db450be632c01318e2eaf606729981e9697ecf2311db19e68b3a54fbe264534",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "CREATE TABLE AS SELECT (target name)",
+      "inputSha256": "efe300530be6315cb012c65be0c0a437142afb54ee0c880e7f73eb2e72f025b2",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "CALL",
+      "inputSha256": "40488bfc0ed19a68807d908efb305ea133694b0ad3fb6b014caff3f2c2128e0f",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "CREATE EVENT",
+      "inputSha256": "6b9d38b2104402865483129ee4c5a5d449e2dfc4911fc4458f9e4cbdb1182db1",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "ALTER EVENT",
+      "inputSha256": "44ab42b6d0adb24dd805256952fed690447ab4021670bb1cf0770587ca4d9c52",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "SIGNAL",
+      "inputSha256": "dd477531b602a3e0bacccf3216b18c9d38368ccfc63f04c25910f0520cdf4321",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "HANDLER READ",
+      "inputSha256": "476db4c2b01bbcd2a73ca9bfe075d550aad8574df31b811f378737317007cb7f",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "XA START",
+      "inputSha256": "b337e2b9c51ecff6041f1108d7e9141c5111e28a845740c1d4acce883327b10a",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "AdminStmt",
+      "inputSha256": "33cc1501f02d2caee9c520e5b01c09bfbfe10e0dc211dc1752c57fef4eb1bbfc",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "AlterTableStmt",
+      "inputSha256": "0470b49a07023263d1891f0cfb1cafcf25ccacb4421829ed9fe4e0809cfe7fbf",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "AlterUserStmt",
+      "inputSha256": "82bab0e92c4c7185543699b100a9d016f6188c438d9a7e9db5f3357da7c811ac",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "AnalyzeTableStmt",
+      "inputSha256": "29f8fdcc04b7ab0ad8065451e9e5d4e92da6e5de22ea7ced7b9f2b2254228ac3",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "BeginTransactionStmt",
+      "inputSha256": "c694dd4d8f76a81fe0ca5c11301c3b1d7c0ebeb4e5a7f996714ecbd1f282ab9a",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "BinlogStmt",
+      "inputSha256": "80c7d96736888b94efb751424f009cd8f6f45ae388c2879678ba88f383e0b48b",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "CommitStmt",
+      "inputSha256": "79663c1d3b43ceaf9ee728e501c64b57ae2e4d6cb36ff5c65eddcda1de27342f",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "DeallocateStmt",
+      "inputSha256": "d50527fa19c5118670568e2120c5b0e66c91202b85743307cb9c2f16860eb4a0",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "DeleteFromStmt",
+      "inputSha256": "993fca30823bd8069e35a94552c4b73be636d0d388108309f42cf1522e064f7b",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "ExecuteStmt",
+      "inputSha256": "dd1ba0a38a9af60c80a7e941239b9e17f2b98a34a03e4096f44f3c01b9df2c87",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "ExplainStmt",
+      "inputSha256": "b841812f771c0cbb1302ec7e6abc021e5618ed67c47c50c2b51473ae6ba50af3",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "CreateDatabaseStmt",
+      "inputSha256": "ee0b0efb1bd25a91cd8a76d568c7227f9d54991fdd4aef3f0a86bc244f58aee2",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "CreateIndexStmt",
+      "inputSha256": "35a0eb665b91732cb7b3c3f76b09045a690a3679269c344d56dfcd2613c57377",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "CreateTableStmt",
+      "inputSha256": "4a4658697e1005f381b615499366a3484e6eab604be3d8d84a3003ed142b591c",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "CreateViewStmt",
+      "inputSha256": "7c864b5fd725dfb5f01ad2bd4aed6ae1beeaafb4ebdf1bab1bcb7ed7fb854353",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "CreateUserStmt",
+      "inputSha256": "030af3bc2e888f64f295d21c73cc55a5751a9722d6f292fd2b403f6be764ecb4",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "CreateBindingStmt",
+      "inputSha256": "1f3e424bf40352c58e1a1fcf3e89081c426d0a35b94fd83baf56bf6603a7e77b",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "DoStmt",
+      "inputSha256": "0b1ed840e61d96b62fc6fa81432bf9065f27050ff89c1fa3f5f7b7c14960a8d8",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "DropDatabaseStmt",
+      "inputSha256": "007dbdeab80f8d63fc2121f5e7b51213d8d725569f72a6be3e65bf8e1f24467a",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "DropIndexStmt",
+      "inputSha256": "410748f1ddb0ef1f4dddfd7b47954fc55777355eeac79e0c4b3aff19b2088137",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "DropTableStmt",
+      "inputSha256": "e058bc4b452a34063746ce6280b7dcba601bec0c851a6eb28e874df4cce055c1",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "DropViewStmt",
+      "inputSha256": "6d3c9ec0ed9eca692abd9f42dd848fb7d289ab0160c5f3b50b8b02b756bfd5a2",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "DropUserStmt",
+      "inputSha256": "86a359c7c52ea6777108e11e4b76da1636d9225b72afb8e06ce359bd3be5587f",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "DropStatsStmt",
+      "inputSha256": "98888a51b00690562bfe53508868259ca5bba22d1cd0fb492e797ade8c2cb2bf",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "DropBindingStmt",
+      "inputSha256": "4215950461e288345acea32d34b6e27412beada6b04ce89c49679341cd5e7e53",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "FlushStmt",
+      "inputSha256": "8b0adf40d43261ba52f43d65775233cf291899db047da27cbe41582241913ea1",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "GrantStmt",
+      "inputSha256": "67b0b5eeeae67f0edf4bf9a7bc9208c4d97eb49860b97253abc93e5c19237404",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "InsertIntoStmt",
+      "inputSha256": "d5e418f9b41585d7e47ed371255de8817f7bb36d7a86cc98b945bbd5d0e34c0f",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "KillStmt",
+      "inputSha256": "8d6d3af59aab4f0444de8f42efa737ab51e2cf93e8fc98b4e67048de4c5eb4e1",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "LoadDataStmt",
+      "inputSha256": "78bc53b3e7bc590934b2770dd9bdf7688b4c5b0c6c538f653262e5f4842ab8df",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "LoadStatsStmt",
+      "inputSha256": "72f2f43732b43649d0a206e33b08969fd921f8000f4a06749f6eeba765ae6138",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "PreparedStmt",
+      "inputSha256": "fbdae14251e19303cb48bbefd991c4801ccab7a118af0086d59211d6fc55f3d3",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "RollbackStmt",
+      "inputSha256": "587fa628a9fe4642ac0e22825a97e81d388af674f7251a9fb699f96901dcb710",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "RenameTableStmt",
+      "inputSha256": "ccd5f74fea1e89fbf14c9047fa9f9568d27da0768af99c07a5f085852ac1308b",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "ReplaceIntoStmt",
+      "inputSha256": "1d7ad2bdeff3fe29a530ac92944507716a53cc99343d7e6f1506fbb8bbed5df1",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "RevokeStmt",
+      "inputSha256": "9cec95322d37e122acf2d8d49aeb764827fb28bbe8e490cf349dac5d0dadd27d",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "SelectStmt",
+      "inputSha256": "bdd379b02821e0bc9d5bab29094f054ce781e1cd351e51bd8f6329c0799638d4",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "UnionStmt",
+      "inputSha256": "dcbc71c4da4e2f27e6061276ff3af02a285477930f395c30725e2596b7d3eee3",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "SetStmt",
+      "inputSha256": "c533a1dbb6220f782c55edafca7752f0b721b742aef0aba7101c7bdd446c65c4",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "ShowStmt",
+      "inputSha256": "a6b234709c731b92c7b05524526a1df20c1378a9703b7b574fbb245061767601",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "SubSelect",
+      "inputSha256": "ff3140bdc36b0a1db67d95c7e1b60eac7e9dd84975d67ef8efa4d0016388c528",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "TraceStmt",
+      "inputSha256": "4ab66242eafec1b452b683a393a1be2c9063b550a3d45613627e9616c8e66ac3",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "TruncateTableStmt",
+      "inputSha256": "2fc5d1bbcfd7cc902000538e8783665b646707509ddaf5c8fc59326ae4aa549c",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "UpdateStmt",
+      "inputSha256": "1586e618a5c5a7721bfa0daf65309914f39535245a38e0ea9666f249b3a009e7",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "UseStmt",
+      "inputSha256": "ec5ac0341da02e168460696b5db5498780592bbdbb6446e9de13a1bc1066e899",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "UnlockTablesStmt",
+      "inputSha256": "e3dad0ba02873fa226a05484e1ce8ec96990801f5849db17b230edf9e6962cd7",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "LockTablesStmt",
+      "inputSha256": "cf51ba17679b6d9a747ba654d16f8378aa66a93e084d4eb79d0c51f242a945ba",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "vitess:stream_statement",
+      "inputSha256": "7bcc7cfb50b0ea8af24e0b402515c9dae8dccd7c5e46a2f643e2259ddfe47e55",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "vitess:other_statement:DESC",
+      "inputSha256": "ed6db984466cc3084d73edcb9927b396f550f60c789ced56edb41008a343b000",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "vitess:other_statement:DESCRIBE",
+      "inputSha256": "7688d9eb55c6259b6cd81023478eaac489b76cb8ab48ad77d9ab980e092413e6",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "vitess:other_statement:REPAIR",
+      "inputSha256": "39b413fef27391b416562fbab7e602f6d38c1f0547fdd998e1f3de148a9169b3",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "vitess:other_statement:OPTIMIZE",
+      "inputSha256": "63fc80a0efdff157f59e6ef4182e6754f8d36b0db874f872b18cd6da6370429e",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "vitess:alter_statement:VSCHEMA",
+      "inputSha256": "ae879ffcf998848499b9e2ffbddc69c3a0f79bfac31178ecfd67f65cabec5ed5",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    }
+  ],
+  "liveMysql": false,
+  "corpus": "statements",
+  "samples": 103,
+  "incomparable": 0,
+  "matched": 103,
+  "mismatched": 0
+}

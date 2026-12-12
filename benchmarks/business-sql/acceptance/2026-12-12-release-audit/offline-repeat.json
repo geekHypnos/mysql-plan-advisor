@@ -1,0 +1,78 @@
+{
+ "commit": "c12ae96ca63adac5eda38ca07b6d0fdf33a8552b",
+ "jarSha256": "f9d900609d352f91a3e942fb5b32b19234ed026d2f20557dbe8ef63bc6f9b6fd",
+ "files": {
+  "acceptance-balance.json": [
+   "5db04961093f90062f0af7dc54229df7eb1a20d66ad5088eac7683029b0750c2",
+   "5db04961093f90062f0af7dc54229df7eb1a20d66ad5088eac7683029b0750c2"
+  ],
+  "balance-controls/diagnostic-pairs.json": [
+   "8ed4b7e0c34db141f53b78dd4d4fa58dc42775b044d799e3c0240649a250877e",
+   "8ed4b7e0c34db141f53b78dd4d4fa58dc42775b044d799e3c0240649a250877e"
+  ],
+  "balance-controls/index-common-ddl.json": [
+   "95cb102351a312a3c4dba597fa071bd6b77536ef8f1b8c61e72f10031f1f672f",
+   "95cb102351a312a3c4dba597fa071bd6b77536ef8f1b8c61e72f10031f1f672f"
+  ],
+  "balance-controls/index-input-diagnostics.json": [
+   "d0fcd3e30b15197d2e6a881d33cd9ff670c617b4f0d6149353fc7b55fca7f5ff",
+   "d0fcd3e30b15197d2e6a881d33cd9ff670c617b4f0d6149353fc7b55fca7f5ff"
+  ],
+  "balance-controls/literal-callbacks.json": [
+   "caa801eca41ff13329fe1a6f883e80aba5e5939b5cbca5d88d32b4adc3298f55",
+   "caa801eca41ff13329fe1a6f883e80aba5e5939b5cbca5d88d32b4adc3298f55"
+  ],
+  "balance-controls/name-history.json": [
+   "30f781b0844f1f80f3c2cda044f58e230b0985b771438d9adf0254351c937132",
+   "30f781b0844f1f80f3c2cda044f58e230b0985b771438d9adf0254351c937132"
+  ],
+  "balance-controls/projection-8.0.20.json": [
+   "144180f513405dd3b3906be44f3e6497e663a3aa7656e82bd3ca8ee578fa323a",
+   "144180f513405dd3b3906be44f3e6497e663a3aa7656e82bd3ca8ee578fa323a"
+  ],
+  "balance-controls/projection-8.0.44.json": [
+   "3a9426441e4c94b9d1ffbb2b5abfe3750c5c15dc51536f4e0d20350a6ad76069",
+   "3a9426441e4c94b9d1ffbb2b5abfe3750c5c15dc51536f4e0d20350a6ad76069"
+  ],
+  "balance-controls/rewrite-input-diagnostics.json": [
+   "89378cd3e1c522359aa9314090cfc1ab27902ab58a6ed65d1d1b811a8a41d3e7",
+   "89378cd3e1c522359aa9314090cfc1ab27902ab58a6ed65d1d1b811a8a41d3e7"
+  ],
+  "balance-controls/rewrite-lifecycle.json": [
+   "67041bdc7442c10e3e4f21f70eae5228f0f4d408c9c2bce9ef2c2bf343125ba3",
+   "67041bdc7442c10e3e4f21f70eae5228f0f4d408c9c2bce9ef2c2bf343125ba3"
+  ],
+  "balance-controls/rewrite-residuals.json": [
+   "59e642a821b5cc98475e574769e2005127d0698dbffeb88ba723fabc52d39382",
+   "59e642a821b5cc98475e574769e2005127d0698dbffeb88ba723fabc52d39382"
+  ],
+  "balance-controls/single-rewrites.json": [
+   "8e77361e92752a1511faa6401e390a02f477ce0dcbabaee781847dca2631df6d",
+   "8e77361e92752a1511faa6401e390a02f477ce0dcbabaee781847dca2631df6d"
+  ],
+  "balance-controls/statement-diagnostics.json": [
+   "74d4074d18753057bba92b3c734f85a9486080e2ccf2576acd5c45c70aa6ba70",
+   "74d4074d18753057bba92b3c734f85a9486080e2ccf2576acd5c45c70aa6ba70"
+  ],
+  "balance-controls/thresholds.json": [
+   "5b518eab222a184a7a0e31a5ec7f04d3dc5c4c848facb7942c20bc9a2b3a0adf",
+   "5b518eab222a184a7a0e31a5ec7f04d3dc5c4c848facb7942c20bc9a2b3a0adf"
+  ],
+  "balance-controls/unmasked.json": [
+   "e56db28ec81ebf47f8a52e63b4c9e8628c5458889a9ad4d4c18cce300c817274",
+   "e56db28ec81ebf47f8a52e63b4c9e8628c5458889a9ad4d4c18cce300c817274"
+  ],
+  "diagnostics.json": [
+   "ec43c4e167d338c14f10e8ec0d27f81aa81707bf8431382155682fa65d655f5e",
+   "ec43c4e167d338c14f10e8ec0d27f81aa81707bf8431382155682fa65d655f5e"
+  ],
+  "release-rows.json": [
+   "b628eb90961487654426dadca9c73e2b0924dfb20334614a41a226a226714b46",
+   "b628eb90961487654426dadca9c73e2b0924dfb20334614a41a226a226714b46"
+  ],
+  "rewrites.json": [
+   "e1ba0bf1c9cd7d7262a6df626b94704a67f624b27a9bb9850eb120259c764b01",
+   "e1ba0bf1c9cd7d7262a6df626b94704a67f624b27a9bb9850eb120259c764b01"
+  ]
+ }
+}

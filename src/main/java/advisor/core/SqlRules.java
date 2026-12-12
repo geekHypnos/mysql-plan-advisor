@@ -24,6 +24,7 @@ final class SqlRules {
         var ranges=new ArrayList<RangeMatch>();
         var refs=facts.bindings();
         var definitions=metadata.boundColumns(facts);
+        ComparisonReview.inspectUsing(facts,metadata,hits);
         OuterJoinFilter.inspect(q,facts.outerEdges(),refs,hits);
         var fixed=new HashMap<FixedColumn,Expression>();
         for(var fact:facts.predicates()){
@@ -50,25 +51,39 @@ final class SqlRules {
                 l.getRightExpression() instanceof StringValue literal && LikePrefix.of(l)==LikePrefix.WILDCARD)
                 hits.add(hit(q,e,fact.block(),"LEADING_WILDCARD_LIKE","LIKE 模式以通配符开头。","若业务只需要前缀匹配，可去掉前导通配符。","pattern",literal.getValue(),"text"));
         }
-        for(var key:facts.suffixes()){
-            if(fixed.isEmpty())break;
-            var c=key.column();var identity=fixedColumn(c,refs,definitions);
-            if(identity==null)continue;
-            var predicate=fixed.get(identity);
-            if(predicate!=null){
-                var span=q.extent(predicate);
-                hits.add(new Finding(key.clause()==QueryFacts.Clause.GROUP?"GRP.001":"CLA.005",Finding.Severity.INFO,
-                    "WHERE 限制该键在本查询块内最多只有一个分组或排序取值。",
-                    List.of(Evidence.sql(q.span(c),"fixed_key",q.source(c),"sql"),
-                            Evidence.sql(span,predicate instanceof IsNullExpression?"is_null":"equality",q.sql().substring(span.start(),span.end()),"sql")),
-                    "评估该键是否必要；不移除整个 GROUP BY，以免改变空输入时的结果。"));
-            }
-        }
+        emitFixedKeys(q,facts,refs,definitions,fixed,hits);
         for(var page:facts.pages())if(page.offset().getValue()>=options.minOffset())
             hits.add(hit(q,page.offset(),page.block(),"LARGE_OFFSET_PAGINATION","分页偏移量达到筛查阈值。","若业务允许，评估带稳定唯一排序键的游标分页。","offset",page.offset().getValue(),"rows"));
         var orToIn=OrToIn.match(q,facts,refs);
         orToIn.forEach(m->hits.add(m.finding()));
         return new Matches(List.copyOf(hits),List.copyOf(ranges),orToIn);
+    }
+    static List<Finding> fixedKeys(ParsedQuery q,QueryFacts facts,MetadataReader metadata){
+        var refs=facts.bindings();var definitions=metadata.boundColumns(facts);
+        var fixed=new HashMap<FixedColumn,Expression>();
+        for(var p:facts.predicates())rememberFixed(p,refs,definitions,fixed);
+        var hits=new ArrayList<Finding>();emitFixedKeys(q,facts,refs,definitions,fixed,hits);return hits;
+    }
+    private static void emitFixedKeys(ParsedQuery q,QueryFacts facts,Map<Column,QueryFacts.Ref> refs,
+            Map<Column,MetadataReader.BoundColumn> definitions,Map<FixedColumn,Expression> fixed,List<Finding> hits){
+        for(var key:facts.suffixes()){
+            if(fixed.isEmpty())break;
+            if(key.proofColumn()==null)continue;
+            var c=key.column();var identity=fixedColumn(key.proofColumn(),refs,definitions);
+            if(identity==null)continue;
+            var predicate=fixed.get(identity);
+            if(predicate!=null){
+                var span=q.extent(predicate);
+                var evidence=new ArrayList<Evidence>();
+                evidence.add(Evidence.sql(q.span(c),"fixed_key",q.source(c),"sql"));
+                evidence.add(Evidence.sql(span,predicate instanceof IsNullExpression?"is_null":"equality",q.sql().substring(span.start(),span.end()),"sql"));
+                if(key.proofColumn()!=c)evidence.add(Evidence.sql(q.span(key.proofColumn()),"projection_source",q.source(key.proofColumn()),"sql"));
+                hits.add(new Finding(key.clause()==QueryFacts.Clause.GROUP?"GRP.001":"CLA.005",Finding.Severity.INFO,
+                    "WHERE 限制该键在本查询块内最多只有一个分组或排序取值。",
+                    evidence,
+                    "评估该键是否必要；不移除整个 GROUP BY，以免改变空输入时的结果。"));
+            }
+        }
     }
     private record FixedColumn(QueryFacts.Owner owner,String name){}
     private static FixedColumn fixedColumn(Column c,Map<Column,QueryFacts.Ref> refs,Map<Column,MetadataReader.BoundColumn> defs){
@@ -84,7 +99,7 @@ final class SqlRules {
             return;
         }
         Column c;Expression v;
-        if(fact.expression() instanceof EqualsTo eq){
+        if(fact.expression() instanceof BinaryExpression eq && (eq instanceof EqualsTo || eq instanceof CosineSimilarity)){
             if(eq.getLeftExpression() instanceof Column left){c=left;v=eq.getRightExpression();}
             else if(eq.getRightExpression() instanceof Column right){c=right;v=eq.getLeftExpression();}
             else return;
@@ -95,7 +110,7 @@ final class SqlRules {
         else return;
         var id=fixedColumn(c,refs,defs);
         if(id==null)return;
-        if(fixesKey(defs.get(c),v))fixed.putIfAbsent(id,fact.expression());
+        if(fact.expression() instanceof CosineSimilarity && v instanceof NullValue || fixesKey(defs.get(c),v))fixed.putIfAbsent(id,fact.expression());
     }
     static boolean fixesKey(MetadataReader.BoundColumn col,Expression value){
         String type=col.type();

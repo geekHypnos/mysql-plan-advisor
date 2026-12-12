@@ -1,0 +1,30 @@
+{
+  "mysql": "8.0.44",
+  "upstreamBinarySha256": "a07b4750e2b5f9a650b8876f98eaa4787ebd4bfabdc60e520124ec157bc1469c",
+  "upstreamObservationSha256": "ed95491fbe5c0d4c21e2cbe8527d427d85a14ca1856e2ddcd0153c413f322660",
+  "testedJarSha256": "729a71d2823d24fb1de84bd71c9bba8e13128646013e2de68da7d08826327160",
+  "steps": [
+    {
+      "afterStatement": 0,
+      "upstreamAddIndex": true,
+      "cliReason": "CANDIDATE_GENERATED",
+      "columns": [
+        "state"
+      ]
+    },
+    {
+      "afterStatement": 1,
+      "upstreamAddIndex": false,
+      "cliReason": "NO_NEW_CANDIDATE",
+      "columns": []
+    },
+    {
+      "afterStatement": 2,
+      "upstreamAddIndex": true,
+      "cliReason": "CANDIDATE_GENERATED",
+      "columns": [
+        "state"
+      ]
+    }
+  ]
+}

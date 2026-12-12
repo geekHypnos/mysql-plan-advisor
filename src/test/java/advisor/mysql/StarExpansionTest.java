@@ -47,6 +47,16 @@ class StarExpansionTest {
             });
         });
     }
+    @Test void preparedLocalWildcardConfirmsNonProjectedSourcesToo()throws Exception{
+        String sql="SELECT DISTINCT x.* FROM t x JOIN u y ON x.id=y.id";
+        var prepared=sdk.prepareLocalRewriteMetadata(sql,StatementRewriteSequence.Rule.STAR_TO_COLUMNS).orElseThrow();
+        shadowed="SHOW CREATE TABLE `u`";
+        assertThrows(IllegalArgumentException.class,()->prepared.build(connection("first","id")));
+        assertEquals(List.of("SHOW CREATE TABLE `t`",shadowed),calls);
+        calls.clear();shadowed=null;
+        assertEquals(sql.replace("x.*","`x`.`first`, `x`.`id`"),prepared.build(connection("first","id")).candidateSql());
+        assertEquals(List.of("SHOW CREATE TABLE `t`","SHOW CREATE TABLE `u`","SELECT * FROM `t` LIMIT 0"),calls);
+    }
     @Test void usesServerProjectionOrderAndOnlyTouchesStar() throws SQLException {
         String sql="SELECT *, '*' FROM db.t AS x WHERE x.id=1;";
         var result=sdk.expandSelectStar(connection("z","select","id"),sql);

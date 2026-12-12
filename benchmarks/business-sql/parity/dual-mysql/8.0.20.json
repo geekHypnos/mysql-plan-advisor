@@ -1,0 +1,73 @@
+{
+  "mysqlVersion": "8.0.20",
+  "fixture": "SoarParityIT.applyOnlyInDisposableFixture",
+  "scope": "ordered DDL and metadata-only write-index review",
+  "verification": "METADATA_ONLY",
+  "catalogIndexAdvice": {
+    "basis": "CURRENT_PERSISTENT_TABLE",
+    "tables": [
+      {
+        "table": "fixture.tasks",
+        "upstreamDisplayCode": "IDX.001",
+        "actions": [
+          {
+            "type": "ADD_INDEX",
+            "executed": false,
+            "columns": [
+              "flag"
+            ],
+            "prefixLengths": {},
+            "ddlPreview": "ALTER TABLE `fixture`.`tasks` ADD INDEX `idx_flag_2` (`flag`)",
+            "reasonCode": "CATALOG_CHECKED"
+          }
+        ],
+        "combinedDdlPreview": "ALTER TABLE `fixture`.`tasks` ADD INDEX `idx_flag_2` (`flag`)"
+      }
+    ],
+    "reasonCode": "CATALOG_CHECKED"
+  },
+  "orderedDdl": {
+    "findings": [
+      {
+        "code": "ALT.002",
+        "target": "tasks",
+        "locations": [
+          {
+            "source": "ordered-ddl",
+            "statementIndex": 0,
+            "span": {
+              "start": 12,
+              "end": 17
+            }
+          },
+          {
+            "source": "ordered-ddl",
+            "statementIndex": 1,
+            "span": {
+              "start": 12,
+              "end": 17
+            }
+          }
+        ]
+      }
+    ],
+    "source": "ordered-ddl",
+    "statementCount": 2,
+    "rewrite": {
+      "rule": "mergealter",
+      "reasonCode": "CANDIDATE_GENERATED",
+      "kind": "SEMANTICS_CHANGE_PREVIEW",
+      "executableDisplay": false,
+      "maskedSql": "ALTER TABLE tasks ADD b INT DEFAULT ? , ADD a INT ;",
+      "preconditions": [
+        "在同一 MySQL 版本、schema 和持久表上验证：确认列、索引、约束和外键依赖，检查类型转换、现有数据及唯一性。",
+        "业务须接受合并后变化的提交、失败及锁边界；不依赖中间状态。另行核对在线 DDL 算法、锁与重建成本。"
+      ]
+    }
+  },
+  "checkedByIntegrationTest": [
+    "same SHOW CREATE TABLE after separate and merged ALTER",
+    "candidate index absent until test administrator explicitly applied it",
+    "rows and defaults preserved; DELETE sample never executed"
+  ]
+}

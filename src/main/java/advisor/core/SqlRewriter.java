@@ -18,6 +18,11 @@ final class SqlRewriter {
         if(blocks!=1)return skip(warnings,code,"包含多个查询块，当前只改写单一查询块。");
         if(!(q.ast().getFromItem() instanceof Table) || !SelectGuard.list(q.ast().getJoins()).isEmpty())
             return skip(warnings,code,"当前只改写单一基础表，不处理 JOIN 或派生表。");
+        return range(q,m,metadata,warnings);
+    }
+    // Only for a caller that already proved the query shape and unique binding.
+    static List<RewriteCandidate> range(ParsedQuery q,SqlRules.RangeMatch m,MetadataReader metadata,List<String> warnings){
+        String code=m.code();
         boolean year=m.period()==SqlRules.Period.YEAR;
         LocalDate start,end;
         if(year){

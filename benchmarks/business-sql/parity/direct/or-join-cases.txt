@@ -1,0 +1,20 @@
+select x.id from t x join u y on x.id=y.id where x.k=1 or x.k=4
+select x.id from t x join u y on x.id=y.id where x.k=1 or y.k=4
+select x.id from t x left join u y on y.k=1 or y.k=4
+select x.id from t x left join u y on (y.k=1 or y.k=4)
+select x.id,y.id from t x left join u y on x.k=y.k and (y.active=1 or y.active=0)
+select x.id,y.id from t x right join u y on x.k=y.k and (x.active=1 or x.active=0)
+select x.id,y.id from t x left join u y on x.k=y.k and (y.active=1 or y.active=0) where x.id=1 or x.id=2
+select x.id,y.id from t x join t y on x.k=y.k where x.id=2 or x.id=3
+select x.id,y.id from t x join t y on x.k=y.k where x.id=2 or y.id=3
+select x.id from t x join u y using(id) where x.k=1 or x.k=4
+select x.id from t x join u y on x.id=y.id where x.k=1 or x.k=4 or y.active=0 or y.active=1
+select x.id from t x join u y on x.id=y.id where (x.k=1 or x.k=4) or x.k=3
+select x.id from t x left join u y on x.id=y.id where y.k in (1,2) or y.k=4
+select x.id from t x join u y on x.k=y.k where x.id=2 or x.id=2
+select x.id from t x left join u y on x.k=y.k and (y.id=2 or y.id=3) left join t z on y.id=z.id and (z.k=1 or z.k=4) where x.id=1 or x.id=2
+select x.id from t x join u y on x.id=y.id where y.k=1 or y.k=4 union all select x.id from u x join t y on x.id=y.id where y.active=0 or y.active=1
+select x.id from t x join u y on x.id=y.id where x.id=1 union all select x.id from u x join t y on x.id=y.id where x.id=2
+select x.id from t x cross join u y where x.k=1 or x.k=4
+select x.id from t x join u y on x.id=y.id where x.k=1 or y.id=3 or x.k=4
+select x.id from t x left join u y on (x.id=y.id and (y.k=1 or y.k=4)) where x.active=0 or x.active=1

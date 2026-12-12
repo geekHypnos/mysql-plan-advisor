@@ -1,0 +1,12 @@
+{
+  "batch_id": "",
+  "scope": "",
+  "source": "",
+  "mysql_version": "",
+  "fingerprint_version": "",
+  "window_start": "",
+  "window_end": "",
+  "timezone": "",
+  "rank_by": "total_ms",
+  "top_n": 20
+}

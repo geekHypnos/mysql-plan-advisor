@@ -1,0 +1,6 @@
+id,source_blob,shape,events,total_ms,first_observed_sql
+percona-052-2,37b556a0d69801f951c12f9cd089ff5c98507e66,select very_variable_column from unsteady_table;,100,308467.548000,select very_variable_column from unsteady_table;
+percona-030-2,9bb5dccfad7157b69184398ecbbbfbc26efa7d23,select * from foo;,180,130689.360000,SELECT * FROM foo;
+percona-052-1,37b556a0d69801f951c12f9cd089ff5c98507e66,select less_variable_column from steady_table;,100,104934.358000,select less_variable_column from steady_table;
+percona-009-1,7eece5d8e8207d9f412f7b475457ff200482faa1,select ? from foo;,2001,1798.899000,SELECT 1 FROM foo;
+percona-030-1,9bb5dccfad7157b69184398ecbbbfbc26efa7d23,select * from bar;,1,726.052000,SELECT * FROM bar;

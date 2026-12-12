@@ -1,0 +1,10 @@
+{"allowed":" Utf8Mb4_Bin ","code":"TBL.008","sql":"CREATE DATABASE db COLLATE 'latin1_bin'"}
+{"allowed":" Utf8Mb4_Bin ","code":"OK","sql":"CREATE DATABASE db COLLATE 'utf8mb4_bin'"}
+{"allowed":" Utf8Mb4_Bin ","code":"TBL.008","sql":"CREATE DATABASE db COLLATE = \"latin1_bin\""}
+{"allowed":" Utf8Mb4_Bin ","code":"TBL.008","sql":"CREATE DATABASE db DEFAULT COLLATE latin1_bin"}
+{"allowed":" Utf8Mb4_Bin ","code":"OK","sql":"CREATE DATABASE db DEFAULT CHARACTER SET utf8mb4"}
+{"allowed":" Utf8Mb4_Bin ","code":"TBL.008","sql":"CREATE DATABASE db /*!40100 DEFAULT COLLATE latin1_bin */"}
+{"allowed":" Utf8Mb4_Bin ","code":"TBL.008","sql":"CREATE TABLE t(c int) DEFAULT COLLATE latin1_bin"}
+{"allowed":" Utf8Mb4_Bin ","code":"OK","sql":"CREATE TABLE t(c VARCHAR(10) COLLATE latin1_bin)"}
+{"allowed":" Utf8Mb4_Bin ","code":"OK","sql":"ALTER TABLE t DEFAULT COLLATE=utf8mb4_bin"}
+{"allowed":" Utf8Mb4_Bin ","code":"TBL.008","sql":"ALTER TABLE t DEFAULT COLLATE=latin1_bin"}

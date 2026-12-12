@@ -1,0 +1,49 @@
+{
+  "mysql" : "8.0.20",
+  "fixedSoarSha256" : "a07b4750e2b5f9a650b8876f98eaa4787ebd4bfabdc60e520124ec157bc1469c",
+  "cases" : [ {
+    "fixedCode" : "ERR.001",
+    "fixedSeverity" : "L0",
+    "cleanup" : "REMOVED",
+    "local" : {
+      "statementIndex" : 1,
+      "observedServerError" : true,
+      "basis" : "DISPOSABLE_MYSQL_DDL_EXECUTION",
+      "mysqlErrno" : 1824,
+      "sqlState" : "HY000",
+      "code" : "ERR.001",
+      "severity" : "L0",
+      "reasonCode" : "VIRTUAL_BUILD_ERROR"
+    }
+  }, {
+    "fixedCode" : "IDX.001",
+    "fixedSeverity" : "L2",
+    "cleanup" : "REMOVED",
+    "local" : {
+      "statementIndex" : 1,
+      "observedServerError" : true,
+      "basis" : "DISPOSABLE_MYSQL_DDL_EXECUTION",
+      "mysqlErrno" : 1061,
+      "sqlState" : "42000",
+      "code" : "IDX.001",
+      "severity" : "L2",
+      "reasonCode" : "DUPLICATE_INDEX_NAME"
+    }
+  }, {
+    "fixedCode" : "ERR.001",
+    "fixedSeverity" : "L0",
+    "cleanup" : "REMOVED",
+    "local" : {
+      "statementIndex" : 1,
+      "observedServerError" : true,
+      "basis" : "DISPOSABLE_MYSQL_DDL_EXECUTION",
+      "mysqlErrno" : 1064,
+      "sqlState" : "42000",
+      "code" : "ERR.001",
+      "severity" : "L0",
+      "reasonCode" : "VIRTUAL_BUILD_ERROR"
+    },
+    "fixedOfflineCode" : "ERR.000",
+    "fixedOnlineContainsParserCode" : false
+  } ]
+}

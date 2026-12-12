@@ -61,10 +61,42 @@ class WorkloadCompareTest {
         assertTrue(text.toString().contains("结果多重集不一致"));assertTrue(text.toString().contains("检查行数 4.0 行（比例未知）"));
         assertTrue(text.toString().contains("耗时 1.0 ms（50.0%）"));
     }
+    @Test void sharedCounterProvenanceAndPartialEvidence(){
+        var ok=new GroupedYearComparison.Run(0L,1d,null);
+        var partial=new GroupedYearComparison.Run(null,3d,"INCOMPLETE_COUNTERS");
+        var before=new GroupedYearComparison.Side("private",List.of(),Map.of(),List.of(ok,ok),0d,1d);
+        var after=new GroupedYearComparison.Side("private",List.of(),Map.of(),List.of(ok,partial),null,2d);
+        var report=new GroupedYearComparison.Report(null,before,after,true,2,2,null,"计数不完整");
+        var root=WorkloadOnline.JSON.createObjectNode();
+        var item=WorkloadOnline.measure(root.putArray("items").addObject(),report,false);
+        var m=item.required("measurement");
+        var standalone=WorkloadOnline.JSON.valueToTree(report);
+        assertEquals("performance_schema.events_statements_history",m.path("counterSource").asText());
+        assertEquals("STATEMENT",m.path("counterScope").asText());
+        assertEquals("ROWS_EXAMINED",m.at("/metrics/rowsExamined/column").asText());
+        assertEquals("rows/statement",m.at("/metrics/rowsExamined/unit").asText());
+        assertEquals("TIMER_WAIT",m.at("/metrics/serverMs/column").asText());
+        assertEquals("ms/statement",m.at("/metrics/serverMs/unit").asText());
+        assertEquals("ps",m.at("/metrics/serverMs/sourceUnit").asText());
+        for(var key:List.of("counterSource","counterScope","metrics","warmupPairs","pairOrder"))
+            assertEquals(m.required(key),standalone.required(key));
+        assertEquals(m.at("/after/counters"),standalone.at("/optimized/counters"));
+        assertEquals(2,m.at("/before/counters/rowsExaminedSamples").asInt());
+        assertEquals(1,m.at("/after/counters/rowsExaminedSamples").asInt());
+        assertEquals(2,m.at("/after/counters/serverMsSamples").asInt());
+        assertEquals("PARTIAL",m.at("/after/counters/status").asText());
+        assertTrue(m.at("/after/rowsExaminedMedian").isNull());
+        assertTrue(m.at("/changeAfterMinusBefore/rowsExamined").isNull());
+        assertTrue(m.path("measuredSpeedup").isNull());
+        assertFalse(item.toString().contains("private"));
+        var text=new java.io.StringWriter();WorkloadCommand.print(root,new java.io.PrintWriter(text));
+        for(var word:List.of("ROWS_EXAMINED","TIMER_WAIT","INCOMPLETE_COUNTERS","1/2","交错"))
+            assertTrue(text.toString().contains(word),word);
+    }
     @Test void permissionLossIsNotTimeout()throws Exception{
         var sql=GroupedYearComparisonTest.SQL;
         var result=GroupedYearComparison.run(stmt(sql,null,new SQLException("denied","42000",1142)),sql);
-        assertFalse(result.bag().isEmpty());assertEquals("COUNTERS_UNAVAILABLE",result.run().reasonCode());
+        assertFalse(result.bag().isEmpty());assertEquals("COUNTERS_PERMISSION_DENIED",result.run().reasonCode());
         assertThrows(SQLTimeoutException.class,()->GroupedYearComparison.run(stmt(sql,null,new SQLTimeoutException()),sql));
     }
 }

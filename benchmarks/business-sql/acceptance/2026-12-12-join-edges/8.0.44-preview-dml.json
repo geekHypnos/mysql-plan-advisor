@@ -1,0 +1,580 @@
+{
+  "mysql": "8.0.44",
+  "jarSha256": "707590531c65e7d197c6a779d07033a377c2b2f8c028f476deb9b3ec103b84b9",
+  "cases": [
+    {
+      "line": 537,
+      "candidate": "SELECT * FROM city JOIN country using (country_id) WHERE city.city_id = 1",
+      "equalReadProjection": true,
+      "previewRows": 1,
+      "fixtureAffectedRows": 2,
+      "fixtureDataRestored": true,
+      "columnLabels": [
+        "country_id",
+        "city_id",
+        "city",
+        "last_update",
+        "country"
+      ],
+      "jdbcTypes": [
+        4,
+        4,
+        12,
+        93,
+        12
+      ]
+    },
+    {
+      "line": 543,
+      "candidate": "SELECT * FROM city AS a1 JOIN country AS a2 WHERE a1.country_id=a2.country_id",
+      "equalReadProjection": true,
+      "previewRows": 3,
+      "fixtureAffectedRows": 5,
+      "fixtureDataRestored": true,
+      "columnLabels": [
+        "city_id",
+        "country_id",
+        "city",
+        "last_update",
+        "country_id",
+        "country"
+      ],
+      "jdbcTypes": [
+        4,
+        4,
+        12,
+        93,
+        4,
+        12
+      ]
+    },
+    {
+      "line": 546,
+      "candidate": "SELECT * FROM city AS a1 JOIN country AS a2 WHERE a1.country_id=a2.country_id",
+      "equalReadProjection": true,
+      "previewRows": 3,
+      "fixtureAffectedRows": 5,
+      "fixtureDataRestored": true,
+      "columnLabels": [
+        "city_id",
+        "country_id",
+        "city",
+        "last_update",
+        "country_id",
+        "country"
+      ],
+      "jdbcTypes": [
+        4,
+        4,
+        12,
+        93,
+        4,
+        12
+      ]
+    },
+    {
+      "line": 552,
+      "candidate": "SELECT * FROM city JOIN country USING(country_id) WHERE city.city_id=10",
+      "equalReadProjection": true,
+      "previewRows": 1,
+      "fixtureAffectedRows": 2,
+      "fixtureDataRestored": true,
+      "columnLabels": [
+        "country_id",
+        "city_id",
+        "city",
+        "last_update",
+        "country"
+      ],
+      "jdbcTypes": [
+        4,
+        4,
+        12,
+        93,
+        12
+      ]
+    },
+    {
+      "line": 555,
+      "candidate": "SELECT * FROM city JOIN country ON city.country_id = country.country_id JOIN address ON city.city_id = address.city_id WHERE city.city_id=10",
+      "equalReadProjection": true,
+      "previewRows": 2,
+      "fixtureAffectedRows": 2,
+      "fixtureDataRestored": true,
+      "columnLabels": [
+        "city_id",
+        "country_id",
+        "city",
+        "last_update",
+        "country_id",
+        "country",
+        "address_id",
+        "city_id"
+      ],
+      "jdbcTypes": [
+        4,
+        4,
+        12,
+        93,
+        4,
+        12,
+        4,
+        4
+      ]
+    },
+    {
+      "line": 573,
+      "candidate": "SELECT 10 FROM dual",
+      "equalReadProjection": true,
+      "previewRows": 1,
+      "fixtureAffectedRows": 1,
+      "fixtureDataRestored": true,
+      "columnLabels": [
+        "10"
+      ],
+      "jdbcTypes": [
+        -5
+      ]
+    },
+    {
+      "line": 576,
+      "candidate": "SELECT 10 FROM dual",
+      "equalReadProjection": true,
+      "previewRows": 1,
+      "fixtureAffectedRows": 1,
+      "fixtureDataRestored": true,
+      "columnLabels": [
+        "10"
+      ],
+      "jdbcTypes": [
+        -5
+      ]
+    }
+  ],
+  "orWriteEffects": {
+    "fixtureSha256": "dfa743156056e59eded310b697f96eab514d412167c4e95f768edf42a4ea9540",
+    "cases": [
+      {
+        "line": 1,
+        "affected": 2,
+        "targetRows": [
+          [
+            1,
+            5,
+            1
+          ],
+          [
+            2,
+            5,
+            0
+          ],
+          [
+            3,
+            1,
+            1
+          ],
+          [
+            4,
+            4,
+            null
+          ]
+        ],
+        "compared": 3,
+        "rollbackChecked": true
+      },
+      {
+        "line": 2,
+        "affected": 2,
+        "targetRows": [
+          [
+            1,
+            5,
+            1
+          ],
+          [
+            2,
+            5,
+            0
+          ],
+          [
+            3,
+            1,
+            1
+          ],
+          [
+            4,
+            4,
+            null
+          ]
+        ],
+        "compared": 3,
+        "rollbackChecked": true
+      },
+      {
+        "line": 3,
+        "affected": 3,
+        "targetRows": [
+          [
+            1,
+            5,
+            1
+          ],
+          [
+            2,
+            5,
+            0
+          ],
+          [
+            3,
+            5,
+            1
+          ],
+          [
+            4,
+            4,
+            null
+          ]
+        ],
+        "compared": 3,
+        "rollbackChecked": true
+      },
+      {
+        "line": 4,
+        "affected": 1,
+        "targetRows": [
+          [
+            1,
+            5,
+            1
+          ],
+          [
+            2,
+            1,
+            0
+          ],
+          [
+            3,
+            1,
+            1
+          ],
+          [
+            4,
+            4,
+            null
+          ]
+        ],
+        "compared": 3,
+        "rollbackChecked": true
+      },
+      {
+        "line": 5,
+        "affected": 3,
+        "targetRows": [
+          [
+            1,
+            5,
+            1
+          ],
+          [
+            2,
+            5,
+            0
+          ],
+          [
+            3,
+            5,
+            1
+          ],
+          [
+            4,
+            4,
+            null
+          ]
+        ],
+        "compared": 3,
+        "rollbackChecked": true
+      },
+      {
+        "line": 6,
+        "affected": 1,
+        "targetRows": [
+          [
+            1,
+            5,
+            1
+          ],
+          [
+            2,
+            1,
+            0
+          ],
+          [
+            3,
+            1,
+            1
+          ],
+          [
+            4,
+            4,
+            null
+          ]
+        ],
+        "compared": 3,
+        "rollbackChecked": true
+      },
+      {
+        "line": 7,
+        "affected": 2,
+        "targetRows": [
+          [
+            1,
+            5,
+            1
+          ],
+          [
+            2,
+            5,
+            0
+          ],
+          [
+            3,
+            1,
+            1
+          ],
+          [
+            4,
+            4,
+            null
+          ]
+        ],
+        "compared": 3,
+        "rollbackChecked": true
+      },
+      {
+        "line": 9,
+        "affected": 3,
+        "targetRows": [
+          [
+            1,
+            5,
+            1
+          ],
+          [
+            2,
+            5,
+            0
+          ],
+          [
+            3,
+            5,
+            1
+          ],
+          [
+            4,
+            4,
+            null
+          ]
+        ],
+        "compared": 3,
+        "rollbackChecked": true
+      },
+      {
+        "line": 10,
+        "affected": 2,
+        "targetRows": [
+          [
+            3,
+            1,
+            1
+          ],
+          [
+            4,
+            4,
+            null
+          ]
+        ],
+        "compared": 3,
+        "rollbackChecked": true
+      },
+      {
+        "line": 11,
+        "affected": 1,
+        "targetRows": [
+          [
+            1,
+            null,
+            1
+          ],
+          [
+            3,
+            1,
+            1
+          ],
+          [
+            4,
+            4,
+            null
+          ]
+        ],
+        "compared": 3,
+        "rollbackChecked": true
+      },
+      {
+        "line": 12,
+        "affected": 3,
+        "targetRows": [
+          [
+            4,
+            4,
+            null
+          ]
+        ],
+        "compared": 3,
+        "rollbackChecked": true
+      },
+      {
+        "line": 13,
+        "affected": 1,
+        "targetRows": [
+          [
+            1,
+            null,
+            1
+          ],
+          [
+            3,
+            1,
+            1
+          ],
+          [
+            4,
+            4,
+            null
+          ]
+        ],
+        "compared": 3,
+        "rollbackChecked": true
+      },
+      {
+        "line": 16,
+        "affected": 2,
+        "targetRows": [
+          [
+            1
+          ],
+          [
+            2
+          ]
+        ],
+        "compared": 3,
+        "rollbackChecked": true
+      },
+      {
+        "line": 17,
+        "affected": 2,
+        "targetRows": [
+          [
+            1
+          ],
+          [
+            2
+          ]
+        ],
+        "compared": 3,
+        "rollbackChecked": true
+      },
+      {
+        "line": 18,
+        "affected": 3,
+        "targetRows": [
+          [
+            1
+          ],
+          [
+            2
+          ]
+        ],
+        "compared": 3,
+        "rollbackChecked": true
+      },
+      {
+        "line": 19,
+        "affected": 3,
+        "targetRows": [
+          [
+            1
+          ],
+          [
+            2
+          ]
+        ],
+        "compared": 3,
+        "rollbackChecked": true
+      },
+      {
+        "line": 20,
+        "resultRows": 4,
+        "compared": 3,
+        "rollbackChecked": true
+      },
+      {
+        "line": 21,
+        "resultRows": 3,
+        "compared": 3,
+        "rollbackChecked": true
+      },
+      {
+        "line": 22,
+        "resultRows": 6,
+        "compared": 3,
+        "rollbackChecked": true
+      },
+      {
+        "line": 23,
+        "affected": 4,
+        "targetRows": [
+          [
+            1
+          ],
+          [
+            2
+          ],
+          [
+            3
+          ],
+          [
+            4
+          ]
+        ],
+        "compared": 3,
+        "rollbackChecked": true
+      },
+      {
+        "line": 24,
+        "affected": 5,
+        "targetRows": [
+          [
+            1
+          ],
+          [
+            2
+          ],
+          [
+            3
+          ],
+          [
+            4
+          ]
+        ],
+        "compared": 3,
+        "rollbackChecked": true
+      },
+      {
+        "line": 25,
+        "resultRows": 4,
+        "compared": 3,
+        "rollbackChecked": true
+      }
+    ]
+  }
+}

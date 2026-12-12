@@ -17,6 +17,8 @@ class LiteralAndSourceReviewTest {
         "SELECT * FROM t WHERE '1abc'|RES.007|-","SELECT * FROM t WHERE '1e-9999'|RES.007|-",
         "SELECT * FROM t WHERE x=?|RES.007|-",
         "SELECT * FROM t WHERE amount=0.00001|COL.009|0.00001","SELECT * FROM t WHERE amount=2E-5|COL.009|2E-5",
+        "SELECT * FROM t WHERE -1.2=amount|COL.009|1.2",
+        "SELECT * FROM t WHERE amount=+2E-5|COL.009|2E-5",
         "SELECT * FROM t WHERE 0.01<amount|COL.009|0.01","SELECT 0.00001 FROM t|COL.009|-",
         "SELECT * FROM t WHERE amount='0.00001'|COL.009|-","SELECT * FROM t WHERE amount=1|COL.009|-",
         "INSERT INTO t (v) VALUES (2), (0.00001)|COL.009|0.00001",

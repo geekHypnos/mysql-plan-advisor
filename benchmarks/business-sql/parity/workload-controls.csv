@@ -1,0 +1,15 @@
+callback,line,expected,upstream_config,located_workload_codes
+control:ARG.005,10,OK,default,
+control:ARG.005,11,ARG.005,default,ARG.005
+control:ARG.012,100,OK,default,
+control:ARG.012,101,ARG.012,default,ARG.012
+control:COL.006,40,OK,default,CLA.011|COL.004|COL.005|KEY.002|KEY.007|TBL.002
+control:COL.006,41,COL.006,default,CLA.011|COL.004|COL.005|COL.006|KEY.002|KEY.007|TBL.002
+control:KEY.005,10,OK,default,CLA.011|COL.004|COL.005|KEY.002|KEY.007|TBL.002
+control:KEY.005,11,KEY.005,default,CLA.011|COL.004|COL.005|KEY.002|KEY.005|KEY.007|TBL.002
+control:KEY.006,5,OK,default,CLA.011|COL.004|COL.005|KEY.002|KEY.004|KEY.007|TBL.002
+control:KEY.006,6,KEY.006,default,CLA.011|COL.004|COL.005|KEY.002|KEY.004|KEY.006|KEY.007|TBL.002
+control:SUB.004,5,OK,default,CLA.001|SUB.001
+control:SUB.004,6,SUB.004,default,CLA.001|SUB.001|SUB.004
+control:FUN.001,0,OK,default,
+control:FUN.001,1,FUN.001,default,FUN.001

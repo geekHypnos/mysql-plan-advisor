@@ -16,13 +16,14 @@ final class SelectGuard {
     private static final Pattern TOKEN = Pattern.compile("[A-Za-z_][A-Za-z_0-9]*|[0-9]+|'(?:''|[^'\\\\])*'|<=|>=|<>|!=|[.,()*=<>;?]|[ \\r\\n\\t]+");
     // Numeric exponent signs belong to the literal, not an arithmetic expression.
     private static final Pattern COMPARISON_TOKEN=Pattern.compile("(?:[0-9]+(?:\\.[0-9]*)?|\\.[0-9]+)(?:[eE][+-]?[0-9]+)?|[+-]|"+TOKEN.pattern());
+    private static final Pattern NULL_SAFE_COMPARISON_TOKEN=Pattern.compile("<=>|"+COMPARISON_TOKEN.pattern());
     private static final Pattern GROUP_TOKEN=Pattern.compile("[-+/%]|"+TOKEN.pattern());
     private static final Pattern DOUBLE_QUOTED=Pattern.compile("\"(?:\"\"|[^\"\\\\])*\"");
-    private static final Pattern INDEX_TOKEN=Pattern.compile(DOUBLE_QUOTED.pattern()+"|[-/%*]|"+COMPARISON_TOKEN.pattern());
+    private static final Pattern INDEX_TOKEN=Pattern.compile("<=>|"+DOUBLE_QUOTED.pattern()+"|[-/%*]|"+COMPARISON_TOKEN.pattern());
     private static final String QUOTED_ID="`[A-Za-z_][A-Za-z_0-9]*`";
     private static final Pattern REWRITE_TOKEN=Pattern.compile(QUOTED_ID+"|"+TOKEN.pattern());
     private static final Pattern EXPANDED_COLUMN=Pattern.compile("(?:"+QUOTED_ID+"\\.){1,2}"+QUOTED_ID);
-    private enum Mode { STANDARD, INSPECT, NAMED_PROJECTION, STAR, PREDICATE_REWRITE, COMPARISON, GROUP_ALIAS, GROUPED_HAVING, INDEX_HINTS }
+    private enum Mode { AUTO_SOURCE, STANDARD, INSPECT, NAMED_PROJECTION, STAR, PREDICATE_REWRITE, COMPARISON, GROUP_ALIAS, GROUPED_HAVING, INDEX_HINTS, PARENS }
     static List<String> tokens(String s) {return tokens(s,TOKEN);}
     private static List<String> tokens(String s,Pattern tokenizer) {
         var out=new ArrayList<String>(); var m=tokenizer.matcher(s);
@@ -46,12 +47,33 @@ final class SelectGuard {
         requireIndexText(sql,shape.text(),requireBound);
         return branches.stream().map(p->new ParsedQuery(sql,p)).toList();
     }
+    // Only for a catalog-only AST when the independently attested source session
+    // treated double quotes as literals. The returned text is never sent to JDBC.
+    static String indexLiteralView(String sql){
+        if(sql==null || sql.indexOf('"')<0)return sql;
+        var m=INDEX_TOKEN.matcher(sql);
+        var view=new StringBuilder(sql);
+        boolean previousString=false;
+        for(int pos=0;pos<sql.length();pos=m.end()){
+            if(!m.region(pos,sql.length()).lookingAt())throw unsupported();
+            String token=m.group();
+            if(token.isBlank())continue;
+            boolean string=token.charAt(0)=='"' || token.charAt(0)=='\'';
+            if(string && previousString)throw unsupported(); // delimiters must not merge into an escape
+            previousString=string;
+            if(token.charAt(0)!='"')continue;
+            var body=token.substring(1,token.length()-1);
+            if(body.indexOf('\'')>=0 || body.indexOf('"')>=0)throw unsupported();
+            view.setCharAt(pos,'\'');view.setCharAt(m.end()-1,'\'');
+        }
+        return view.toString();
+    }
     static void requireIndexText(String input,String expected,boolean requireBound){
         var tokens=tokens(input,INDEX_TOKEN);
         if(requireBound){
             if(tokens.contains("?"))throw new UnboundParameterException();
             // No sql_mode lookup: double quotes might denote a literal or a column.
-            if(tokens.stream().anyMatch(t->t.startsWith("\"")))throw unsupported();
+            if(tokens.stream().anyMatch(t->t.startsWith("\"")))throw new MysqlAdvisor.DoubleQuoteModeRequired();
         }
         if(!tokens.isEmpty() && tokens.getLast().equals(";"))tokens.removeLast();
         if(!tokens.equals(tokens(expected,INDEX_TOKEN)))throw unsupported();
@@ -69,10 +91,11 @@ final class SelectGuard {
             throw unsupported();
         return q;
     }
+    static ParsedQuery parseAutomaticSource(String sql){return parse(sql,true,Mode.AUTO_SOURCE);}
     static ParsedQuery parseOnline(String sql){return parse(sql,true,Mode.STANDARD);}
     // Mixed literal lists are admitted only for this metadata-only review, never execution.
     static List<ParsedQuery> parseForComparisons(String sql){
-        return metadataBranches(sql,Mode.COMPARISON,COMPARISON_TOKEN);
+        return metadataBranches(sql,Mode.COMPARISON,NULL_SAFE_COMPARISON_TOKEN);
     }
     static ParsedQuery parseForGroupedHaving(String sql){return parse(sql,true,Mode.GROUPED_HAVING);}
     static List<ParsedQuery> parseForGroupAliases(String sql){return metadataBranches(sql,Mode.GROUP_ALIAS,GROUP_TOKEN);}
@@ -102,11 +125,17 @@ final class SelectGuard {
     private static String alias(Alias a){return a==null?"":(a.isUseAs()?" AS ":" ")+id(a.getName());}
     static <T> List<T> list(List<T> v){return v==null?List.of():v;}
     private static String select(PlainSelect p){return select(p,Mode.STANDARD);}
-    private static String select(PlainSelect p,Mode mode){
-        boolean distinct=(mode==Mode.STAR || mode==Mode.NAMED_PROJECTION) && p.getDistinct()!=null;
+    private static String select(PlainSelect p,Mode requested){
+        var mode=requested==Mode.PARENS?Mode.PREDICATE_REWRITE:requested;
+        boolean distinct=(requested==Mode.PARENS || mode==Mode.STAR || mode==Mode.NAMED_PROJECTION) && p.getDistinct()!=null;
         String s=(distinct?"SELECT DISTINCT ":"SELECT ")+p.getSelectItems().stream().map(i->{
             var e=i.getExpression();
             // Final token comparison excludes DISTINCT, other arguments and modifiers.
+            if(mode==Mode.AUTO_SOURCE && e instanceof Function fn && "COUNT".equalsIgnoreCase(fn.getName())){
+                if(fn.getParameters()!=null && fn.getParameters().size()==1 && fn.getParameters().getFirst() instanceof Column c)
+                    return "COUNT("+expr(c)+")"+alias(i.getAlias());
+                return "COUNT(*)"+alias(i.getAlias());
+            }
             if(mode==Mode.INSPECT && e instanceof Function f && "COUNT".equalsIgnoreCase(f.getName()))
                 return "COUNT(*)"+alias(i.getAlias());
             if(mode==Mode.INDEX_HINTS && e instanceof Function f && f.getParameters()!=null && f.getParameters().size()==1 &&
@@ -120,7 +149,7 @@ final class SelectGuard {
                 if(f.getParameters() instanceof ParenthesedExpressionList<?>)operand="("+operand+")";
                 return f.getName()+"("+(f.isDistinct()?"DISTINCT ":"")+operand+")"+alias(i.getAlias());
             }
-            if(mode==Mode.GROUPED_HAVING){
+            if(mode==Mode.GROUPED_HAVING || requested==Mode.PARENS && p.getHaving()!=null && !(e instanceof Function f && "COUNT".equalsIgnoreCase(f.getName()))){
                 String aggregate=GroupedHaving.aggregateProjection(e);
                 if(aggregate!=null)return aggregate+alias(i.getAlias());
             }
@@ -128,6 +157,20 @@ final class SelectGuard {
                 if(e instanceof Function f && "COUNT".equalsIgnoreCase(f.getName()))return "COUNT(*)"+alias(i.getAlias());
                 var scalar=GroupAliasReview.scalar(e,new ArrayList<>());
                 if(scalar!=null)return scalar+alias(i.getAlias());
+            }
+            // A literal NULL occupies exactly one output slot. Only admit it in
+            // the projection-width/expansion grammar, never the execution guard.
+            if((mode==Mode.STAR || mode==Mode.NAMED_PROJECTION) && e instanceof NullValue)
+                return "NULL"+alias(i.getAlias());
+            // COUNT is one output slot, not a projection wildcard. Only accept
+            // direct arguments here, without widening the execution grammar.
+            if(mode==Mode.STAR && e instanceof Function f && "COUNT".equalsIgnoreCase(f.getName())
+                    && f.getParameters()!=null && f.getParameters().size()==1){
+                var arg=f.getParameters().getFirst();
+                if(arg instanceof Column c && (c.getTable()==null || c.getTable().getSchemaName()==null))
+                    return "COUNT("+expr(c)+")"+alias(i.getAlias());
+                if(arg instanceof AllColumns)return "COUNT(*)"+alias(i.getAlias());
+                throw unsupported();
             }
             if(mode==Mode.STAR && e instanceof AllTableColumns star){
                 var t=star.getTable();
@@ -153,14 +196,19 @@ final class SelectGuard {
                     return "COUNT(*)"+alias(a);
                 }
             }
+            if(requested==Mode.PARENS && e instanceof ParenthesedSelect && i.getAlias()!=null)
+                return expr(e,requested)+alias(i.getAlias());
             return expr(e,mode==Mode.INDEX_HINTS?mode:Mode.STANDARD)+alias(i.getAlias());
         }).collect(joining(","));
         var nested=mode==Mode.COMPARISON || mode==Mode.INDEX_HINTS?mode:Mode.STANDARD;
-        if(p.getFromItem()!=null)s+=" FROM "+from(p.getFromItem(),nested)+joins(p.getJoins(),nested);
+        if(p.getFromItem()!=null){
+            var sourceMode=requested==Mode.PARENS?requested:nested;
+            s+=" FROM "+from(p.getFromItem(),sourceMode)+joins(p.getJoins(),sourceMode);
+        }
         if(p.getWhere()!=null){
             var predicateMode=mode==Mode.INSPECT?Mode.STANDARD:mode;
-            boolean guarded=mode==Mode.NAMED_PROJECTION || predicateMode==Mode.STANDARD || mode==Mode.INDEX_HINTS || mode==Mode.PREDICATE_REWRITE || mode==Mode.STAR;
-            s+=" WHERE "+(guarded?where(p.getWhere(),predicateMode):expr(p.getWhere(),nested));
+            boolean guarded=mode==Mode.AUTO_SOURCE || mode==Mode.NAMED_PROJECTION || predicateMode==Mode.STANDARD || mode==Mode.INDEX_HINTS || mode==Mode.PREDICATE_REWRITE || mode==Mode.STAR;
+            s+=" WHERE "+(guarded?where(p.getWhere(),requested==Mode.PARENS?requested:predicateMode):expr(p.getWhere(),nested));
         }
         if(p.getGroupBy()!=null){
             var expressions=p.getGroupBy().getGroupByExpressionList();
@@ -173,7 +221,8 @@ final class SelectGuard {
             }
             s+=" GROUP BY "+String.join(",",names);
         }
-        if(mode==Mode.INDEX_HINTS && p.getHaving()!=null)s+=" HAVING "+expr(p.getHaving(),mode);
+        if((mode==Mode.AUTO_SOURCE || mode==Mode.INDEX_HINTS) && p.getHaving()!=null)s+=" HAVING "+expr(p.getHaving(),mode);
+        if(requested==Mode.PARENS && p.getHaving()!=null)s+=" HAVING "+expr(p.getHaving(),Mode.PARENS);
         return s+tail(p,mode);
     }
     private static String tail(Select p,Mode mode){
@@ -202,12 +251,20 @@ final class SelectGuard {
     }
     // The entire SELECT suffix is checked before any metadata is requested, including
     // clauses outside a parenthesized operand. Leaf ASTs keep offsets in the original statement.
-    static List<PlainSelect> starBranches(String sourceText,Select source){
-        return checkedBranches(sourceText,source,Mode.STAR,TOKEN,true);
+    static List<PlainSelect> starBranches(String sourceText,Select source,boolean requireBound){
+        return checkedBranches(sourceText,source,Mode.STAR,TOKEN,requireBound);
+    }
+    /** Offline formatting rule only; not a guard for any JDBC path. */
+    static List<PlainSelect> parenthesisBranches(String sql){
+        if(!(OfflineInput.single(sql) instanceof Select source))throw unsupported();
+        return checkedBranches(sql,source,Mode.PARENS,REWRITE_TOKEN,false);
     }
     static List<PlainSelect> predicateBranches(String sql){return predicateBranches(sql,false);}
     static List<PlainSelect> predicateBranches(String sql,boolean requireBound){
         if(!(OfflineInput.single(sql) instanceof Select source))throw unsupported();
+        return predicateBranches(sql,source,requireBound);
+    }
+    static List<PlainSelect> predicateBranches(String sql,Select source,boolean requireBound){
         return checkedBranches(sql,source,Mode.PREDICATE_REWRITE,REWRITE_TOKEN,requireBound);
     }
     private static List<PlainSelect> checkedBranches(String text,Select source,Mode mode,Pattern lexer,boolean requireBound){
@@ -248,6 +305,7 @@ final class SelectGuard {
     private static String from(FromItem f,Mode nested){
         String s=switch(f){
             case Table t -> (t.getSchemaName()==null?"":id(t.getSchemaName())+".")+id(t.getName());
+            case ParenthesedSelect q when nested==Mode.PARENS -> "("+readShape(q.getSelect(),nested,null).text()+")";
             case ParenthesedSelect q when q.getSelect() instanceof PlainSelect p -> "("+select(p,nested)+")";
             case ParenthesedFromItem q when q.getAlias()==null -> "("+from(q.getFromItem(),nested)+joins(q.getJoins(),nested)+")";
             default -> throw unsupported();
@@ -280,6 +338,7 @@ final class SelectGuard {
         return !values.isEmpty() && (nonNull.isEmpty() || literalList(nonNull) || indexNumberList(nonNull));
     }
     // DATE admission is deliberately local to this WHERE form; do not admit DATE as a general scalar.
+    static String checkedWhere(Expression e){return where(e,Mode.STANDARD);}
     private static String where(Expression e,Mode mode){
         if(e instanceof AndExpression || e instanceof OrExpression){
             var b=(BinaryExpression)e;return where(b.getLeftExpression(),mode)+" "+b.getStringExpression()+" "+where(b.getRightExpression(),mode);
@@ -291,12 +350,37 @@ final class SelectGuard {
             return "DATE("+expr(c)+")="+expr(eq.getRightExpression());
         return expr(e,mode);
     }
+    private static String nullSafeOperand(Expression e,Mode mode){
+        if(e instanceof NullValue)return "NULL";
+        if(e instanceof Column || e instanceof JdbcParameter || ComparisonLiteral.of(e)!=null)return expr(e,mode);
+        throw unsupported();
+    }
     static String predicateExpr(Expression e){return expr(e,Mode.PREDICATE_REWRITE);}
     static String expr(Expression e){return expr(e,Mode.STANDARD);}
     private static String expr(Expression e,Mode nested){
+        boolean rewritePredicate=nested==Mode.PARENS || nested==Mode.PREDICATE_REWRITE;
+        if(nested==Mode.AUTO_SOURCE && e instanceof InExpression in && !in.isNot() && in.getLeftExpression() instanceof Column c &&
+                in.getRightExpression() instanceof ParenthesedSelect sub)return expr(c)+" IN "+expr(sub,Mode.STANDARD);
+        if(nested==Mode.PARENS && e instanceof InExpression in && in.getLeftExpression() instanceof Column c &&
+                in.getRightExpression() instanceof ParenthesedSelect q){
+            var rhs=readShape(q,nested,null);
+            if(rhs.width()!=1)throw unsupported();
+            return expr(c)+(in.isNot()?" NOT IN ":" IN ")+rhs.text();
+        }
+        if(nested==Mode.PARENS && e instanceof NotExpression n && n.getExpression() instanceof ExistsExpression x)
+            return "NOT "+expr(x,nested);
+        if(nested==Mode.PARENS && e instanceof Function){
+            String agg=GroupedHaving.aggregateProjection(e);
+            if(agg!=null)return agg;
+        }
         if((nested==Mode.COMPARISON || nested==Mode.INDEX_HINTS) && (e instanceof SignedExpression || e instanceof DoubleValue || e instanceof LongValue)
                 && ComparisonLiteral.of(e)!=null)return e.toString();
+        // JSqlParser calls MySQL <=> CosineSimilarity. Admit only on metadata-only paths.
+        if((nested==Mode.COMPARISON || nested==Mode.INDEX_HINTS) && e instanceof CosineSimilarity eq)
+            return nullSafeOperand(eq.getLeftExpression(),nested)+" <=> "+nullSafeOperand(eq.getRightExpression(),nested);
         if(nested==Mode.INDEX_HINTS){
+            if(e instanceof IsBooleanExpression b && b.getLeftExpression() instanceof Column c)
+                return expr(c,nested)+(b.isNot()?" IS NOT ":" IS ")+(b.isTrue()?"TRUE":"FALSE");
             if(e instanceof Column c && c.getTable()==null && DOUBLE_QUOTED.matcher(c.getColumnName()).matches())return c.getColumnName();
             if(e instanceof Function f && "ABS".equalsIgnoreCase(f.getName()) && f.getParameters()!=null && f.getParameters().size()==1 &&
                     f.getParameters().getFirst() instanceof Column c)return "ABS("+expr(c)+")";
@@ -311,22 +395,22 @@ final class SelectGuard {
         }
         // The proof uses MySQL's unsigned 64-bit domain. Do not narrow an offline
         // predicate literal to Java long while round-tripping the AST token stream.
-        if(nested==Mode.PREDICATE_REWRITE && e instanceof LongValue)
+        if(rewritePredicate && e instanceof LongValue)
             return ConstantFilter.integer(e).orElseThrow(SelectGuard::unsupported).toString();
-        if(nested==Mode.PREDICATE_REWRITE && (e instanceof NullValue || e instanceof BooleanValue))return e.toString();
+        if(rewritePredicate && (e instanceof NullValue || e instanceof BooleanValue))return e.toString();
         if(e instanceof Between b && b.getLeftExpression() instanceof Column col &&
                 (literalList(List.of(b.getBetweenExpressionStart(),b.getBetweenExpressionEnd())) || nested==Mode.INDEX_HINTS &&
                         indexNumberList(List.of(b.getBetweenExpressionStart(),b.getBetweenExpressionEnd()))))
             return expr(col)+(b.isNot()?" NOT BETWEEN ":" BETWEEN ")+expr(b.getBetweenExpressionStart(),nested)+" AND "+expr(b.getBetweenExpressionEnd(),nested);
         if(e instanceof IsNullExpression n && n.getLeftExpression() instanceof Column col)
             return expr(col)+(n.isNot()?" IS NOT NULL":" IS NULL");
-        if(e instanceof InExpression in && (!in.isNot() || nested==Mode.COMPARISON || nested==Mode.PREDICATE_REWRITE) && in.getLeftExpression() instanceof Column col &&
-            in.getRightExpression() instanceof ParenthesedExpressionList<?> values && (literalList(values) || nested==Mode.PREDICATE_REWRITE && movableMembership(values) || nested==Mode.INDEX_HINTS && indexInList(values) ||
+        if(e instanceof InExpression in && (!in.isNot() || nested==Mode.COMPARISON || rewritePredicate || nested==Mode.INDEX_HINTS) && in.getLeftExpression() instanceof Column col &&
+            in.getRightExpression() instanceof ParenthesedExpressionList<?> values && (literalList(values) || rewritePredicate && movableMembership(values) || nested==Mode.INDEX_HINTS && !in.isNot() && indexInList(values) ||
                 nested==Mode.COMPARISON && !values.isEmpty() && values.stream().allMatch(ComparisonLiteral::listMember)))
             return expr(col)+(in.isNot()?" NOT IN (":" IN (")+values.stream().map(v->v instanceof NullValue?"NULL":expr(v,nested)).collect(joining(","))+")";
         if(e instanceof LikeExpression l && l.getRightExpression() instanceof StringValue){
             if(l.getEscape()!=null && !(l.getEscape() instanceof StringValue))throw unsupported();
-            return expr(l.getLeftExpression())+" LIKE "+expr(l.getRightExpression())+
+            return expr(l.getLeftExpression())+(nested==Mode.INDEX_HINTS && l.isNot()?" NOT LIKE ":" LIKE ")+expr(l.getRightExpression())+
                 (l.getEscape()==null?"":" ESCAPE "+expr(l.getEscape()));
         }
         if(e instanceof EqualsTo || e instanceof GreaterThan || e instanceof GreaterThanEquals || e instanceof MinorThan || e instanceof MinorThanEquals || e instanceof NotEqualsTo || e instanceof AndExpression || e instanceof OrExpression){
@@ -340,6 +424,7 @@ final class SelectGuard {
             case StringValue v -> "'"+v.getValue()+"'";
             case Function f when "YEAR".equalsIgnoreCase(f.getName()) && f.getParameters()!=null && f.getParameters().size()==1 -> "YEAR("+expr(f.getParameters().getFirst())+")";
             case ExistsExpression x -> "EXISTS "+expr(x.getRightExpression(),nested);
+            case ParenthesedSelect q when nested==Mode.PARENS -> "("+readShape(q.getSelect(),nested,null).text()+")";
             case ParenthesedSelect q when q.getSelect() instanceof PlainSelect p -> "("+select(p,nested==Mode.PREDICATE_REWRITE?Mode.STANDARD:nested)+")";
             case ParenthesedExpressionList<?> l when l.size()==1 -> "("+expr(l.getFirst(),nested)+")";
             default -> throw unsupported();

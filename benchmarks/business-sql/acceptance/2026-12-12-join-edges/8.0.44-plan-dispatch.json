@@ -1,0 +1,1283 @@
+{
+  "mysql": "8.0.44",
+  "jarSha256": "707590531c65e7d197c6a779d07033a377c2b2f8c028f476deb9b3ec103b84b9",
+  "cases": [
+    {
+      "id": "default",
+      "settings": {
+        "show-warnings": false,
+        "show-last-query-cost": false,
+        "explain-max-rows": 4,
+        "explain-max-filtered": 100.0,
+        "max-query-cost": 0.0,
+        "explain-warn-select-type": [
+          "SIMPLE"
+        ],
+        "explain-warn-access-type": [
+          "ALL"
+        ]
+      },
+      "observed": [
+        "JSON"
+      ]
+    },
+    {
+      "id": "boundary",
+      "settings": {
+        "show-warnings": true,
+        "show-last-query-cost": true,
+        "explain-max-rows": 4,
+        "explain-max-filtered": 100.0,
+        "max-query-cost": 0.0,
+        "explain-warn-select-type": [
+          "SIMPLE"
+        ],
+        "explain-warn-access-type": [
+          "ALL"
+        ]
+      },
+      "observed": [
+        "JSON",
+        "TRADITIONAL",
+        "WARNINGS",
+        "COST"
+      ],
+      "traditionalPlan": {
+        "upstreamCode": "EXP.000",
+        "format": "TRADITIONAL",
+        "reasonCode": "CAPTURED",
+        "rowCount": 1,
+        "rows": [
+          {
+            "path": "rows[0]",
+            "id": 1,
+            "rows": 4,
+            "filtered": 100.0
+          }
+        ],
+        "findings": [
+          {
+            "code": "SELECT_TYPE",
+            "message": "查询块类型命中筛查配置。",
+            "locations": [
+              {
+                "source": "traditionalPlan",
+                "path": "rows[0]",
+                "metric": "select_type",
+                "unit": "enum"
+              }
+            ]
+          },
+          {
+            "code": "ACCESS_TYPE",
+            "message": "访问方式命中筛查配置。",
+            "locations": [
+              {
+                "source": "traditionalPlan",
+                "path": "rows[0]",
+                "metric": "type",
+                "unit": "enum"
+              }
+            ]
+          },
+          {
+            "code": "NO_REF",
+            "message": "计划未报告索引查找的引用值。",
+            "locations": [
+              {
+                "source": "traditionalPlan",
+                "path": "rows[0]",
+                "metric": "ref",
+                "unit": "text"
+              }
+            ]
+          },
+          {
+            "code": "ESTIMATED_ROWS",
+            "message": "每次扫描的预计行数达到筛查阈值。",
+            "locations": [
+              {
+                "source": "traditionalPlan",
+                "path": "rows[0]",
+                "metric": "rows",
+                "unit": "rows/scan",
+                "value": 4
+              }
+            ]
+          },
+          {
+            "code": "HIGH_FILTERED",
+            "message": "预计保留比例达到筛查阈值，不代表独立的性能问题。",
+            "locations": [
+              {
+                "source": "traditionalPlan",
+                "path": "rows[0]",
+                "metric": "filtered",
+                "unit": "percent",
+                "value": 100.0
+              }
+            ]
+          },
+          {
+            "code": "HIGH_QUERY_COST",
+            "message": "会话报告的优化器成本超过筛查阈值。",
+            "locations": [
+              {
+                "source": "traditionalPlan",
+                "path": "session.lastQueryCost",
+                "metric": "Last_query_cost",
+                "unit": "cost units",
+                "value": 0.649
+              }
+            ]
+          }
+        ],
+        "explanations": [
+          {
+            "field": "select_type",
+            "term": "SIMPLE",
+            "meaning": "单个查询块，没有子查询或 UNION。",
+            "highlighted": false,
+            "paths": [
+              "rows[0]"
+            ]
+          },
+          {
+            "field": "type",
+            "term": "ALL",
+            "meaning": "扫描整张表；小表或低选择性查询也可能适合此方式。",
+            "highlighted": true,
+            "paths": [
+              "rows[0]"
+            ]
+          }
+        ],
+        "session": {
+          "unavailable": [],
+          "lastQueryCost": 0.649,
+          "lastQueryCostUnit": "cost units",
+          "warnings": [
+            {
+              "code": 1003
+            }
+          ]
+        }
+      },
+      "jsonPlanScreen": {
+        "format": "JSON",
+        "source": "originalPlan",
+        "selectTypeReason": "SELECT_TYPE_UNAVAILABLE",
+        "findings": [
+          {
+            "code": "ACCESS_TYPE",
+            "message": "访问方式命中筛查配置。",
+            "locations": [
+              {
+                "source": "originalPlan",
+                "path": "root/table",
+                "metric": "access_type",
+                "unit": "enum"
+              }
+            ]
+          },
+          {
+            "code": "NO_REF",
+            "message": "该表访问未报告索引查找的引用值。",
+            "locations": [
+              {
+                "source": "originalPlan",
+                "path": "root/table",
+                "metric": "table_name",
+                "unit": "name"
+              }
+            ]
+          },
+          {
+            "code": "ESTIMATED_ROWS",
+            "message": "每次扫描的预计行数达到筛查阈值。",
+            "locations": [
+              {
+                "source": "originalPlan",
+                "path": "root/table",
+                "metric": "rows_examined_per_scan",
+                "unit": "rows/scan",
+                "value": 4
+              }
+            ]
+          },
+          {
+            "code": "HIGH_FILTERED",
+            "message": "预计保留比例达到筛查阈值，不代表独立的性能问题。",
+            "locations": [
+              {
+                "source": "originalPlan",
+                "path": "root/table",
+                "metric": "filtered",
+                "unit": "percent",
+                "value": 100.0
+              }
+            ]
+          }
+        ],
+        "explanations": [
+          {
+            "field": "access_type",
+            "term": "ALL",
+            "meaning": "扫描整张表；小表或低选择性查询也可能适合此方式。",
+            "highlighted": true,
+            "paths": [
+              "root/table"
+            ]
+          }
+        ]
+      },
+      "originalPlan": [
+        {
+          "path": "root/table",
+          "access": "ALL",
+          "estimatedRowsPerScan": 4
+        }
+      ]
+    },
+    {
+      "id": "above",
+      "settings": {
+        "show-warnings": true,
+        "show-last-query-cost": true,
+        "explain-max-rows": 5,
+        "explain-max-filtered": 100.0,
+        "max-query-cost": 0.649,
+        "explain-warn-select-type": [
+          "SIMPLE"
+        ],
+        "explain-warn-access-type": [
+          "ALL"
+        ]
+      },
+      "observed": [
+        "JSON",
+        "TRADITIONAL",
+        "WARNINGS",
+        "COST"
+      ],
+      "traditionalPlan": {
+        "upstreamCode": "EXP.000",
+        "format": "TRADITIONAL",
+        "reasonCode": "CAPTURED",
+        "rowCount": 1,
+        "rows": [
+          {
+            "path": "rows[0]",
+            "id": 1,
+            "rows": 4,
+            "filtered": 100.0
+          }
+        ],
+        "findings": [
+          {
+            "code": "SELECT_TYPE",
+            "message": "查询块类型命中筛查配置。",
+            "locations": [
+              {
+                "source": "traditionalPlan",
+                "path": "rows[0]",
+                "metric": "select_type",
+                "unit": "enum"
+              }
+            ]
+          },
+          {
+            "code": "ACCESS_TYPE",
+            "message": "访问方式命中筛查配置。",
+            "locations": [
+              {
+                "source": "traditionalPlan",
+                "path": "rows[0]",
+                "metric": "type",
+                "unit": "enum"
+              }
+            ]
+          },
+          {
+            "code": "NO_REF",
+            "message": "计划未报告索引查找的引用值。",
+            "locations": [
+              {
+                "source": "traditionalPlan",
+                "path": "rows[0]",
+                "metric": "ref",
+                "unit": "text"
+              }
+            ]
+          },
+          {
+            "code": "HIGH_FILTERED",
+            "message": "预计保留比例达到筛查阈值，不代表独立的性能问题。",
+            "locations": [
+              {
+                "source": "traditionalPlan",
+                "path": "rows[0]",
+                "metric": "filtered",
+                "unit": "percent",
+                "value": 100.0
+              }
+            ]
+          }
+        ],
+        "explanations": [
+          {
+            "field": "select_type",
+            "term": "SIMPLE",
+            "meaning": "单个查询块，没有子查询或 UNION。",
+            "highlighted": false,
+            "paths": [
+              "rows[0]"
+            ]
+          },
+          {
+            "field": "type",
+            "term": "ALL",
+            "meaning": "扫描整张表；小表或低选择性查询也可能适合此方式。",
+            "highlighted": true,
+            "paths": [
+              "rows[0]"
+            ]
+          }
+        ],
+        "session": {
+          "unavailable": [],
+          "lastQueryCost": 0.649,
+          "lastQueryCostUnit": "cost units",
+          "warnings": [
+            {
+              "code": 1003
+            }
+          ]
+        }
+      },
+      "jsonPlanScreen": {
+        "format": "JSON",
+        "source": "originalPlan",
+        "selectTypeReason": "SELECT_TYPE_UNAVAILABLE",
+        "findings": [
+          {
+            "code": "ACCESS_TYPE",
+            "message": "访问方式命中筛查配置。",
+            "locations": [
+              {
+                "source": "originalPlan",
+                "path": "root/table",
+                "metric": "access_type",
+                "unit": "enum"
+              }
+            ]
+          },
+          {
+            "code": "NO_REF",
+            "message": "该表访问未报告索引查找的引用值。",
+            "locations": [
+              {
+                "source": "originalPlan",
+                "path": "root/table",
+                "metric": "table_name",
+                "unit": "name"
+              }
+            ]
+          },
+          {
+            "code": "HIGH_FILTERED",
+            "message": "预计保留比例达到筛查阈值，不代表独立的性能问题。",
+            "locations": [
+              {
+                "source": "originalPlan",
+                "path": "root/table",
+                "metric": "filtered",
+                "unit": "percent",
+                "value": 100.0
+              }
+            ]
+          }
+        ],
+        "explanations": [
+          {
+            "field": "access_type",
+            "term": "ALL",
+            "meaning": "扫描整张表；小表或低选择性查询也可能适合此方式。",
+            "highlighted": true,
+            "paths": [
+              "root/table"
+            ]
+          }
+        ]
+      },
+      "originalPlan": [
+        {
+          "path": "root/table",
+          "access": "ALL",
+          "estimatedRowsPerScan": 4
+        }
+      ]
+    },
+    {
+      "id": "below",
+      "settings": {
+        "show-warnings": true,
+        "show-last-query-cost": true,
+        "explain-max-rows": 3,
+        "explain-max-filtered": 100.0,
+        "max-query-cost": 0.0,
+        "explain-warn-select-type": [
+          "SIMPLE"
+        ],
+        "explain-warn-access-type": [
+          "ALL"
+        ]
+      },
+      "observed": [
+        "JSON",
+        "TRADITIONAL",
+        "WARNINGS",
+        "COST"
+      ],
+      "traditionalPlan": {
+        "upstreamCode": "EXP.000",
+        "format": "TRADITIONAL",
+        "reasonCode": "CAPTURED",
+        "rowCount": 1,
+        "rows": [
+          {
+            "path": "rows[0]",
+            "id": 1,
+            "rows": 4,
+            "filtered": 100.0
+          }
+        ],
+        "findings": [
+          {
+            "code": "SELECT_TYPE",
+            "message": "查询块类型命中筛查配置。",
+            "locations": [
+              {
+                "source": "traditionalPlan",
+                "path": "rows[0]",
+                "metric": "select_type",
+                "unit": "enum"
+              }
+            ]
+          },
+          {
+            "code": "ACCESS_TYPE",
+            "message": "访问方式命中筛查配置。",
+            "locations": [
+              {
+                "source": "traditionalPlan",
+                "path": "rows[0]",
+                "metric": "type",
+                "unit": "enum"
+              }
+            ]
+          },
+          {
+            "code": "NO_REF",
+            "message": "计划未报告索引查找的引用值。",
+            "locations": [
+              {
+                "source": "traditionalPlan",
+                "path": "rows[0]",
+                "metric": "ref",
+                "unit": "text"
+              }
+            ]
+          },
+          {
+            "code": "ESTIMATED_ROWS",
+            "message": "每次扫描的预计行数达到筛查阈值。",
+            "locations": [
+              {
+                "source": "traditionalPlan",
+                "path": "rows[0]",
+                "metric": "rows",
+                "unit": "rows/scan",
+                "value": 4
+              }
+            ]
+          },
+          {
+            "code": "HIGH_FILTERED",
+            "message": "预计保留比例达到筛查阈值，不代表独立的性能问题。",
+            "locations": [
+              {
+                "source": "traditionalPlan",
+                "path": "rows[0]",
+                "metric": "filtered",
+                "unit": "percent",
+                "value": 100.0
+              }
+            ]
+          },
+          {
+            "code": "HIGH_QUERY_COST",
+            "message": "会话报告的优化器成本超过筛查阈值。",
+            "locations": [
+              {
+                "source": "traditionalPlan",
+                "path": "session.lastQueryCost",
+                "metric": "Last_query_cost",
+                "unit": "cost units",
+                "value": 0.649
+              }
+            ]
+          }
+        ],
+        "explanations": [
+          {
+            "field": "select_type",
+            "term": "SIMPLE",
+            "meaning": "单个查询块，没有子查询或 UNION。",
+            "highlighted": false,
+            "paths": [
+              "rows[0]"
+            ]
+          },
+          {
+            "field": "type",
+            "term": "ALL",
+            "meaning": "扫描整张表；小表或低选择性查询也可能适合此方式。",
+            "highlighted": true,
+            "paths": [
+              "rows[0]"
+            ]
+          }
+        ],
+        "session": {
+          "unavailable": [],
+          "lastQueryCost": 0.649,
+          "lastQueryCostUnit": "cost units",
+          "warnings": [
+            {
+              "code": 1003
+            }
+          ]
+        }
+      },
+      "jsonPlanScreen": {
+        "format": "JSON",
+        "source": "originalPlan",
+        "selectTypeReason": "SELECT_TYPE_UNAVAILABLE",
+        "findings": [
+          {
+            "code": "ACCESS_TYPE",
+            "message": "访问方式命中筛查配置。",
+            "locations": [
+              {
+                "source": "originalPlan",
+                "path": "root/table",
+                "metric": "access_type",
+                "unit": "enum"
+              }
+            ]
+          },
+          {
+            "code": "NO_REF",
+            "message": "该表访问未报告索引查找的引用值。",
+            "locations": [
+              {
+                "source": "originalPlan",
+                "path": "root/table",
+                "metric": "table_name",
+                "unit": "name"
+              }
+            ]
+          },
+          {
+            "code": "ESTIMATED_ROWS",
+            "message": "每次扫描的预计行数达到筛查阈值。",
+            "locations": [
+              {
+                "source": "originalPlan",
+                "path": "root/table",
+                "metric": "rows_examined_per_scan",
+                "unit": "rows/scan",
+                "value": 4
+              }
+            ]
+          },
+          {
+            "code": "HIGH_FILTERED",
+            "message": "预计保留比例达到筛查阈值，不代表独立的性能问题。",
+            "locations": [
+              {
+                "source": "originalPlan",
+                "path": "root/table",
+                "metric": "filtered",
+                "unit": "percent",
+                "value": 100.0
+              }
+            ]
+          }
+        ],
+        "explanations": [
+          {
+            "field": "access_type",
+            "term": "ALL",
+            "meaning": "扫描整张表；小表或低选择性查询也可能适合此方式。",
+            "highlighted": true,
+            "paths": [
+              "root/table"
+            ]
+          }
+        ]
+      },
+      "originalPlan": [
+        {
+          "path": "root/table",
+          "access": "ALL",
+          "estimatedRowsPerScan": 4
+        }
+      ]
+    },
+    {
+      "id": "disabled",
+      "settings": {
+        "show-warnings": false,
+        "show-last-query-cost": false,
+        "explain-max-rows": 0,
+        "explain-max-filtered": 0.0,
+        "max-query-cost": 0.0,
+        "explain-warn-select-type": [
+          "UNION"
+        ],
+        "explain-warn-access-type": [
+          "index"
+        ]
+      },
+      "observed": [
+        "JSON",
+        "TRADITIONAL"
+      ],
+      "traditionalPlan": {
+        "upstreamCode": "EXP.000",
+        "format": "TRADITIONAL",
+        "reasonCode": "CAPTURED",
+        "rowCount": 1,
+        "rows": [
+          {
+            "path": "rows[0]",
+            "id": 1,
+            "rows": 4,
+            "filtered": 100.0
+          }
+        ],
+        "findings": [
+          {
+            "code": "NO_REF",
+            "message": "计划未报告索引查找的引用值。",
+            "locations": [
+              {
+                "source": "traditionalPlan",
+                "path": "rows[0]",
+                "metric": "ref",
+                "unit": "text"
+              }
+            ]
+          }
+        ],
+        "explanations": [
+          {
+            "field": "select_type",
+            "term": "SIMPLE",
+            "meaning": "单个查询块，没有子查询或 UNION。",
+            "highlighted": false,
+            "paths": [
+              "rows[0]"
+            ]
+          },
+          {
+            "field": "type",
+            "term": "ALL",
+            "meaning": "扫描整张表；小表或低选择性查询也可能适合此方式。",
+            "highlighted": false,
+            "paths": [
+              "rows[0]"
+            ]
+          }
+        ]
+      },
+      "jsonPlanScreen": {
+        "format": "JSON",
+        "source": "originalPlan",
+        "selectTypeReason": "SELECT_TYPE_UNAVAILABLE",
+        "findings": [
+          {
+            "code": "NO_REF",
+            "message": "该表访问未报告索引查找的引用值。",
+            "locations": [
+              {
+                "source": "originalPlan",
+                "path": "root/table",
+                "metric": "table_name",
+                "unit": "name"
+              }
+            ]
+          }
+        ],
+        "explanations": [
+          {
+            "field": "access_type",
+            "term": "ALL",
+            "meaning": "扫描整张表；小表或低选择性查询也可能适合此方式。",
+            "highlighted": false,
+            "paths": [
+              "root/table"
+            ]
+          }
+        ]
+      },
+      "originalPlan": [
+        {
+          "path": "root/table",
+          "access": "ALL",
+          "estimatedRowsPerScan": 4
+        }
+      ]
+    },
+    {
+      "id": "join",
+      "settings": {
+        "show-warnings": true,
+        "show-last-query-cost": true,
+        "explain-max-rows": 4,
+        "explain-max-filtered": 0.01,
+        "max-query-cost": 0.0,
+        "explain-warn-select-type": [
+          "SIMPLE"
+        ],
+        "explain-warn-access-type": [
+          "ALL"
+        ]
+      },
+      "observed": [
+        "JSON",
+        "TRADITIONAL",
+        "WARNINGS",
+        "COST"
+      ],
+      "traditionalPlan": {
+        "upstreamCode": "EXP.000",
+        "format": "TRADITIONAL",
+        "reasonCode": "CAPTURED",
+        "rowCount": 2,
+        "rows": [
+          {
+            "path": "rows[0]",
+            "id": 1,
+            "rows": 4,
+            "filtered": 100.0
+          },
+          {
+            "path": "rows[1]",
+            "id": 1,
+            "rows": 4,
+            "filtered": 25.0
+          }
+        ],
+        "findings": [
+          {
+            "code": "SELECT_TYPE",
+            "message": "查询块类型命中筛查配置。",
+            "locations": [
+              {
+                "source": "traditionalPlan",
+                "path": "rows[0]",
+                "metric": "select_type",
+                "unit": "enum"
+              }
+            ]
+          },
+          {
+            "code": "ACCESS_TYPE",
+            "message": "访问方式命中筛查配置。",
+            "locations": [
+              {
+                "source": "traditionalPlan",
+                "path": "rows[0]",
+                "metric": "type",
+                "unit": "enum"
+              }
+            ]
+          },
+          {
+            "code": "ESTIMATED_ROWS",
+            "message": "每次扫描的预计行数达到筛查阈值。",
+            "locations": [
+              {
+                "source": "traditionalPlan",
+                "path": "rows[0]",
+                "metric": "rows",
+                "unit": "rows/scan",
+                "value": 4
+              }
+            ]
+          },
+          {
+            "code": "SELECT_TYPE",
+            "message": "查询块类型命中筛查配置。",
+            "locations": [
+              {
+                "source": "traditionalPlan",
+                "path": "rows[1]",
+                "metric": "select_type",
+                "unit": "enum"
+              }
+            ]
+          },
+          {
+            "code": "ACCESS_TYPE",
+            "message": "访问方式命中筛查配置。",
+            "locations": [
+              {
+                "source": "traditionalPlan",
+                "path": "rows[1]",
+                "metric": "type",
+                "unit": "enum"
+              }
+            ]
+          },
+          {
+            "code": "NO_REF",
+            "message": "计划未报告索引查找的引用值。",
+            "locations": [
+              {
+                "source": "traditionalPlan",
+                "path": "rows[1]",
+                "metric": "ref",
+                "unit": "text"
+              }
+            ]
+          },
+          {
+            "code": "ESTIMATED_ROWS",
+            "message": "每次扫描的预计行数达到筛查阈值。",
+            "locations": [
+              {
+                "source": "traditionalPlan",
+                "path": "rows[1]",
+                "metric": "rows",
+                "unit": "rows/scan",
+                "value": 4
+              }
+            ]
+          },
+          {
+            "code": "HIGH_FILTERED",
+            "message": "预计保留比例达到筛查阈值，不代表独立的性能问题。",
+            "locations": [
+              {
+                "source": "traditionalPlan",
+                "path": "rows[1]",
+                "metric": "filtered",
+                "unit": "percent",
+                "value": 25.0
+              }
+            ]
+          },
+          {
+            "code": "HIGH_QUERY_COST",
+            "message": "会话报告的优化器成本超过筛查阈值。",
+            "locations": [
+              {
+                "source": "traditionalPlan",
+                "path": "session.lastQueryCost",
+                "metric": "Last_query_cost",
+                "unit": "cost units",
+                "value": 2.499015
+              }
+            ]
+          }
+        ],
+        "explanations": [
+          {
+            "field": "select_type",
+            "term": "SIMPLE",
+            "meaning": "单个查询块，没有子查询或 UNION。",
+            "highlighted": false,
+            "paths": [
+              "rows[0]",
+              "rows[1]"
+            ]
+          },
+          {
+            "field": "type",
+            "term": "ALL",
+            "meaning": "扫描整张表；小表或低选择性查询也可能适合此方式。",
+            "highlighted": true,
+            "paths": [
+              "rows[0]",
+              "rows[1]"
+            ]
+          },
+          {
+            "field": "extra",
+            "term": "Using join buffer",
+            "meaning": "连接使用缓冲区；括号中的算法可帮助区分哈希连接等实现。",
+            "highlighted": false,
+            "paths": [
+              "rows[1]"
+            ]
+          },
+          {
+            "field": "extra",
+            "term": "Using where",
+            "meaning": "该步骤会用过滤条件筛选行。",
+            "highlighted": false,
+            "paths": [
+              "rows[1]"
+            ]
+          }
+        ],
+        "session": {
+          "unavailable": [],
+          "lastQueryCost": 2.499015,
+          "lastQueryCostUnit": "cost units",
+          "warnings": [
+            {
+              "code": 1003
+            }
+          ]
+        }
+      },
+      "jsonPlanScreen": {
+        "format": "JSON",
+        "source": "originalPlan",
+        "selectTypeReason": "SELECT_TYPE_UNAVAILABLE",
+        "findings": [
+          {
+            "code": "ACCESS_TYPE",
+            "message": "访问方式命中筛查配置。",
+            "locations": [
+              {
+                "source": "originalPlan",
+                "path": "root/nested_loop[0]/table",
+                "metric": "access_type",
+                "unit": "enum"
+              }
+            ]
+          },
+          {
+            "code": "ESTIMATED_ROWS",
+            "message": "每次扫描的预计行数达到筛查阈值。",
+            "locations": [
+              {
+                "source": "originalPlan",
+                "path": "root/nested_loop[0]/table",
+                "metric": "rows_examined_per_scan",
+                "unit": "rows/scan",
+                "value": 4
+              }
+            ]
+          },
+          {
+            "code": "ACCESS_TYPE",
+            "message": "访问方式命中筛查配置。",
+            "locations": [
+              {
+                "source": "originalPlan",
+                "path": "root/nested_loop[1]/table",
+                "metric": "access_type",
+                "unit": "enum"
+              }
+            ]
+          },
+          {
+            "code": "NO_REF",
+            "message": "该表访问未报告索引查找的引用值。",
+            "locations": [
+              {
+                "source": "originalPlan",
+                "path": "root/nested_loop[1]/table",
+                "metric": "table_name",
+                "unit": "name"
+              }
+            ]
+          },
+          {
+            "code": "ESTIMATED_ROWS",
+            "message": "每次扫描的预计行数达到筛查阈值。",
+            "locations": [
+              {
+                "source": "originalPlan",
+                "path": "root/nested_loop[1]/table",
+                "metric": "rows_examined_per_scan",
+                "unit": "rows/scan",
+                "value": 4
+              }
+            ]
+          },
+          {
+            "code": "HIGH_FILTERED",
+            "message": "预计保留比例达到筛查阈值，不代表独立的性能问题。",
+            "locations": [
+              {
+                "source": "originalPlan",
+                "path": "root/nested_loop[1]/table",
+                "metric": "filtered",
+                "unit": "percent",
+                "value": 25.0
+              }
+            ]
+          }
+        ],
+        "explanations": [
+          {
+            "field": "access_type",
+            "term": "ALL",
+            "meaning": "扫描整张表；小表或低选择性查询也可能适合此方式。",
+            "highlighted": true,
+            "paths": [
+              "root/nested_loop[0]/table",
+              "root/nested_loop[1]/table"
+            ]
+          }
+        ]
+      },
+      "originalPlan": [
+        {
+          "path": "root/nested_loop[0]/table",
+          "access": "ALL",
+          "estimatedRowsPerScan": 4
+        },
+        {
+          "path": "root/nested_loop[1]/table",
+          "access": "ALL",
+          "estimatedRowsPerScan": 4
+        }
+      ]
+    }
+  ],
+  "catalogChange": {
+    "driver": "IN_PROCESS_CLI_ADMIN_RENAME",
+    "observedMysqlErrno": 1146,
+    "exitCode": 1,
+    "page": {
+      "schema": "fixture",
+      "executedDdl": false,
+      "scope": "VISIBLE_BASE_TABLES_PAGE",
+      "pageSize": 2,
+      "after": null,
+      "nextAfter": "bb_stable",
+      "tables": [
+        {
+          "table": "fixture.aa_race",
+          "reasonCode": "INDEX_READ_FAILED",
+          "overlaps": [],
+          "constraintOverlaps": [],
+          "warningCount": 1,
+          "upstreamCode": "ERR.003"
+        },
+        {
+          "table": "fixture.bb_stable",
+          "reasonCode": "COMPLETE",
+          "overlaps": [
+            {
+              "shorter": "ix_a",
+              "other": "ix_ab",
+              "kind": "LEFT_PREFIX",
+              "shorterParts": [
+                {
+                  "column": "a",
+                  "direction": "A",
+                  "prefixLength": null
+                }
+              ],
+              "otherParts": [
+                {
+                  "column": "a",
+                  "direction": "A",
+                  "prefixLength": null
+                },
+                {
+                  "column": "b",
+                  "direction": "A",
+                  "prefixLength": null
+                }
+              ]
+            }
+          ],
+          "constraintOverlaps": [],
+          "upstreamDisplayCode": "IDX.001",
+          "upstreamLevel": "L2",
+          "warningCount": 0
+        }
+      ],
+      "reasonCode": "PARTIAL",
+      "inspectedTableCount": 2,
+      "completeTableCount": 1,
+      "partialTableCount": 0,
+      "unconfirmedTableCount": 0,
+      "failedTableCount": 1,
+      "hasReadErrors": true,
+      "proposedReplacements": []
+    }
+  },
+  "explainErrors": [
+    {
+      "status": "FAILED",
+      "reasonCode": "EXPLAIN_PERMISSION_DENIED",
+      "explanation": "服务器拒绝读取普通执行计划所需的权限。",
+      "upstreamCode": "ERR.002",
+      "mysqlErrno": 1142
+    },
+    {
+      "status": "FAILED",
+      "reasonCode": "EXPLAIN_SERVER_REJECTED",
+      "explanation": "服务器拒绝了普通 EXPLAIN；未取得该计划。",
+      "upstreamCode": "ERR.002",
+      "mysqlErrno": 1054
+    }
+  ],
+  "visiblePage": {
+    "schema": "fixture",
+    "executedDdl": false,
+    "scope": "VISIBLE_BASE_TABLES_PAGE",
+    "pageSize": 8,
+    "after": null,
+    "nextAfter": null,
+    "tables": [
+      {
+        "table": "fixture.screen_fixture",
+        "reasonCode": "PARTIAL",
+        "overlaps": [],
+        "constraintOverlaps": [],
+        "warningCount": 1
+      },
+      {
+        "table": "fixture.visible_keys",
+        "reasonCode": "COMPLETE",
+        "overlaps": [
+          {
+            "shorter": "idx_a",
+            "other": "idx_ab",
+            "kind": "LEFT_PREFIX",
+            "shorterParts": [
+              {
+                "column": "a",
+                "direction": "A",
+                "prefixLength": null
+              }
+            ],
+            "otherParts": [
+              {
+                "column": "a",
+                "direction": "A",
+                "prefixLength": null
+              },
+              {
+                "column": "b",
+                "direction": "A",
+                "prefixLength": null
+              }
+            ]
+          }
+        ],
+        "constraintOverlaps": [],
+        "upstreamDisplayCode": "IDX.001",
+        "upstreamLevel": "L2",
+        "warningCount": 0
+      }
+    ],
+    "reasonCode": "PARTIAL",
+    "inspectedTableCount": 2,
+    "completeTableCount": 1,
+    "partialTableCount": 1,
+    "unconfirmedTableCount": 0,
+    "failedTableCount": 0,
+    "hasReadErrors": false,
+    "proposedReplacements": []
+  },
+  "metadataPairs": {
+    "showCreateReads": 12,
+    "sampleExecutions": 0,
+    "cases": [
+      {
+        "rule": "CLA.016",
+        "positive": true,
+        "verification": "METADATA_ONLY",
+        "spans": [
+          [
+            24,
+            26
+          ]
+        ],
+        "level": "L2"
+      },
+      {
+        "rule": "CLA.016",
+        "positive": false,
+        "verification": "METADATA_ONLY"
+      },
+      {
+        "rule": "COL.007",
+        "positive": true,
+        "verification": "METADATA_ONLY",
+        "spans": [
+          [
+            12,
+            24
+          ]
+        ],
+        "level": "L3"
+      },
+      {
+        "rule": "COL.007",
+        "positive": false,
+        "verification": "METADATA_ONLY"
+      },
+      {
+        "rule": "ARG.003",
+        "positive": true,
+        "verification": "INDEX_METADATA_ONLY",
+        "spans": [
+          [
+            34,
+            44
+          ],
+          [
+            34,
+            44
+          ],
+          [
+            41,
+            44
+          ]
+        ],
+        "level": "L4"
+      },
+      {
+        "rule": "ARG.003",
+        "positive": false,
+        "verification": "INDEX_METADATA_ONLY"
+      },
+      {
+        "rule": "GRP.001",
+        "positive": true,
+        "verification": "INDEX_METADATA_ONLY",
+        "spans": [
+          [
+            52,
+            54
+          ],
+          [
+            34,
+            42
+          ]
+        ],
+        "level": "L2"
+      },
+      {
+        "rule": "GRP.001",
+        "positive": false,
+        "verification": "INDEX_METADATA_ONLY"
+      }
+    ]
+  }
+}

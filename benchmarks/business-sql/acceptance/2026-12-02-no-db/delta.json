@@ -1,0 +1,140 @@
+{
+  "total": 90,
+  "counts": {
+    "reason_only": 13,
+    "unchanged": 77
+  },
+  "changed": [
+    {
+      "line": 33,
+      "test": "TestRewrite",
+      "category": "reason_only",
+      "before": "DIFFERENT",
+      "after": "DIFFERENT",
+      "prior_status": "PENDING_VALIDATION",
+      "current_status": "PENDING_VALIDATION",
+      "candidate_hash_changed": false
+    },
+    {
+      "line": 37,
+      "test": "TestRewrite",
+      "category": "reason_only",
+      "before": "DIFFERENT",
+      "after": "DIFFERENT",
+      "prior_status": "PENDING_VALIDATION",
+      "current_status": "PENDING_VALIDATION",
+      "candidate_hash_changed": false
+    },
+    {
+      "line": 41,
+      "test": "TestRewrite",
+      "category": "reason_only",
+      "before": "NO_CANDIDATE",
+      "after": "NO_CANDIDATE",
+      "prior_status": "",
+      "current_status": "",
+      "candidate_hash_changed": false
+    },
+    {
+      "line": 45,
+      "test": "TestRewrite",
+      "category": "reason_only",
+      "before": "NO_CANDIDATE",
+      "after": "NO_CANDIDATE",
+      "prior_status": "",
+      "current_status": "",
+      "candidate_hash_changed": false
+    },
+    {
+      "line": 49,
+      "test": "TestRewrite",
+      "category": "reason_only",
+      "before": "NO_CANDIDATE",
+      "after": "NO_CANDIDATE",
+      "prior_status": "",
+      "current_status": "",
+      "candidate_hash_changed": false
+    },
+    {
+      "line": 53,
+      "test": "TestRewrite",
+      "category": "reason_only",
+      "before": "NO_CANDIDATE",
+      "after": "NO_CANDIDATE",
+      "prior_status": "",
+      "current_status": "",
+      "candidate_hash_changed": false
+    },
+    {
+      "line": 57,
+      "test": "TestRewrite",
+      "category": "reason_only",
+      "before": "NO_CANDIDATE",
+      "after": "NO_CANDIDATE",
+      "prior_status": "",
+      "current_status": "",
+      "candidate_hash_changed": false
+    },
+    {
+      "line": 61,
+      "test": "TestRewrite",
+      "category": "reason_only",
+      "before": "NO_CANDIDATE",
+      "after": "NO_CANDIDATE",
+      "prior_status": "",
+      "current_status": "",
+      "candidate_hash_changed": false
+    },
+    {
+      "line": 65,
+      "test": "TestRewrite",
+      "category": "reason_only",
+      "before": "NO_CANDIDATE",
+      "after": "NO_CANDIDATE",
+      "prior_status": "",
+      "current_status": "",
+      "candidate_hash_changed": false
+    },
+    {
+      "line": 69,
+      "test": "TestRewrite",
+      "category": "reason_only",
+      "before": "NO_CANDIDATE",
+      "after": "NO_CANDIDATE",
+      "prior_status": "",
+      "current_status": "",
+      "candidate_hash_changed": false
+    },
+    {
+      "line": 425,
+      "test": "TestRewriteAlwaysTrue",
+      "category": "reason_only",
+      "before": "NO_CANDIDATE",
+      "after": "NO_CANDIDATE",
+      "prior_status": "",
+      "current_status": "",
+      "candidate_hash_changed": false
+    },
+    {
+      "line": 429,
+      "test": "TestRewriteAlwaysTrue",
+      "category": "reason_only",
+      "before": "NO_CANDIDATE",
+      "after": "NO_CANDIDATE",
+      "prior_status": "",
+      "current_status": "",
+      "candidate_hash_changed": false
+    },
+    {
+      "line": 473,
+      "test": "TestRewriteAlwaysTrue",
+      "category": "reason_only",
+      "before": "NO_CANDIDATE",
+      "after": "NO_CANDIDATE",
+      "prior_status": "",
+      "current_status": "",
+      "candidate_hash_changed": false
+    }
+  ],
+  "protected_regressions": []
+}

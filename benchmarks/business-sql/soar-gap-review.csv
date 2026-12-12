@@ -1,0 +1,4 @@
+template_id,total_ms,pattern,gap,soar_rule,official_source,decision,reason,counterexample,gap_assessment
+S02,100,深分页,缺完整改写,CLA.003,https://github.com/XiaoMi/soar/blob/master/advisor/rules.go,只诊断,可识别扫描和大偏移但没有游标契约,要求跳到第1001页且没有上一页游标,已评估但未覆盖
+S03,20,按ID过滤,待评估,,,待评估,只有指纹,字面量与真实绑定参数均可得到相同指纹,资料不足待评估
+S04,10,日期过滤,待评估,,,待评估,输入来源未知,问号可能是摘要生成而非应用参数,资料不足待评估

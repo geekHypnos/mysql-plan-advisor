@@ -65,6 +65,13 @@ final class DmlPreview {
         }
         String text=(String)fragment.value();
         SelectGuard.dmlSourceWidth(text,source,false);
+        if(source instanceof PlainSelect p && p.getFromItem() instanceof Table t && t.getSchemaName()==null
+                && t.getAlias()==null && "DUAL".equalsIgnoreCase(t.getName())){
+            var token=t.getASTNode().jjtGetFirstToken();
+            int at=token.absoluteBegin-1-fragment.span().start();
+            if(text.startsWith(token.image,at) && "DUAL".equalsIgnoreCase(token.image))
+                text=text.substring(0,at)+"dual"+text.substring(at+4);
+        }
         return new OfflineSqlCandidate("dml2select",text,"ACCESS_PREVIEW_ONLY",List.of(fragment),notes);
     }
     private static boolean present(List<?> list){return list!=null && !list.isEmpty();}

@@ -14,9 +14,13 @@ public class BorrowedConnectionTest {
         public List<String[]> columnRows, indexRows=List.of();
         public Map<String,List<String[]>> columnsByTable=Map.of();
         public int[] sampleCounts;
-        public SQLException sampleError;
+        public boolean overGuardLimit;
+        public SQLException guardError;
+        public SQLException sampleError, dictionaryError;
+        public String failingDictionaryFragment;
         public String tableDefinition="CREATE TABLE `t` (id int)";
         public String plan=PLAN, expectedSql=SQL;
+        public String rowFormat="Dynamic",pageBytes="16384";
         public String deniedIndexTable, columnNullability="NO";
         public boolean queryFails, metadataFails;
         public int calls, closed, stmts, results;
@@ -27,6 +31,8 @@ public class BorrowedConnectionTest {
         // Older fixtures omit optional trailing information_schema.columns fields.
         String columnValue(String sql,String[] data,int position){
             if(sql.startsWith("SELECT column_name,data_type,is_nullable,character_set_name,collation_name") && position>=4)position+=7;
+            if(position==13)return rowFormat;
+            if(position==14)return pageBytes;
             if(position>=11 && position<=12 && position>data.length)return null;
             return data[position-1];
         }
@@ -50,16 +56,19 @@ public class BorrowedConnectionTest {
                     boolean explain=sql.equals("EXPLAIN FORMAT=JSON "+expectedSql);
                     boolean identity=sql.startsWith("SHOW CREATE TABLE ");
                     boolean sample=sql.startsWith("SELECT /*+ MAX_EXECUTION_TIME(1000) */ COUNT(*)");
+                    boolean guard=sql.startsWith("SELECT /*+ MAX_EXECUTION_TIME(1000) */ 1 FROM ");
+                    if(guard && guardError!=null)throw guardError;
                     if(sample && sampleError!=null)throw sampleError;
-                    assertTrue(explain || sample || identity || sql.contains("information_schema."),sql);
+                    assertTrue(explain || sample || guard || identity || sql.contains("information_schema."),sql);
                     if(explain?queryFails:metadataFails) throw new SQLException("fixture");
+                    if(failingDictionaryFragment!=null && sql.contains(failingDictionaryFragment))throw dictionaryError;
                     boolean keys=sql.contains("information_schema.statistics");
                     if(keys && table[0]!=null && table[0].equals(deniedIndexTable))throw new SQLException("denied");
                     var cols=table[0]==null?columnRows:columnsByTable.getOrDefault(table[0],columnRows);
                     int[] i={0};
                     yield proxy(ResultSet.class,(r,rm,args)->switch(rm.getName()){
-                        case "next" -> ++i[0]<=(sample?1:keys?indexRows.size():!explain && !identity && cols!=null?cols.size():1);
-                        case "getString" -> sample?Integer.toString(sampleCounts[(int)args[0]-1]):explain?plan:identity?tableDefinition:keys?indexRows.get(i[0]-1)[(int)args[0]-1]:cols!=null?columnValue(sql,cols.get(i[0]-1),(int)args[0]):switch((int)args[0]){case 1->"id";case 2->"int";case 3->columnNullability;case 4,5,6,7,8,9,11,12->null;default->throw new AssertionError(args[0]);};
+                        case "next" -> ++i[0]<=(guard?(overGuardLimit?1:0):sample?1:keys?indexRows.size():!explain && !identity && cols!=null?cols.size():1);
+                        case "getString" -> sample?Integer.toString(sampleCounts[(int)args[0]-1]):explain?plan:identity?tableDefinition:keys?indexRows.get(i[0]-1)[(int)args[0]-1]:cols!=null?columnValue(sql,cols.get(i[0]-1),(int)args[0]):switch((int)args[0]){case 1->"id";case 2->"int";case 3->columnNullability;case 4,5,6,7,8,9,11,12->null;case 13->rowFormat;case 14->pageBytes;default->throw new AssertionError(args[0]);};
                         case "close" -> {results++;yield null;}
                         default -> throw new AssertionError(rm);
                     });

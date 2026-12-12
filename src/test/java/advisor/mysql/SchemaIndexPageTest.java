@@ -14,7 +14,7 @@ class SchemaIndexPageTest {
     int closedStatements,closedResults;
     String current="app";
     List<String> tables=List.of("A","a","needs`quote","shadow");
-    boolean failList;
+    boolean failList;String failingSql;SQLException failure;
     Connection connection(){
         return proxy(Connection.class,(c,m,a)->{
             if(m.getName().equals("prepareStatement")){
@@ -36,6 +36,7 @@ class SchemaIndexPageTest {
             return proxy(Statement.class,(s,op,v)->{
                 if(op.getName().equals("close")){closedStatements++;return null;}
                 assertEquals("executeQuery",op.getName());String sql=(String)v[0];queries.add(sql);
+                if(sql.equals(failingSql))throw failure;
                 if(sql.equals("SELECT DATABASE()"))return rows(Collections.singletonList(current),false);
                 if(sql.startsWith("SHOW CREATE TABLE "))return rows(List.of(sql.endsWith(".`shadow`")?"CREATE TEMPORARY TABLE t(id int)":"CREATE TABLE t(id int)"),false);
                 assertTrue(sql.startsWith("SHOW INDEX FROM "),sql);return rows(List.of(),false);
@@ -75,6 +76,19 @@ class SchemaIndexPageTest {
             tables=invalid;int before=queries.size();
             assertThrows(SQLException.class,()->sdk.reviewSchemaIndexes(connection(),"app",null,1));
             assertEquals(before+1,queries.size());
+        }
+    }
+    @Test void localReadDenialMarksOnlyOneTableButTimeoutStopsThePage()throws Exception{
+        tables=List.of("a","b");
+        for(var stmt:List.of("SHOW CREATE TABLE","SHOW INDEX FROM")){
+            failingSql=stmt+" `app`.`a`";failure=new SQLException("private","42000",1142);
+            var page=sdk.reviewSchemaIndexes(connection(),"app",null,2);
+            assertEquals(ExistingIndexReport.Status.INDEX_READ_FAILED,page.tables().getFirst().status());
+            assertEquals("app.b",page.tables().getLast().table());
+            assertFalse(page.tables().getFirst().warnings().toString().contains("private"));
+            queries.clear();failure=new SQLTimeoutException("private");
+            assertThrows(SQLTimeoutException.class,()->sdk.reviewSchemaIndexes(connection(),"app",null,2));
+            assertEquals(failingSql,queries.getLast());queries.clear();
         }
     }
     @Test void exactPageBoundaryDoesNotRequireAnEmptyProbe()throws Exception{

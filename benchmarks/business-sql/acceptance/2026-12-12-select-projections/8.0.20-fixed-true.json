@@ -1,0 +1,35 @@
+{
+  "mysql": "8.0.20",
+  "jarSha256": "ebf233dacb98beaf832500d3a12e36b67e1dad9bf019c6aece2ac068d30bf491",
+  "commit": "c12ae96ca63adac5eda38ca07b6d0fdf33a8552b",
+  "cases": [
+    {
+      "line": 453,
+      "original": 3,
+      "fixedCli": 0,
+      "defaultCandidate": 3,
+      "explicitPreview": 0
+    },
+    {
+      "line": 457,
+      "original": 3,
+      "fixedCli": 0,
+      "defaultCandidate": 3,
+      "explicitPreview": 0
+    },
+    {
+      "line": 465,
+      "original": 3,
+      "fixedCli": 0,
+      "defaultCandidate": 3,
+      "explicitPreview": 0
+    },
+    {
+      "line": 485,
+      "original": 3,
+      "fixedCli": 1,
+      "defaultCandidate": 3,
+      "explicitPreview": 1
+    }
+  ]
+}

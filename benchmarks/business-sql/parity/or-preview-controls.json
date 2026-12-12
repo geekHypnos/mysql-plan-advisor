@@ -1,0 +1,57 @@
+{
+  "commit": "c12ae96ca63adac5eda38ca07b6d0fdf33a8552b",
+  "jarSha256": "97d56aaae6481a053725fb7c67dbfb9b2ee0f1d0a263e294dcce53406bede154",
+  "soarSha256": "a07b4750e2b5f9a650b8876f98eaa4787ebd4bfabdc60e520124ec157bc1469c",
+  "executed": false,
+  "cases": [
+    {
+      "line": 720,
+      "original": "select country_id from city where country_id = 1 or country_id = 2 or country_id = 3;",
+      "localPreview": "select country_id from city where country_id IN (1, 2, 3);",
+      "fixedOutput": "select country_id from city where country_id in (1, 2, 3)",
+      "sameAfterFixedStandard": true
+    },
+    {
+      "line": 725,
+      "original": "select country_id from city where country_id != 1 or country_id != 2 or country_id = 3;",
+      "localPreview": null,
+      "fixedOutput": "select country_id from city where country_id != 1 or country_id != 2 or country_id = 3",
+      "sameAfterFixedStandard": true
+    },
+    {
+      "line": 730,
+      "original": "select country_id from city where col = 1 or col is null;",
+      "localPreview": null,
+      "fixedOutput": "select country_id from city where col = 1 or col is null",
+      "sameAfterFixedStandard": true
+    },
+    {
+      "line": 734,
+      "original": "select country_id from city where col1 = 1 or col2 = 1 or col2 = 2;",
+      "localPreview": "select country_id from city where col1 = 1 OR col2 IN (1, 2);",
+      "fixedOutput": "select country_id from city where col1 = 1 or col2 in (1, 2)",
+      "sameAfterFixedStandard": true
+    },
+    {
+      "line": 738,
+      "original": "select country_id from city where col1 = 1 or col2 = 1 or col2 = 2 or col1 = 3;",
+      "localPreview": "select country_id from city where col2 IN (1, 2) OR col1 IN (1, 3);",
+      "fixedOutput": "select country_id from city where col2 in (1, 2) or col1 in (1, 3)",
+      "sameAfterFixedStandard": true
+    },
+    {
+      "line": 742,
+      "original": "select country_id from city where (col1 = 1 or col2 = 1 or col2 = 2 ) or col1 = 3;",
+      "localPreview": "select country_id from city where (col1 = 1 OR col2 IN (1, 2)) OR col1 = 3;",
+      "fixedOutput": "select country_id from city where (col1 = 1 or col2 in (1, 2)) or col1 = 3",
+      "sameAfterFixedStandard": true
+    },
+    {
+      "line": 746,
+      "original": "select country_id from city where col1 = 1 or (col2 = 1 or col2 = 2 ) or col1 = 3;",
+      "localPreview": "select country_id from city where (col2 IN (1, 2)) OR col1 IN (1, 3);",
+      "fixedOutput": "select country_id from city where (col2 in (1, 2)) or col1 in (1, 3)",
+      "sameAfterFixedStandard": true
+    }
+  ]
+}

@@ -33,6 +33,18 @@ class TraditionalGlossaryTest {
         assertEquals(List.of("SIMPLE","ref","Using join buffer"),r.explanations().stream().filter(TraditionalPlan.Explanation::highlighted).map(TraditionalPlan.Explanation::term).toList());
         var where=r.explanations().getLast();assertEquals("Impossible WHERE",where.term());assertTrue(where.meaning().contains("不可能"));
     }
+    @Test void fixedTranslationUsesSubstringExceptionsNotNativeExtraParsing(){
+        var opts=new TraditionalPlan.Options(Set.of("SIMPLE"),Set.of("ALL"),0,0,Set.of("Using filesort","Using index"));
+        var nativePlan=sdk.inspectTraditionalPlan(header+"SIMPLE\tt\tALL\tFirstMatch(Using filesort); Using index condition; Backward index scan\n"
+                +"DEPENDENT UNION\tu\tref\tUsing index for group-by; Impossible WHERE noticed after reading const tables",opts);
+        var fixed=nativePlan.withFixedGlossary(opts);
+        var terms=fixed.explanations();
+        assertTrue(terms.stream().anyMatch(e->e.term().equals("Using filesort")&&e.highlighted()&&e.paths().equals(List.of("rows[0]"))));
+        assertTrue(terms.stream().anyMatch(e->e.term().equals("Using index")&&e.paths().equals(List.of("rows[1]"))));
+        assertTrue(terms.stream().noneMatch(e->Set.of("Backward index scan","Impossible WHERE","DEPENDENT UNION").contains(e.term())));
+        assertFalse(terms.stream().filter(e->e.term().equals("SIMPLE")).findFirst().orElseThrow().highlighted());
+        assertEquals(nativePlan.findings(),fixed.findings());assertEquals(nativePlan.rows(),fixed.rows());
+    }
     @Test void jsonAccessModesReuseGlossaryWithoutInventingSelectTypeOrExtra(){
         var json="""
           {"query_block":{"nested_loop":[{"table":{"table_name":"t","access_type":"ALL"}},

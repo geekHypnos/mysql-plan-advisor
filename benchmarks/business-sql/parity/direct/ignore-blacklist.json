@@ -1,0 +1,147 @@
+[
+  {
+    "sql": "select id from t where id=7",
+    "fingerprint": "select id from t where id=?",
+    "ignore": null,
+    "blacklist": null,
+    "fixedCodes": [
+      "OK"
+    ]
+  },
+  {
+    "sql": "select id from t where id=7",
+    "fingerprint": "select id from t where id=?",
+    "ignore": "OK",
+    "blacklist": null,
+    "fixedCodes": []
+  },
+  {
+    "sql": "select id from t where id=7",
+    "fingerprint": "select id from t where id=?",
+    "ignore": "*OK*",
+    "blacklist": null,
+    "fixedCodes": [
+      "OK"
+    ]
+  },
+  {
+    "sql": "select id from t where id=7",
+    "fingerprint": "select id from t where id=?",
+    "ignore": "O",
+    "blacklist": null,
+    "fixedCodes": []
+  },
+  {
+    "sql": "select id from t where id=7",
+    "fingerprint": "select id from t where id=?",
+    "ignore": "*",
+    "blacklist": null,
+    "fixedCodes": [
+      "OK"
+    ]
+  },
+  {
+    "sql": "select * from t where id=7",
+    "fingerprint": "select * from t where id=?",
+    "ignore": "COL.001",
+    "blacklist": null,
+    "fixedCodes": [
+      "OK"
+    ]
+  },
+  {
+    "sql": "select * from t where id=7",
+    "fingerprint": "select * from t where id=?",
+    "ignore": "COL.*",
+    "blacklist": null,
+    "fixedCodes": [
+      "OK"
+    ]
+  },
+  {
+    "sql": "select * from t where id=7",
+    "fingerprint": "select * from t where id=?",
+    "ignore": "*COL*",
+    "blacklist": null,
+    "fixedCodes": [
+      "OK"
+    ]
+  },
+  {
+    "sql": "select * from t where id=7",
+    "fingerprint": "select * from t where id=?",
+    "ignore": "col.*",
+    "blacklist": null,
+    "fixedCodes": [
+      "COL.001"
+    ]
+  },
+  {
+    "sql": "select * from t where id=7",
+    "fingerprint": "select * from t where id=?",
+    "ignore": "COL.00X",
+    "blacklist": null,
+    "fixedCodes": [
+      "COL.001"
+    ]
+  },
+  {
+    "sql": "select id from t where id=7",
+    "fingerprint": "select id from t where id=?",
+    "ignore": null,
+    "blacklist": "select id from t where id=?",
+    "fixedCodes": null
+  },
+  {
+    "sql": "select id from t where id=7",
+    "fingerprint": "select id from t where id=?",
+    "ignore": null,
+    "blacklist": "^SeLeCt",
+    "fixedCodes": null
+  },
+  {
+    "sql": "select id from t where id=7",
+    "fingerprint": "select id from t where id=?",
+    "ignore": null,
+    "blacklist": "^",
+    "fixedCodes": [
+      "OK"
+    ]
+  },
+  {
+    "sql": "select id from t where id=7",
+    "fingerprint": "select id from t where id=?",
+    "ignore": null,
+    "blacklist": "^$",
+    "fixedCodes": [
+      "OK"
+    ]
+  },
+  {
+    "sql": "select id from t where id=7",
+    "fingerprint": "select id from t where id=?",
+    "ignore": null,
+    "blacklist": "[",
+    "fixedCodes": [
+      "OK"
+    ]
+  },
+  {
+    "sql": "select id from t where id=7",
+    "fingerprint": "select id from t where id=?",
+    "ignore": null,
+    "blacklist": "^select id from t where id=7$",
+    "fixedCodes": [
+      "OK"
+    ]
+  },
+  {
+    "sql": "select id from t where id=7",
+    "fingerprint": "select id from t where id=?",
+    "ignore": null,
+    "blacklist": "not_a_match",
+    "fixedCodes": [
+      "OK"
+    ]
+  }
+]

@@ -7,7 +7,7 @@ import java.util.regex.*;
 final class DdlCharacterPolicy {
     private static final String NAME="[A-Za-z_][A-Za-z_0-9]*";
     private static final Pattern DATABASE=Pattern.compile("(?i)\\s*CREATE\\s+(?:DATABASE|SCHEMA)\\s+(?:IF\\s+NOT\\s+EXISTS\\s+)?(?:"+NAME+"|`(?:[^`\\r\\n]|``)+`)");
-    private static final Pattern OPTION=Pattern.compile("(?i)(?:DEFAULT\\s+)?(CHARACTER\\s+SET|CHARSET|COLLATE)\\b(?:\\s*=\\s*|\\s+)("+NAME+")");
+    private static final Pattern OPTION=Pattern.compile("(?i)(?:DEFAULT\\s+)?(CHARACTER\\s+SET|CHARSET|COLLATE)\\b(?:\\s*=\\s*|\\s+)(['\"]?)("+NAME+")\\2");
     private static final Pattern VERSION=Pattern.compile("/\\*!(\\d{5,6})\\s+");
     private final DdlReviewPolicy policy;
     DdlCharacterPolicy(DdlReviewPolicy policy){this.policy=policy;}
@@ -45,7 +45,7 @@ final class DdlCharacterPolicy {
             if(!opt.lookingAt())throw unsupported();
             String kind=opt.group(1).equalsIgnoreCase("COLLATE")?"COLLATE":"CHARSET";
             if(!seen.add(kind))throw unsupported();
-            var span=new Evidence.Span(opt.start(2),opt.end(2));String value=opt.group(2);
+            var span=new Evidence.Span(opt.start(3),opt.end(3));String value=opt.group(3);
             check(kind,value,Evidence.sql(span,"fragment",value,"sql"),guard==null?"":"版本条件 "+guard+" 生效时，",out);
             i=opt.end();
         }

@@ -21,6 +21,27 @@ class IndexWidthTest {
         assertEquals(List.of("s"),c.columns());assertEquals(Map.of("s",191),c.prefixLengths());
         assertTrue(c.validation().contains("选择性"));assertEquals(4,f.queries.size());assertEquals(0,f.closed);
     }
+    @Test void engineLimitsClampButNeverEnlargeTheConfiguredBudget()throws Exception{
+        columns(col("s","varchar","400","1600"));
+        var generous=new AnalyzeOptions(1,10,99,9999,9999);
+        for(var fmt:List.of("Compact","Redundant","Dynamic","Compressed")){
+            f.rowFormat=fmt;f.pageBytes="16384";
+            assertEquals(Set.of("Compact","Redundant").contains(fmt)?Map.of("s",191):Map.of(),
+                    analyze("WHERE s='abc'",generous).getFirst().prefixLengths(),fmt);
+        }
+        f.rowFormat="Dynamic";
+        for(var page:List.of("4096","8192","16384","32768","65536")){
+            f.pageBytes=page;assertEquals(switch(page){case "4096"->Map.of("s",191);case "8192"->Map.of("s",383);default->Map.of();},
+                    analyze("WHERE s='abc'",generous).getFirst().prefixLengths(),page);
+        }
+        assertEquals(Map.of("s",24),analyze("WHERE s='x'",new AnalyzeOptions(1,10,99,100,9999)).getFirst().prefixLengths());
+    }
+    @Test void smallPageLimitsCompositeAsWellAsIndividualParts()throws Exception{
+        columns(col("a","varbinary","700","700"),col("b","varbinary","700","700"));
+        f.rowFormat="Dynamic";f.pageBytes="4096";
+        var c=analyze("WHERE a='x' AND b='y'",new AnalyzeOptions(1,10,99,3072,3072)).getFirst();
+        assertEquals(List.of("a","b"),c.columns());assertEquals(Map.of("b",66),c.prefixLengths());
+    }
     @Test void binaryBoundaryAndSourceIndexSuppression()throws Exception{
         columns(col("s","varbinary","767","767"));
         assertTrue(analyze("WHERE s='a'",AnalyzeOptions.DEFAULT).getFirst().prefixLengths().isEmpty());

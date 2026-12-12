@@ -1,0 +1,12 @@
+{
+  "batch_id": "public-qan-july1-7-s01",
+  "scope": "QAN 实例 3，查询类关联单一归档 schema S01；只统计已发布的类指标，不等于按每次执行的默认库拆账",
+  "source": "https://github.com/percona/qan-api/tree/44dc676879a470120e39e39593083854e4248987/test/qan",
+  "mysql_version": "MySQL，原服务端小版本未发布",
+  "fingerprint_version": "上游 QAN class checksum + fingerprint，冻结 44dc676879a470120e39e39593083854e4248987，原采集器版本未知",
+  "timezone": "UTC",
+  "window_start": "2013-07-01T00:00:00+00:00",
+  "window_end": "2013-07-08T00:00:00+00:00",
+  "rank_by": "total_ms",
+  "top_n": 20
+}

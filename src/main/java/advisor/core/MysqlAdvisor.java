@@ -2,12 +2,13 @@ package advisor.core;
 
 import java.sql.*;
 import java.util.*;
-import net.sf.jsqlparser.statement.Statement;
 import net.sf.jsqlparser.util.TablesNamesFinder;
 
 public final class MysqlAdvisor {
+    // SOAR's raw callback uses RE2 ASCII whitespace and a prefix, not an SQL token boundary.
+    // Keep only the command in evidence (never include the database identifier).
     private static final java.util.regex.Pattern CLIENT_COMMAND =
-            java.util.regex.Pattern.compile("^(USE(?=\\s)|SHOW\\s+DATABASES\\b)",java.util.regex.Pattern.CASE_INSENSITIVE);
+            java.util.regex.Pattern.compile("^(USE(?=[ \\t\\n\\f\\r])|SHOW[ \\t\\n\\f\\r]+DATABASES)",java.util.regex.Pattern.CASE_INSENSITIVE);
 
     /** Offline client-text lint only; an empty finding list does not certify a valid statement. */
     public List<Finding> reviewClientDelimiter(String text){return reviewClientDelimiter(text,";");}
@@ -30,7 +31,10 @@ public final class MysqlAdvisor {
         return TraditionalPlanCapture.read(borrowed,SelectGuard.parseOnline(sql),Objects.requireNonNull(rules),Objects.requireNonNull(capture));
     }
     public OfflineSqlCandidate joinMembership(Connection borrowed,String sql){return MembershipJoin.rewrite(borrowed,sql);}
+    /** Explicit offline comparison with SOAR's single-table rewrite, without uniqueness proof. */
+    public OfflineSqlCandidate previewUnprovenDistinctStar(String sql){return DistinctStar.previewUnproven(sql);}
     public OfflineSqlCandidate removeDistinctStar(Connection borrowed,String sql) throws SQLException {return DistinctStar.remove(borrowed,sql);}
+    public OfflineSqlCandidate previewUnprovenCountStar(String sql){return FixedCountStar.preview(sql);}
     public OfflineSqlCandidate rewriteCountStar(Connection borrowed,String sql) throws SQLException {return CountStar.expand(borrowed,sql);}
     public OfflineSqlCandidate nameInsertColumns(Connection borrowed,String sql) throws SQLException {return InsertColumns.expand(borrowed,sql);}
     /** Like nameInsertColumns, but allow read-only source projection metadata to resolve wildcards. */
@@ -48,6 +52,16 @@ public final class MysqlAdvisor {
     public AnalysisReport reviewComparisons(Connection borrowed,String sql){
         return boundComparisonReview(borrowed,SelectGuard.parseForComparisons(sql));
     }
+    /** Attested local workload: compare dictionary definitions only, never submit the input SELECT. */
+    public PreparedMetadataAudit prepareLocalComparisons(String sql){
+        var branches=SelectGuard.parseForComparisons(sql);
+        requireLocalReadTables(branches);
+        return c->{
+            var report=boundComparisonReview(c,branches);
+            if(!report.warnings().isEmpty())throw new IllegalArgumentException("无法确认比较操作数的持久表定义。");
+            return report.findings();
+        };
+    }
     /** Only conditions on the read side; never execute or EXPLAIN the supplied write. */
     public AnalysisReport reviewMutationComparisons(Connection borrowed,String sql){
         return boundComparisonReview(borrowed,MutationIndexSources.blocks(sql,true));
@@ -57,6 +71,7 @@ public final class MysqlAdvisor {
         var facts=ColumnResolver.resolve(branches,metadata.columns());
         var defs=metadata.boundColumns(facts);
         var hits=new ArrayList<Finding>();
+        ComparisonReview.inspectUsing(facts,metadata,hits);
         for(var fact:facts.predicates())ComparisonReview.inspect(fact,defs,hits,ComparisonReview.Mode.LITERAL_FAMILIES);
         return new AnalysisReport(hits,List.of(),List.of(),metadata.warnings());
     }
@@ -65,12 +80,75 @@ public final class MysqlAdvisor {
         return SchemaIndexReview.page(borrowed,schema,afterTable,maxTables);
     }
     /** Read the session's index names for a qualified candidate; return text only, never reserve or apply it. */
+    /** Same-table proposals, in order; names are checked against installed and preceding proposed keys, not reserved. */
+    public List<String> previewAddIndexNames(Connection borrowed,List<IndexCandidate> candidates,String prefix)throws SQLException{
+        return ExistingIndexReview.previewNames(Objects.requireNonNull(borrowed),List.copyOf(candidates),prefix);
+    }
     public String previewAddIndex(Connection borrowed,IndexCandidate candidate,String preferredName)throws SQLException{
         return ExistingIndexReview.previewAdd(Objects.requireNonNull(borrowed),Objects.requireNonNull(candidate),preferredName);
     }
     /** Advisory only: query the current session's read-source definitions, never EXPLAIN or execute a write. */
     public AnalysisReport reviewMutationIndexes(Connection borrowed,String sql,AnalyzeOptions options){
         return boundIndexReview(borrowed,MutationIndexSources.blocks(sql,true),options);
+    }
+    @FunctionalInterface public interface PreparedIndexRead {
+        AnalysisReport inspect(Connection c);
+        default AnalysisReport inspectForWorkload(Connection c)throws SQLException{return inspect(c);}
+        /** True if admission specifically forbids upgrading metadata review to a row sample. */
+        default boolean catalogOnly(){return false;}
+    }
+    /** Admit the complete write offline; the returned operation only inspects the captured read-side AST. */
+    public PreparedIndexRead prepareWorkloadWriteIndexes(String sql){
+        return prepareWorkloadWriteIndexes(sql,AnalyzeOptions.DEFAULT);
+    }
+    public PreparedIndexRead prepareWorkloadWriteIndexes(String sql,AnalyzeOptions options){
+        var branches=MutationIndexSources.blocks(sql,true);
+        // Includes the destination even when it contributes no read-side columns.
+        Set<String> all=new TablesNamesFinder().getTables(OfflineInput.single(JoinedWritePreview.normalizeUsingDelete(sql)));
+        if(all.stream().anyMatch(name->name.contains(".")))throw new IllegalArgumentException("不重定向写语句中的限定表。");
+        return c->boundIndexReview(c,branches,options);
+    }
+    public static final class DoubleQuoteModeRequired extends IllegalArgumentException {
+        DoubleQuoteModeRequired(){super("需要独立确认双引号在来源会话中的含义。");}
+    }
+    /** Capture only local SELECT sources; this is not authority to EXPLAIN or run the sample. */
+    public PreparedIndexRead prepareWorkloadQueryIndexes(String sql,AnalyzeOptions options){
+        return prepareWorkloadQueryIndexes(sql,options,null,false);
+    }
+    /** Metadata only. Caller has verified this exact database is both the attested source
+     * and the connected target. Null preserves the unqualified-only contract.
+     * Only an independent source-session attestation may enable a literal view. */
+    public PreparedIndexRead prepareWorkloadQueryIndexes(String sql,AnalyzeOptions options,String exactDatabase,boolean sourceDoubleQuoteLiterals){
+        String view=sourceDoubleQuoteLiterals?SelectGuard.indexLiteralView(sql):sql;
+        var branches=SelectGuard.parseForIndexHints(view,true);
+        boolean onlyCatalog=requireLocalReadTables(branches,exactDatabase) || !view.equals(sql);
+        return new PreparedIndexRead(){
+            public AnalysisReport inspect(Connection c){return boundIndexReview(c,branches,options);}
+            public AnalysisReport inspectForWorkload(Connection c)throws SQLException{
+                if(onlyCatalog || !options.fixedSortPolicy() || branches.size()<2 || options.maxIndexColumns()==0)
+                    return inspect(c);
+                var metadata=MetadataReader.read(c,readTables(branches),false);
+                var facts=ColumnResolver.resolve(branches,metadata.columns());
+                var advisor=IndexAdvisor.prepare(facts,metadata,options);
+                var display=advisor.unionDisplay(c,facts,options);
+                return boundIndexReview(branches,options,metadata,facts,advisor,display);
+            }
+            public boolean catalogOnly(){return onlyCatalog;}
+        };
+    }
+    private static void requireLocalReadTables(List<ParsedQuery> branches){
+        requireLocalReadTables(branches,null);
+    }
+    private static boolean requireLocalReadTables(List<ParsedQuery> branches,String exactDatabase){
+        var names=readTables(branches);
+        if(names.isEmpty() || names.stream().anyMatch(name->{
+            int dot=name.indexOf('.');
+            if(dot>=0 && !name.substring(0,dot).equals(exactDatabase))return true;
+            String table=name.substring(dot+1);
+            return !MetadataReader.validName(table) || !table.matches("[A-Za-z_][A-Za-z_0-9]*");
+        }))
+            throw new IllegalArgumentException("只检查来源明确且库名可确认的本库基础表。");
+        return names.stream().anyMatch(name->name.indexOf('.')>=0);
     }
     /** Metadata-only review of the SELECT index grammar, including independent UNION branches. */
     public AnalysisReport reviewQueryIndexes(Connection borrowed,String sql,AnalyzeOptions options){
@@ -81,16 +159,47 @@ public final class MysqlAdvisor {
         if(options.maxIndexColumns()==0)return new AnalysisReport(List.of(),List.of(),List.of(),List.of("maxIndexColumns=0：未请求索引候选。"));
         var metadata=MetadataReader.read(borrowed,readTables(branches),false);
         var facts=ColumnResolver.resolve(branches,metadata.columns());
-        return new AnalysisReport(List.of(),IndexAdvisor.suggest(facts,metadata,options),List.of(),metadata.warnings());
+        return boundIndexReview(branches,options,metadata,facts,IndexAdvisor.prepare(facts,metadata,options),null);
+    }
+    private static AnalysisReport boundIndexReview(List<ParsedQuery> branches,AnalyzeOptions options,MetadataReader metadata,
+            QueryFacts facts,IndexAdvisor advisor,AnalysisReport.FixedIndexView display){
+        var keys=new ArrayList<Finding>();
+        var defs=metadata.boundColumns(facts);
+        ComparisonReview.inspectUsing(facts,metadata,keys);
+        for(var predicate:facts.predicates())ComparisonReview.inspect(predicate,defs,keys,ComparisonReview.Mode.LITERAL_FAMILIES);
+        for(var q:branches)if(q.ast().getGroupBy()!=null || q.ast().getOrderByElements()!=null)
+            keys.addAll(SqlRules.fixedKeys(q,branches.size()==1?facts:ColumnResolver.resolve(List.of(q),metadata.columns()),metadata));
+        var physical=advisor.candidates(options,Map.of(),0);
+        return new AnalysisReport(keys,physical,List.of(),metadata.warnings(),advisor.omissions(),
+                display!=null?display:advisor.fixedReferences(options,physical));
     }
     private static Set<String> readTables(List<ParsedQuery> branches){
         var tables=new TreeSet<String>();
-        for(var branch:branches)tables.addAll(new TablesNamesFinder().getTables((Statement)branch.ast()));
+        for(var branch:branches)tables.addAll(branch.physicalTables());
         tables.removeIf("DUAL"::equalsIgnoreCase); // unqualified dummy FROM has no dictionary
         return tables;
     }
-    public List<OfflineIndexHint> inspectMutationIndexHints(String sql){return OfflineIndexes.inspectMutation(sql);}
-    public List<OfflineIndexHint> inspectIndexHints(String sql){return OfflineIndexes.inspect(sql);}
+    /** An upstream display target that did not yield a physical hint. Not an index candidate. */
+    public record FixedIndexReference(String target,String column,Evidence.Span span){
+        public String preview(String prefix){
+            var ddl=new IndexCandidate(target,List.of(column),"","");
+            return ddl.previewAddIndex(ddl.suggestedName(prefix));
+        }
+    }
+    public record OfflineIndexReview(List<OfflineIndexHint> hints,List<AnalysisReport.IndexSuffixOmission> omissions,
+                                     List<FixedIndexReference> unattachedFixedReferences){
+        public OfflineIndexReview(List<OfflineIndexHint> hints,List<AnalysisReport.IndexSuffixOmission> omissions){
+            this(hints,omissions,List.of());
+        }
+        public OfflineIndexReview{hints=List.copyOf(hints);omissions=List.copyOf(omissions);unattachedFixedReferences=List.copyOf(unattachedFixedReferences);}
+    }
+    public OfflineIndexReview inspectIndexHintReport(String sql,boolean mutation,boolean fixedNoEnv){
+        return OfflineIndexes.review(sql,mutation,fixedNoEnv);
+    }
+    public List<OfflineIndexHint> inspectMutationIndexHints(String sql){return inspectIndexHintReport(sql,true,false).hints();}
+    /** Fixed index-advisor comparison without a catalog or a default database; previews always name the source table. */
+    public List<OfflineIndexHint> inspectFixedNoEnvIndexHints(String sql,boolean mutation){return inspectIndexHintReport(sql,mutation,true).hints();}
+    public List<OfflineIndexHint> inspectIndexHints(String sql){return inspectIndexHintReport(sql,false,false).hints();}
     /** Explicit review text only: the caller has checked dependencies and accepts the DDL semantics. */
     public String previewDropCoveredIndex(Connection borrowed,String table,String oldName,String retainedName,boolean dependenciesReviewed){
         return ExistingIndexReview.previewDropCovered(borrowed,table,oldName,retainedName,dependenciesReviewed);
@@ -109,11 +218,21 @@ public final class MysqlAdvisor {
     public StatementRewriteSequence rewriteStatement(String sql,Set<StatementRewriteSequence.Rule> enabled){
         return StatementRewriteSequence.apply(null,sql,enabled,false);
     }
+    /** The client terminator is used only on the final offline formatting step. */
+    public StatementRewriteSequence rewriteStatement(String sql,Set<StatementRewriteSequence.Rule> enabled,String delimiter){
+        return StatementRewriteSequence.apply(null,sql,enabled,false,delimiter);
+    }
     public StatementRewriteSequence rewriteStatement(Connection borrowed,String sql,Set<StatementRewriteSequence.Rule> enabled){
         return StatementRewriteSequence.apply(Objects.requireNonNull(borrowed),sql,enabled,false);
     }
+    public OfflineSqlCandidate standardize(String sql){return SurfaceRewrite.standard(sql);}
+    public OfflineSqlCandidate finishDelimiter(String sql,String delimiter){return SurfaceRewrite.delimiter(sql,delimiter);}
     public OfflineSqlCandidate removeTrueFilters(String sql){return ConstantFilter.remove(sql);}
     public OfflineSqlCandidate removePredicateParentheses(String sql){return PredicateParentheses.remove(sql);}
+    /** Offline reference only. The upstream NOT IN output can contain an unbound column. */
+    public OfflineSqlCandidate previewUnprovenMembership(String sql){return MembershipJoin.reference(sql);}
+    public OfflineSqlCandidate previewUnprovenOrToIn(String sql){return FixedOrToIn.preview(sql);}
+    public OfflineSqlCandidate previewUnprovenGroupedHaving(String sql){return GroupedHaving.preview(sql);}
     public OfflineSqlCandidate pushHaving(String sql){return HavingRewrite.push(sql);}
     public OfflineSqlCandidate pushHaving(Connection borrowed,String sql){return HavingRewrite.push(Objects.requireNonNull(borrowed),sql);}
     public OfflineSqlCandidate rewriteUnorderedGroups(String sql,boolean acceptsUnordered){return UnorderedGroups.rewrite(sql,acceptsUnordered);}
@@ -121,6 +240,7 @@ public final class MysqlAdvisor {
     public OfflineSqlCandidate normalizeIntegerWidths(String sql,boolean legacyWidthRequested){return IntegerWidths.normalize(sql,legacyWidthRequested);}
     public OfflineSqlCandidate resetCreateAutoIncrement(String sql,boolean acceptsNewSequence){return CreateOptionsRewrite.rewrite(sql,CreateOptionsRewrite.Option.AUTO_INCREMENT,acceptsNewSequence);}
     public OfflineSqlCandidate rewriteCreateEngine(String sql,boolean acceptsEngineChange){return CreateOptionsRewrite.rewrite(sql,CreateOptionsRewrite.Option.ENGINE,acceptsEngineChange);}
+    public OrderedDdlReview reviewOrderedDdl(List<String> statements,boolean merge,boolean acceptsChangedDdlBoundaries){return AlterMerger.ordered(statements,merge,acceptsChangedDdlBoundaries);}
     public AlterMergeCandidate mergeAlter(String sql){return AlterMerger.merge(sql);}
     /** Explicitly accept a final same-schema rename of the single table; never executes DDL. */
     public AlterMergeCandidate mergeAlter(String sql,boolean acceptTerminalRename){return AlterMerger.merge(sql,acceptTerminalRename);}
@@ -129,15 +249,47 @@ public final class MysqlAdvisor {
     public List<Finding> reviewAlterLobCount(Connection borrowed,String sql,ReviewLimits limits){return AlterLobReview.inspect(borrowed,sql,limits.get(ReviewLimits.Limit.LOB_COLUMNS));}
     /** Prepared offline; implementations issue only SHOW CREATE TABLE for local target names. */
     @FunctionalInterface public interface PreparedMetadataAudit{List<Finding> inspect(Connection c);}
-    public PreparedMetadataAudit prepareWorkloadMetadata(String sql){
+    public PreparedMetadataAudit prepareWorkloadMetadata(String sql){return prepareWorkloadMetadata(sql,ReviewLimits.DEFAULT);}
+    public PreparedMetadataAudit prepareWorkloadMetadata(String sql,ReviewLimits limits){return prepareWorkloadMetadata(sql,limits,false);}
+    public PreparedMetadataAudit prepareWorkloadMetadata(String sql,ReviewLimits limits,boolean fixedOperands){
         var lexer=net.sf.jsqlparser.parser.CCJSqlParserUtil.newParser(sql);
         return switch(lexer.getNextToken().image.toUpperCase(Locale.ROOT)){
             case "CREATE" -> prepareInheritedKey(sql);
-            case "UPDATE" -> UpdateKeyReview.prepare(sql,true);
-            case "ALTER" -> AlterLobReview.prepare(sql,ReviewLimits.DEFAULT.get(ReviewLimits.Limit.LOB_COLUMNS),true);
+            case "UPDATE" -> UpdateKeyReview.prepare(sql,true,fixedOperands);
+            case "ALTER" -> AlterLobReview.prepare(sql,limits.get(ReviewLimits.Limit.LOB_COLUMNS),true);
             default -> null;
         };
     }
+    /** Preflight for the workload dictionary-only route; this is never authority to submit the input SQL. */
+    @FunctionalInterface public interface PreparedLocalRewrite{OfflineSqlCandidate build(Connection c)throws SQLException;}
+    /** Only dictionary reads. Validate both sides before obtaining a connection. */
+    @FunctionalInterface public interface PreparedLocalSteps{List<StatementRewriteSequence.Step> build(Connection c)throws SQLException;}
+    public PreparedLocalSteps prepareLocalWriteProjection(String sql,boolean includeTargetColumns){
+        return InsertColumns.prepareLocalProjection(sql,includeTargetColumns);
+    }
+    /** Metadata-only SELECT projection sequence. No EXPLAIN or sample execution. */
+    public PreparedLocalSteps prepareLocalSelectProjection(String sql,Set<StatementRewriteSequence.Rule> rules){
+        return StatementRewriteSequence.localProjection(sql,rules);
+    }
+    public Optional<PreparedLocalRewrite> prepareLocalRewriteMetadata(String sql,StatementRewriteSequence.Rule rule){
+        if(rule==StatementRewriteSequence.Rule.INSERT_COLUMNS)return Optional.of(InsertColumns.prepareLocal(sql));
+        if(rule==StatementRewriteSequence.Rule.STAR_TO_COLUMNS)return Optional.of(StarExpansion.prepareLocal(sql));
+        if(rule==StatementRewriteSequence.Rule.COUNT_STAR)return Optional.of(CountStar.prepare(sql,true));
+        if(rule==StatementRewriteSequence.Rule.SUB_TO_JOIN)return Optional.of(MembershipJoin.prepare(sql,true)::apply);
+        if(!(OfflineInput.single(sql) instanceof net.sf.jsqlparser.statement.select.PlainSelect p) ||
+                !(p.getFromItem() instanceof net.sf.jsqlparser.schema.Table t) || t.getSchemaName()!=null ||
+                !SelectGuard.list(p.getJoins()).isEmpty() || p.getLimit()!=null ||
+                ColumnResolver.resolve(new ParsedQuery(sql,p),Map.of()).blockCount()!=1)return Optional.empty();
+        if(rule==StatementRewriteSequence.Rule.DISTINCT_STAR){
+            return Optional.of(DistinctStar.prepare(sql));
+        }
+        if(rule==StatementRewriteSequence.Rule.HAVING && p.getHaving()!=null && p.getGroupBy()!=null){
+            return Optional.of(GroupedHaving.prepare(sql,p,t)::apply);
+        }
+        return Optional.empty();
+    }
+    /** Metadata-only I20: never submit the DDL to the server. */
+    public PreparedMetadataAudit prepareIndexNameAudit(String sql){return IndexNameHistory.prepareInstalled(sql);}
     private PreparedMetadataAudit prepareInheritedKey(String sql){
         String id="(?:[a-z_][a-z0-9_]*|`[a-z_][a-z0-9_]*`)";
         if(!sql.matches("(?i)\\s*CREATE\\s+TABLE\\s+"+id+"\\s+LIKE\\s+"+id+"\\s*;?\\s*"))return null;
@@ -172,10 +324,11 @@ public final class MysqlAdvisor {
         return reviewMutationSql(sql,DdlReviewPolicy.DEFAULT.withAllowedCollations(allowedCollations),limits);
     }
     /** Per-request offline review; dictionary/DDL policy does not modify rewrite contracts. */
-    public List<Finding> reviewMutationSql(String sql,DdlReviewPolicy policy,ReviewLimits limits){
+    public List<Finding> reviewMutationSql(String sql,DdlReviewPolicy policy,ReviewLimits limits){return reviewMutationSql(sql,policy,limits,false);}
+    public List<Finding> reviewMutationSql(String sql,DdlReviewPolicy policy,ReviewLimits limits,boolean fixedSoarReview){
         Objects.requireNonNull(policy);
         int maxFingerprintBytes=limits.get(ReviewLimits.Limit.FINGERPRINT_BYTES);
-        return FingerprintLength.append(ChainedComparison.review(sql,s->new MutationReview(s,policy,limits).inspect()),sql,maxFingerprintBytes);
+        return FingerprintLength.append(ChainedComparison.review(sql,s->new MutationReview(s,policy,limits,fixedSoarReview).inspect(),fixedSoarReview),sql,maxFingerprintBytes);
     }
     /** GROUP BY alias diagnostics only; reads persistent definitions, never executes the statement. */
     public List<Finding> reviewGroupByAliases(Connection borrowed,String sql){
@@ -192,9 +345,10 @@ public final class MysqlAdvisor {
     public List<Finding> reviewSql(String sql,int maxFingerprintBytes){
         return reviewSql(sql,new ReviewLimits(java.util.Map.of(ReviewLimits.Limit.FINGERPRINT_BYTES,maxFingerprintBytes)));
     }
-    public List<Finding> reviewSql(String sql,ReviewLimits limits){
+    public List<Finding> reviewSql(String sql,ReviewLimits limits){return reviewSql(sql,limits,false);}
+    public List<Finding> reviewSql(String sql,ReviewLimits limits,boolean fixedSoarReview){
         int maxFingerprintBytes=limits.get(ReviewLimits.Limit.FINGERPRINT_BYTES);
-        return FingerprintLength.append(ChainedComparison.review(sql,s->OfflineReview.review(s,limits)),sql,maxFingerprintBytes);
+        return FingerprintLength.append(ChainedComparison.review(sql,s->OfflineReview.review(s,limits,fixedSoarReview),fixedSoarReview),sql,maxFingerprintBytes);
     }
     /** For normalized Percona fingerprint TEXT, not raw SQL, a MySQL digest, or a hash. */
     public List<Finding> reviewPerconaFingerprint(String fingerprint,int maxBytes){
@@ -215,22 +369,70 @@ public final class MysqlAdvisor {
     }
     /** Prepared offline before opening an isolated workload connection. An explicit database
      * qualifier is not remapped to the configured clone. This handle grants EXPLAIN, not execution. */
-    public record PlannedAnalysis(AnalysisReport report,String originalPlanJson){}
+    public record PlannedAnalysis(AnalysisReport report,String originalPlanJson,int metadataWarningCount){
+        public PlannedAnalysis(AnalysisReport report,String originalPlanJson){this(report,originalPlanJson,0);}
+    }
+    public record AutomaticAnalysis(PlannedAnalysis baseline, OptimizationCandidates alternatives){}
     public final class PreparedAnalysis {
         private final ParsedQuery parsed;
-        private PreparedAnalysis(ParsedQuery parsed){this.parsed=parsed;}
-        public boolean hasQualifiedTable(){
-            return new TablesNamesFinder<Void>().getTables((Statement)parsed.ast()).stream().anyMatch(t->t.contains("."));
+        private final AnalyzeOptions options;
+        private final AutomaticShape extension;
+        public AutomaticShape extension(){return extension;}
+        private PreparedAnalysis(ParsedQuery parsed,AnalyzeOptions options){this(parsed,options,null);}
+        private PreparedAnalysis(ParsedQuery parsed,AnalyzeOptions options,AutomaticShape extension){
+            this.parsed=parsed;this.options=Objects.requireNonNull(options);this.extension=extension;
         }
-        public PlannedAnalysis inspect(Connection c) throws SQLException{return analyzeWithPlan(c,parsed,AnalyzeOptions.DEFAULT);}
+        public String explainGenerated(Connection c,String sql)throws SQLException{
+            var target=SelectGuard.parseForAnalysis(sql);
+            if(!parsed.physicalTables().equals(target.physicalTables()))throw SelectGuard.unsupported();
+            return ExplainReader.read(c,target);
+        }
+        public boolean hasQualifiedTable(){
+            return parsed.physicalTables().stream().anyMatch(t->t.contains("."));
+        }
+        /** Reuse this admitted tree for dictionary-only comparison evidence; no plan or row execution. */
+        public AnalysisReport comparisonDefinitions(Connection c){return boundComparisonReview(c,List.of(parsed));}
+        public String ordinaryExplainSql(){return "EXPLAIN FORMAT=JSON "+parsed.sql();}
+        public TraditionalPlan traditional(Connection c,TraditionalPlan.Options rules,TraditionalPlan.Capture capture)throws SQLException{
+            return TraditionalPlanCapture.read(c,parsed,rules,capture);
+        }
+        /** Planning only: the caller must establish date integrity separately in the same snapshot. */
+        public AutomaticAnalysis inspectAutomatic(Connection c,boolean validDates)throws SQLException{
+            if(extension!=null && !extension.confirm(c))throw new IllegalArgumentException(extension.proofFailure());
+            String json=ExplainReader.read(c,parsed);
+            var md=MetadataReader.read(c,parsed.physicalTables(),parsed.ast().getGroupBy()!=null);
+            var result=assess(parsed,parseExplain(json),options,md);
+            return new AutomaticAnalysis(new PlannedAnalysis(result.report(),json,md.warnings().size()),
+                    extension!=null?extension.alternatives(result.matches(),md,validDates):
+                    OptimizationCandidates.generate(parsed,result.report(),result.matches(),md,validDates));
+        }
+        public PlannedAnalysis inspect(Connection c) throws SQLException{return analyzeWithPlan(c,parsed,options);}
     }
-    public PreparedAnalysis prepareAnalysis(String sql){return new PreparedAnalysis(SelectGuard.parseForAnalysis(sql));}
+    public PreparedAnalysis prepareAutomatic(String sql,AnalyzeOptions options,AutomaticShape.Kind family){
+        if(family==AutomaticShape.Kind.rows)return prepareAnalysis(sql,options);
+        var shape=AutomaticShape.parse(family,sql);
+        return new PreparedAnalysis(shape.query(),options,shape);
+    }
+    public PreparedAnalysis prepareAnalysis(String sql){return prepareAnalysis(sql,AnalyzeOptions.DEFAULT);}
+    public PreparedAnalysis prepareAnalysis(String sql,AnalyzeOptions options){return new PreparedAnalysis(SelectGuard.parseForAnalysis(sql),options);}
 
     /** Lazy creation lets a CLI reject SQL before connecting; this overload owns the new connection. */
     @FunctionalInterface public interface OpenConnection { Connection open() throws SQLException; }
     public AnalysisReport analyzeOwned(OpenConnection factory,String sql,AnalyzeOptions options) throws SQLException {
         var parsed=SelectGuard.parseForAnalysis(sql);
         try(var c=factory.open()) {return analyze(c,parsed,options);}
+    }
+    /** Caller owns the stable read-only isolated snapshot. Never runs the proposed query/write or changes connection state. */
+    public SampledIndexes sampleOnIsolatedSnapshot(Connection c,String sql,boolean mutation,AnalyzeOptions options,int limit,double threshold)throws SQLException{
+        return sampleOnIsolatedSnapshot(c,sql,mutation,options,limit,threshold,false);
+    }
+    public SampledIndexes sampleOnIsolatedSnapshot(Connection c,String sql,boolean mutation,AnalyzeOptions options,int limit,double threshold,boolean fixedUnique)throws SQLException{
+        return sampleOnIsolatedSnapshot(c,sql,mutation,options,limit,threshold,fixedUnique,SampledIndexes.RowGuard.NONE);
+    }
+    /** Optionally check for a row beyond the bounded snapshot before starting COUNT(DISTINCT). */
+    public SampledIndexes sampleOnIsolatedSnapshot(Connection c,String sql,boolean mutation,AnalyzeOptions options,int limit,double threshold,boolean fixedUnique,SampledIndexes.RowGuard guardRows)throws SQLException{
+        var branches=mutation?MutationIndexSources.blocks(sql,true):SelectGuard.parseForIndexHints(sql,true);
+        return IndexSampler.onSnapshot(Objects.requireNonNull(c),branches,readTables(branches),options,limit,threshold,fixedUnique,Objects.requireNonNull(guardRows));
     }
     /** Explicitly measure a bounded isolated copy; never execute the input statement or a candidate. */
     public SampledIndexes sampleIndexCandidates(VerificationConnectionFactory isolated,String sql,AnalyzeOptions options,
@@ -264,10 +466,14 @@ public final class MysqlAdvisor {
     private PlannedAnalysis analyzeWithPlan(Connection c,ParsedQuery q,AnalyzeOptions options)throws SQLException{
         String json=ExplainReader.read(c,q);
         var plan=parseExplain(json);
-        var metadata=MetadataReader.read(c,new TablesNamesFinder().getTables((Statement)q.ast()),q.ast().getGroupBy()!=null);
-        return new PlannedAnalysis(report(q,plan,options,metadata),json);
+        var metadata=MetadataReader.read(c,q.physicalTables(),q.ast().getGroupBy()!=null);
+        return new PlannedAnalysis(report(q,plan,options,metadata),json,metadata.warnings().size());
     }
+    record Assessment(AnalysisReport report,SqlRules.Matches matches){}
     static AnalysisReport report(ParsedQuery q,ExplainPlan plan,AnalyzeOptions options,MetadataReader metadata){
+        return assess(q,plan,options,metadata).report();
+    }
+    static Assessment assess(ParsedQuery q,ExplainPlan plan,AnalyzeOptions options,MetadataReader metadata){
         var facts=ColumnResolver.resolve(q,metadata.columns());
         var findings=new ArrayList<>(StaticRules.run(plan,options,facts.blockCount()==1?q:null));
         var matches=SqlRules.run(q,facts,options,metadata);
@@ -277,6 +483,8 @@ public final class MysqlAdvisor {
         var warnings=new ArrayList<>(metadata.warnings());
         var candidates=new ArrayList<>(SqlRewriter.candidates(q,facts.blockCount(),matches.ranges(),metadata,warnings));
         for(var m:matches.orToIn())m.candidate(q,metadata,warnings).ifPresent(candidates::add);
-        return new AnalysisReport(findings,IndexAdvisor.suggest(facts,metadata,options),candidates,warnings);
+        var advisor=IndexAdvisor.prepare(facts,metadata,options);
+        var physical=advisor.candidates(options,Map.of(),0);
+        return new Assessment(new AnalysisReport(findings,physical,candidates,warnings,advisor.omissions(),advisor.fixedReferences(options,physical)),matches);
     }
 }

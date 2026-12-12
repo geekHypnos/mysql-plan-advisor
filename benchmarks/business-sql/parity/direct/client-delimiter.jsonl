@@ -1,0 +1,14 @@
+{"code":"LIT.004","delimiter":";","sql":"USE db"}
+{"code":"OK","delimiter":";","sql":"USE db;"}
+{"code":"LIT.004","delimiter":";","sql":"SHOW DATABASES_EXTRA"}
+{"code":"OK","delimiter":";","sql":"SHOW DATABASES_EXTRA;"}
+{"code":"LIT.004","delimiter":"//","sql":"SHOW DATABASES2"}
+{"code":"OK","delimiter":"//","sql":"USE s//"}
+{"code":"LIT.004","delimiter":"//","sql":"USE s;"}
+{"code":"LIT.004","delimiter":";","sql":"USE s;\n"}
+{"code":"OK","delimiter":";","sql":"USE\u000bdb"}
+{"code":"OK","delimiter":";","sql":"SHOW\u000bDATABASES"}
+{"code":"LIT.004","delimiter":";","sql":"USE\fdb"}
+{"code":"OK","delimiter":";","sql":" SHOW DATABASES"}
+{"code":"OK","delimiter":";","sql":"SELECT 'USE db'"}
+{"code":"OK","delimiter":";","sql":"USE"}

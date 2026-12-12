@@ -1,0 +1,61 @@
+{
+  "commit": "c12ae96ca63adac5eda38ca07b6d0fdf33a8552b",
+  "soarSha256": "a07b4750e2b5f9a650b8876f98eaa4787ebd4bfabdc60e520124ec157bc1469c",
+  "jarSha256": "598c943ecd45dac9ec9a9573440e9833f6008554ba331f6b97448825d812b39c",
+  "liveMysql": false,
+  "corpora": {
+    "membership": {
+      "matched": 103,
+      "reportSha256": "45790addc98cdaf8617981ecc9887c67cec241ccd1fa4fe3a2cf253c2b3b6bee"
+    },
+    "aliases": {
+      "matched": 52,
+      "reportSha256": "85e9f635652fa87e5d78fa37c992bb146e96be10ba61010f99193f75e9d1e8a8"
+    },
+    "registry": {
+      "matched": 125,
+      "reportSha256": "4eb18f22ac4ae49afd3b9d9e28b96803a7cb7ee887cc182368ad88fb9f275336"
+    },
+    "grammar": {
+      "matched": 113,
+      "reportSha256": "349c85b902d0395a9f3c21830602cf8739d9dfb779ec504b37a68d728798da91"
+    },
+    "statements": {
+      "matched": 103,
+      "reportSha256": "24eb5bbc6a71ae2d0594a757009921e46fb0da9c72188d778d9c2d03faffe2e2"
+    },
+    "rewrite-inputs": {
+      "matched": 107,
+      "reportSha256": "60b6c94f226bcc391968776ff38487cbc134115b2a2794018738626d5ccb231a"
+    },
+    "index-inputs": {
+      "matched": 85,
+      "reportSha256": "3b3a807e589d7155cbb8a0010efd79130a188f827cfdc1dd294ce9e38b56fcd7"
+    }
+  },
+  "heuristic": {
+    "matched": 349,
+    "reportSha256": "f088e4088fc4b98b34714e2d0f15c1741f6db6703e692923e7f13bc344234a21"
+  },
+  "isolated": {
+    "pairs": 116,
+    "reportSha256": "0ecd65e11c2371ed6f7d89a597b8f07e856594ced90bb6ff021b71edf57fea7f"
+  },
+  "offlineRewrites": {
+    "referenceJar": "ebf233dacb98beaf832500d3a12e36b67e1dad9bf019c6aece2ac068d30bf491",
+    "identicalRows": 90,
+    "counts": {
+      "CLI_ERROR": 2,
+      "DIFFERENT": 4,
+      "EXACT": 4,
+      "LEXICAL": 41,
+      "NO_LOCAL_CANDIDATE": 31,
+      "NO_OUTPUT": 8
+    },
+    "reportSha256": "5e7b6af8235196033f0e894a14d39e9817e3ff9dc6eb547d5720e3cbe46020ae"
+  },
+  "orWrites": [
+    "dfa743156056e59eded310b697f96eab514d412167c4e95f768edf42a4ea9540",
+    "dfa743156056e59eded310b697f96eab514d412167c4e95f768edf42a4ea9540"
+  ]
+}

@@ -83,6 +83,42 @@ class FixedGroupingKeyTest {
             assertTrue(fixed(join+clause+" y.title",code).isEmpty());
         }
     }
+    @Test void directProjectionAliasCanProveAConstantKeyWithoutBindingAnExpression(){
+        for(String clause:List.of("group by","order by")){
+            String code=clause.equals("group by")?"GRP.001":"CLA.005";
+            String q="select f.film_id as selected_key from film f where f.film_id=7 "+clause+" selected_key";
+            var hits=fixed(q,code);assertEquals(1,hits.size(),q);
+            assertEquals("selected_key",hits.getFirst().evidence().getFirst().value());
+            assertEquals("f.film_id=7",hits.getFirst().evidence().get(1).value());
+            assertEquals("projection_source",hits.getFirst().evidence().get(2).metric());
+            assertEquals("f.film_id",hits.getFirst().evidence().get(2).value());
+            assertTrue(fixed(q.replace("select f.film_id as","select *,f.film_id as"),code).isEmpty());
+            assertTrue(fixed(q.replace("f.film_id as","YEAR(f.film_id) as"),code).isEmpty());
+            assertTrue(fixed(q.replace(" as selected_key from"," as selected_key,f.title as selected_key from"),code).isEmpty());
+        }
+        String shadow="select film_id as title from film where film_id=7 ";
+        assertTrue(fixed(shadow+"group by title","GRP.001").isEmpty());
+        assertEquals(1,fixed(shadow+"order by title","CLA.005").size());
+    }
+    @Test void comparesGroupingProofWithDirectFixedCallback() throws Exception {
+        var mapper=new com.fasterxml.jackson.databind.ObjectMapper();
+        var rows=java.nio.file.Files.readAllLines(java.nio.file.Path.of("benchmarks/business-sql/parity/direct/group-const.jsonl"));
+        assertFalse(rows.isEmpty());
+        for(var row:rows){
+            var c=mapper.readTree(row);var sql=c.get("sql").asText();
+            var q=SelectGuard.parseForIndexHints(sql,true).getFirst();
+            var hits=SqlRules.fixedKeys(q,ColumnResolver.resolve(List.of(q),META.columns()),META).stream().filter(f->f.code().equals("GRP.001")).toList();
+            assertEquals(c.get("code").asText().equals("GRP.001")?1:0,hits.size(),sql);
+            for(var hit:hits)for(var ev:hit.evidence())assertEquals(ev.value(),sql.substring(ev.span().start(),ev.span().end()));
+
+        }
+    }
+    @Test void nullSafeAnalysisDoesNotExpandTheExecutionGuard(){
+        String sql="select film_id from film where film_id <=> 1 group by film_id";
+        assertThrows(IllegalArgumentException.class,()->SelectGuard.parseOnline(sql));
+        assertThrows(IllegalArgumentException.class,()->SelectGuard.parseForAnalysis(sql.replace("<=>","<= >")));
+        assertThrows(UnboundParameterException.class,()->SelectGuard.parseForIndexHints(sql.replace("1","?"),true));
+    }
     @Test void noMetadataNoClaim(){
         var r=new MysqlAdvisor().analyzeExplain("select d from t where d=1 group by d","{\"query_block\":{\"message\":\"test\"}}");
         assertFalse(r.findings().stream().anyMatch(f->"GRP.001".equals(f.code())));

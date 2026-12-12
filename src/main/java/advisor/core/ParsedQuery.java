@@ -7,6 +7,19 @@ import net.sf.jsqlparser.expression.operators.relational.*;
 import net.sf.jsqlparser.statement.select.PlainSelect;
 
 record ParsedQuery(String sql, PlainSelect ast) {
+    // These admitted SELECT branches have no WITH clause. Only FROM/JOIN Table nodes
+    // are physical reads; never subtract derived aliases globally across query blocks.
+    java.util.Set<String> physicalTables(){
+        var tables=new java.util.TreeSet<String>();
+        var visitor=new net.sf.jsqlparser.util.TablesNamesFinder<Void>(){
+            @Override public <S> Void visit(net.sf.jsqlparser.schema.Table table,S context){
+                tables.add(table.getFullyQualifiedName());return null;
+            }
+        };
+        // Statement traversal ignores column qualifiers (they may be aliases).
+        visitor.getTables((net.sf.jsqlparser.statement.Statement)ast);
+        return tables;
+    }
     // Caller has established one query block. In the accepted SELECT subset
     // only LIMIT or the statement terminator may follow its ORDER BY list.
     java.util.Optional<Evidence> orderByEvidence() {

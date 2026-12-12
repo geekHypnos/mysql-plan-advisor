@@ -1,0 +1,1203 @@
+{
+  "mysql": "8.0.44",
+  "fixture": "synthetic; stable read-only fixture",
+  "jarSha256": "2c67a0f468a53f1a81dd57fb536558cc269854cab07cb0bb15a78dd105889cd2",
+  "cases": [
+    {
+      "line": 218,
+      "rule": "having",
+      "originalErrno": 0,
+      "fixedErrno": 0,
+      "diagnosis": "STATIC_FINDINGS",
+      "verification": "REWRITE_METADATA_ONLY",
+      "fixedVsOriginal": "SAME_LABELS_TYPES_AND_ROWS",
+      "rows": 2,
+      "candidate": "SELECT state, COUNT(*) FROM Drivers WHERE (state IN ('GA', 'TX')) GROUP BY state ORDER BY state",
+      "outcome": "SAME_LABELS_TYPES_AND_ROWS",
+      "ordered": true
+    },
+    {
+      "line": 222,
+      "rule": "having",
+      "originalErrno": 0,
+      "fixedErrno": 0,
+      "diagnosis": "STATIC_FINDINGS",
+      "verification": "REWRITE_METADATA_ONLY",
+      "fixedVsOriginal": "SAME_LABELS_TYPES_AND_ROWS",
+      "rows": 1,
+      "candidate": "SELECT state, COUNT(*) FROM Drivers WHERE (col =1) AND (state IN ('GA', 'TX')) GROUP BY state ORDER BY state",
+      "outcome": "SAME_LABELS_TYPES_AND_ROWS",
+      "ordered": true
+    },
+    {
+      "line": 226,
+      "rule": "having",
+      "originalErrno": 0,
+      "fixedErrno": 0,
+      "diagnosis": "STATIC_FINDINGS",
+      "verification": "REWRITE_METADATA_ONLY",
+      "fixedVsOriginal": "SAME_LABELS_TYPES_AND_ROWS",
+      "rows": 2,
+      "candidate": "SELECT state, COUNT(*) FROM Drivers WHERE (col =1 or col1 =2) AND (state IN ('GA', 'TX')) GROUP BY state ORDER BY state",
+      "outcome": "SAME_LABELS_TYPES_AND_ROWS",
+      "ordered": true
+    },
+    {
+      "line": 329,
+      "rule": "countstar",
+      "originalErrno": 1056,
+      "fixedErrno": 1056,
+      "diagnosis": "STATIC_FINDINGS",
+      "verification": "AGGREGATE_GROUP_ORDINAL",
+      "outcome": "ORIGINAL_REJECTED_NO_EQUIVALENCE"
+    },
+    {
+      "line": 333,
+      "rule": "countstar",
+      "originalErrno": 1054,
+      "fixedErrno": 1064,
+      "diagnosis": "STATIC_FINDINGS",
+      "verification": "UNRESOLVED_COUNT_QUALIFIER",
+      "outcome": "ORIGINAL_REJECTED_NO_EQUIVALENCE"
+    },
+    {
+      "line": 594,
+      "rule": "distinctstar",
+      "originalErrno": 0,
+      "fixedErrno": 0,
+      "diagnosis": "STATIC_FINDINGS",
+      "verification": "REWRITE_METADATA_ONLY",
+      "fixedVsOriginal": "SAME_LABELS_TYPES_AND_ROWS",
+      "rows": 3,
+      "candidate": "SELECT  * FROM film;",
+      "outcome": "SAME_LABELS_TYPES_AND_ROWS",
+      "ordered": false
+    },
+    {
+      "line": 602,
+      "rule": "distinctstar",
+      "originalErrno": 0,
+      "fixedErrno": 0,
+      "diagnosis": "STATIC_FINDINGS",
+      "verification": "REWRITE_METADATA_ONLY",
+      "fixedVsOriginal": "SAME_LABELS_TYPES_AND_ROWS",
+      "rows": 3,
+      "candidate": "SELECT  film.* FROM film;",
+      "outcome": "SAME_LABELS_TYPES_AND_ROWS",
+      "ordered": false
+    },
+    {
+      "line": 720,
+      "rule": "or2in",
+      "originalErrno": 0,
+      "fixedErrno": 0,
+      "diagnosis": "ESTIMATED_PLAN",
+      "verification": "MEASURED",
+      "fixedVsOriginal": "SAME_LABELS_TYPES_AND_ROWS",
+      "rows": 4,
+      "counterSource": "performance_schema.events_statements_history",
+      "measuredPairs": 8,
+      "before": {
+        "accessPlan": [
+          {
+            "estimatedRows": "7",
+            "key": "无",
+            "access": "ALL",
+            "table": "city",
+            "path": "root/table"
+          }
+        ],
+        "rowsExaminedMedian": 7.0,
+        "serverMsMedian": 0.153489
+      },
+      "after": {
+        "accessPlan": [
+          {
+            "estimatedRows": "7",
+            "key": "无",
+            "access": "ALL",
+            "table": "city",
+            "path": "root/table"
+          }
+        ],
+        "rowsExaminedMedian": 7.0,
+        "serverMsMedian": 0.18066749999999998
+      },
+      "candidate": "select country_id from city where country_id IN (1, 2, 3)",
+      "outcome": "SAME_LABELS_TYPES_AND_ROWS",
+      "ordered": false
+    },
+    {
+      "line": 734,
+      "rule": "or2in",
+      "originalErrno": 0,
+      "fixedErrno": 0,
+      "diagnosis": "ESTIMATED_PLAN",
+      "verification": "MEASURED",
+      "fixedVsOriginal": "SAME_LABELS_TYPES_AND_ROWS",
+      "rows": 5,
+      "counterSource": "performance_schema.events_statements_history",
+      "measuredPairs": 8,
+      "before": {
+        "accessPlan": [
+          {
+            "estimatedRows": "7",
+            "key": "无",
+            "access": "ALL",
+            "table": "city",
+            "path": "root/table"
+          }
+        ],
+        "rowsExaminedMedian": 7.0,
+        "serverMsMedian": 0.141536
+      },
+      "after": {
+        "accessPlan": [
+          {
+            "estimatedRows": "7",
+            "key": "无",
+            "access": "ALL",
+            "table": "city",
+            "path": "root/table"
+          }
+        ],
+        "rowsExaminedMedian": 7.0,
+        "serverMsMedian": 0.131623
+      },
+      "candidate": "select country_id from city where col1 = 1 OR col2 IN (1, 2)",
+      "outcome": "SAME_LABELS_TYPES_AND_ROWS",
+      "ordered": false
+    },
+    {
+      "line": 738,
+      "rule": "or2in",
+      "originalErrno": 0,
+      "fixedErrno": 0,
+      "diagnosis": "ESTIMATED_PLAN",
+      "verification": "MEASURED",
+      "fixedVsOriginal": "SAME_LABELS_TYPES_AND_ROWS",
+      "rows": 6,
+      "counterSource": "performance_schema.events_statements_history",
+      "measuredPairs": 8,
+      "before": {
+        "accessPlan": [
+          {
+            "estimatedRows": "7",
+            "key": "无",
+            "access": "ALL",
+            "table": "city",
+            "path": "root/table"
+          }
+        ],
+        "rowsExaminedMedian": 7.0,
+        "serverMsMedian": 0.306315
+      },
+      "after": {
+        "accessPlan": [
+          {
+            "estimatedRows": "7",
+            "key": "无",
+            "access": "ALL",
+            "table": "city",
+            "path": "root/table"
+          }
+        ],
+        "rowsExaminedMedian": 7.0,
+        "serverMsMedian": 0.3411995
+      },
+      "candidate": "select country_id from city where col1 IN (1, 3) OR col2 IN (1, 2)",
+      "outcome": "SAME_LABELS_TYPES_AND_ROWS",
+      "ordered": false
+    },
+    {
+      "line": 742,
+      "rule": "or2in",
+      "originalErrno": 0,
+      "fixedErrno": 0,
+      "diagnosis": "ESTIMATED_PLAN",
+      "verification": "MEASURED",
+      "fixedVsOriginal": "SAME_LABELS_TYPES_AND_ROWS",
+      "rows": 6,
+      "counterSource": "performance_schema.events_statements_history",
+      "measuredPairs": 8,
+      "before": {
+        "accessPlan": [
+          {
+            "estimatedRows": "7",
+            "key": "无",
+            "access": "ALL",
+            "table": "city",
+            "path": "root/table"
+          }
+        ],
+        "rowsExaminedMedian": 7.0,
+        "serverMsMedian": 0.11898149999999999
+      },
+      "after": {
+        "accessPlan": [
+          {
+            "estimatedRows": "7",
+            "key": "无",
+            "access": "ALL",
+            "table": "city",
+            "path": "root/table"
+          }
+        ],
+        "rowsExaminedMedian": 7.0,
+        "serverMsMedian": 0.1388705
+      },
+      "candidate": "select country_id from city where col1 IN (1, 3) OR col2 IN (1, 2)",
+      "outcome": "SAME_LABELS_TYPES_AND_ROWS",
+      "ordered": false
+    },
+    {
+      "line": 746,
+      "rule": "or2in",
+      "originalErrno": 0,
+      "fixedErrno": 0,
+      "diagnosis": "ESTIMATED_PLAN",
+      "verification": "MEASURED",
+      "fixedVsOriginal": "SAME_LABELS_TYPES_AND_ROWS",
+      "rows": 6,
+      "counterSource": "performance_schema.events_statements_history",
+      "measuredPairs": 8,
+      "before": {
+        "accessPlan": [
+          {
+            "estimatedRows": "7",
+            "key": "无",
+            "access": "ALL",
+            "table": "city",
+            "path": "root/table"
+          }
+        ],
+        "rowsExaminedMedian": 7.0,
+        "serverMsMedian": 0.111067
+      },
+      "after": {
+        "accessPlan": [
+          {
+            "estimatedRows": "7",
+            "key": "无",
+            "access": "ALL",
+            "table": "city",
+            "path": "root/table"
+          }
+        ],
+        "rowsExaminedMedian": 7.0,
+        "serverMsMedian": 0.11577399999999999
+      },
+      "candidate": "select country_id from city where col1 IN (1, 3) OR col2 IN (1, 2)",
+      "outcome": "SAME_LABELS_TYPES_AND_ROWS",
+      "ordered": false
+    }
+  ],
+  "metadataLifecycle": [
+    {
+      "line": 906,
+      "rule": "countstar",
+      "first": "CANDIDATE_GENERATED",
+      "disabledSteps": 0,
+      "second": "RULE_PRECONDITION_NOT_MET",
+      "control": "RULE_PRECONDITION_NOT_MET"
+    },
+    {
+      "line": 904,
+      "rule": "sub2join",
+      "first": "CANDIDATE_GENERATED",
+      "disabledSteps": 0,
+      "secondPreparation": "REJECTED_BEFORE_JDBC",
+      "second": "ADMISSION:UNSUPPORTED_ONLINE_SHAPE",
+      "control": "RULE_PRECONDITION_NOT_MET"
+    },
+    {
+      "line": 905,
+      "rule": "star2columns",
+      "first": "CANDIDATE_GENERATED",
+      "disabledSteps": 0,
+      "secondPreparation": "REJECTED_BEFORE_JDBC",
+      "second": "ADMISSION:UNSUPPORTED_ONLINE_SHAPE",
+      "control": "RULE_PRECONDITION_NOT_MET"
+    },
+    {
+      "line": 907,
+      "rule": "insertcolumns",
+      "first": "CANDIDATE_GENERATED",
+      "disabledSteps": 0,
+      "secondPreparation": "REJECTED_BEFORE_JDBC",
+      "second": "ADMISSION:UNSUPPORTED_ONLINE_SHAPE",
+      "controlPreparation": "REJECTED_BEFORE_JDBC",
+      "control": "ADMISSION:UNSUPPORTED_ONLINE_SHAPE"
+    }
+  ],
+  "independentControls": [
+    {
+      "line": 901,
+      "rule": "countstar",
+      "originalErrno": 0,
+      "contrastErrno": 0,
+      "diagnosis": "STATIC_FINDINGS",
+      "verification": "REWRITE_METADATA_ONLY",
+      "outcome": "PROVEN_NON_NULL_CANDIDATE",
+      "count": 3
+    },
+    {
+      "line": 902,
+      "rule": "countstar",
+      "originalErrno": 0,
+      "contrastErrno": 0,
+      "diagnosis": "STATIC_FINDINGS",
+      "verification": "REWRITE_METADATA_ONLY",
+      "outcome": "CORRECTLY_WITHHELD_NON_EQUIVALENT_CANDIDATE",
+      "publicReason": "无法证明基础列非空，按列计数与按行计数可能不同。",
+      "originalCount": 1,
+      "contrastCount": 3
+    },
+    {
+      "line": 903,
+      "rule": "distinctstar",
+      "originalErrno": 0,
+      "contrastErrno": 0,
+      "diagnosis": "STATIC_FINDINGS",
+      "verification": "REWRITE_METADATA_ONLY",
+      "outcome": "CORRECTLY_WITHHELD_NON_EQUIVALENT_CANDIDATE",
+      "publicReason": "未找到能证明投影无重复的非空唯一键，保留去重操作。",
+      "originalCount": 2,
+      "contrastCount": 3
+    }
+  ],
+  "localMetadataRoutes": [
+    {
+      "line": 906,
+      "rule": "countstar",
+      "verification": "REWRITE_METADATA_ONLY",
+      "fragments": [
+        "k",
+        "k IS NOT NULL"
+      ],
+      "outcome": "SAME_LABELS_TYPES_AND_ROWS",
+      "resultRows": 1
+    },
+    {
+      "line": 904,
+      "rule": "sub2join",
+      "verification": "REWRITE_METADATA_ONLY",
+      "fragments": [
+        "o.id IN (SELECT i.id FROM nullable_rows i)"
+      ],
+      "outcome": "SAME_LABELS_TYPES_AND_ROWS",
+      "resultRows": 2
+    },
+    {
+      "line": 905,
+      "rule": "star2columns",
+      "verification": "REWRITE_METADATA_ONLY",
+      "fragments": [
+        "x.*"
+      ],
+      "outcome": "SAME_LABELS_TYPES_AND_ROWS",
+      "resultRows": 2
+    },
+    {
+      "line": 907,
+      "rule": "insertcolumns",
+      "verification": "REWRITE_METADATA_ONLY",
+      "fragments": [
+        "nullable_rows"
+      ],
+      "outcome": "EXACT_WRITE_PREVIEW_ONLY"
+    },
+    {
+      "line": 908,
+      "rule": "insertcolumns",
+      "verification": "REWRITE_METADATA_ONLY",
+      "fragments": [
+        "nullable_rows"
+      ],
+      "outcome": "EXACT_WRITE_PREVIEW_ONLY"
+    },
+    {
+      "line": 909,
+      "rule": "insertcolumns",
+      "verification": "REWRITE_METADATA_ONLY",
+      "affected": 2,
+      "rows": 3,
+      "outcome": "SAME_AFFECTED_AND_STORED_ROWS",
+      "rollbackChecked": true,
+      "invisibleDefaultChecked": true,
+      "candidate": "INSERT INTO write_target (`id`, `v`) VALUES (2,NULL),(3,30)"
+    },
+    {
+      "line": 910,
+      "rule": "insertcolumns",
+      "verification": "REWRITE_METADATA_ONLY",
+      "affected": 3,
+      "rows": 2,
+      "outcome": "SAME_AFFECTED_AND_STORED_ROWS",
+      "rollbackChecked": true,
+      "invisibleDefaultChecked": true,
+      "candidate": "REPLACE INTO write_target (`id`, `v`) SELECT id,v FROM write_source"
+    },
+    {
+      "line": 911,
+      "rule": "insertcolumns",
+      "verification": "REWRITE_METADATA_ONLY",
+      "affected": 2,
+      "rows": 2,
+      "outcome": "SAME_AFFECTED_AND_STORED_ROWS",
+      "rollbackChecked": true,
+      "invisibleDefaultChecked": false,
+      "candidate": "INSERT INTO derived_target (`id`, `v`, `d`) VALUES (1,7,DEFAULT),(2,NULL,DEFAULT)"
+    },
+    {
+      "line": 912,
+      "rule": "insertcolumns",
+      "verification": "REWRITE_METADATA_ONLY",
+      "outcome": "WIDTH_MISMATCH_REFUSED",
+      "originalErrno": 1136
+    },
+    {
+      "line": 913,
+      "rule": "insertcolumns",
+      "verification": "REWRITE_METADATA_ONLY",
+      "affected": 3,
+      "rows": 2,
+      "outcome": "SAME_AFFECTED_AND_STORED_ROWS",
+      "rollbackChecked": true,
+      "invisibleDefaultChecked": true,
+      "candidate": "REPLACE INTO write_target (`id`, `v`) SELECT 1,20 UNION ALL SELECT 2,NULL"
+    }
+  ],
+  "writeProjectionRoutes": [
+    {
+      "line": 914,
+      "rule": "star2columns,insertcolumns",
+      "verification": "REWRITE_METADATA_ONLY",
+      "original": "REPLACE INTO write_target SELECT w.* FROM write_source w WHERE w.id=1 UNION ALL SELECT 2,NULL",
+      "steps": [
+        {
+          "rule": "star2columns",
+          "inputVersion": 0,
+          "inputSource": "example.query",
+          "spanConvention": "UTF16_HALF_OPEN",
+          "reasonCode": "CANDIDATE_GENERATED",
+          "outputVersion": 1,
+          "locations": [
+            {
+              "start": 33,
+              "end": 36
+            }
+          ]
+        },
+        {
+          "rule": "insertcolumns",
+          "inputVersion": 1,
+          "inputSource": "/rewriteVersions/0",
+          "spanConvention": "UTF16_HALF_OPEN",
+          "reasonCode": "CANDIDATE_GENERATED",
+          "outputVersion": 2,
+          "locations": [
+            {
+              "start": 13,
+              "end": 25
+            }
+          ]
+        }
+      ],
+      "expanded": "REPLACE INTO write_target SELECT `w`.`id`, `w`.`v` FROM write_source w WHERE w.id=1 UNION ALL SELECT 2,NULL",
+      "affected": 3,
+      "rows": 2,
+      "outcome": "SAME_AFFECTED_AND_STORED_ROWS",
+      "rollbackChecked": true,
+      "invisibleDefaultChecked": true,
+      "candidate": "REPLACE INTO write_target (`id`, `v`) SELECT `w`.`id`, `w`.`v` FROM write_source w WHERE w.id=1 UNION ALL SELECT 2,NULL"
+    },
+    {
+      "line": 915,
+      "rule": "star2columns,insertcolumns",
+      "verification": "REWRITE_METADATA_ONLY",
+      "original": "INSERT INTO write_target SELECT w.* FROM write_source w WHERE w.id=2",
+      "steps": [
+        {
+          "rule": "star2columns",
+          "inputVersion": 0,
+          "inputSource": "example.query",
+          "spanConvention": "UTF16_HALF_OPEN",
+          "reasonCode": "CANDIDATE_GENERATED",
+          "outputVersion": 1,
+          "locations": [
+            {
+              "start": 32,
+              "end": 35
+            }
+          ]
+        },
+        {
+          "rule": "insertcolumns",
+          "inputVersion": 1,
+          "inputSource": "/rewriteVersions/0",
+          "spanConvention": "UTF16_HALF_OPEN",
+          "reasonCode": "CANDIDATE_GENERATED",
+          "outputVersion": 2,
+          "locations": [
+            {
+              "start": 12,
+              "end": 24
+            }
+          ]
+        }
+      ],
+      "expanded": "INSERT INTO write_target SELECT `w`.`id`, `w`.`v` FROM write_source w WHERE w.id=2",
+      "affected": 1,
+      "rows": 2,
+      "outcome": "SAME_AFFECTED_AND_STORED_ROWS",
+      "rollbackChecked": true,
+      "invisibleDefaultChecked": true,
+      "candidate": "INSERT INTO write_target (`id`, `v`) SELECT `w`.`id`, `w`.`v` FROM write_source w WHERE w.id=2"
+    },
+    {
+      "line": 916,
+      "rule": "star2columns,insertcolumns",
+      "verification": "REWRITE_METADATA_ONLY",
+      "original": "INSERT INTO derived_target SELECT * FROM write_source",
+      "steps": [
+        {
+          "rule": "star2columns",
+          "inputVersion": 0,
+          "inputSource": "example.query",
+          "spanConvention": "UTF16_HALF_OPEN",
+          "reasonCode": "RULE_PRECONDITION_NOT_MET",
+          "explanation": "来源列数与当前会话可见的目标列数不一致。"
+        },
+        {
+          "rule": "insertcolumns",
+          "inputVersion": 0,
+          "inputSource": "example.query",
+          "spanConvention": "UTF16_HALF_OPEN",
+          "reasonCode": "RULE_PRECONDITION_NOT_MET",
+          "explanation": "来源列数与当前会话可见的目标列数不一致。"
+        }
+      ],
+      "outcome": "WIDTH_MISMATCH_REFUSED",
+      "originalErrno": 1136
+    },
+    {
+      "line": 917,
+      "rule": "star2columns,insertcolumns",
+      "verification": "REWRITE_METADATA_ONLY",
+      "original": "REPLACE INTO write_target(id,v) SELECT * FROM write_source",
+      "steps": [
+        {
+          "rule": "star2columns",
+          "inputVersion": 0,
+          "inputSource": "example.query",
+          "spanConvention": "UTF16_HALF_OPEN",
+          "reasonCode": "CANDIDATE_GENERATED",
+          "outputVersion": 1,
+          "locations": [
+            {
+              "start": 39,
+              "end": 40
+            }
+          ]
+        },
+        {
+          "rule": "insertcolumns",
+          "inputVersion": 1,
+          "inputSource": "/rewriteVersions/0",
+          "spanConvention": "UTF16_HALF_OPEN",
+          "reasonCode": "RULE_PRECONDITION_NOT_MET",
+          "explanation": "已显式指定目标列清单。"
+        }
+      ],
+      "expanded": "REPLACE INTO write_target(id,v) SELECT `write_source`.`id`, `write_source`.`v` FROM write_source",
+      "affected": 3,
+      "rows": 2,
+      "outcome": "SAME_AFFECTED_AND_STORED_ROWS",
+      "rollbackChecked": true,
+      "invisibleDefaultChecked": true,
+      "candidate": "REPLACE INTO write_target(id,v) SELECT `write_source`.`id`, `write_source`.`v` FROM write_source"
+    }
+  ],
+  "countBlockRoutes": [
+    {
+      "line": 918,
+      "rule": "countstar",
+      "original": "SELECT COUNT(l.id) AS n, COUNT(r.id) AS matched FROM nullable_rows l LEFT JOIN write_target r ON l.id=r.id",
+      "labels": [
+        "n",
+        "matched"
+      ],
+      "rows": [
+        [
+          3,
+          2
+        ]
+      ],
+      "step": {
+        "rule": "countstar",
+        "inputVersion": 0,
+        "inputSource": "example.query",
+        "spanConvention": "UTF16_HALF_OPEN",
+        "reasonCode": "CANDIDATE_GENERATED",
+        "outputVersion": 1,
+        "locations": [
+          {
+            "start": 13,
+            "end": 17
+          }
+        ]
+      },
+      "candidate": "SELECT COUNT(*) AS n, COUNT(r.id) AS matched FROM nullable_rows l LEFT JOIN write_target r ON l.id=r.id",
+      "outcome": "SAME_LABELS_TYPES_AND_ROWS",
+      "verification": "REWRITE_METADATA_ONLY"
+    },
+    {
+      "line": 919,
+      "rule": "countstar",
+      "original": "SELECT COUNT(r.id) AS n FROM nullable_rows l LEFT JOIN write_target r ON l.id=r.id WHERE r.id IS NOT NULL",
+      "labels": [
+        "n"
+      ],
+      "rows": [
+        [
+          2
+        ]
+      ],
+      "step": {
+        "rule": "countstar",
+        "inputVersion": 0,
+        "inputSource": "example.query",
+        "spanConvention": "UTF16_HALF_OPEN",
+        "reasonCode": "CANDIDATE_GENERATED",
+        "outputVersion": 1,
+        "locations": [
+          {
+            "start": 13,
+            "end": 17
+          },
+          {
+            "start": 89,
+            "end": 105
+          }
+        ]
+      },
+      "candidate": "SELECT COUNT(*) AS n FROM nullable_rows l LEFT JOIN write_target r ON l.id=r.id WHERE r.id IS NOT NULL",
+      "outcome": "SAME_LABELS_TYPES_AND_ROWS",
+      "verification": "REWRITE_METADATA_ONLY"
+    },
+    {
+      "line": 920,
+      "rule": "countstar",
+      "original": "SELECT COUNT(x.k) AS n FROM nullable_rows x WHERE x.k IS NOT NULL UNION ALL SELECT COUNT(x.k) AS n FROM nullable_rows x WHERE x.k IS NULL",
+      "labels": [
+        "n"
+      ],
+      "rows": [
+        [
+          1
+        ],
+        [
+          0
+        ]
+      ],
+      "step": {
+        "rule": "countstar",
+        "inputVersion": 0,
+        "inputSource": "example.query",
+        "spanConvention": "UTF16_HALF_OPEN",
+        "reasonCode": "CANDIDATE_GENERATED",
+        "outputVersion": 1,
+        "locations": [
+          {
+            "start": 13,
+            "end": 16
+          },
+          {
+            "start": 50,
+            "end": 65
+          }
+        ]
+      },
+      "candidate": "SELECT COUNT(*) AS n FROM nullable_rows x WHERE x.k IS NOT NULL UNION ALL SELECT COUNT(x.k) AS n FROM nullable_rows x WHERE x.k IS NULL",
+      "outcome": "SAME_LABELS_TYPES_AND_ROWS",
+      "verification": "REWRITE_METADATA_ONLY"
+    },
+    {
+      "line": 921,
+      "rule": "countstar",
+      "original": "SELECT COUNT(r.id) FROM write_target l RIGHT JOIN nullable_rows r ON l.id=r.id",
+      "labels": [
+        "COUNT(r.id)"
+      ],
+      "rows": [
+        [
+          3
+        ]
+      ],
+      "step": {
+        "rule": "countstar",
+        "inputVersion": 0,
+        "inputSource": "example.query",
+        "spanConvention": "UTF16_HALF_OPEN",
+        "reasonCode": "CANDIDATE_GENERATED",
+        "outputVersion": 1,
+        "locations": [
+          {
+            "start": 13,
+            "end": 17
+          }
+        ]
+      },
+      "candidate": "SELECT COUNT(*) AS 'COUNT(r.id)' FROM write_target l RIGHT JOIN nullable_rows r ON l.id=r.id",
+      "outcome": "SAME_LABELS_TYPES_AND_ROWS",
+      "verification": "REWRITE_METADATA_ONLY"
+    },
+    {
+      "line": 922,
+      "rule": "countstar",
+      "original": "SELECT COUNT(r.id) AS n FROM nullable_rows l LEFT JOIN write_target r ON l.id=r.id AND r.id IS NOT NULL",
+      "labels": [
+        "n"
+      ],
+      "rows": [
+        [
+          2
+        ]
+      ],
+      "step": {
+        "rule": "countstar",
+        "inputVersion": 0,
+        "inputSource": "example.query",
+        "spanConvention": "UTF16_HALF_OPEN",
+        "reasonCode": "RULE_PRECONDITION_NOT_MET",
+        "explanation": "COUNT 的列来自外连接可补 NULL 的一侧，基础列 NOT NULL 不足以改写。"
+      },
+      "outcome": "OUTER_NULL_EXTENSION_REFUSED",
+      "unsafeCount": 3
+    }
+  ],
+  "selectProjectionRoutes": [
+    {
+      "line": 923,
+      "original": "SELECT DISTINCT x.* FROM write_source x",
+      "verification": "REWRITE_METADATA_ONLY",
+      "outcome": "SAME_LABELS_TYPES_AND_ROWS",
+      "steps": [
+        {
+          "rule": "star2columns",
+          "inputVersion": 0,
+          "inputSource": "example.query",
+          "spanConvention": "UTF16_HALF_OPEN",
+          "reasonCode": "CANDIDATE_GENERATED",
+          "outputVersion": 1,
+          "locations": [
+            {
+              "start": 16,
+              "end": 19
+            }
+          ]
+        },
+        {
+          "rule": "distinctstar",
+          "inputVersion": 1,
+          "inputSource": "/rewriteVersions/0",
+          "spanConvention": "UTF16_HALF_OPEN",
+          "reasonCode": "CANDIDATE_GENERATED",
+          "outputVersion": 2,
+          "locations": [
+            {
+              "start": 7,
+              "end": 15
+            }
+          ]
+        }
+      ],
+      "versions": [
+        "SELECT DISTINCT `x`.`id`, `x`.`v` FROM write_source x",
+        "SELECT  `x`.`id`, `x`.`v` FROM write_source x"
+      ],
+      "labels": [
+        "id",
+        "v"
+      ],
+      "rows": [
+        [
+          1,
+          20
+        ],
+        [
+          2,
+          null
+        ]
+      ]
+    },
+    {
+      "line": 924,
+      "original": "SELECT DISTINCT x.* FROM nullable_rows x",
+      "verification": "REWRITE_METADATA_ONLY",
+      "outcome": "SAME_LABELS_TYPES_AND_ROWS",
+      "steps": [
+        {
+          "rule": "star2columns",
+          "inputVersion": 0,
+          "inputSource": "example.query",
+          "spanConvention": "UTF16_HALF_OPEN",
+          "reasonCode": "CANDIDATE_GENERATED",
+          "outputVersion": 1,
+          "locations": [
+            {
+              "start": 16,
+              "end": 19
+            }
+          ]
+        },
+        {
+          "rule": "distinctstar",
+          "inputVersion": 1,
+          "inputSource": "/rewriteVersions/0",
+          "spanConvention": "UTF16_HALF_OPEN",
+          "reasonCode": "RULE_PRECONDITION_NOT_MET",
+          "explanation": "未找到能证明投影无重复的非空唯一键，保留去重操作。"
+        }
+      ],
+      "versions": [
+        "SELECT DISTINCT `x`.`id`, `x`.`k` FROM nullable_rows x"
+      ],
+      "labels": [
+        "id",
+        "k"
+      ],
+      "rows": [
+        [
+          1,
+          null
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "unsafeRows": [
+        [
+          1,
+          null
+        ],
+        [
+          1,
+          null
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "line": 928,
+      "original": "SELECT DISTINCT `x`.`id`, `x`.`v` FROM write_source x",
+      "verification": "REWRITE_METADATA_ONLY",
+      "outcome": "SAME_LABELS_TYPES_AND_ROWS",
+      "steps": [
+        {
+          "rule": "star2columns",
+          "inputVersion": 0,
+          "inputSource": "example.query",
+          "spanConvention": "UTF16_HALF_OPEN",
+          "reasonCode": "RULE_PRECONDITION_NOT_MET",
+          "explanation": "当前投影没有需要展开的星号。"
+        },
+        {
+          "rule": "distinctstar",
+          "inputVersion": 0,
+          "inputSource": "example.query",
+          "spanConvention": "UTF16_HALF_OPEN",
+          "reasonCode": "CANDIDATE_GENERATED",
+          "outputVersion": 1,
+          "locations": [
+            {
+              "start": 7,
+              "end": 15
+            }
+          ]
+        }
+      ],
+      "versions": [
+        "SELECT  `x`.`id`, `x`.`v` FROM write_source x"
+      ],
+      "labels": [
+        "id",
+        "v"
+      ],
+      "rows": [
+        [
+          1,
+          20
+        ],
+        [
+          2,
+          null
+        ]
+      ]
+    },
+    {
+      "line": 925,
+      "original": "SELECT x.*, COUNT(y.id) AS n FROM write_source x JOIN nullable_rows y ON x.id=y.id GROUP BY x.id",
+      "verification": "REWRITE_METADATA_ONLY",
+      "outcome": "SAME_LABELS_TYPES_AND_ROWS",
+      "steps": [
+        {
+          "rule": "star2columns",
+          "inputVersion": 0,
+          "inputSource": "example.query",
+          "spanConvention": "UTF16_HALF_OPEN",
+          "reasonCode": "CANDIDATE_GENERATED",
+          "outputVersion": 1,
+          "locations": [
+            {
+              "start": 7,
+              "end": 10
+            }
+          ]
+        },
+        {
+          "rule": "countstar",
+          "inputVersion": 1,
+          "inputSource": "/rewriteVersions/0",
+          "spanConvention": "UTF16_HALF_OPEN",
+          "reasonCode": "CANDIDATE_GENERATED",
+          "outputVersion": 2,
+          "locations": [
+            {
+              "start": 32,
+              "end": 36
+            }
+          ]
+        }
+      ],
+      "versions": [
+        "SELECT `x`.`id`, `x`.`v`, COUNT(y.id) AS n FROM write_source x JOIN nullable_rows y ON x.id=y.id GROUP BY x.id",
+        "SELECT `x`.`id`, `x`.`v`, COUNT(*) AS n FROM write_source x JOIN nullable_rows y ON x.id=y.id GROUP BY x.id"
+      ],
+      "labels": [
+        "id",
+        "v",
+        "n"
+      ],
+      "rows": [
+        [
+          1,
+          20,
+          2
+        ],
+        [
+          2,
+          null,
+          1
+        ]
+      ]
+    },
+    {
+      "line": 926,
+      "original": "SELECT x.*, COUNT(y.id) AS n FROM write_source x LEFT JOIN write_target y ON x.id=y.id GROUP BY x.id",
+      "verification": "REWRITE_METADATA_ONLY",
+      "outcome": "SAME_LABELS_TYPES_AND_ROWS",
+      "steps": [
+        {
+          "rule": "star2columns",
+          "inputVersion": 0,
+          "inputSource": "example.query",
+          "spanConvention": "UTF16_HALF_OPEN",
+          "reasonCode": "CANDIDATE_GENERATED",
+          "outputVersion": 1,
+          "locations": [
+            {
+              "start": 7,
+              "end": 10
+            }
+          ]
+        },
+        {
+          "rule": "countstar",
+          "inputVersion": 1,
+          "inputSource": "/rewriteVersions/0",
+          "spanConvention": "UTF16_HALF_OPEN",
+          "reasonCode": "RULE_PRECONDITION_NOT_MET",
+          "explanation": "COUNT 的列来自外连接可补 NULL 的一侧，基础列 NOT NULL 不足以改写。"
+        }
+      ],
+      "versions": [
+        "SELECT `x`.`id`, `x`.`v`, COUNT(y.id) AS n FROM write_source x LEFT JOIN write_target y ON x.id=y.id GROUP BY x.id"
+      ],
+      "labels": [
+        "id",
+        "v",
+        "n"
+      ],
+      "rows": [
+        [
+          1,
+          20,
+          1
+        ],
+        [
+          2,
+          null,
+          0
+        ]
+      ],
+      "unsafeRows": [
+        [
+          1,
+          20,
+          1
+        ],
+        [
+          2,
+          null,
+          1
+        ]
+      ]
+    },
+    {
+      "line": 927,
+      "original": "SELECT COUNT(x.id) AS n FROM write_source x",
+      "verification": "REWRITE_METADATA_ONLY",
+      "outcome": "SAME_LABELS_TYPES_AND_ROWS",
+      "steps": [
+        {
+          "rule": "star2columns",
+          "inputVersion": 0,
+          "inputSource": "example.query",
+          "spanConvention": "UTF16_HALF_OPEN",
+          "reasonCode": "RULE_PRECONDITION_NOT_MET",
+          "explanation": "当前投影没有需要展开的星号。"
+        },
+        {
+          "rule": "countstar",
+          "inputVersion": 0,
+          "inputSource": "example.query",
+          "spanConvention": "UTF16_HALF_OPEN",
+          "reasonCode": "CANDIDATE_GENERATED",
+          "outputVersion": 1,
+          "locations": [
+            {
+              "start": 13,
+              "end": 17
+            }
+          ]
+        }
+      ],
+      "versions": [
+        "SELECT COUNT(*) AS n FROM write_source x"
+      ],
+      "labels": [
+        "n"
+      ],
+      "rows": [
+        [
+          2
+        ]
+      ]
+    },
+    {
+      "line": 929,
+      "original": "SELECT x.*, COUNT(y.id) AS n FROM write_source x LEFT JOIN write_target y ON x.id=y.id WHERE y.id IS NOT NULL GROUP BY x.id",
+      "verification": "REWRITE_METADATA_ONLY",
+      "outcome": "SAME_LABELS_TYPES_AND_ROWS",
+      "steps": [
+        {
+          "rule": "star2columns",
+          "inputVersion": 0,
+          "inputSource": "example.query",
+          "spanConvention": "UTF16_HALF_OPEN",
+          "reasonCode": "CANDIDATE_GENERATED",
+          "outputVersion": 1,
+          "locations": [
+            {
+              "start": 7,
+              "end": 10
+            }
+          ]
+        },
+        {
+          "rule": "distinctstar",
+          "inputVersion": 1,
+          "inputSource": "/rewriteVersions/0",
+          "spanConvention": "UTF16_HALF_OPEN",
+          "reasonCode": "RULE_PRECONDITION_NOT_MET",
+          "explanation": "不能确认去重投影含非空唯一键。"
+        },
+        {
+          "rule": "countstar",
+          "inputVersion": 1,
+          "inputSource": "/rewriteVersions/0",
+          "spanConvention": "UTF16_HALF_OPEN",
+          "reasonCode": "CANDIDATE_GENERATED",
+          "outputVersion": 2,
+          "locations": [
+            {
+              "start": 32,
+              "end": 36
+            },
+            {
+              "start": 107,
+              "end": 123
+            }
+          ]
+        }
+      ],
+      "versions": [
+        "SELECT `x`.`id`, `x`.`v`, COUNT(y.id) AS n FROM write_source x LEFT JOIN write_target y ON x.id=y.id WHERE y.id IS NOT NULL GROUP BY x.id",
+        "SELECT `x`.`id`, `x`.`v`, COUNT(*) AS n FROM write_source x LEFT JOIN write_target y ON x.id=y.id WHERE y.id IS NOT NULL GROUP BY x.id"
+      ],
+      "labels": [
+        "id",
+        "v",
+        "n"
+      ],
+      "rows": [
+        [
+          1,
+          20,
+          1
+        ]
+      ]
+    }
+  ],
+  "selectProjectionReads": {
+    "distinctstar,star2columns": {
+      "definitions": 3,
+      "zeroRowProbes": 3,
+      "sampleExecutions": 0,
+      "explains": 0
+    },
+    "countstar,star2columns": {
+      "definitions": 5,
+      "zeroRowProbes": 4,
+      "sampleExecutions": 0,
+      "explains": 0
+    },
+    "countstar,distinctstar,star2columns": {
+      "definitions": 2,
+      "zeroRowProbes": 2,
+      "sampleExecutions": 0,
+      "explains": 0
+    }
+  },
+  "sqlMode": "ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION",
+  "connectionCharset": "utf8mb4",
+  "connectionCollation": "utf8mb4_0900_ai_ci",
+  "writeProjectionReads": {
+    "definitions": 8,
+    "zeroRowProbes": 7,
+    "sampleExecutions": 0,
+    "explains": 0
+  },
+  "countBlockReads": {
+    "definitions": 7,
+    "zeroRowProbes": 5,
+    "sampleExecutions": 0,
+    "explains": 0
+  }
+}

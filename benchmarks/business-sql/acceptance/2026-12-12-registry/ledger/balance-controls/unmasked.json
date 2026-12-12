@@ -1,0 +1,90 @@
+{
+  "commit": "c12ae96ca63adac5eda38ca07b6d0fdf33a8552b",
+  "jarSha256": "275479884b9973a9b0ed0f44f7e3d9a3e7d4e84a4f9e09f76b3533c3571345fd",
+  "controls": [
+    {
+      "input": "SELECT a FROM t WHERE a IN (SELECT b FROM u)",
+      "checked": [
+        "JOI.006"
+      ],
+      "fixed": [
+        "JOI.006"
+      ],
+      "local": [
+        "JOI.006"
+      ],
+      "verifiedLevels": {
+        "JOI.006": "L4"
+      }
+    },
+    {
+      "input": "SELECT a FROM t WHERE a IN (SELECT b FROM t)",
+      "checked": [
+        "JOI.006"
+      ],
+      "fixed": [],
+      "local": [],
+      "verifiedLevels": {}
+    },
+    {
+      "input": "SELECT a FROM t WHERE a IN (1,2)",
+      "checked": [
+        "JOI.006"
+      ],
+      "fixed": [],
+      "local": [],
+      "verifiedLevels": {}
+    },
+    {
+      "input": "SELECT NULL FROM t",
+      "checked": [
+        "COL.011"
+      ],
+      "fixed": [
+        "COL.011"
+      ],
+      "local": [
+        "COL.011"
+      ],
+      "verifiedLevels": {
+        "COL.011": "L0"
+      }
+    },
+    {
+      "input": "SELECT 'NULL' FROM t",
+      "checked": [
+        "COL.011"
+      ],
+      "fixed": [],
+      "local": [],
+      "verifiedLevels": {}
+    },
+    {
+      "input": "SELECT a FROM t WHERE f(a)=1",
+      "checked": [
+        "FUN.001"
+      ],
+      "fixed": [
+        "FUN.001"
+      ],
+      "local": [
+        "FUN.001"
+      ],
+      "verifiedLevels": {
+        "FUN.001": "L2"
+      }
+    },
+    {
+      "input": "SELECT a FROM t WHERE a=f(1)",
+      "checked": [
+        "FUN.001"
+      ],
+      "fixed": [],
+      "local": [],
+      "verifiedLevels": {}
+    }
+  ],
+  "ignoreRules": [
+    "SUB.001"
+  ]
+}

@@ -1,0 +1,62 @@
+test,line,frozen_result,input_sha256,assessment,local_test_source,review_basis
+TestRewrite,33,DIFFERENT,6fd559336140d01a500f3eb1bb06084ac9f1d35b82e42c843398afa2596f3c26,历史候选文本已定位,../../src/test/java/advisor/mysql/StarExpansionTest.java,按夹具实际列序对照；区分反引号、来源限定与列增删，不按文本不同直接认定等价。
+TestRewrite,37,DIFFERENT,e5b0482f113d7f47b674e27b0e6859b996ba609b1b3f64e92eadfa3edbe7814c,历史候选文本已定位,../../src/test/java/advisor/mysql/StarExpansionTest.java,按夹具实际列序对照；区分反引号、来源限定与列增删，不按文本不同直接认定等价。
+TestRewrite,41,NO_CANDIDATE,3bbcfaa037bbcc7c789bee0c43b6f2bb76a24670af6754dd7f9aa98509e67e5c,写入契约不同,../../src/test/java/advisor/mysql/InsertColumnsTest.java,上游使用可见目标列前缀；列数不匹配时本地仅在显式指定意图后给修复预览，不默认改变原写入。
+TestRewrite,45,NO_CANDIDATE,6b86976db02a13b1bf39635c1b0cd3e882f9af3d5b38cfb07515861b20f3bde2,写入契约不同,../../src/test/java/advisor/mysql/InsertColumnsTest.java,上游使用可见目标列前缀；列数不匹配时本地仅在显式指定意图后给修复预览，不默认改变原写入。
+TestRewrite,49,NO_CANDIDATE,44cc3869256930d7051d03867585ac3e20a938db858300f714e8f46c9ba0576b,写入契约不同,../../src/test/java/advisor/mysql/InsertColumnsTest.java,上游使用可见目标列前缀；列数不匹配时本地仅在显式指定意图后给修复预览，不默认改变原写入。
+TestRewrite,53,NO_CANDIDATE,ad2ac6429e5c74203267abed8969268b38643f9535732f118911031e4071244d,写入契约不同,../../src/test/java/advisor/mysql/InsertColumnsTest.java,上游使用可见目标列前缀；列数不匹配时本地仅在显式指定意图后给修复预览，不默认改变原写入。
+TestRewrite,57,NO_CANDIDATE,3bbcfaa037bbcc7c789bee0c43b6f2bb76a24670af6754dd7f9aa98509e67e5c,写入契约不同,../../src/test/java/advisor/mysql/InsertColumnsTest.java,上游使用可见目标列前缀；列数不匹配时本地仅在显式指定意图后给修复预览，不默认改变原写入。
+TestRewrite,61,NO_CANDIDATE,6b86976db02a13b1bf39635c1b0cd3e882f9af3d5b38cfb07515861b20f3bde2,写入契约不同,../../src/test/java/advisor/mysql/InsertColumnsTest.java,上游使用可见目标列前缀；列数不匹配时本地仅在显式指定意图后给修复预览，不默认改变原写入。
+TestRewrite,65,NO_CANDIDATE,44cc3869256930d7051d03867585ac3e20a938db858300f714e8f46c9ba0576b,写入契约不同,../../src/test/java/advisor/mysql/InsertColumnsTest.java,上游使用可见目标列前缀；列数不匹配时本地仅在显式指定意图后给修复预览，不默认改变原写入。
+TestRewrite,69,NO_CANDIDATE,ad2ac6429e5c74203267abed8969268b38643f9535732f118911031e4071244d,写入契约不同,../../src/test/java/advisor/mysql/InsertColumnsTest.java,上游使用可见目标列前缀；列数不匹配时本地仅在显式指定意图后给修复预览，不默认改变原写入。
+TestRewriteStar2Columns,112,DIFFERENT,6fd559336140d01a500f3eb1bb06084ac9f1d35b82e42c843398afa2596f3c26,历史候选文本已定位,../../src/test/java/advisor/mysql/StarExpansionTest.java,按夹具实际列序对照；区分反引号、来源限定与列增删，不按文本不同直接认定等价。
+TestRewriteStar2Columns,116,DIFFERENT,190a41ec4d40f69c5966a59c8778706194043d4e8e6bd76df4540873738805b3,历史候选文本已定位,../../src/test/java/advisor/mysql/StarExpansionTest.java,按夹具实际列序对照；区分反引号、来源限定与列增删，不按文本不同直接认定等价。
+TestRewriteStar2Columns,139,DIFFERENT,46d06bbc581263a088129827bf2b38dd860fd7d40f15fc0ec33919541309092a,历史候选文本已定位,../../src/test/java/advisor/mysql/StarExpansionTest.java,按夹具实际列序对照；区分反引号、来源限定与列增删，不按文本不同直接认定等价。
+TestRewriteStar2Columns,143,DIFFERENT,0b6c42e227668d2ce694838ba3a1fbe30f8075be0d36970b5c7794b3f9fe6ee9,历史候选文本已定位,../../src/test/java/advisor/mysql/StarExpansionTest.java,按夹具实际列序对照；区分反引号、来源限定与列增删，不按文本不同直接认定等价。
+TestRewriteInsertColumns,174,NO_CANDIDATE,3bbcfaa037bbcc7c789bee0c43b6f2bb76a24670af6754dd7f9aa98509e67e5c,写入契约不同,../../src/test/java/advisor/mysql/InsertColumnsTest.java,上游使用可见目标列前缀；列数不匹配时本地仅在显式指定意图后给修复预览，不默认改变原写入。
+TestRewriteInsertColumns,178,NO_CANDIDATE,6b86976db02a13b1bf39635c1b0cd3e882f9af3d5b38cfb07515861b20f3bde2,写入契约不同,../../src/test/java/advisor/mysql/InsertColumnsTest.java,上游使用可见目标列前缀；列数不匹配时本地仅在显式指定意图后给修复预览，不默认改变原写入。
+TestRewriteInsertColumns,182,NO_CANDIDATE,44cc3869256930d7051d03867585ac3e20a938db858300f714e8f46c9ba0576b,写入契约不同,../../src/test/java/advisor/mysql/InsertColumnsTest.java,上游使用可见目标列前缀；列数不匹配时本地仅在显式指定意图后给修复预览，不默认改变原写入。
+TestRewriteInsertColumns,186,NO_CANDIDATE,ad2ac6429e5c74203267abed8969268b38643f9535732f118911031e4071244d,写入契约不同,../../src/test/java/advisor/mysql/InsertColumnsTest.java,上游使用可见目标列前缀；列数不匹配时本地仅在显式指定意图后给修复预览，不默认改变原写入。
+TestRewriteHaving,218,NEEDS_SCHEMA,7a47c7055e47014dd15ff4a7a7cc94141d8c578f36627bde52184ba7b4420907,缺结构证明,../../src/test/java/advisor/core/GroupedHavingTest.java,核对 state 的类型和排序规则及原 WHERE 括号；上游未提供等价性所需的表定义。
+TestRewriteHaving,222,NEEDS_SCHEMA,749e8d7ea2c5bb7b4be877253f4a93208554724e91b7e2db775ceccda881b5cb,缺结构证明,../../src/test/java/advisor/core/GroupedHavingTest.java,核对 state 的类型和排序规则及原 WHERE 括号；上游未提供等价性所需的表定义。
+TestRewriteHaving,226,NEEDS_SCHEMA,db052f06b8ecbf767f0e206618fff467bf33b56855e2dde22969328e80b8b501,缺结构证明,../../src/test/java/advisor/core/GroupedHavingTest.java,核对 state 的类型和排序规则及原 WHERE 括号；上游未提供等价性所需的表定义。
+TestRewriteCountStar,329,NEEDS_SCHEMA,526cb9e7423ac4632287685ef1b4dc402d9e01fded523b2362c97d29212924e1,输入或预期有问题,../../src/test/java/advisor/mysql/CountStarTest.java,GROUP BY 1 指向唯一的聚合投影；且没有 col 非空证明，不以生成 COUNT(*) 为成功。
+TestRewriteCountStar,333,NEEDS_SCHEMA,f17f58303b96462ff8aab915080652801faa4f02fd5daeda80de5f272256da98,输入或预期有问题,../../src/test/java/advisor/mysql/CountStarTest.java,tb 未绑定且预期 COUNT(tb.*) 非合法替代；不应照抄。
+TestRewriteInnoDB,350,DIFFERENT,96610b881fb75c21fd05df3e42677db9aa044d0db915d33eff85082bb19ca2b0,历史候选文本已定位,../../src/test/java/advisor/core/CreateOptionsRewriteTest.java,分别检查引擎或自增选项是否真正修改；表名与左括号之间的空白会影响保守分词。
+TestRewriteAutoIncrement,371,DIFFERENT,4ca9ede2f8c3e56135a9de19081b16ee7f554bec7ac2751d1d4335cba2c57acf,历史候选文本已定位,../../src/test/java/advisor/core/CreateOptionsRewriteTest.java,分别检查引擎或自增选项是否真正修改；表名与左括号之间的空白会影响保守分词。
+TestRewriteAutoIncrement,375,NO_CANDIDATE,795af63d14b719c5d49983a10e8c4e9399c42f3bd93fdf132932d502a4b25d73,无需修改,../../src/test/java/advisor/core/CreateOptionsRewriteTest.java,未声明表级 AUTO_INCREMENT 起点，上游也保留原设置。
+TestRewriteIntWidth,392,DIFFERENT,54b47d78e9b9c5674bf45d13c22d364e3001ed94a19103ba0844c1e2ce614e7e,历史候选文本已定位,../../src/test/java/advisor/core/IntegerWidthTest.java,核对目标整数宽度与其他表选项，不以重新排版认定等价或差异。
+TestRewriteIntWidth,396,DIFFERENT,2fbffacd393225c4181361e971e1771b2a966ea38a5d5b3c0950efc9ec7949f7,历史候选文本已定位,../../src/test/java/advisor/core/IntegerWidthTest.java,核对目标整数宽度与其他表选项，不以重新排版认定等价或差异。
+TestRewriteIntWidth,400,DIFFERENT,e811bd27a33db63dd7ff81186e03df2e0e512884bb68b240729ef70033c88b25,历史候选文本已定位,../../src/test/java/advisor/core/IntegerWidthTest.java,核对目标整数宽度与其他表选项，不以重新排版认定等价或差异。
+TestRewriteIntWidth,404,NO_CANDIDATE,4487b86846cfdfd4599323fd7e054150c3e3b14974fb7fcb13118bde867e0348,无需修改,../../src/test/java/advisor/core/IntegerWidthTest.java,原列为不带宽度的 INT，上游没有改变类型，仅重新排版。
+TestRewriteAlwaysTrue,425,NO_CANDIDATE,9be76fee81280a8524404344b5c4ee136e5935f8cb2700caab9f5ab4898c7e66,无需修改,../../src/test/java/advisor/core/BooleanFilterTest.java,列自比可能为 UNKNOWN，列间相等或列与常量也不能从语法断为恒真。
+TestRewriteAlwaysTrue,429,NO_CANDIDATE,f39df1c3e8f644e5362f0aa9c21799605aa03bd2bb18821787f0b4c6b836637e,无需修改,../../src/test/java/advisor/core/BooleanFilterTest.java,列自比可能为 UNKNOWN，列间相等或列与常量也不能从语法断为恒真。
+TestRewriteAlwaysTrue,453,DIFFERENT,5a4fbee2b96ce903e0b42ed60b47095ba2751c06079517313fd6470fe6bbacc9,输入或预期有问题,../../src/test/java/advisor/core/BooleanFilterTest.java,上游期望丢失为真的 OR 分支；对照三值逻辑与结果集，而非模仿该候选。
+TestRewriteAlwaysTrue,457,DIFFERENT,1be4cebec503470eea420ffd5628a532b91568ad99f1b4b76805f2080c9c85e1,输入或预期有问题,../../src/test/java/advisor/core/BooleanFilterTest.java,上游期望丢失为真的 OR 分支；对照三值逻辑与结果集，而非模仿该候选。
+TestRewriteAlwaysTrue,465,DIFFERENT,f52e8a3df744b4741745569b95024d14c71a490c57d830d12bec7df854fe6f7a,输入或预期有问题,../../src/test/java/advisor/core/BooleanFilterTest.java,上游期望丢失为真的 OR 分支；对照三值逻辑与结果集，而非模仿该候选。
+TestRewriteAlwaysTrue,473,NO_CANDIDATE,1afc851454d07fb369ad5cb0534a6318b5ba8f168ada79295d10d62dc3129d35,无需修改,../../src/test/java/advisor/core/BooleanFilterTest.java,列自比可能为 UNKNOWN，列间相等或列与常量也不能从语法断为恒真。
+TestRewriteAlwaysTrue,485,DIFFERENT,453855d8838a85c7e9238489c58303d7ffbc9b6056edd699bdd864029be25347,输入或预期有问题,../../src/test/java/advisor/core/BooleanFilterTest.java,上游期望丢失为真的 OR 分支；对照三值逻辑与结果集，而非模仿该候选。
+TestRewriteSubQuery2Join,508,NEEDS_SCHEMA,8f96135a5ab06591815f5515fd06f042709fa3cd5a66438fbfa7704ca9189ac2,空输出不作等价证据,../../src/test/java/advisor/mysql/SubqueryJoinTest.java,上游断言为空串，不是完整改写。另用有类型、含 NULL 和重复键的夹具检查本地候选。
+TestRewriteSubQuery2Join,513,NEEDS_SCHEMA,c0ed8367cf1222badb31b564bcd0769e50674aafb4f177b69597eabbc59ccaec,空输出不作等价证据,../../src/test/java/advisor/mysql/SubqueryJoinTest.java,上游断言为空串，不是完整改写。另用有类型、含 NULL 和重复键的夹具检查本地候选。
+TestRewriteSubQuery2Join,518,NEEDS_SCHEMA,bbc6137f1327d4e3ac8fa8e2165410d9706e8cb528f7b12d48a303f05041041f,空输出不作等价证据,../../src/test/java/advisor/mysql/SubqueryJoinTest.java,上游断言为空串，不是完整改写。另用有类型、含 NULL 和重复键的夹具检查本地候选。
+TestRewriteDML2Select,537,DIFFERENT,0dba796d3695129a9ac3ce7f6a5b461b0d2b5808cd0bd6d21ce37fcd9f3fd940,历史候选文本已定位,../../src/test/java/advisor/core/DmlPreviewTest.java,上游省略 INNER；对照读侧和连接条件，并保留只读预览语义。
+TestRewriteDML2Select,543,DIFFERENT,965837161dd5115d4dbb8c71490cbbb07c3ddf7559d080ab7f72f5d2f332d5f8,历史候选文本已定位,../../src/test/java/advisor/core/DmlPreviewTest.java,上游省略 INNER；对照读侧和连接条件，并保留只读预览语义。
+TestRewriteDML2Select,546,DIFFERENT,815c2306a9ae8afa249caa319cac38d014d5bb5b8a88368864e973b5bbf439f8,历史候选文本已定位,../../src/test/java/advisor/core/DmlPreviewTest.java,上游省略 INNER；对照读侧和连接条件，并保留只读预览语义。
+TestRewriteDML2Select,552,DIFFERENT,bcb19000d51a63aca44678a302f7e7da6af948a600cac64cbd8654514cbb21e7,历史候选文本已定位,../../src/test/java/advisor/core/DmlPreviewTest.java,上游省略 INNER；对照读侧和连接条件，并保留只读预览语义。
+TestRewriteDML2Select,555,DIFFERENT,1771b8557cb2a4e5a568296c0b3ac2c0bf316457746ddb292fa6b9ae734fee4c,历史候选文本已定位,../../src/test/java/advisor/core/DmlPreviewTest.java,上游省略 INNER；对照读侧和连接条件，并保留只读预览语义。
+TestRewriteDML2Select,573,DIFFERENT,0451d01fcd62a14b54d970046d5f2d35d587a7aedfac0b212d9a1049745753fe,历史候选文本已定位,../../src/test/java/advisor/core/DmlPreviewTest.java,上游把 DUAL 写成小写；对照插入来源预览，不按写入效果计分。
+TestRewriteDML2Select,576,DIFFERENT,3acd2469b38b811931328126c4b9f8d4bed59b4811de49e513fe7391da33df61,历史候选文本已定位,../../src/test/java/advisor/core/DmlPreviewTest.java,上游把 DUAL 写成小写；对照插入来源预览，不按写入效果计分。
+TestRewriteDistinctStar,594,NEEDS_SCHEMA,cce7b58f8c52655221f016d86d4ff554e5dc1cefabf4952bf899f546cc14b4a9,缺结构证明,../../src/test/java/advisor/mysql/DistinctStarTest.java,需证明可见投影含完整非空唯一键；film.* 和 * 的文本差异不能证明可去重。
+TestRewriteDistinctStar,598,NEEDS_SCHEMA,0488730e9c115a4478de2ede431a2fa03f2aa5b158719a14482617954c03f37a,输入或预期有问题,../../src/test/java/advisor/mysql/DistinctStarTest.java,COUNT(DISTINCT *) 不是有效的 MySQL 聚合，不能当成 COUNT(*) 等价改写。
+TestRewriteDistinctStar,602,NEEDS_SCHEMA,5c79f8f96a629374e3d99d5a86e0894b10c88f205d0796def0da365872b21752,缺结构证明,../../src/test/java/advisor/mysql/DistinctStarTest.java,需证明可见投影含完整非空唯一键；film.* 和 * 的文本差异不能证明可去重。
+TestRewriteDistinctStar,606,NEEDS_SCHEMA,3f601433d79ee7791999576e3c208f0de28f3077beb571ed7d10d0d1e9fd37e8,无需修改,../../src/test/java/advisor/mysql/DistinctStarTest.java,上游保留原 DISTINCT；仅投影 col 或多表来源不能只凭语法断言唯一。
+TestRewriteDistinctStar,610,NEEDS_SCHEMA,7bdc1d1bb2add62d167208d7148d42ba6fc5c91ce957ee593ed132083f052ab8,无需修改,../../src/test/java/advisor/mysql/DistinctStarTest.java,上游保留原 DISTINCT；仅投影 col 或多表来源不能只凭语法断言唯一。
+TestRewriteDistinctStar,615,NEEDS_SCHEMA,8dacd5450ddad12f8b409de76fe9ce4dbe878d17d4c2f5a5cd20bc82d690ce78,无需修改,../../src/test/java/advisor/mysql/DistinctStarTest.java,上游保留原 DISTINCT；仅投影 col 或多表来源不能只凭语法断言唯一。
+TestMergeAlterTables,633,REFUSED_INPUT,9984227d310efbc961a76199ec6570937fd8f25831da1400078b3c5b9d37c937,整批存在冲突,../../src/test/java/advisor/core/MergeAlterBatchTest.java,同一表同名索引重复添加；独立子句是否可合并与整批是否可提交分别判断。
+TestRewriteOr2In,720,NEEDS_SCHEMA,c960999722fa180376923c92bae96b630bc0cadd7842a4f5453272bb20840357,缺结构证明,../../src/test/java/advisor/core/OrToInTest.java,需要绑定同一来源列和字面量比较域；逐组核对值与逻辑边界，不要求相同的列表顺序。
+TestRewriteOr2In,725,NEEDS_SCHEMA,159f275bcdfb238022e9bb87647dd37efd27d264935866ee65606a7d9868ac5e,无需修改,../../src/test/java/advisor/core/OrToInTest.java,上游保留不等式、IS NULL 与等值项；没有至少两个同列可合并值。
+TestRewriteOr2In,730,NEEDS_SCHEMA,e3f5d4108fab77fed63a4dab4b86e2fb58e9994ec42f01ee0f2b24d84adf5715,无需修改,../../src/test/java/advisor/core/OrToInTest.java,上游保留不等式、IS NULL 与等值项；没有至少两个同列可合并值。
+TestRewriteOr2In,734,NEEDS_SCHEMA,4629ce8156ca267b2fe7ebc33ed7e43089aef0c471132d2ab734dea9250daa23,缺结构证明,../../src/test/java/advisor/core/OrToInTest.java,需要绑定同一来源列和字面量比较域；逐组核对值与逻辑边界，不要求相同的列表顺序。
+TestRewriteOr2In,738,NEEDS_SCHEMA,84ebce6d6ad5dbc54cf29e63a45968097fe348815eb88848aea801cbae5b1a39,缺结构证明,../../src/test/java/advisor/core/OrToInTest.java,需要绑定同一来源列和字面量比较域；逐组核对值与逻辑边界，不要求相同的列表顺序。
+TestRewriteOr2In,742,NEEDS_SCHEMA,c95239aa498cb6ed7be759ac8596c3b27799c95da39f29a13f9e89ff8a60ad8d,缺结构证明,../../src/test/java/advisor/core/OrToInTest.java,需要绑定同一来源列和字面量比较域；逐组核对值与逻辑边界，不要求相同的列表顺序。
+TestRewriteOr2In,746,NEEDS_SCHEMA,98ebdde93512afbfb00eb96b8a999eb7d1750d49372f2e31a1c54da79adf3aaf,缺结构证明,../../src/test/java/advisor/core/OrToInTest.java,需要绑定同一来源列和字面量比较域；逐组核对值与逻辑边界，不要求相同的列表顺序。

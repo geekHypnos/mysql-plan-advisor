@@ -1,0 +1,762 @@
+{
+  "soarSha256": "a07b4750e2b5f9a650b8876f98eaa4787ebd4bfabdc60e520124ec157bc1469c",
+  "archiveSha256": "6ceedf9131802e8c9ead51996caf7876217a2db3a83e069321ca8b7d724898c6",
+  "jarSha256": "f9d900609d352f91a3e942fb5b32b19234ed026d2f20557dbe8ef63bc6f9b6fd",
+  "rows": [
+    {
+      "kind": "TestRewrite:33[0]",
+      "inputSha256": "0365cf8017c5612cc0b328c379502b2f965fbc16bf94139514b670d433e5cb91",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "TestRewrite:37[0]",
+      "inputSha256": "a044915faa331f3d5a7b7c4167f334879601bc6e759651c71f6dfaea81810766",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "TestRewrite:41[0]",
+      "inputSha256": "91177524ae3b51915a14ef5667a3bb00357cea0c593554e45de27756864633dc",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "TestRewrite:45[0]",
+      "inputSha256": "5d7447b3cf711a9c0369e3f1c66bfc01d424f4a8a5323ab930c8c8379fa5db25",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "TestRewrite:49[0]",
+      "inputSha256": "e3fa5d0b8d1f2d5cde218ecd8671294c59c6a06ebdadd55d0bb35c4f9b73552e",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "TestRewrite:53[0]",
+      "inputSha256": "7100f9dca80a243beadeb959c4b2e54307bbb45b8b9d9d4b9bf19e3f5a400d99",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "TestRewrite:57[0]",
+      "inputSha256": "91177524ae3b51915a14ef5667a3bb00357cea0c593554e45de27756864633dc",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "TestRewrite:61[0]",
+      "inputSha256": "5d7447b3cf711a9c0369e3f1c66bfc01d424f4a8a5323ab930c8c8379fa5db25",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "TestRewrite:65[0]",
+      "inputSha256": "e3fa5d0b8d1f2d5cde218ecd8671294c59c6a06ebdadd55d0bb35c4f9b73552e",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "TestRewrite:69[0]",
+      "inputSha256": "7100f9dca80a243beadeb959c4b2e54307bbb45b8b9d9d4b9bf19e3f5a400d99",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "TestRewrite:73[0]",
+      "inputSha256": "79ea91517e41c797e5f4fda4c423d3546acb01a5afd7a9c2c83a0f621dba05f5",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "TestRewrite:77[0]",
+      "inputSha256": "e9232734a81693ceeb7a27434e4e14b0d64760f040ab60430dab9de04ab5063b",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "TestRewriteStar2Columns:112[0]",
+      "inputSha256": "0365cf8017c5612cc0b328c379502b2f965fbc16bf94139514b670d433e5cb91",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "TestRewriteStar2Columns:116[0]",
+      "inputSha256": "0f30fd4a647a06a398754f2ae5f5acac8857a665a0fc01c96a57098edfbae9e2",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "TestRewriteStar2Columns:139[0]",
+      "inputSha256": "40f5983ea2c24d61035c9e30855a9757be5864466237791095d3452d950aace9",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "TestRewriteStar2Columns:143[0]",
+      "inputSha256": "053cf6e86b5e1f8d06bb7452eeb22719390d77e625e0555f63c440880e8d66f9",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "TestRewriteInsertColumns:174[0]",
+      "inputSha256": "91177524ae3b51915a14ef5667a3bb00357cea0c593554e45de27756864633dc",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "TestRewriteInsertColumns:178[0]",
+      "inputSha256": "5d7447b3cf711a9c0369e3f1c66bfc01d424f4a8a5323ab930c8c8379fa5db25",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "TestRewriteInsertColumns:182[0]",
+      "inputSha256": "e3fa5d0b8d1f2d5cde218ecd8671294c59c6a06ebdadd55d0bb35c4f9b73552e",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "TestRewriteInsertColumns:186[0]",
+      "inputSha256": "7100f9dca80a243beadeb959c4b2e54307bbb45b8b9d9d4b9bf19e3f5a400d99",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "TestRewriteHaving:218[0]",
+      "inputSha256": "bd25e25b05be5b4d54f8e913676e80a3dba865ee78ba6bb904adfd7a2227299a",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "TestRewriteHaving:222[0]",
+      "inputSha256": "68cabfd0127ccc8b56538efba8dd96e3718bdd670d72ac485678df9b925a8496",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "TestRewriteHaving:226[0]",
+      "inputSha256": "ad5e821268c79876de4e8681612dfd6bf9b47c9d3225cf5da2df00534223c506",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "TestRewriteAddOrderByNull:243[0]",
+      "inputSha256": "e2b4f45a32d1f1dd9cca0f42c7adfd636b9b7d4bb028008421fa93fab0fa0365",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "TestRewriteRemoveDMLOrderBy:260[0]",
+      "inputSha256": "79ea91517e41c797e5f4fda4c423d3546acb01a5afd7a9c2c83a0f621dba05f5",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "TestRewriteRemoveDMLOrderBy:264[0]",
+      "inputSha256": "e9232734a81693ceeb7a27434e4e14b0d64760f040ab60430dab9de04ab5063b",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "TestRewriteCountStar:329[0]",
+      "inputSha256": "a5e3f5b0b812d35d1b372462cef0f4628fc137dc674e604a7e0648cf90bd563f",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "TestRewriteCountStar:333[0]",
+      "inputSha256": "aac6972787a628010f3b51e43825e3ec5a4846b7469e5a0e07b842d5997c12ad",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "TestRewriteInnoDB:350[0]",
+      "inputSha256": "966a25867b11a3cceb72902b6e2156d6428e560eddffdb9d499a41401d9515f5",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "TestRewriteInnoDB:354[0]",
+      "inputSha256": "6f4b7e219b9fd13772a1e59f0af55f5dd8e76b9b8af39f8f8be3fd1b8275422e",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "TestRewriteAutoIncrement:371[0]",
+      "inputSha256": "35956d47c0606d77fb7f6b19c681f9863f2864528c79e28bbd44f6624f555445",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "TestRewriteAutoIncrement:375[0]",
+      "inputSha256": "90fe48a5e8c2df25aa3dc2d0e7014c52963c76183d56804ef22ba4252d1c1a1c",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "TestRewriteIntWidth:392[0]",
+      "inputSha256": "48c6da694edbf6b20cc38101c86a57059e33443c94ccce04fb29c120fd4be965",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "TestRewriteIntWidth:396[0]",
+      "inputSha256": "c453e066763d23b0ffd56e96453253ab42af7b362aafe55438177bf40e43fd4c",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "TestRewriteIntWidth:400[0]",
+      "inputSha256": "3fa6814739fb68ed075908de176d659fb56d1c9e4198b5269664fa2f45c08915",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "TestRewriteIntWidth:404[0]",
+      "inputSha256": "19abba03517b2f7b7ca41f5a27e5049d143ac6a9b341419d5e2af7b8fb2ecf1b",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "TestRewriteAlwaysTrue:421[0]",
+      "inputSha256": "c6d4b6f9fa995dcdd0b29bd03f36f15d100d4acf1f9843eea5461c174c58e24d",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "TestRewriteAlwaysTrue:425[0]",
+      "inputSha256": "a1f6a92988ff3840dfbf4861ec80ad48c89f7ff91a2108d55207ac30be9b45c1",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "TestRewriteAlwaysTrue:429[0]",
+      "inputSha256": "ad7131eff3e3bad92a245d4872bc01e5426e7a084835fbc9fa568db9cc947019",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "TestRewriteAlwaysTrue:433[0]",
+      "inputSha256": "9f1405491fa76de18547269e13d92a3c89fbffb03038ff2b8492d0120ae6cc8f",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "TestRewriteAlwaysTrue:437[0]",
+      "inputSha256": "579a0790ad8fbbdd8defd01c09394d03e0814275fb314e766efed9a008411794",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "TestRewriteAlwaysTrue:441[0]",
+      "inputSha256": "17088216e442177cd088fd3af179810362396dfe73bf0ad30353326930474765",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "TestRewriteAlwaysTrue:445[0]",
+      "inputSha256": "f26447c09b2fb1e10990aab42e8dc2e142876385b103d85fd69303395736397e",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "TestRewriteAlwaysTrue:449[0]",
+      "inputSha256": "210228b54a8f585f3839e76c3b54404ec8955c6dd7161aa6797299cabf3578c7",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "TestRewriteAlwaysTrue:453[0]",
+      "inputSha256": "c60ad8b21a3e32928ce0d0b1a1279c4421c07625418fc57fbf6ee5f90fa34f58",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "TestRewriteAlwaysTrue:457[0]",
+      "inputSha256": "39ddfa5300169de083b1d80f890fca3c85619d41a05bde2dfcf60d7a14f785c7",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "TestRewriteAlwaysTrue:461[0]",
+      "inputSha256": "5db116f8cc6caa518568573c5e7067c295ab5b3e23985afe349839ef7e68a928",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "TestRewriteAlwaysTrue:465[0]",
+      "inputSha256": "37c47d3a9d333e3d93cbf3990f72ad9431ce161fd796d4fb74edae8b6f1ec6e0",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "TestRewriteAlwaysTrue:469[0]",
+      "inputSha256": "8f7a6f6335aac3f08fff765760ffefafeea47bae517a83504654fc2cc1ac474b",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "TestRewriteAlwaysTrue:473[0]",
+      "inputSha256": "c0f195d159f80744fcb3fe28ae36a9b680fb7ca68cdf841afa34285ebb27535f",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "TestRewriteAlwaysTrue:477[0]",
+      "inputSha256": "970014e33e95d65b01e65633bdb0daa3e8fcdf9c8c79d9dceeb418ec9eccc754",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "TestRewriteAlwaysTrue:481[0]",
+      "inputSha256": "a56ced610cb9a30a95508a2af2b6f2899669ab169b6a61c27d20798ba6ac883f",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "TestRewriteAlwaysTrue:485[0]",
+      "inputSha256": "1bfa3679436ea9f6e1fa1d54d357eb42e5fe24daaa44abc20a33005a9a2c37bc",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "TestRewriteSubQuery2Join:508[0]",
+      "inputSha256": "2494adf97d0c479e04d0c3a42f63d949745fe6bf305115b305a9ce583827db24",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "TestRewriteSubQuery2Join:513[0]",
+      "inputSha256": "c37e5ab88dbfd070347e6a983de2bf60cbe48fbde4513b0f539072c80fd7f4dc",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "TestRewriteSubQuery2Join:518[0]",
+      "inputSha256": "ad1db2c8a75073f2b8014020d56eecd82548f6ea8493128dbc1a8a449d1f32c0",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "TestRewriteDML2Select:537[0]",
+      "inputSha256": "d686fc2f79e2774f5f9b4f095a3f49b47806210fb48b7932dbbdee6d5dcd27b0",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "TestRewriteDML2Select:540[0]",
+      "inputSha256": "07184697a1d08d89623370126418fdf8c054cc2719d729a4c799a29738b142e2",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "TestRewriteDML2Select:543[0]",
+      "inputSha256": "d8576abd1bc68f5ce4c0be400a61a9ff9bba10869faaa066e730021eefb09ba8",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "TestRewriteDML2Select:546[0]",
+      "inputSha256": "9ac1162a581bdb304d4011907c692b93d3030d7f84847ada1dfe7fccb9e0116d",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "TestRewriteDML2Select:549[0]",
+      "inputSha256": "54885c51d28056e4fc5031fc7135b27215d60c6ea68275ba35769f51fab0e4fa",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "TestRewriteDML2Select:552[0]",
+      "inputSha256": "18b7fc7c26e16b2c51c3cf8e345142bc98c08ff94db915b019e598789fa0192a",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "TestRewriteDML2Select:555[0]",
+      "inputSha256": "3164524beae80932cd3e096f7da4f1eeb4f97c6a7180c171c608a48df4a2f863",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "TestRewriteDML2Select:558[0]",
+      "inputSha256": "dec5986d8f07430b86aebabd38904c5eb7b8391ee95a7a8453c2f7f62f7819fa",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "TestRewriteDML2Select:561[0]",
+      "inputSha256": "7207670dda97ced071fb7f1961e5a09a1b44da0215417eba332ce0abc6cb260f",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "TestRewriteDML2Select:564[0]",
+      "inputSha256": "ba7b3d9c8a3ef9135dfbe7724d26e7f195eb98bd308804743c83957305e50502",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "TestRewriteDML2Select:567[0]",
+      "inputSha256": "dd4dc6c44e35931733ad317c1f69c88da3b27e1c0c11210aaf851644c9ff9585",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "TestRewriteDML2Select:570[0]",
+      "inputSha256": "bf8e4359b3dc5039eed776e6682e0a780db406ed7c532b718a5eb4c8088352db",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "TestRewriteDML2Select:573[0]",
+      "inputSha256": "43e2842a84b57f97cbde9adb84dcecedb1cd4685e571cc84ef85b1763af03bb3",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "TestRewriteDML2Select:576[0]",
+      "inputSha256": "6237e1bada5dd2325a9160b30177f43e8a9c4dba0910d777ac3dfd6ecd001e9a",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "TestRewriteDistinctStar:594[0]",
+      "inputSha256": "fa045ffa1295a077b44fb5dbbf56796fde9bb4a35d98fef83279f8ed9d330ce5",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "TestRewriteDistinctStar:598[0]",
+      "inputSha256": "1b63034658f5d1714d07b12df8821d57104bda4ea60a76da92c3b4a5b0e9df64",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "TestRewriteDistinctStar:602[0]",
+      "inputSha256": "0c7ff31e0d1c5196ee36c04eede1dadaf3a64ce565a450d00c8aef1b7b1bea5a",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "TestRewriteDistinctStar:606[0]",
+      "inputSha256": "a400fb059c7aa101f93d354a19a3f38dab5a57120d279867697ad27c2af5d132",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "TestRewriteDistinctStar:610[0]",
+      "inputSha256": "e9ac4bcfa5d205f4d9047c8d0be01ab027f0692919c60c3b828c8fe59bdc6eb1",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "TestRewriteDistinctStar:615[0]",
+      "inputSha256": "979a81763a0c6dfe52304e0d98cc530e9d92f2fee401fbe9dab5843874a553d1",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "TestMergeAlterTables:633[0]",
+      "inputSha256": "07ec7714ec5b62d731ca2200ff533ed814c1be177e88acbc224244bf4ab1c493",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "TestMergeAlterTables:633[1]",
+      "inputSha256": "1472ea5a8ce36a9e0292768db31937ed2f2584497b895c896ee0b5c8f2bd115e",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "TestMergeAlterTables:633[2]",
+      "inputSha256": "c0e0b4d4995677da1c886106ab919f9bf01c942c0cf1d0c6c4faadcdc15a523b",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "TestMergeAlterTables:633[3]",
+      "inputSha256": "e8896e8a88c7c82884821b7a829d99644cc71150591883e6b5332a7786e03a6b",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "TestMergeAlterTables:633[4]",
+      "inputSha256": "617f59a00e925778a337dea63b7994b04f46c022534f8d0d9b66715fddcbcfc3",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "TestMergeAlterTables:633[5]",
+      "inputSha256": "330b1d3f728dd6aa77123414f2bae6476e95710e02676ffb1f25863db10fa755",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "TestMergeAlterTables:633[6]",
+      "inputSha256": "90c1d0a392414c9ecd80a9a72174f46253d15c6bb47a221cbee608a5e7862678",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "TestMergeAlterTables:633[7]",
+      "inputSha256": "b89c3d9f4364890c94541a2e91511fcea7da12a4d055126a0f48c27fa307cc52",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "TestMergeAlterTables:633[8]",
+      "inputSha256": "867a69e42e12aca400ec61402936f47507d36148dfd69af7f7345eff12c93bc0",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "TestMergeAlterTables:633[9]",
+      "inputSha256": "955eba30757943731cad096d680c56976d7d80d4cba13b612d6edf1ca70379bf",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "TestMergeAlterTables:633[10]",
+      "inputSha256": "670eaf02af6db516b9acbcca54047125f3340be338076693f6780fabbdf02904",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "TestMergeAlterTables:633[11]",
+      "inputSha256": "6fb5d1d24c8d0ec2db7c47ce52c51d7534c55367ed3e444c750b1cb60bc89250",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "TestMergeAlterTables:633[12]",
+      "inputSha256": "9b07dfb8e1045cd8ebb58ec1307badcab6bd050ad7a48857636cb6505bdf5cf9",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "TestMergeAlterTables:633[13]",
+      "inputSha256": "48a70a4a685ab133a3ef41d78e3d7f74ee56ff539f7a6768d415c64502fa45d0",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "TestMergeAlterTables:633[14]",
+      "inputSha256": "34f3af45bc2646180bd8ecdbad256f2f40c012383aa3809381071fbe45adea1c",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "TestMergeAlterTables:633[15]",
+      "inputSha256": "53373554464f0bde588c36085ff3f8931ef7b3ede58346b354948a7774947b02",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "TestMergeAlterTables:633[16]",
+      "inputSha256": "ae41d59f592369ee5554cbf1992abbaca12126b3f2c1e87396228e089f395ed5",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "TestMergeAlterTables:633[17]",
+      "inputSha256": "e82a54a2ca465cd0f08846f926f33b699c65a66325b9b64291bd27c459db8c65",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "TestRewriteUnionAll:687[0]",
+      "inputSha256": "b663a8bec27d8523aaebc9df9a9fb97b84f600f1481946f9e539033180efc29a",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "TestRewriteTruncate:703[0]",
+      "inputSha256": "bfc5eb5d94b3e7d10fd8bfd55f475b7884d95734f7ecdd196ea858c03ee45005",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "TestRewriteOr2In:720[0]",
+      "inputSha256": "4d6305d8b03d329aea1aacec6183d345288981519aa75facbd40007c182f666b",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "TestRewriteOr2In:725[0]",
+      "inputSha256": "356beb28f4f00417b401ca0b241394c483f7fd2082bf57f9405af1c009393da0",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "TestRewriteOr2In:730[0]",
+      "inputSha256": "347dffcffcd022bcc22709b8c5abae1384380017862e927aa74a28b3be2c38be",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "TestRewriteOr2In:734[0]",
+      "inputSha256": "5bb296db95aa208aeb1db823a5900f8d4be0f1ca68aea1c5c7c1544ef880628b",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "TestRewriteOr2In:738[0]",
+      "inputSha256": "ebb438e097e1dc3479478638d3c2328ab5df1e14a2bee9dad80b981048d07efc",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "TestRewriteOr2In:742[0]",
+      "inputSha256": "a11a6fd7ab21579a390708ffc1863500babe04ad7e0a418a62da5fe249f66ab4",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "TestRewriteOr2In:746[0]",
+      "inputSha256": "95845e130b75a853abc0f1e8244d5d0acb4ded2bdecdb2821b4c2b6f47b74bdc",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "TestRmParenthesis:763[0]",
+      "inputSha256": "f84c86eeb8608766cd0ffaa7e929b90d6e270b2c6597803128ba0677b36cddf8",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "TestRmParenthesis:767[0]",
+      "inputSha256": "55572aea53b11b5e575f5de048efbdf9c5906bbaff28bfb77ab0ca391ec12593",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "TestRmParenthesis:771[0]",
+      "inputSha256": "b32153631a0994b9736b2e6c44adf326f66cd7938fdebb36c83a90a4775766ce",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "TestRmParenthesis:775[0]",
+      "inputSha256": "efce8952423720b4390ef6f0433577cc6471ba1edf12da54d765bc2e021123e7",
+      "statements": 1,
+      "missing": [],
+      "extra": []
+    }
+  ],
+  "liveMysql": false,
+  "corpus": "rewrite-inputs",
+  "samples": 107,
+  "incomparable": 0,
+  "matched": 107,
+  "mismatched": 0
+}

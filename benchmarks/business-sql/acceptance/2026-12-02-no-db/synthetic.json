@@ -1,0 +1,137 @@
+{
+  "gap_review": {
+    "mapping_rows": 3,
+    "selected_ids": [
+      "S02",
+      "S03",
+      "S04"
+    ],
+    "order_by": "total_ms",
+    "by_assessment": [
+      {
+        "status": "已评估但未覆盖",
+        "count": 1,
+        "ms": "100",
+        "template_ids": [
+          "S02"
+        ]
+      },
+      {
+        "status": "资料不足待评估",
+        "count": 2,
+        "ms": "30",
+        "template_ids": [
+          "S03",
+          "S04"
+        ]
+      }
+    ],
+    "total_ms": "130",
+    "by_gap": [
+      {
+        "gap": "缺完整改写",
+        "count": 1,
+        "ms": "100"
+      },
+      {
+        "gap": "待评估",
+        "count": 2,
+        "ms": "30"
+      }
+    ]
+  },
+  "sample_kind": "synthetic",
+  "rank_by": "total_ms",
+  "top_n": 4,
+  "input_n": 4,
+  "actual_n": 4,
+  "selected_ids": [
+    "S01",
+    "S02",
+    "S03",
+    "S04"
+  ],
+  "total_ms": "1030",
+  "coverage": {
+    "online_guard": {
+      "是": {
+        "count": 1,
+        "count_pct": "25.00",
+        "ms": "900",
+        "ms_pct": "87.38"
+      },
+      "否": {
+        "count": 1,
+        "count_pct": "25.00",
+        "ms": "100",
+        "ms_pct": "9.71"
+      },
+      "未评估": {
+        "count": 2,
+        "count_pct": "50.00",
+        "ms": "30",
+        "ms_pct": "2.91"
+      }
+    },
+    "sql_hit": {
+      "是": {
+        "count": 2,
+        "count_pct": "50.00",
+        "ms": "1000",
+        "ms_pct": "97.09"
+      },
+      "否": {
+        "count": 0,
+        "count_pct": "0.00",
+        "ms": "0",
+        "ms_pct": "0.00"
+      },
+      "未评估": {
+        "count": 2,
+        "count_pct": "50.00",
+        "ms": "30",
+        "ms_pct": "2.91"
+      }
+    },
+    "plan_hit": {
+      "是": {
+        "count": 1,
+        "count_pct": "25.00",
+        "ms": "100",
+        "ms_pct": "9.71"
+      },
+      "否": {
+        "count": 1,
+        "count_pct": "25.00",
+        "ms": "900",
+        "ms_pct": "87.38"
+      },
+      "未评估": {
+        "count": 2,
+        "count_pct": "50.00",
+        "ms": "30",
+        "ms_pct": "2.91"
+      }
+    },
+    "full_rewrite": {
+      "是": {
+        "count": 1,
+        "count_pct": "25.00",
+        "ms": "900",
+        "ms_pct": "87.38"
+      },
+      "否": {
+        "count": 1,
+        "count_pct": "25.00",
+        "ms": "100",
+        "ms_pct": "9.71"
+      },
+      "未评估": {
+        "count": 2,
+        "count_pct": "50.00",
+        "ms": "30",
+        "ms_pct": "2.91"
+      }
+    }
+  }
+}

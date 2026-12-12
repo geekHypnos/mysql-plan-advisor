@@ -1,0 +1,25 @@
+{"fixed":"select t1.id from t1, t2 where t1.id = t2.id","input":"SELECT id FROM t1 WHERE id IN (SELECT id FROM t2);"}
+{"fixed":"select t1.id from t1, t2 where t1.id = t2.id","input":"SELECT t1.id FROM t1 WHERE t1.id IN (SELECT t2.id FROM t2)"}
+{"fixed":"select t1.* from t1, t2 where t1.id = t2.id","input":"SELECT t1.* FROM t1 WHERE t1.id IN (SELECT id FROM t2)"}
+{"fixed":"select t1.id as x from t1, t2 where t1.id = t2.id","input":"SELECT id AS x FROM t1 WHERE id IN (SELECT id FROM t2)"}
+{"fixed":"select distinct t1.id from t1, t2 where t1.id = t2.id","input":"SELECT DISTINCT id FROM t1 WHERE id IN (SELECT DISTINCT id FROM t2)"}
+{"fixed":"select t1.id from t1, t2 where t1.id = t2.id and t2.id \u003e 2","input":"SELECT id FROM t1 WHERE id IN (SELECT id FROM t2 WHERE id \u003e 2)"}
+{"fixed":"select t1.id from t1, t2 where id \u003e 1 and t1.id = t2.id and t2.id \u003e 2","input":"SELECT id FROM t1 WHERE id \u003e 1 AND id IN (SELECT id FROM t2 WHERE id \u003e 2)"}
+{"fixed":"select t1.id from t1, t2 where t1.id = t2.id and id \u003c 9 and t2.id \u003e 2","input":"SELECT id FROM t1 WHERE id IN (SELECT id FROM t2 WHERE id \u003e 2) AND id \u003c 9"}
+{"fixed":"select t1.id from t1, t2 where t1.id = t2.id and t2.id = 1 or t2.id = 2","input":"SELECT id FROM t1 WHERE id IN (SELECT id FROM t2 WHERE id=1 OR id=2)"}
+{"fixed":"select t1.id from t1, t2 where t1.id = t2.id and id is not null","input":"SELECT id FROM t1 WHERE id IN (SELECT id FROM t2 WHERE id IS NOT NULL)"}
+{"fixed":"select t1.id from t1, t2 where t1.id = t2.id and id between 1 and 3","input":"SELECT id FROM t1 WHERE id IN (SELECT id FROM t2 WHERE id BETWEEN 1 AND 3)"}
+{"fixed":"select t1.id from t1, t2 where t1.id = t2.id and t2.id in (1, 2)","input":"SELECT id FROM t1 WHERE id IN (SELECT id FROM t2 WHERE id IN (1,2))"}
+{"fixed":"select t1.id from t1, t2 where t1.id = t2.id order by id asc","input":"SELECT id FROM t1 WHERE id IN (SELECT id FROM t2) ORDER BY id"}
+{"fixed":"select t1.id from t1, t2 where t1.id = t2.id order by t1.id desc","input":"SELECT id FROM t1 WHERE id IN (SELECT id FROM t2) ORDER BY t1.id DESC"}
+{"fixed":"select t1.id from t1 where t1.id = t2.id and t2.id \u003e 2","input":"SELECT id FROM t1 WHERE id NOT IN (SELECT id FROM t2 WHERE id \u003e 2)"}
+{"fixed":"select * from t1 where exists (select 1 from t2 where t1.id = t2.id)","input":"SELECT * FROM t1 WHERE EXISTS (SELECT 1 FROM t2 WHERE t1.id=t2.id)"}
+{"fixed":"select t1.id from t1 as o, t2 as i where t1.id = t2.id","input":"SELECT o.id FROM t1 AS o WHERE o.id IN (SELECT i.id FROM t2 AS i)"}
+{"fixed":"select o.* from t1 as o, t2 as i where t1.id = t2.id and t2.id \u003e 1","input":"SELECT o.* FROM t1 o WHERE o.id IN (SELECT i.id FROM t2 i WHERE i.id \u003e 1)"}
+{"fixed":"select t1.* from t1, t2 where t1.id = t2.id and t2.id = 'private_fixture'","input":"SELECT * FROM t1 WHERE id IN (SELECT id FROM t2 WHERE id='private_fixture')"}
+{"fixed":"select t1.* from t1, t2 where (t1.id = t2.id) and id \u003e 2","input":"SELECT * FROM t1 WHERE (id IN (SELECT id FROM t2)) AND id\u003e2"}
+{"fixed":"select t1.* from t1, t2 where t1.id = t2.id and t2.id \u003e 1 and t2.id \u003c 5","input":"SELECT * FROM t1 WHERE id IN (SELECT id FROM t2 WHERE id\u003e1 AND id\u003c5)"}
+{"fixed":"select t1.id from t1, t2 where t1.id = t2.id and t2.id = 1","input":"SELECT id FROM t1 WHERE id IN (SELECT id FROM t2 WHERE id=1)"}
+{"fixed":"select t1.id from t1, t2 where t1.id = t2.id and t2.id != 3","input":"SELECT id FROM t1 WHERE id IN (SELECT id FROM t2 WHERE id!=3)"}
+{"fixed":"select t1.id from t1, t2 where t1.id = t2.id and id is null","input":"SELECT id FROM t1 WHERE id IN (SELECT id FROM t2 WHERE id IS NULL)"}
+{"fixed":"select t1.id from t1, t2 where t1.id = t2.id and t2.id = 2 or t2.id = 1","input":"SELECT id FROM t1 WHERE id IN (SELECT id FROM t2 WHERE id=2 OR id=1)"}

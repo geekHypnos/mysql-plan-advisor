@@ -1,0 +1,59 @@
+{
+  "commit": "c12ae96ca63adac5eda38ca07b6d0fdf33a8552b",
+  "inputSha256": "9984227d310efbc961a76199ec6570937fd8f25831da1400078b3c5b9d37c937",
+  "probeSha256": "b553127d13470bada665bdfd3294d21dc4c6310fb6c3379222e7f48c2cc0ec1f",
+  "sourceCount": 18,
+  "groups": {
+    "`customer`": "ALTER TABLE `customer` ADD INDEX part_of_name (name(10)) ;\n",
+    "`sakila`.`t1`": "ALTER TABLE `sakila`.`t1` add index `idx_col`(`col`), add UNIQUE index `idx_col`(`col`), add index `idx_ID`(`ID`) ;\n",
+    "`t1`": "ALTER TABLE `t1` RENAME INDEX idx_a TO idx_b, RENAME KEY idx_a TO idx_b, MODIFY col1 BIGINT UNSIGNED DEFAULT 1 COMMENT 'my column', CHANGE b a INT NOT NULL ;\n",
+    "`t2`": "ALTER TABLE `t2` DROP COLUMN c, DROP COLUMN d, ADD COLUMN C int, ADD COLUMN D int FIRST, ADD COLUMN E int AFTER D ;\n",
+    "`t3`": "ALTER TABLE `t3` add index `idx_a`(a), drop index`idx_b`(b) ;\n"
+  },
+  "contributingStatementNumbers": {
+    "`customer`": [
+      1
+    ],
+    "`sakila`.`t1`": [
+      2,
+      3,
+      4
+    ],
+    "`t1`": [
+      10,
+      11,
+      15,
+      16
+    ],
+    "`t2`": [
+      5,
+      6,
+      7,
+      8
+    ],
+    "`t3`": [
+      17,
+      18
+    ]
+  },
+  "omitted": [
+    {
+      "statementNumber": 9,
+      "sql": "ALTER TABLE t1 RENAME COLUMN a TO b"
+    },
+    {
+      "statementNumber": 12,
+      "sql": "ALTER TABLE db.old_table RENAME new_table;"
+    },
+    {
+      "statementNumber": 13,
+      "sql": "ALTER TABLE old_table RENAME TO new_table;"
+    },
+    {
+      "statementNumber": 14,
+      "sql": "ALTER TABLE old_table RENAME AS new_table;"
+    }
+  ],
+  "equalsPinnedGolden": true,
+  "executed": false
+}

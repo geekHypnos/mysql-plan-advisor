@@ -1,0 +1,152 @@
+{
+  "source": {
+    "batch_id": "public-qan-july1-7-s01",
+    "scope": "QAN 实例 3，查询类关联单一归档 schema S01；只统计已发布的类指标，不等于按每次执行的默认库拆账",
+    "source": "https://github.com/percona/qan-api/tree/44dc676879a470120e39e39593083854e4248987/test/qan",
+    "mysql_version": "MySQL，原服务端小版本未发布",
+    "fingerprint_version": "上游 QAN class checksum + fingerprint，冻结 44dc676879a470120e39e39593083854e4248987，原采集器版本未知",
+    "timezone": "UTC",
+    "window_start": "2013-07-01T00:00:00+00:00",
+    "window_end": "2013-07-08T00:00:00+00:00",
+    "rank_by": "total_ms",
+    "top_n": 20
+  },
+  "sha256": {
+    "batch.json": "d969ed6975f001d35ba76fb0a489326159039da0c42d64774fca258945a0d503",
+    "template-shapes.csv": "138d36c5a660afb8e125cd8dfe8c97a459d24ff2c4a3600e543a40995f2d7458",
+    "top-templates.csv": "5bea89394435d6ab6b035a199f0488a7bed18aeec3244e6c8924d8789a7c1977",
+    "provenance.json": "ba3cddecde71c7c1b11ad9e83b9986f669746d3f9b382db850d0e87ff4878a0a"
+  },
+  "digestSha256": "08b57e984acecf8fb354d3448d4ebeb5377f4b3876d9a27f7fdb91a2f37ac0a6",
+  "jarSha256": "2c67a0f468a53f1a81dd57fb536558cc269854cab07cb0bb15a78dd105889cd2",
+  "mode": "legacy",
+  "inputKind": "NORMALIZED_FINGERPRINT",
+  "session": "UNKNOWN",
+  "snapshot": "UNAVAILABLE",
+  "imported": 29,
+  "seconds": "21656.188422",
+  "topCalls": 226331714,
+  "rows": [
+    {
+      "rank": 1,
+      "checksum": "9E437B2CBBB41257",
+      "diagnosis": "NO_SAMPLE",
+      "verification": "OFFLINE_MODE"
+    },
+    {
+      "rank": 2,
+      "checksum": "A1353A96C9FDE55E",
+      "diagnosis": "NO_SAMPLE",
+      "verification": "OFFLINE_MODE"
+    },
+    {
+      "rank": 3,
+      "checksum": "92F3B1B361FB0E5B",
+      "diagnosis": "NO_SAMPLE",
+      "verification": "OFFLINE_MODE"
+    },
+    {
+      "rank": 4,
+      "checksum": "7AEDF19FDD3A33F1",
+      "diagnosis": "NO_SAMPLE",
+      "verification": "OFFLINE_MODE"
+    },
+    {
+      "rank": 5,
+      "checksum": "353D09C3F97263D7",
+      "diagnosis": "NO_SAMPLE",
+      "verification": "OFFLINE_MODE"
+    },
+    {
+      "rank": 6,
+      "checksum": "30DA85C940E0D491",
+      "diagnosis": "NO_SAMPLE",
+      "verification": "OFFLINE_MODE"
+    },
+    {
+      "rank": 7,
+      "checksum": "373F98C34036AA8A",
+      "diagnosis": "NO_SAMPLE",
+      "verification": "OFFLINE_MODE"
+    },
+    {
+      "rank": 8,
+      "checksum": "8EAD425AC9D9EF20",
+      "diagnosis": "NO_SAMPLE",
+      "verification": "OFFLINE_MODE"
+    },
+    {
+      "rank": 9,
+      "checksum": "3E84BF7C0C2A3005",
+      "diagnosis": "NO_SAMPLE",
+      "verification": "OFFLINE_MODE"
+    },
+    {
+      "rank": 10,
+      "checksum": "73198E75C80EAFDA",
+      "diagnosis": "NO_SAMPLE",
+      "verification": "OFFLINE_MODE"
+    },
+    {
+      "rank": 11,
+      "checksum": "EFA0C6EDD537C67C",
+      "diagnosis": "NO_SAMPLE",
+      "verification": "OFFLINE_MODE"
+    },
+    {
+      "rank": 12,
+      "checksum": "19E880A9E76AE5A9",
+      "diagnosis": "NO_SAMPLE",
+      "verification": "OFFLINE_MODE"
+    },
+    {
+      "rank": 13,
+      "checksum": "DAFCB9792E1A78B2",
+      "diagnosis": "NO_SAMPLE",
+      "verification": "OFFLINE_MODE"
+    },
+    {
+      "rank": 14,
+      "checksum": "F5A6E6EB49F7576F",
+      "diagnosis": "NO_SAMPLE",
+      "verification": "OFFLINE_MODE"
+    },
+    {
+      "rank": 15,
+      "checksum": "C10561D5F143C1E2",
+      "diagnosis": "NO_SAMPLE",
+      "verification": "OFFLINE_MODE"
+    },
+    {
+      "rank": 16,
+      "checksum": "BC7903A6B8E9FA1C",
+      "diagnosis": "NO_SAMPLE",
+      "verification": "OFFLINE_MODE"
+    },
+    {
+      "rank": 17,
+      "checksum": "DA7EC9CE3A9C7785",
+      "diagnosis": "NO_SAMPLE",
+      "verification": "OFFLINE_MODE"
+    },
+    {
+      "rank": 18,
+      "checksum": "9E9701757323FA9B",
+      "diagnosis": "NO_SAMPLE",
+      "verification": "OFFLINE_MODE"
+    },
+    {
+      "rank": 19,
+      "checksum": "8C9CE3B94B2222B0",
+      "diagnosis": "NO_SAMPLE",
+      "verification": "OFFLINE_MODE"
+    },
+    {
+      "rank": 20,
+      "checksum": "306F9249C145E0E2",
+      "diagnosis": "NO_SAMPLE",
+      "verification": "OFFLINE_MODE"
+    }
+  ],
+  "optimizationCoverage": null
+}

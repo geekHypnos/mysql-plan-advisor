@@ -1,0 +1,1722 @@
+{
+  "soarSha256": "a07b4750e2b5f9a650b8876f98eaa4787ebd4bfabdc60e520124ec157bc1469c",
+  "archiveSha256": "6ceedf9131802e8c9ead51996caf7876217a2db3a83e069321ca8b7d724898c6",
+  "jarSha256": "707590531c65e7d197c6a779d07033a377c2b2f8c028f476deb9b3ec103b84b9",
+  "rows": [
+    {
+      "kind": "alias:1",
+      "inputSha256": "bb7b2a6c5dc3e206425dbac578f6c36e8e33e9199e48695d0b1532f551825a86",
+      "statements": 1,
+      "fixedRules": [
+        [
+          "ALI.003",
+          "L1"
+        ],
+        [
+          "CLA.001",
+          "L4"
+        ]
+      ],
+      "localRules": [
+        [
+          "ALI.003",
+          "L1"
+        ],
+        [
+          "CLA.001",
+          "L4"
+        ]
+      ],
+      "grammarSpans": [],
+      "aliasSpans": {
+        "ALI.003": [
+          [
+            7,
+            17
+          ]
+        ]
+      },
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "alias:2",
+      "inputSha256": "cfec431d8e8a8561377b733c6b05d552c4325a2620ba01e3e48df7cb4dda9b6f",
+      "statements": 1,
+      "fixedRules": [
+        [
+          "ALI.003",
+          "L1"
+        ],
+        [
+          "CLA.001",
+          "L4"
+        ]
+      ],
+      "localRules": [
+        [
+          "ALI.003",
+          "L1"
+        ],
+        [
+          "CLA.001",
+          "L4"
+        ]
+      ],
+      "grammarSpans": [],
+      "aliasSpans": {
+        "ALI.003": [
+          [
+            7,
+            19
+          ]
+        ]
+      },
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "alias:3",
+      "inputSha256": "cd00fab2648cd4b7bc21bcd11d035ebe22c02fffccc4ff4f6c7f3a0a328ae547",
+      "statements": 1,
+      "fixedRules": [
+        [
+          "ALI.003",
+          "L1"
+        ],
+        [
+          "CLA.001",
+          "L4"
+        ]
+      ],
+      "localRules": [
+        [
+          "ALI.003",
+          "L1"
+        ],
+        [
+          "CLA.001",
+          "L4"
+        ]
+      ],
+      "grammarSpans": [],
+      "aliasSpans": {
+        "ALI.003": [
+          [
+            7,
+            19
+          ]
+        ]
+      },
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "alias:4",
+      "inputSha256": "c2f7930878feef9a8a60ed48a58801ac8ba478e2593cdac4e9602f133335d627",
+      "statements": 1,
+      "fixedRules": [
+        [
+          "ALI.003",
+          "L1"
+        ],
+        [
+          "CLA.001",
+          "L4"
+        ]
+      ],
+      "localRules": [
+        [
+          "ALI.003",
+          "L1"
+        ],
+        [
+          "CLA.001",
+          "L4"
+        ]
+      ],
+      "grammarSpans": [],
+      "aliasSpans": {
+        "ALI.003": [
+          [
+            7,
+            21
+          ]
+        ]
+      },
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "alias:5",
+      "inputSha256": "670bfffccb10e5eb85a8791536127419bf29c9610604817803dfa78b20f826ba",
+      "statements": 1,
+      "fixedRules": [
+        [
+          "CLA.001",
+          "L4"
+        ]
+      ],
+      "localRules": [
+        [
+          "CLA.001",
+          "L4"
+        ]
+      ],
+      "grammarSpans": [],
+      "aliasSpans": {},
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "alias:6",
+      "inputSha256": "179f8561184bddfcf0cf030e4c734262c208642346c57cf4e23dbfedbeaf512a",
+      "statements": 1,
+      "fixedRules": [
+        [
+          "ALI.003",
+          "L1"
+        ],
+        [
+          "CLA.001",
+          "L4"
+        ]
+      ],
+      "localRules": [
+        [
+          "ALI.003",
+          "L1"
+        ],
+        [
+          "CLA.001",
+          "L4"
+        ]
+      ],
+      "grammarSpans": [],
+      "aliasSpans": {
+        "ALI.003": [
+          [
+            7,
+            19
+          ]
+        ]
+      },
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "alias:7",
+      "inputSha256": "f5965a0444fcd585f0f5eb7959c3efce9efde637de488962a816d0484f739ade",
+      "statements": 1,
+      "fixedRules": [
+        [
+          "ALI.003",
+          "L1"
+        ],
+        [
+          "CLA.001",
+          "L4"
+        ]
+      ],
+      "localRules": [
+        [
+          "ALI.003",
+          "L1"
+        ],
+        [
+          "CLA.001",
+          "L4"
+        ]
+      ],
+      "grammarSpans": [],
+      "aliasSpans": {
+        "ALI.003": [
+          [
+            7,
+            21
+          ]
+        ]
+      },
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "alias:8",
+      "inputSha256": "d53b7e83a91017abaf5df65c64205cec7ad54242821b7dc9b6e4a4dfb79c5365",
+      "statements": 1,
+      "fixedRules": [
+        [
+          "ALI.003",
+          "L1"
+        ],
+        [
+          "CLA.001",
+          "L4"
+        ]
+      ],
+      "localRules": [
+        [
+          "ALI.003",
+          "L1"
+        ],
+        [
+          "CLA.001",
+          "L4"
+        ]
+      ],
+      "grammarSpans": [],
+      "aliasSpans": {
+        "ALI.003": [
+          [
+            7,
+            19
+          ]
+        ]
+      },
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "alias:9",
+      "inputSha256": "2989f48b807cae8b0cfe1ed49b7eb9f3b6ece020f48ed6cda8437bb6b53c19cf",
+      "statements": 1,
+      "fixedRules": [
+        [
+          "ALI.003",
+          "L1"
+        ],
+        [
+          "CLA.001",
+          "L4"
+        ]
+      ],
+      "localRules": [
+        [
+          "ALI.003",
+          "L1"
+        ],
+        [
+          "CLA.001",
+          "L4"
+        ]
+      ],
+      "grammarSpans": [],
+      "aliasSpans": {
+        "ALI.003": [
+          [
+            7,
+            19
+          ]
+        ]
+      },
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "alias:10",
+      "inputSha256": "d5caa13de7454712a14b5d0fe47fafaf00cdfbfbc7d07a9abf80e0b9bb269b51",
+      "statements": 1,
+      "fixedRules": [
+        [
+          "CLA.001",
+          "L4"
+        ]
+      ],
+      "localRules": [
+        [
+          "CLA.001",
+          "L4"
+        ]
+      ],
+      "grammarSpans": [],
+      "aliasSpans": {},
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "alias:11",
+      "inputSha256": "272a63919adae3ee0bb8f78049057c99a109738df039bf1869206c3f5f476ec9",
+      "statements": 1,
+      "fixedRules": [
+        [
+          "CLA.001",
+          "L4"
+        ]
+      ],
+      "localRules": [
+        [
+          "CLA.001",
+          "L4"
+        ]
+      ],
+      "grammarSpans": [],
+      "aliasSpans": {},
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "alias:12",
+      "inputSha256": "b347ef1c92c717b505012dffd84ec10bb6d6390f4bede0ae561144c2bbdf39fc",
+      "statements": 1,
+      "fixedRules": [
+        [
+          "CLA.001",
+          "L4"
+        ]
+      ],
+      "localRules": [
+        [
+          "CLA.001",
+          "L4"
+        ]
+      ],
+      "grammarSpans": [],
+      "aliasSpans": {},
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "alias:13",
+      "inputSha256": "46709765e49215e565fef23fcb882fd1d7449723143d560365bf9dcc7db20bf5",
+      "statements": 1,
+      "fixedRules": [
+        [
+          "ALI.003",
+          "L1"
+        ],
+        [
+          "CLA.001",
+          "L4"
+        ]
+      ],
+      "localRules": [
+        [
+          "ALI.003",
+          "L1"
+        ],
+        [
+          "CLA.001",
+          "L4"
+        ]
+      ],
+      "grammarSpans": [],
+      "aliasSpans": {
+        "ALI.003": [
+          [
+            16,
+            26
+          ]
+        ]
+      },
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "alias:14",
+      "inputSha256": "729b693b90b341d3748892e9b6116412469f838b11f858209ccb88c7dec70283",
+      "statements": 1,
+      "fixedRules": [
+        [
+          "ALI.003",
+          "L1"
+        ],
+        [
+          "CLA.001",
+          "L4"
+        ]
+      ],
+      "localRules": [
+        [
+          "ALI.003",
+          "L1"
+        ],
+        [
+          "CLA.001",
+          "L4"
+        ]
+      ],
+      "grammarSpans": [],
+      "aliasSpans": {
+        "ALI.003": [
+          [
+            16,
+            28
+          ]
+        ]
+      },
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "alias:15",
+      "inputSha256": "b8fc9e688e9ae84988858fd2870f8ffb719554563dbe0e0940d34ba108d85c32",
+      "statements": 1,
+      "fixedRules": [
+        [
+          "ALI.003",
+          "L1"
+        ],
+        [
+          "CLA.001",
+          "L4"
+        ]
+      ],
+      "localRules": [
+        [
+          "ALI.003",
+          "L1"
+        ],
+        [
+          "CLA.001",
+          "L4"
+        ]
+      ],
+      "grammarSpans": [],
+      "aliasSpans": {
+        "ALI.003": [
+          [
+            16,
+            28
+          ]
+        ]
+      },
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "alias:16",
+      "inputSha256": "e6193f445d46e315aaf602eb1c2f0b988443f6d9d621fabeda2ba154a0aceac7",
+      "statements": 1,
+      "fixedRules": [
+        [
+          "ALI.003",
+          "L1"
+        ],
+        [
+          "CLA.001",
+          "L4"
+        ]
+      ],
+      "localRules": [
+        [
+          "ALI.003",
+          "L1"
+        ],
+        [
+          "CLA.001",
+          "L4"
+        ]
+      ],
+      "grammarSpans": [],
+      "aliasSpans": {
+        "ALI.003": [
+          [
+            16,
+            29
+          ]
+        ]
+      },
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "alias:17",
+      "inputSha256": "8ca1761fe4312e199f87befc5b9238b1c740a50ca5b9b3b05e907be0ec29a180",
+      "statements": 1,
+      "fixedRules": [
+        [
+          "CLA.001",
+          "L4"
+        ]
+      ],
+      "localRules": [
+        [
+          "CLA.001",
+          "L4"
+        ]
+      ],
+      "grammarSpans": [],
+      "aliasSpans": {},
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "alias:18",
+      "inputSha256": "6e9dcfcddd5a405ad13995f785936871e8afc1af186fec6104ae95377b8d7e41",
+      "statements": 1,
+      "fixedRules": [
+        [
+          "CLA.001",
+          "L4"
+        ],
+        [
+          "SUB.001",
+          "L4"
+        ]
+      ],
+      "localRules": [
+        [
+          "CLA.001",
+          "L4"
+        ],
+        [
+          "SUB.001",
+          "L4"
+        ]
+      ],
+      "grammarSpans": [],
+      "aliasSpans": {},
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "alias:19",
+      "inputSha256": "b57eb4bd996632158207ce4e1a2ed52c10977bcbee6cd7a899dde62c6622785e",
+      "statements": 1,
+      "fixedRules": [
+        [
+          "ALI.003",
+          "L1"
+        ],
+        [
+          "CLA.001",
+          "L4"
+        ],
+        [
+          "SUB.001",
+          "L4"
+        ]
+      ],
+      "localRules": [
+        [
+          "ALI.003",
+          "L1"
+        ],
+        [
+          "CLA.001",
+          "L4"
+        ],
+        [
+          "SUB.001",
+          "L4"
+        ]
+      ],
+      "grammarSpans": [],
+      "aliasSpans": {
+        "ALI.003": [
+          [
+            24,
+            36
+          ]
+        ]
+      },
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "alias:20",
+      "inputSha256": "e2056ec40376114e3198a002165640a58c60fdce5d4f67daff3569d4f89436c0",
+      "statements": 1,
+      "fixedRules": [
+        [
+          "ALI.003",
+          "L1"
+        ],
+        [
+          "CLA.001",
+          "L4"
+        ]
+      ],
+      "localRules": [
+        [
+          "ALI.003",
+          "L1"
+        ],
+        [
+          "CLA.001",
+          "L4"
+        ]
+      ],
+      "grammarSpans": [],
+      "aliasSpans": {
+        "ALI.003": [
+          [
+            37,
+            49
+          ]
+        ]
+      },
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "alias:21",
+      "inputSha256": "3d8a6fd037d2b771795ffff3b925928dd3e7e8e970eb0b0fc4c3febd46cba83d",
+      "statements": 1,
+      "fixedRules": [
+        [
+          "ALI.001",
+          "L0"
+        ],
+        [
+          "CLA.001",
+          "L4"
+        ]
+      ],
+      "localRules": [
+        [
+          "ALI.001",
+          "L0"
+        ],
+        [
+          "CLA.001",
+          "L4"
+        ]
+      ],
+      "grammarSpans": [],
+      "aliasSpans": {
+        "ALI.001": [
+          [
+            7,
+            12
+          ]
+        ]
+      },
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "alias:22",
+      "inputSha256": "cfa6c03e2cdc609726bf31422139006c238583f4f6f1dcae75edfe9cc7cb2f97",
+      "statements": 1,
+      "fixedRules": [
+        [
+          "ALI.001",
+          "L0"
+        ],
+        [
+          "ALI.003",
+          "L1"
+        ],
+        [
+          "CLA.001",
+          "L4"
+        ]
+      ],
+      "localRules": [
+        [
+          "ALI.001",
+          "L0"
+        ],
+        [
+          "ALI.003",
+          "L1"
+        ],
+        [
+          "CLA.001",
+          "L4"
+        ]
+      ],
+      "grammarSpans": [],
+      "aliasSpans": {
+        "ALI.001": [
+          [
+            7,
+            14
+          ]
+        ],
+        "ALI.003": [
+          [
+            7,
+            14
+          ]
+        ]
+      },
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "alias:23",
+      "inputSha256": "5ae8e304cee33d95c4c971fdf04644f247b5f50c0a7d352501ab23e20e5dc3c6",
+      "statements": 1,
+      "fixedRules": [
+        [
+          "ALI.001",
+          "L0"
+        ],
+        [
+          "ALI.003",
+          "L1"
+        ],
+        [
+          "CLA.001",
+          "L4"
+        ]
+      ],
+      "localRules": [
+        [
+          "ALI.001",
+          "L0"
+        ],
+        [
+          "ALI.003",
+          "L1"
+        ],
+        [
+          "CLA.001",
+          "L4"
+        ]
+      ],
+      "grammarSpans": [],
+      "aliasSpans": {
+        "ALI.001": [
+          [
+            7,
+            16
+          ]
+        ],
+        "ALI.003": [
+          [
+            7,
+            16
+          ]
+        ]
+      },
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "alias:24",
+      "inputSha256": "d383b85cfceca193f14007ab3e0584f38757c44e5eadd6d1bf166c0a1819a9d5",
+      "statements": 1,
+      "fixedRules": [
+        [
+          "CLA.001",
+          "L4"
+        ],
+        [
+          "KWR.004",
+          "L1"
+        ],
+        [
+          "STA.004",
+          "L1"
+        ]
+      ],
+      "localRules": [
+        [
+          "CLA.001",
+          "L4"
+        ],
+        [
+          "KWR.004",
+          "L1"
+        ],
+        [
+          "STA.004",
+          "L1"
+        ]
+      ],
+      "grammarSpans": [],
+      "aliasSpans": {},
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "alias:25",
+      "inputSha256": "efc7fb539f7058ba25375cb8a89b49ad6c3ca2e6394f7d461e5d454270c4d15a",
+      "statements": 1,
+      "fixedRules": [
+        [
+          "ALI.003",
+          "L1"
+        ],
+        [
+          "CLA.001",
+          "L4"
+        ],
+        [
+          "KWR.004",
+          "L1"
+        ],
+        [
+          "STA.004",
+          "L1"
+        ]
+      ],
+      "localRules": [
+        [
+          "ALI.003",
+          "L1"
+        ],
+        [
+          "CLA.001",
+          "L4"
+        ],
+        [
+          "KWR.004",
+          "L1"
+        ],
+        [
+          "STA.004",
+          "L1"
+        ]
+      ],
+      "grammarSpans": [],
+      "aliasSpans": {
+        "ALI.003": [
+          [
+            7,
+            17
+          ]
+        ]
+      },
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "alias:26",
+      "inputSha256": "f74a205dd016412b762ffe195c611c17c6cd050ceb5c7731088ab9b1ae232f41",
+      "statements": 1,
+      "fixedRules": [
+        [
+          "ALI.003",
+          "L1"
+        ],
+        [
+          "CLA.001",
+          "L4"
+        ]
+      ],
+      "localRules": [
+        [
+          "ALI.003",
+          "L1"
+        ],
+        [
+          "CLA.001",
+          "L4"
+        ]
+      ],
+      "grammarSpans": [],
+      "aliasSpans": {
+        "ALI.003": [
+          [
+            7,
+            23
+          ]
+        ]
+      },
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "alias:27",
+      "inputSha256": "de487a34db298cfef483e06e222858ada2217040bba3e6c8920c99787c0b2373",
+      "statements": 1,
+      "fixedRules": [
+        [
+          "CLA.001",
+          "L4"
+        ],
+        [
+          "STA.004",
+          "L1"
+        ]
+      ],
+      "localRules": [
+        [
+          "CLA.001",
+          "L4"
+        ],
+        [
+          "STA.004",
+          "L1"
+        ]
+      ],
+      "grammarSpans": [],
+      "aliasSpans": {},
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "alias:28",
+      "inputSha256": "be9795dfa1aceeca8c070624a0a1f342d8da0133ee2d12e21711b89d92805559",
+      "statements": 1,
+      "fixedRules": [
+        [
+          "CLA.001",
+          "L4"
+        ],
+        [
+          "FUN.005",
+          "L1"
+        ]
+      ],
+      "localRules": [
+        [
+          "CLA.001",
+          "L4"
+        ],
+        [
+          "FUN.005",
+          "L1"
+        ]
+      ],
+      "grammarSpans": [],
+      "aliasSpans": {},
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "alias:29",
+      "inputSha256": "4d34119c0b803c4cf4e57e7120b63885d7c8397e77cee5afe3a8cdf7bdc831c1",
+      "statements": 1,
+      "fixedRules": [
+        [
+          "CLA.001",
+          "L4"
+        ]
+      ],
+      "localRules": [
+        [
+          "CLA.001",
+          "L4"
+        ]
+      ],
+      "grammarSpans": [],
+      "aliasSpans": {},
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "alias:30",
+      "inputSha256": "a2e8406fd2c60daefc5bd3aa763c3b6f2cad57e4363fb8b1d49301324b214af3",
+      "statements": 1,
+      "fixedRules": [
+        [
+          "CLA.001",
+          "L4"
+        ]
+      ],
+      "localRules": [
+        [
+          "CLA.001",
+          "L4"
+        ]
+      ],
+      "grammarSpans": [],
+      "aliasSpans": {},
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "alias:31",
+      "inputSha256": "1f904a687169eb19fe787ead3bbfdea59c63d05b61fe11df1e330983f99cec4c",
+      "statements": 1,
+      "fixedRules": [
+        [
+          "ALI.003",
+          "L1"
+        ],
+        [
+          "CLA.001",
+          "L4"
+        ]
+      ],
+      "localRules": [
+        [
+          "ALI.003",
+          "L1"
+        ],
+        [
+          "CLA.001",
+          "L4"
+        ]
+      ],
+      "grammarSpans": [],
+      "aliasSpans": {
+        "ALI.003": [
+          [
+            25,
+            55
+          ]
+        ]
+      },
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "alias:32",
+      "inputSha256": "33b1455dc78a288e16ea0b215f7aa0c243c8cf0d51af64b077f82e67c791d788",
+      "statements": 1,
+      "fixedRules": [
+        [
+          "ALI.002",
+          "L8"
+        ],
+        [
+          "CLA.001",
+          "L4"
+        ]
+      ],
+      "localRules": [
+        [
+          "ALI.002",
+          "L8"
+        ],
+        [
+          "CLA.001",
+          "L4"
+        ]
+      ],
+      "grammarSpans": [],
+      "aliasSpans": {
+        "ALI.002": [
+          [
+            8,
+            12
+          ]
+        ]
+      },
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "alias:33",
+      "inputSha256": "e920083c571d19ccd8e33055f3969869bb4d8bde7f9609c0145f336fb038017b",
+      "statements": 1,
+      "fixedRules": [
+        [
+          "CLA.001",
+          "L4"
+        ]
+      ],
+      "localRules": [
+        [
+          "CLA.001",
+          "L4"
+        ]
+      ],
+      "grammarSpans": [],
+      "aliasSpans": {},
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "alias:34",
+      "inputSha256": "4520b74e13bdf15c6ccd2f338b03833b928790e7f7aabad22656280f0a4807c7",
+      "statements": 1,
+      "fixedRules": [
+        [
+          "ALI.003",
+          "L1"
+        ],
+        [
+          "CLA.001",
+          "L4"
+        ],
+        [
+          "SUB.001",
+          "L4"
+        ]
+      ],
+      "localRules": [
+        [
+          "ALI.003",
+          "L1"
+        ],
+        [
+          "CLA.001",
+          "L4"
+        ],
+        [
+          "SUB.001",
+          "L4"
+        ]
+      ],
+      "grammarSpans": [],
+      "aliasSpans": {
+        "ALI.003": [
+          [
+            41,
+            51
+          ]
+        ]
+      },
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "alias:35",
+      "inputSha256": "b8c3f7c8234f95a5bf0958f667eb9305466527ff2f1cb6082ece43fe21a549f1",
+      "statements": 1,
+      "fixedRules": [
+        [
+          "ALI.003",
+          "L1"
+        ]
+      ],
+      "localRules": [
+        [
+          "ALI.003",
+          "L1"
+        ]
+      ],
+      "grammarSpans": [],
+      "aliasSpans": {
+        "ALI.003": [
+          [
+            7,
+            17
+          ]
+        ]
+      },
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "alias:36",
+      "inputSha256": "2bfd9d624293f70a8a59c801c6a90d1a8d5250272594e359d6d493b002038546",
+      "statements": 1,
+      "fixedRules": [],
+      "localRules": [],
+      "grammarSpans": [],
+      "aliasSpans": {},
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "alias:37",
+      "inputSha256": "f62aedfa22e8d5401dfa5b034128a5d31a3f71884ecdad354832a0b8cdaa4f50",
+      "statements": 1,
+      "fixedRules": [
+        [
+          "SEC.003",
+          "L0"
+        ]
+      ],
+      "localRules": [
+        [
+          "SEC.003",
+          "L0"
+        ]
+      ],
+      "grammarSpans": [],
+      "aliasSpans": {},
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "alias:38",
+      "inputSha256": "22773929a5b576576edf6a8c98bdaad7e41092e355f8cf9c55128c05d40c724c",
+      "statements": 1,
+      "fixedRules": [
+        [
+          "ALI.003",
+          "L1"
+        ],
+        [
+          "CLA.001",
+          "L4"
+        ],
+        [
+          "COL.002",
+          "L2"
+        ],
+        [
+          "LCK.001",
+          "L3"
+        ]
+      ],
+      "localRules": [
+        [
+          "ALI.003",
+          "L1"
+        ],
+        [
+          "CLA.001",
+          "L4"
+        ],
+        [
+          "COL.002",
+          "L2"
+        ],
+        [
+          "LCK.001",
+          "L3"
+        ]
+      ],
+      "grammarSpans": [],
+      "aliasSpans": {
+        "ALI.003": [
+          [
+            23,
+            33
+          ]
+        ]
+      },
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "alias:39",
+      "inputSha256": "0a8b0fc4944e6e8f3af87ab9ca579475068f104ad93d36484439521c3c1104c6",
+      "statements": 1,
+      "fixedRules": [
+        [
+          "CLA.001",
+          "L4"
+        ],
+        [
+          "COL.002",
+          "L2"
+        ],
+        [
+          "LCK.001",
+          "L3"
+        ]
+      ],
+      "localRules": [
+        [
+          "CLA.001",
+          "L4"
+        ],
+        [
+          "COL.002",
+          "L2"
+        ],
+        [
+          "LCK.001",
+          "L3"
+        ]
+      ],
+      "grammarSpans": [],
+      "aliasSpans": {},
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "alias:40",
+      "inputSha256": "f75217b95c85064bd5ae342d564103969476585cf5c76c8f85911d7e7af210eb",
+      "statements": 1,
+      "fixedRules": [
+        [
+          "CLA.001",
+          "L4"
+        ]
+      ],
+      "localRules": [
+        [
+          "CLA.001",
+          "L4"
+        ]
+      ],
+      "grammarSpans": [],
+      "aliasSpans": {},
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "alias:41",
+      "inputSha256": "4a84b5ee3efb5621d3ce4d9ba66643032e2f43d3337295a9b6e9467eae199332",
+      "statements": 1,
+      "fixedRules": [
+        [
+          "ALI.003",
+          "L1"
+        ],
+        [
+          "CLA.001",
+          "L4"
+        ]
+      ],
+      "localRules": [
+        [
+          "ALI.003",
+          "L1"
+        ],
+        [
+          "CLA.001",
+          "L4"
+        ]
+      ],
+      "grammarSpans": [],
+      "aliasSpans": {
+        "ALI.003": [
+          [
+            7,
+            22
+          ]
+        ]
+      },
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "alias:42",
+      "inputSha256": "3048dbef8e23dd26d82e71eb0669c7ea84d63843c4265b386cc8724980964579",
+      "statements": 1,
+      "fixedRules": [
+        [
+          "CLA.001",
+          "L4"
+        ],
+        [
+          "STA.004",
+          "L1"
+        ]
+      ],
+      "localRules": [
+        [
+          "CLA.001",
+          "L4"
+        ],
+        [
+          "STA.004",
+          "L1"
+        ]
+      ],
+      "grammarSpans": [],
+      "aliasSpans": {},
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "alias:43",
+      "inputSha256": "630824c1915bd615d10f6d5c48e271e73741d02402f12e391a4c69811a6fa52e",
+      "statements": 1,
+      "fixedRules": [
+        [
+          "CLA.001",
+          "L4"
+        ]
+      ],
+      "localRules": [
+        [
+          "CLA.001",
+          "L4"
+        ]
+      ],
+      "grammarSpans": [],
+      "aliasSpans": {},
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "alias:44",
+      "inputSha256": "e180023c46fdb726d82fe2bc56429f01443f2c228f3a1a0e1c711668de444ba2",
+      "statements": 1,
+      "fixedRules": [
+        [
+          "ALI.003",
+          "L1"
+        ],
+        [
+          "CLA.001",
+          "L4"
+        ]
+      ],
+      "localRules": [
+        [
+          "ALI.003",
+          "L1"
+        ],
+        [
+          "CLA.001",
+          "L4"
+        ]
+      ],
+      "grammarSpans": [],
+      "aliasSpans": {
+        "ALI.003": [
+          [
+            16,
+            32
+          ]
+        ]
+      },
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "alias:45",
+      "inputSha256": "25f65e2f2210c2552a4fe086537562788a5fffdce78d3a16b8c24fb46f59cdd1",
+      "statements": 1,
+      "fixedRules": [
+        [
+          "ALI.001",
+          "L0"
+        ],
+        [
+          "ALI.003",
+          "L1"
+        ],
+        [
+          "CLA.001",
+          "L4"
+        ]
+      ],
+      "localRules": [
+        [
+          "ALI.001",
+          "L0"
+        ],
+        [
+          "ALI.003",
+          "L1"
+        ],
+        [
+          "CLA.001",
+          "L4"
+        ]
+      ],
+      "grammarSpans": [],
+      "aliasSpans": {
+        "ALI.001": [
+          [
+            19,
+            26
+          ]
+        ],
+        "ALI.003": [
+          [
+            16,
+            26
+          ]
+        ]
+      },
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "alias:46",
+      "inputSha256": "6963f908764d3a0e87b0fcf93ce6ddde1e67fad96bc9f5fa9e5411716f764c9d",
+      "statements": 1,
+      "fixedRules": [
+        [
+          "ALI.003",
+          "L1"
+        ],
+        [
+          "CLA.001",
+          "L4"
+        ]
+      ],
+      "localRules": [
+        [
+          "ALI.003",
+          "L1"
+        ],
+        [
+          "CLA.001",
+          "L4"
+        ]
+      ],
+      "grammarSpans": [],
+      "aliasSpans": {
+        "ALI.003": [
+          [
+            16,
+            31
+          ]
+        ]
+      },
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "alias:47",
+      "inputSha256": "0955b7a72a275480745730c6515d4ea1e0fd31f02d510e26ba024caab2e30485",
+      "statements": 1,
+      "fixedRules": [
+        [
+          "ALI.003",
+          "L1"
+        ],
+        [
+          "SUB.001",
+          "L4"
+        ]
+      ],
+      "localRules": [
+        [
+          "ALI.003",
+          "L1"
+        ],
+        [
+          "SUB.001",
+          "L4"
+        ]
+      ],
+      "grammarSpans": [],
+      "aliasSpans": {
+        "ALI.003": [
+          [
+            53,
+            63
+          ]
+        ]
+      },
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "alias:48",
+      "inputSha256": "1108a3ba37a5222e185cd94e2736c4a59cf60521e2ce9f7248535916118f1ab0",
+      "statements": 1,
+      "fixedRules": [
+        [
+          "CLA.001",
+          "L4"
+        ]
+      ],
+      "localRules": [
+        [
+          "CLA.001",
+          "L4"
+        ]
+      ],
+      "grammarSpans": [],
+      "aliasSpans": {},
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "alias:49",
+      "inputSha256": "5d4af2cfa156b3dccc8fcf6c4aaebb58685858c7c1fd13264c4dac45a84f3f2c",
+      "statements": 1,
+      "fixedRules": [
+        [
+          "CLA.001",
+          "L4"
+        ]
+      ],
+      "localRules": [
+        [
+          "CLA.001",
+          "L4"
+        ]
+      ],
+      "grammarSpans": [],
+      "aliasSpans": {},
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "alias:50",
+      "inputSha256": "4d47a23dd4f43ee2c840bf0199959d62f3f20a641b543c9f1b133344f39e1b1a",
+      "statements": 1,
+      "fixedRules": [
+        [
+          "CLA.001",
+          "L4"
+        ]
+      ],
+      "localRules": [
+        [
+          "CLA.001",
+          "L4"
+        ]
+      ],
+      "grammarSpans": [],
+      "aliasSpans": {},
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "alias:51",
+      "inputSha256": "e4f3c053298b75e01cc6119571fd3734daba3640d0780edb34d403a0afb72d7b",
+      "statements": 1,
+      "fixedRules": [
+        [
+          "ALI.003",
+          "L1"
+        ],
+        [
+          "CLA.001",
+          "L4"
+        ],
+        [
+          "STA.004",
+          "L1"
+        ]
+      ],
+      "localRules": [
+        [
+          "ALI.003",
+          "L1"
+        ],
+        [
+          "CLA.001",
+          "L4"
+        ],
+        [
+          "STA.004",
+          "L1"
+        ]
+      ],
+      "grammarSpans": [],
+      "aliasSpans": {
+        "ALI.003": [
+          [
+            7,
+            22
+          ]
+        ]
+      },
+      "missing": [],
+      "extra": []
+    },
+    {
+      "kind": "alias:52",
+      "inputSha256": "a36e1b79df75c6c963533212e498fd667e68a7f1a8b0ddea8eba0d00aad816b2",
+      "statements": 1,
+      "fixedRules": [
+        [
+          "ALI.003",
+          "L1"
+        ],
+        [
+          "CLA.001",
+          "L4"
+        ],
+        [
+          "SUB.001",
+          "L4"
+        ]
+      ],
+      "localRules": [
+        [
+          "ALI.003",
+          "L1"
+        ],
+        [
+          "CLA.001",
+          "L4"
+        ],
+        [
+          "SUB.001",
+          "L4"
+        ]
+      ],
+      "grammarSpans": [],
+      "aliasSpans": {
+        "ALI.003": [
+          [
+            41,
+            47
+          ]
+        ]
+      },
+      "missing": [],
+      "extra": []
+    }
+  ],
+  "liveMysql": false,
+  "corpus": "aliases",
+  "samples": 52,
+  "incomparable": 0,
+  "matched": 52,
+  "mismatched": 0
+}

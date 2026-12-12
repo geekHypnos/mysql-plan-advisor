@@ -1,0 +1,268 @@
+{
+ "commit": "c12ae96ca63adac5eda38ca07b6d0fdf33a8552b",
+ "archiveSha256": "6ceedf9131802e8c9ead51996caf7876217a2db3a83e069321ca8b7d724898c6",
+ "soarBinarySha256": "a07b4750e2b5f9a650b8876f98eaa4787ebd4bfabdc60e520124ec157bc1469c",
+ "jarSha256": "52fb087aaf276a0f120c66bf9017b0da5301ed3758426839ec621af52bfff2f9",
+ "counts": {
+  "CLI_ERROR": 2,
+  "DIFFERENT": 4,
+  "EXACT": 4,
+  "LEXICAL": 41,
+  "NO_LOCAL_CANDIDATE": 31,
+  "NO_OUTPUT": 8
+ },
+ "scope": "Offline packaged CLIs; access previews only; no JDBC or database execution.",
+ "joinedOrDual": [
+  {
+   "line": 537,
+   "callback": "TestRewriteDML2Select",
+   "rules": [
+    "dml2select"
+   ],
+   "inputSha256": "0dba796d3695129a9ac3ce7f6a5b461b0d2b5808cd0bd6d21ce37fcd9f3fd940",
+   "upstreamVsInput": "DIFFERENT",
+   "exitCode": 0,
+   "fixedStdout": "select * from city join country using (country_id) where city.city_id = 1",
+   "localReason": "CANDIDATE_GENERATED",
+   "localSteps": [
+    "dml2select:CANDIDATE_GENERATED"
+   ],
+   "candidateSql": [
+    "SELECT * FROM city JOIN country using (country_id) WHERE city.city_id = 1"
+   ],
+   "comparison": "LEXICAL"
+  },
+  {
+   "line": 543,
+   "callback": "TestRewriteDML2Select",
+   "rules": [
+    "dml2select"
+   ],
+   "inputSha256": "965837161dd5115d4dbb8c71490cbbb07c3ddf7559d080ab7f72f5d2f332d5f8",
+   "upstreamVsInput": "DIFFERENT",
+   "exitCode": 0,
+   "fixedStdout": "select * from city as a1 join country as a2 where a1.country_id = a2.country_id",
+   "localReason": "CANDIDATE_GENERATED",
+   "localSteps": [
+    "dml2select:CANDIDATE_GENERATED"
+   ],
+   "candidateSql": [
+    "SELECT * FROM city AS a1 JOIN country AS a2 WHERE a1.country_id=a2.country_id"
+   ],
+   "comparison": "LEXICAL"
+  },
+  {
+   "line": 546,
+   "callback": "TestRewriteDML2Select",
+   "rules": [
+    "dml2select"
+   ],
+   "inputSha256": "815c2306a9ae8afa249caa319cac38d014d5bb5b8a88368864e973b5bbf439f8",
+   "upstreamVsInput": "DIFFERENT",
+   "exitCode": 0,
+   "fixedStdout": "select * from city as a1 join country as a2 where a1.country_id = a2.country_id",
+   "localReason": "CANDIDATE_GENERATED",
+   "localSteps": [
+    "dml2select:CANDIDATE_GENERATED"
+   ],
+   "candidateSql": [
+    "SELECT * FROM city AS a1 JOIN country AS a2 WHERE a1.country_id=a2.country_id"
+   ],
+   "comparison": "LEXICAL"
+  },
+  {
+   "line": 552,
+   "callback": "TestRewriteDML2Select",
+   "rules": [
+    "dml2select"
+   ],
+   "inputSha256": "bcb19000d51a63aca44678a302f7e7da6af948a600cac64cbd8654514cbb21e7",
+   "upstreamVsInput": "DIFFERENT",
+   "exitCode": 0,
+   "fixedStdout": "select * from city join country using (country_id) where city.city_id = 10",
+   "localReason": "CANDIDATE_GENERATED",
+   "localSteps": [
+    "dml2select:CANDIDATE_GENERATED"
+   ],
+   "candidateSql": [
+    "SELECT * FROM city JOIN country USING(country_id) WHERE city.city_id=10"
+   ],
+   "comparison": "LEXICAL"
+  },
+  {
+   "line": 555,
+   "callback": "TestRewriteDML2Select",
+   "rules": [
+    "dml2select"
+   ],
+   "inputSha256": "1771b8557cb2a4e5a568296c0b3ac2c0bf316457746ddb292fa6b9ae734fee4c",
+   "upstreamVsInput": "DIFFERENT",
+   "exitCode": 0,
+   "fixedStdout": "select * from city join country on city.country_id = country.country_id join address on city.city_id = address.city_id where city.city_id = 10",
+   "localReason": "CANDIDATE_GENERATED",
+   "localSteps": [
+    "dml2select:CANDIDATE_GENERATED"
+   ],
+   "candidateSql": [
+    "SELECT * FROM city JOIN country ON city.country_id = country.country_id JOIN address ON city.city_id = address.city_id WHERE city.city_id=10"
+   ],
+   "comparison": "LEXICAL"
+  },
+  {
+   "line": 573,
+   "callback": "TestRewriteDML2Select",
+   "rules": [
+    "dml2select"
+   ],
+   "inputSha256": "0451d01fcd62a14b54d970046d5f2d35d587a7aedfac0b212d9a1049745753fe",
+   "upstreamVsInput": "DIFFERENT",
+   "exitCode": 0,
+   "fixedStdout": "select 10 from dual",
+   "localReason": "CANDIDATE_GENERATED",
+   "localSteps": [
+    "dml2select:CANDIDATE_GENERATED"
+   ],
+   "candidateSql": [
+    "SELECT 10 FROM dual"
+   ],
+   "comparison": "LEXICAL"
+  },
+  {
+   "line": 576,
+   "callback": "TestRewriteDML2Select",
+   "rules": [
+    "dml2select"
+   ],
+   "inputSha256": "3acd2469b38b811931328126c4b9f8d4bed59b4811de49e513fe7391da33df61",
+   "upstreamVsInput": "DIFFERENT",
+   "exitCode": 0,
+   "fixedStdout": "select 10 from dual",
+   "localReason": "CANDIDATE_GENERATED",
+   "localSteps": [
+    "dml2select:CANDIDATE_GENERATED"
+   ],
+   "candidateSql": [
+    "SELECT 10 FROM dual"
+   ],
+   "comparison": "LEXICAL"
+  }
+ ],
+ "defaultDifferencesWithExplicitPreview": [
+  {
+   "default": {
+    "line": 453,
+    "callback": "TestRewriteAlwaysTrue",
+    "rules": [
+     "alwaystrue"
+    ],
+    "inputSha256": "5a4fbee2b96ce903e0b42ed60b47095ba2751c06079517313fd6470fe6bbacc9",
+    "upstreamVsInput": "DIFFERENT",
+    "exitCode": 0,
+    "fixedStdout": "select count(col) from tbl where 2 = 3",
+    "localReason": "CANDIDATE_GENERATED",
+    "localSteps": [
+     "alwaystrue:CANDIDATE_GENERATED"
+    ],
+    "candidateSql": [
+     "SELECT count(col) FROM tbl ;"
+    ],
+    "comparison": "DIFFERENT"
+   },
+   "explicit": {
+    "source": "TestRewriteAlwaysTrue",
+    "line": 453,
+    "sql": "SELECT count(col) FROM tbl where 1=1 or 2=3;",
+    "fixed": "select count(col) from tbl where 2 = 3",
+    "candidate": "SELECT count(col) FROM tbl where  2=3 ;",
+    "comparison": "LEXICAL"
+   }
+  },
+  {
+   "default": {
+    "line": 457,
+    "callback": "TestRewriteAlwaysTrue",
+    "rules": [
+     "alwaystrue"
+    ],
+    "inputSha256": "1be4cebec503470eea420ffd5628a532b91568ad99f1b4b76805f2080c9c85e1",
+    "upstreamVsInput": "DIFFERENT",
+    "exitCode": 0,
+    "fixedStdout": "select count(col) from tbl where 2 = 3",
+    "localReason": "CANDIDATE_GENERATED",
+    "localSteps": [
+     "alwaystrue:CANDIDATE_GENERATED"
+    ],
+    "candidateSql": [
+     "SELECT count(col) FROM tbl ;"
+    ],
+    "comparison": "DIFFERENT"
+   },
+   "explicit": {
+    "source": "TestRewriteAlwaysTrue",
+    "line": 457,
+    "sql": "SELECT count(col) FROM tbl where 1=1 and 3=3 or 2=3;",
+    "fixed": "select count(col) from tbl where 2 = 3",
+    "candidate": "SELECT count(col) FROM tbl where  2=3 ;",
+    "comparison": "LEXICAL"
+   }
+  },
+  {
+   "default": {
+    "line": 465,
+    "callback": "TestRewriteAlwaysTrue",
+    "rules": [
+     "alwaystrue"
+    ],
+    "inputSha256": "f52e8a3df744b4741745569b95024d14c71a490c57d830d12bec7df854fe6f7a",
+    "upstreamVsInput": "DIFFERENT",
+    "exitCode": 0,
+    "fixedStdout": "select count(col) from tbl where 2 = 3",
+    "localReason": "CANDIDATE_GENERATED",
+    "localSteps": [
+     "alwaystrue:CANDIDATE_GENERATED"
+    ],
+    "candidateSql": [
+     "SELECT count(col) FROM tbl ;"
+    ],
+    "comparison": "DIFFERENT"
+   },
+   "explicit": {
+    "source": "TestRewriteAlwaysTrue",
+    "line": 465,
+    "sql": "SELECT count(col) FROM tbl where 1=1 or 2=3 and 3=3 ;",
+    "fixed": "select count(col) from tbl where 2 = 3",
+    "candidate": "SELECT count(col) FROM tbl where  2=3  ;",
+    "comparison": "LEXICAL"
+   }
+  },
+  {
+   "default": {
+    "line": 485,
+    "callback": "TestRewriteAlwaysTrue",
+    "rules": [
+     "alwaystrue"
+    ],
+    "inputSha256": "453855d8838a85c7e9238489c58303d7ffbc9b6056edd699bdd864029be25347",
+    "upstreamVsInput": "DIFFERENT",
+    "exitCode": 0,
+    "fixedStdout": "select count(col) from tbl where (a = 'b')",
+    "localReason": "CANDIDATE_GENERATED",
+    "localSteps": [
+     "alwaystrue:CANDIDATE_GENERATED"
+    ],
+    "candidateSql": [
+     "SELECT count(col) FROM tbl where 'a'= 'a' or (a = 'b');"
+    ],
+    "comparison": "DIFFERENT"
+   },
+   "explicit": {
+    "source": "TestRewriteAlwaysTrue",
+    "line": 485,
+    "sql": "SELECT count(col) FROM tbl where 'a'= 'a' or ('b' = 'b' and a = 'b');",
+    "fixed": "select count(col) from tbl where (a = 'b')",
+    "candidate": "SELECT count(col) FROM tbl where  (a = 'b') ;",
+    "comparison": "LEXICAL"
+   }
+  }
+ ]
+}

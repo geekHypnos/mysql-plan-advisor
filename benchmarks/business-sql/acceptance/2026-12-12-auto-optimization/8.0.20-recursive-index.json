@@ -1,0 +1,302 @@
+{
+  "mysql": "8.0.20",
+  "jarSha256": "864d9ea6b4a6e4491312d33a24d88a3d12222d1b9f111e001f639a99e9bd08f3",
+  "soarSha256": "a07b4750e2b5f9a650b8876f98eaa4787ebd4bfabdc60e520124ec157bc1469c",
+  "cases": [
+    {
+      "ordinal": 0,
+      "control": true,
+      "sqlSha256": "96cd24e7fc84e487ef8991e16d5ecf133a9e77d5e1f10cccd560d4b04d6928e6",
+      "comparison": {
+        "status": "MATCH",
+        "missing": [],
+        "extra": [],
+        "reason": ""
+      },
+      "catalogReason": "CATALOG_CHECKED",
+      "diagnosisReason": "ESTIMATED_PLAN",
+      "verificationReason": "ANALYZE_ONLY",
+      "catalogTables": [
+        {
+          "table": "sakila.film",
+          "upstreamDisplayCode": "IDX.001",
+          "actions": [
+            {
+              "type": "ADD_INDEX",
+              "executed": false,
+              "columns": [
+                "language_id"
+              ],
+              "prefixLengths": {},
+              "sources": [
+                {
+                  "queryBlock": 0,
+                  "alias": "film"
+                }
+              ],
+              "ddlPreview": "ALTER TABLE `sakila`.`film` ADD INDEX `idx_language_id` (`language_id`)",
+              "reasonCode": "CATALOG_CHECKED"
+            }
+          ],
+          "combinedDdlPreview": "ALTER TABLE `sakila`.`film` ADD INDEX `idx_language_id` (`language_id`)"
+        }
+      ],
+      "upstreamIndexCases": [
+        "ALTER TABLE `sakila`.`film` add index `idx_language_id` (`language_id`) ;\n"
+      ]
+    },
+    {
+      "ordinal": 47,
+      "control": false,
+      "sqlSha256": "62fe9d2619cc8bba6cde8f3827389cc556930c7823f66edf6a8f350c5a00d98e",
+      "comparison": {
+        "status": "MATCH",
+        "missing": [],
+        "extra": [],
+        "reason": ""
+      },
+      "catalogReason": "NO_CATALOG_CANDIDATE",
+      "diagnosisReason": "METADATA_ONLY",
+      "verificationReason": "INDEX_METADATA_ONLY",
+      "catalogTables": [],
+      "upstreamIndexCases": []
+    },
+    {
+      "ordinal": 48,
+      "control": false,
+      "sqlSha256": "13ff429f6128e027bcbde8a17eb32df37e9acb569ba2594776927c35c14720c3",
+      "comparison": {
+        "status": "MATCH",
+        "missing": [],
+        "extra": [],
+        "reason": ""
+      },
+      "catalogReason": "CATALOG_CHECKED",
+      "fixtureSourceDoubleQuotes": "STRING_LITERAL",
+      "diagnosisReason": "METADATA_ONLY",
+      "verificationReason": "INDEX_METADATA_ONLY",
+      "catalogTables": [
+        {
+          "table": "sakila.city",
+          "upstreamDisplayCode": "IDX.001",
+          "actions": [
+            {
+              "type": "ADD_INDEX",
+              "executed": false,
+              "columns": [
+                "city",
+                "last_update"
+              ],
+              "prefixLengths": {},
+              "sources": [
+                {
+                  "queryBlock": 1,
+                  "alias": "city"
+                }
+              ],
+              "ddlPreview": "ALTER TABLE `sakila`.`city` ADD INDEX `idx_city_last_update` (`city`, `last_update`)",
+              "reasonCode": "CATALOG_CHECKED"
+            },
+            {
+              "type": "ADD_INDEX",
+              "executed": false,
+              "columns": [
+                "country_id"
+              ],
+              "prefixLengths": {},
+              "sources": [
+                {
+                  "queryBlock": 0,
+                  "alias": "city"
+                }
+              ],
+              "ddlPreview": "ALTER TABLE `sakila`.`city` ADD INDEX `idx_country_id` (`country_id`)",
+              "reasonCode": "CATALOG_CHECKED"
+            }
+          ],
+          "combinedDdlPreview": "ALTER TABLE `sakila`.`city` ADD INDEX `idx_city_last_update` (`city`, `last_update`), ADD INDEX `idx_country_id` (`country_id`)"
+        }
+      ],
+      "upstreamIndexCases": [
+        "ALTER TABLE `sakila`.`city` add index `idx_country_id` (`country_id`), add index `idx_city_last_update` (`city`,`last_update`) ;\n"
+      ]
+    },
+    {
+      "ordinal": 66,
+      "control": false,
+      "sqlSha256": "8f0291cc16f657f416c58e0ad6a44eef408ad3956eba5c575d3f7d7f292b2179",
+      "comparison": {
+        "status": "MATCH",
+        "missing": [],
+        "extra": [],
+        "reason": ""
+      },
+      "catalogReason": "NO_CATALOG_CANDIDATE",
+      "diagnosisReason": "ESTIMATED_PLAN",
+      "verificationReason": "ANALYZE_ONLY",
+      "catalogTables": [],
+      "upstreamIndexCases": []
+    },
+    {
+      "ordinal": 67,
+      "control": false,
+      "sqlSha256": "0d993c90d1861532c486448675b808cff481a4da9309b7586819a11492773649",
+      "comparison": {
+        "status": "MATCH",
+        "missing": [],
+        "extra": [],
+        "reason": ""
+      },
+      "catalogReason": "NO_CATALOG_CANDIDATE",
+      "diagnosisReason": "ESTIMATED_PLAN",
+      "verificationReason": "ANALYZE_ONLY",
+      "catalogTables": [],
+      "upstreamIndexCases": []
+    },
+    {
+      "ordinal": 69,
+      "control": false,
+      "sqlSha256": "83fd505ec2af5070a7204208e3fd4f7d935e9169e2a0b6afa9138cd5f5b386f2",
+      "comparison": {
+        "status": "MATCH",
+        "missing": [],
+        "extra": [],
+        "reason": ""
+      },
+      "catalogReason": "CATALOG_CHECKED",
+      "diagnosisReason": "ESTIMATED_PLAN",
+      "verificationReason": "ANALYZE_ONLY",
+      "catalogTables": [
+        {
+          "table": "sakila.actor",
+          "upstreamDisplayCode": "IDX.001",
+          "actions": [
+            {
+              "type": "ADD_INDEX",
+              "executed": false,
+              "columns": [
+                "last_update",
+                "last_name",
+                "first_name"
+              ],
+              "prefixLengths": {},
+              "sources": [
+                {
+                  "queryBlock": 1,
+                  "alias": "actor"
+                }
+              ],
+              "ddlPreview": "ALTER TABLE `sakila`.`actor` ADD INDEX `idx_last_update_last_name_first_name` (`last_update`, `last_name`, `first_name`)",
+              "reasonCode": "CATALOG_CHECKED"
+            }
+          ],
+          "combinedDdlPreview": "ALTER TABLE `sakila`.`actor` ADD INDEX `idx_last_update_last_name_first_name` (`last_update`, `last_name`, `first_name`)"
+        }
+      ],
+      "upstreamIndexCases": [
+        "ALTER TABLE `sakila`.`actor` add index `idx_last_update_last_name_first_name` (`last_update`,`last_name`,`first_name`) ;\n"
+      ]
+    },
+    {
+      "ordinal": 73,
+      "control": false,
+      "sqlSha256": "9985248233397cf93681582ff08284fdcb41b8c93c909063dbf3d79a7d571e15",
+      "comparison": {
+        "status": "MATCH",
+        "missing": [],
+        "extra": [],
+        "reason": ""
+      },
+      "catalogReason": "CATALOG_CHECKED",
+      "diagnosisReason": "ESTIMATED_PLAN",
+      "verificationReason": "ANALYZE_ONLY",
+      "catalogTables": [
+        {
+          "table": "sakila.city",
+          "upstreamDisplayCode": "IDX.001",
+          "actions": [
+            {
+              "type": "ADD_INDEX",
+              "executed": false,
+              "columns": [
+                "city"
+              ],
+              "prefixLengths": {},
+              "sources": [
+                {
+                  "queryBlock": 0,
+                  "alias": "c"
+                }
+              ],
+              "ddlPreview": "ALTER TABLE `sakila`.`city` ADD INDEX `idx_city` (`city`)",
+              "reasonCode": "CATALOG_CHECKED"
+            }
+          ],
+          "combinedDdlPreview": "ALTER TABLE `sakila`.`city` ADD INDEX `idx_city` (`city`)"
+        },
+        {
+          "table": "sakila.customer_list",
+          "upstreamDisplayCode": "IDX.002",
+          "actions": [
+            {
+              "type": "ADD_INDEX",
+              "executed": false,
+              "columns": [
+                "SID",
+                "phone"
+              ],
+              "prefixLengths": {},
+              "sources": [
+                {
+                  "queryBlock": 1,
+                  "alias": "customer_list"
+                }
+              ],
+              "ddlPreview": "ALTER TABLE `sakila`.`customer_list` ADD INDEX `idx_SID_phone` (`SID`, `phone`)",
+              "reasonCode": "CATALOG_CHECKED"
+            },
+            {
+              "type": "ADD_INDEX",
+              "executed": false,
+              "columns": [
+                "address"
+              ],
+              "prefixLengths": {},
+              "sources": [
+                {
+                  "queryBlock": 0,
+                  "alias": "l"
+                }
+              ],
+              "ddlPreview": "ALTER TABLE `sakila`.`customer_list` ADD INDEX `idx_address` (`address`)",
+              "reasonCode": "CATALOG_CHECKED"
+            },
+            {
+              "type": "ADD_INDEX",
+              "executed": false,
+              "columns": [
+                "city"
+              ],
+              "prefixLengths": {},
+              "sources": [
+                {
+                  "queryBlock": 0,
+                  "alias": "l"
+                }
+              ],
+              "ddlPreview": "ALTER TABLE `sakila`.`customer_list` ADD INDEX `idx_city` (`city`)",
+              "reasonCode": "CATALOG_CHECKED"
+            }
+          ],
+          "combinedDdlPreview": "ALTER TABLE `sakila`.`customer_list` ADD INDEX `idx_SID_phone` (`SID`, `phone`), ADD INDEX `idx_address` (`address`), ADD INDEX `idx_city` (`city`)"
+        }
+      ],
+      "upstreamIndexCases": [
+        "ALTER TABLE `sakila`.`city` add index `idx_city` (`city`) ;\n",
+        "ALTER TABLE `sakila`.`customer_list` add index `idx_city` (`city`), add index `idx_address` (`address`), add index `idx_SID_phone` (`SID`,`phone`) ;\n"
+      ]
+    }
+  ],
+  "sourceSnapshotSha256": "499572f359dc982b9c53098247b873fac2769f3b4d141bd8e0f3c75d16d43782",
+  "sourceUnchanged": true
+}

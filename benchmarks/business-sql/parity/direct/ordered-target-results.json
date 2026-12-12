@@ -1,0 +1,31 @@
+{
+  "statements": 21,
+  "groups": {
+    "app.t": [
+      0,
+      1,
+      2,
+      6
+    ],
+    "app.v": [
+      13,
+      14
+    ],
+    "docs": [
+      15,
+      16
+    ],
+    "app.docs": [
+      17,
+      18
+    ],
+    "clone": [
+      19,
+      20
+    ]
+  },
+  "executed": false,
+  "jarSha256": "af08d1ac76f0d2d64dff7eb3c7a00d3804b2a40c0805c3b20c5f951c68ee56c2",
+  "referenceSha256": "ffc957051da5eaf6ae1918ece0d7e419eae977423bc086aa9d19b6e7d6f205b1",
+  "scope": "独立有序输入：对照固定版改写分支按 AST 计数的目标，不是默认单条诊断回放，也不授权 DDL 合并。"
+}

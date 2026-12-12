@@ -2,12 +2,14 @@ package advisor.mysql;
 
 import advisor.core.*;
 import java.sql.*;
-import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
 import static org.junit.jupiter.api.Assertions.*;
 
 class TemporaryShadowIT {
-    @Test void sessionObjectIdentityControlsSuggestions() throws Exception {
-        try(var db=MysqlTestFixture.container("mysql:8.0.44").withDatabaseName("fixture")){
+    @ParameterizedTest @ValueSource(strings={"8.0.20","8.0.44"})
+    void sessionObjectIdentityControlsSuggestions(String version) throws Exception {
+        try(var db=new PinnedSoarVirtualOracleIT().db(version)){
             db.start();
             try(var c=db.createConnection("");var s=c.createStatement();var other=db.createConnection("")){
                 s.execute("CREATE TABLE events(d DATE, tag INT, KEY by_date(d),KEY by_date_tag(d,tag))");
@@ -19,7 +21,8 @@ class TemporaryShadowIT {
                 assertTrue(shadowPage.tables().getFirst().overlaps().isEmpty());assertFalse(shadowPage.tables().getFirst().warnings().isEmpty());
                 assertEquals(1,persistentPage.tables().getFirst().overlaps().size());
                 for(String query:new String[]{sql,sql.replace("fixture.","")}){
-                    var shadow=sdk.analyze(c,query,AnalyzeOptions.DEFAULT);
+                    var planned=sdk.prepareAnalysis(query).inspect(c);
+                    var shadow=planned.report();assertTrue(planned.metadataWarningCount()>0);
                     assertTrue(shadow.rewriteCandidates().isEmpty());
                     assertTrue(shadow.indexCandidates().isEmpty());
                     assertTrue(shadow.warnings().stream().anyMatch(w->w.contains("events")));
@@ -27,7 +30,8 @@ class TemporaryShadowIT {
                 }
                 assertEquals(1,sdk.analyze(other,sql,AnalyzeOptions.DEFAULT).rewriteCandidates().size());
                 s.execute("DROP TEMPORARY TABLE events");
-                var restored=sdk.analyze(c,sql,AnalyzeOptions.DEFAULT);
+                var planned=sdk.prepareAnalysis(sql).inspect(c);assertEquals(0,planned.metadataWarningCount());
+                var restored=planned.report();
                 assertEquals(1,restored.rewriteCandidates().size());assertEquals(1,restored.indexCandidates().size());
             }
         }

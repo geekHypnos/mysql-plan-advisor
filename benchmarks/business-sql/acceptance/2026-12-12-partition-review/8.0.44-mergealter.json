@@ -1,0 +1,50 @@
+{
+  "mysql" : "8.0.44",
+  "jarSha256" : "aed3d006fce468d670b1274b5dfa339dbebb63cfb7322a06bd45c564a0c42866",
+  "stages" : [ {
+    "stage" : 0,
+    "original" : [ "ALTER TABLE queue_a ADD state INT DEFAULT 12791", "ALTER TABLE queue_b ADD flag INT", "ALTER TABLE queue_a ADD KEY ix_payload(payload)", "ALTER TABLE queue_b ADD extra INT DEFAULT 7" ],
+    "preview" : [ "ALTER TABLE queue_a ADD state INT DEFAULT 12791, ADD KEY ix_payload(payload);", "ALTER TABLE queue_b ADD flag INT, ADD extra INT DEFAULT 7;" ],
+    "tables" : [ {
+      "name" : "queue_a",
+      "equalShowCreate" : true,
+      "equalRows" : true,
+      "rowCount" : 2
+    }, {
+      "name" : "queue_b",
+      "equalShowCreate" : true,
+      "equalRows" : true,
+      "rowCount" : 2
+    } ]
+  }, {
+    "stage" : 1,
+    "original" : [ "ALTER TABLE queue_b ADD tail INT DEFAULT 4", "ALTER TABLE queue_b RENAME AS queue_done" ],
+    "preview" : [ "ALTER TABLE queue_b ADD tail INT DEFAULT 4, RENAME AS queue_done;" ],
+    "tables" : [ {
+      "name" : "queue_a",
+      "equalShowCreate" : true,
+      "equalRows" : true,
+      "rowCount" : 2
+    }, {
+      "name" : "queue_done",
+      "equalShowCreate" : true,
+      "equalRows" : true,
+      "rowCount" : 2
+    } ]
+  }, {
+    "stage" : 2,
+    "original" : [ "ALTER TABLE queue_done ADD final_flag INT DEFAULT 8", "RENAME TABLE queue_done TO queue_archive" ],
+    "preview" : [ "ALTER TABLE queue_done ADD final_flag INT DEFAULT 8, RENAME TO queue_archive;" ],
+    "tables" : [ {
+      "name" : "queue_a",
+      "equalShowCreate" : true,
+      "equalRows" : true,
+      "rowCount" : 2
+    }, {
+      "name" : "queue_archive",
+      "equalShowCreate" : true,
+      "equalRows" : true,
+      "rowCount" : 2
+    } ]
+  } ]
+}

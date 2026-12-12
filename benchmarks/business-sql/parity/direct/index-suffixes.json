@@ -1,0 +1,191 @@
+[
+ {
+  "case": "no-where",
+  "sql": "select * from t order by a",
+  "sources": [
+   "t"
+  ],
+  "suffixes": [],
+  "omissions": [
+   "ORDER:ORDER_WITHOUT_WHERE"
+  ],
+  "fixedInput": "select * from biz.t order by a"
+ },
+ {
+  "case": "group-only",
+  "sql": "select t.a from t group by t.a",
+  "sources": [
+   "t"
+  ],
+  "suffixes": [
+   "a"
+  ],
+  "omissions": [],
+  "fixedInput": "select t.a from t group by t.a"
+ },
+ {
+  "case": "group-before-sort",
+  "sql": "select a from t group by a order by b",
+  "sources": [
+   "t"
+  ],
+  "suffixes": [
+   "a"
+  ],
+  "omissions": [
+   "ORDER:GROUP_TAKES_PRECEDENCE"
+  ],
+  "fixedInput": "select a from biz.t group by a order by b"
+ },
+ {
+  "case": "filtered-order",
+  "sql": "select * from t where a=1 order by b",
+  "sources": [
+   "t"
+  ],
+  "suffixes": [
+   "a",
+   "b"
+  ],
+  "omissions": [],
+  "fixedInput": "select * from biz.t where a=1 order by b"
+ },
+ {
+  "case": "range-order",
+  "sql": "select * from t where a>1 order by b",
+  "sources": [
+   "t"
+  ],
+  "suffixes": [
+   "a",
+   "b"
+  ],
+  "omissions": [],
+  "fixedInput": "select * from biz.t where a>1 order by b"
+ },
+ {
+  "case": "range-group",
+  "sql": "select * from t where a>1 group by b",
+  "sources": [
+   "t"
+  ],
+  "suffixes": [
+   "a",
+   "b"
+  ],
+  "omissions": [],
+  "fixedInput": "select * from biz.t where a>1 group by b"
+ },
+ {
+  "case": "filtered-group",
+  "sql": "select * from t where a=1 group by b order by c",
+  "sources": [
+   "t"
+  ],
+  "suffixes": [
+   "a",
+   "b"
+  ],
+  "omissions": [
+   "ORDER:GROUP_TAKES_PRECEDENCE"
+  ],
+  "fixedInput": "select * from biz.t where a=1 group by b order by c"
+ },
+ {
+  "case": "mixed-order",
+  "sql": "select * from t where a=1 order by b desc,c asc",
+  "sources": [
+   "t"
+  ],
+  "suffixes": [
+   "a"
+  ],
+  "omissions": [
+   "ORDER:MIXED_SORT_DIRECTIONS"
+  ],
+  "fixedInput": "select * from biz.t where a=1 order by b desc,c asc"
+ },
+ {
+  "case": "ignored-filter",
+  "sql": "select * from t where a=1 and abs(b)=2 order by c",
+  "sources": [
+   "t"
+  ],
+  "suffixes": [
+   "a"
+  ],
+  "omissions": [
+   "ORDER:UNUSABLE_WHERE_PREDICATE"
+  ],
+  "fixedInput": "select * from biz.t where a=1 and abs(b)=2 order by c"
+ },
+ {
+  "case": "compound-group",
+  "sql": "select * from t where a=1 group by b,c",
+  "sources": [
+   "t"
+  ],
+  "suffixes": [
+   "a",
+   "b",
+   "c"
+  ],
+  "omissions": [],
+  "fixedInput": "select * from biz.t where a=1 group by b,c"
+ },
+ {
+  "case": "repeated-group",
+  "sql": "select * from t where a=1 group by a,b,b",
+  "sources": [
+   "t"
+  ],
+  "suffixes": [
+   "a",
+   "b"
+  ],
+  "omissions": [],
+  "fixedInput": null
+ },
+ {
+  "case": "ignored-group",
+  "sql": "select * from t where a=1 and abs(b)=2 group by c",
+  "sources": [
+   "t"
+  ],
+  "suffixes": [
+   "a"
+  ],
+  "omissions": [
+   "GROUP:UNUSABLE_WHERE_PREDICATE"
+  ],
+  "fixedInput": null
+ },
+ {
+  "case": "all-desc",
+  "sql": "select * from t where a=1 order by b desc,c desc",
+  "sources": [
+   "t"
+  ],
+  "suffixes": [
+   "a",
+   "b",
+   "c"
+  ],
+  "omissions": [],
+  "fixedInput": null
+ },
+ {
+  "case": "missing-order",
+  "sql": "select * from t where a=1 order by b,missing",
+  "sources": [
+   "t"
+  ],
+  "suffixes": [
+   "a"
+  ],
+  "omissions": [
+   "ORDER:COLUMN_NOT_LOCALLY_BOUND"
+  ],
+  "fixedInput": null
+ }
+]

@@ -19,7 +19,7 @@ class ExistingIndexReviewTest {
                 if(sm.getName().equals("close")){closedStatements++;return null;}
                 if(!sm.getName().equals("executeQuery"))throw new AssertionError(sm);
                 String sql=(String)sa[0];calls.add(sql);boolean identity=sql.startsWith("SHOW CREATE TABLE ");
-                if(!identity)assertEquals("SHOW INDEX FROM `db`.`orders`",sql);
+                if(!identity)assertTrue(List.of("SHOW INDEX FROM `db`.`orders`","SHOW INDEX FROM `orders`").contains(sql),sql);
                 int[] i={-1};
                 return proxy(ResultSet.class,(r,rm,ra)->{
                     switch(rm.getName()){
@@ -49,12 +49,36 @@ class ExistingIndexReviewTest {
         assertTrue(calls.isEmpty());
         assertEquals("ALTER TABLE `db`.`orders` DROP INDEX `ix`",sdk.previewDropCoveredIndex(c,"db.orders","ix","ab",true));
         for(String[] rows:List.of(new String[]{shortKey},new String[]{shortKey,first},new String[]{shortKey,first,second,"read-error"},
+                new String[]{shortKey,first,second,"unknown:1:a:A::1:BTREE:NO"},
                 new String[]{shortKey.replace("::1:", "::0:"),first,second},
                 new String[]{shortKey,first.replace(":YES",":NO"),second})){
             assertThrows(IllegalArgumentException.class,()->sdk.previewDropCoveredIndex(connection(rows),"db.orders","ix","ab",true));
         }
         ddl="CREATE TEMPORARY TABLE orders(id INT)";
         assertThrows(IllegalArgumentException.class,()->sdk.previewDropCoveredIndex(c,"db.orders","ix","ab",true));
+    }
+    @Test void nameConflictChecksAllIndexesAndNeverUsesTemporaryOrIncompleteRows(){
+        var sdk=new MysqlAdvisor();var check=sdk.prepareIndexNameAudit("CREATE INDEX `IX` ON orders(b)");
+        var hits=check.inspect(connection("ix:1:a:D::1:BTREE:NO"));
+        assertEquals("IDX.001",hits.getFirst().code());assertEquals("`IX`",hits.getFirst().evidence().getFirst().value());
+        assertTrue(check.inspect(connection("other:1:b:A::1:BTREE:YES")).isEmpty());
+        assertThrows(IllegalArgumentException.class,()->check.inspect(connection("ix:1:a:A::1:BTREE:YES","read-error")));
+        assertThrows(IllegalArgumentException.class,()->check.inspect(connection()));
+        calls.clear();ddl="CREATE TEMPORARY TABLE orders(b int)";
+        assertThrows(IllegalArgumentException.class,()->check.inspect(connection("ix:1:b:A::1:BTREE:YES")));
+        assertEquals(List.of("SHOW CREATE TABLE `orders`"),calls);
+        assertNull(sdk.prepareIndexNameAudit("CREATE INDEX ix ON app.orders(b)"));
+        assertNull(sdk.prepareIndexNameAudit("ALTER TABLE orders ADD KEY ix(b); DROP TABLE orders"));
+    }
+    @Test void proposedCoverIsStrictlyOrderedAndOrdinaryAndIsNotADrop(){
+        var c=connection("ix:1:a:A::1:BTREE:YES","uq:1:a:A::0:BTREE:YES","ip:1:a:A:4:1:BTREE:YES","rev:1:a:D::1:BTREE:YES");
+        var report=new MysqlAdvisor().reviewExistingIndexes(c,"db.orders");
+        var candidate=new IndexCandidate("db.orders",List.of("a","b"),"","");
+        assertEquals(List.of("ix"),report.coveredByProposed(candidate));
+        assertEquals(List.of("ip"),report.coveredByProposed(new IndexCandidate("db.orders",List.of("a","b"),"","",Map.of("a",4))));
+        for(var other:List.of(new IndexCandidate("other.orders",List.of("a","b"),"",""),
+                new IndexCandidate("db.orders",List.of("a"),"",""), new IndexCandidate("db.orders",List.of("b","a"),"","")))
+            assertTrue(report.coveredByProposed(other).isEmpty());
     }
     @Test void exactOrOrderedPrefixOnly(){
         var c=connection("ab:2:b:D::1:BTREE:YES","z:1:a:A::1:BTREE:YES","ab:1:a:A::1:BTREE:YES","a:1:a:A::1:BTREE:YES",
@@ -78,7 +102,7 @@ class ExistingIndexReviewTest {
     @Test void namingDoesNotGuessAfterAShadowOrIncompleteCatalog(){
         var sdk=new MysqlAdvisor();var c=connection("IDX:1:id:A::1:BTREE:YES","read-error");
         var candidate=new IndexCandidate("db.orders",List.of("id"),"","");
-        assertThrows(IllegalArgumentException.class,()->sdk.previewAddIndex(c,candidate,"bad name"));
+        assertThrows(IllegalArgumentException.class,()->sdk.previewAddIndex(c,candidate,"bad name "));
         assertThrows(IllegalArgumentException.class,()->sdk.previewAddIndex(c,new IndexCandidate("orders",List.of("id"),"",""),"idx"));
         assertTrue(calls.isEmpty());
         ddl="CREATE TEMPORARY TABLE orders(id INT)";
@@ -86,6 +110,19 @@ class ExistingIndexReviewTest {
         assertEquals(List.of("SHOW CREATE TABLE `db`.`orders`"),calls);
         ddl="CREATE TABLE orders(id INT)";
         assertThrows(SQLException.class,()->sdk.previewAddIndex(c,candidate,"idx"));
+    }
+    @Test void batchNameSuffixFits64AndInvalidLaterTargetNeverReadsCatalog()throws SQLException{
+        var first=new IndexCandidate("db.orders",List.of("a_b"),"","");
+        var next=new IndexCandidate("db.orders",List.of("a","b"),"","");
+        var sdk=new MysqlAdvisor();String prefix="i".repeat(63);
+        var c=connection((prefix+"a").toUpperCase()+":1:id:A::1:BTREE:NO");
+        assertThrows(IllegalArgumentException.class,()->sdk.previewAddIndexNames(c,List.of(first,new IndexCandidate("other.orders",List.of("a"),"","")),prefix));
+        assertTrue(calls.isEmpty());
+        assertEquals(List.of("i".repeat(62)+"_2","i".repeat(62)+"_3"),sdk.previewAddIndexNames(c,List.of(first,next),prefix));
+        assertEquals(2,calls.size());
+        ddl="CREATE TEMPORARY TABLE orders(id INT)";
+        assertThrows(IllegalArgumentException.class,()->sdk.previewAddIndexNames(c,List.of(first,next),prefix));
+        assertEquals(3,calls.size());
     }
     @Test void existingLongerNameDoesNotForceRenaming()throws SQLException{
         var candidate=new IndexCandidate("db.orders",List.of("id"),"","");

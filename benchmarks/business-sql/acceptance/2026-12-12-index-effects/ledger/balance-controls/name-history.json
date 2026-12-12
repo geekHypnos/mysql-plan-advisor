@@ -1,0 +1,96 @@
+{
+  "mode": "OFFLINE_CONDITIONAL_INDEX_NAME_REPLAY",
+  "testedJarSha256": "569b926baec89da00f484a8a55792d5f645fb1afd99b7a424b1c1b7f37e5c757",
+  "archives": {
+    "8.0.20": {
+      "8.0.20-build-errors.json": "bda4ccc73decccd187a10f7ae76b4b6da94c821850b0f75926e6c8fb0944f765",
+      "8.0.20-index-names.json": "e1eb2879a1a11e5dfc3d24987d3aa8f1d0dc5e6314627f99182f855f8ddef3ab"
+    },
+    "8.0.44": {
+      "8.0.44-build-errors.json": "e64f5efdf9264246b4b4a13b00528e0edd10c951f496ed6fdc93053ae87b0164",
+      "8.0.44-index-names.json": "d7e0d9edbcaccf62ccfada6db8d0c53a49f54b71f5b6235220e0dbcfc6d1783a"
+    }
+  },
+  "histories": [
+    {
+      "basis": "DECLARED_DDL_IF_PRIOR_STEPS_SUCCEED",
+      "executed": false,
+      "steps": [
+        {
+          "statementIndex": 0,
+          "reasonCode": "DECLARED_TABLE",
+          "table": "probe_t"
+        },
+        {
+          "statementIndex": 1,
+          "reasonCode": "DUPLICATE_INDEX_NAME",
+          "table": "probe_t",
+          "indexName": "ix",
+          "upstreamCode": "IDX.001",
+          "upstreamLevel": "L2",
+          "correspondingMysqlErrno": 1061,
+          "location": {
+            "source": "ordered-ddl",
+            "statementIndex": 1,
+            "span": {
+              "start": 30,
+              "end": 32
+            }
+          }
+        }
+      ]
+    },
+    {
+      "basis": "DECLARED_DDL_IF_PRIOR_STEPS_SUCCEED",
+      "executed": false,
+      "steps": [
+        {
+          "statementIndex": 0,
+          "reasonCode": "DECLARED_TABLE",
+          "table": "replay_names"
+        },
+        {
+          "statementIndex": 1,
+          "reasonCode": "INDEX_ADDED",
+          "table": "replay_names",
+          "indexName": "idx_also_b"
+        },
+        {
+          "statementIndex": 2,
+          "reasonCode": "INDEX_DROPPED",
+          "table": "replay_names",
+          "indexName": "idx_b"
+        },
+        {
+          "statementIndex": 3,
+          "reasonCode": "INDEX_ADDED",
+          "table": "replay_names",
+          "indexName": "idx_b"
+        },
+        {
+          "statementIndex": 4,
+          "reasonCode": "INDEX_RENAMED",
+          "table": "replay_names",
+          "indexName": "idx_new"
+        },
+        {
+          "statementIndex": 5,
+          "reasonCode": "DUPLICATE_INDEX_NAME",
+          "table": "replay_names",
+          "indexName": "IDX_NEW",
+          "upstreamCode": "IDX.001",
+          "upstreamLevel": "L2",
+          "correspondingMysqlErrno": 1061,
+          "location": {
+            "source": "ordered-ddl",
+            "statementIndex": 5,
+            "span": {
+              "start": 13,
+              "end": 20
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

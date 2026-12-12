@@ -1,0 +1,465 @@
+{
+  "commit": "c12ae96ca63adac5eda38ca07b6d0fdf33a8552b",
+  "jarSha256": "fb6ef1b96477dd995715c0fa5145339238e06b45ab379e0527f5249da33bb9d7",
+  "controls": [
+    {
+      "input": "select id from t where substring(name,1,3)='abc';",
+      "checked": [
+        "FUN.001"
+      ],
+      "fixed": [
+        "FUN.001"
+      ],
+      "local": [
+        "FUN.001"
+      ],
+      "verifiedLevels": {
+        "FUN.001": "L2"
+      }
+    },
+    {
+      "input": "SELECT * FROM tbl WHERE UNIX_TIMESTAMP(loginTime) BETWEEN UNIX_TIMESTAMP('2018-11-16 09:46:00 +0800 CST') AND UNIX_TIMESTAMP('2018-11-22 00:00:00 +0800 CST')",
+      "checked": [
+        "FUN.001"
+      ],
+      "fixed": [
+        "FUN.001"
+      ],
+      "local": [
+        "FUN.001"
+      ],
+      "verifiedLevels": {
+        "FUN.001": "L2"
+      }
+    },
+    {
+      "input": "select id from t where num/2 = 100",
+      "checked": [
+        "FUN.001"
+      ],
+      "fixed": [
+        "FUN.001"
+      ],
+      "local": [
+        "FUN.001"
+      ],
+      "verifiedLevels": {
+        "FUN.001": "L2"
+      }
+    },
+    {
+      "input": "select id from t where 'abc'=substring(name,1,3);",
+      "checked": [
+        "FUN.001"
+      ],
+      "fixed": [],
+      "local": [],
+      "verifiedLevels": {}
+    },
+    {
+      "input": "select id from t where col = (select 1)",
+      "checked": [
+        "FUN.001"
+      ],
+      "fixed": [],
+      "local": [],
+      "verifiedLevels": {}
+    },
+    {
+      "input": "SELECT a FROM t WHERE 'abc'=SUBSTRING(name,1,3)",
+      "checked": [
+        "FUN.001"
+      ],
+      "fixed": [],
+      "local": [],
+      "verifiedLevels": {}
+    },
+    {
+      "input": "SELECT a FROM t WHERE a=(SELECT 1)",
+      "checked": [
+        "FUN.001"
+      ],
+      "fixed": [],
+      "local": [],
+      "verifiedLevels": {}
+    },
+    {
+      "input": "SELECT a FROM t WHERE a/2=100",
+      "checked": [
+        "FUN.001"
+      ],
+      "fixed": [
+        "FUN.001"
+      ],
+      "local": [
+        "FUN.001"
+      ],
+      "verifiedLevels": {
+        "FUN.001": "L2"
+      }
+    },
+    {
+      "input": "SELECT a FROM t WHERE a BETWEEN f(1) AND 2",
+      "checked": [
+        "FUN.001"
+      ],
+      "fixed": [
+        "FUN.001"
+      ],
+      "local": [
+        "FUN.001"
+      ],
+      "verifiedLevels": {
+        "FUN.001": "L2"
+      }
+    },
+    {
+      "input": "SELECT a FROM t WHERE a NOT BETWEEN 1 AND f(2)",
+      "checked": [
+        "FUN.001"
+      ],
+      "fixed": [
+        "FUN.001"
+      ],
+      "local": [
+        "FUN.001"
+      ],
+      "verifiedLevels": {
+        "FUN.001": "L2"
+      }
+    },
+    {
+      "input": "SELECT a FROM t WHERE f(a) BETWEEN 1 AND 2",
+      "checked": [
+        "FUN.001"
+      ],
+      "fixed": [
+        "FUN.001"
+      ],
+      "local": [
+        "FUN.001"
+      ],
+      "verifiedLevels": {
+        "FUN.001": "L2"
+      }
+    },
+    {
+      "input": "SELECT a FROM t WHERE a BETWEEN b AND 2",
+      "checked": [
+        "FUN.001"
+      ],
+      "fixed": [],
+      "local": [],
+      "verifiedLevels": {}
+    },
+    {
+      "input": "SELECT a BETWEEN f(1) AND 2 FROM t",
+      "checked": [
+        "FUN.001"
+      ],
+      "fixed": [
+        "FUN.001"
+      ],
+      "local": [
+        "FUN.001"
+      ],
+      "verifiedLevels": {
+        "FUN.001": "L2"
+      }
+    },
+    {
+      "input": "SELECT a FROM t WHERE b=2 AND a BETWEEN f(1) AND 2",
+      "checked": [
+        "FUN.001"
+      ],
+      "fixed": [
+        "FUN.001"
+      ],
+      "local": [
+        "FUN.001"
+      ],
+      "verifiedLevels": {
+        "FUN.001": "L2"
+      }
+    },
+    {
+      "input": "SELECT a FROM t JOIN u ON f(t.id)=u.id",
+      "checked": [
+        "FUN.001"
+      ],
+      "fixed": [
+        "FUN.001"
+      ],
+      "local": [
+        "FUN.001"
+      ],
+      "verifiedLevels": {
+        "FUN.001": "L2"
+      }
+    },
+    {
+      "input": "SELECT a FROM t HAVING SUM(a)>0",
+      "checked": [
+        "FUN.001"
+      ],
+      "fixed": [
+        "FUN.001"
+      ],
+      "local": [
+        "FUN.001"
+      ],
+      "verifiedLevels": {
+        "FUN.001": "L2"
+      }
+    },
+    {
+      "input": "SELECT a FROM t ORDER BY f(a)=2",
+      "checked": [
+        "FUN.001"
+      ],
+      "fixed": [
+        "FUN.001"
+      ],
+      "local": [
+        "FUN.001"
+      ],
+      "verifiedLevels": {
+        "FUN.001": "L2"
+      }
+    },
+    {
+      "input": "UPDATE t SET b=1 WHERE f(a)>1",
+      "checked": [
+        "FUN.001"
+      ],
+      "fixed": [
+        "FUN.001"
+      ],
+      "local": [
+        "FUN.001"
+      ],
+      "verifiedLevels": {
+        "FUN.001": "L2"
+      }
+    },
+    {
+      "input": "DELETE FROM t WHERE a BETWEEN 1 AND f(2)",
+      "checked": [
+        "FUN.001"
+      ],
+      "fixed": [
+        "FUN.001"
+      ],
+      "local": [
+        "FUN.001"
+      ],
+      "verifiedLevels": {
+        "FUN.001": "L2"
+      }
+    },
+    {
+      "input": "INSERT INTO t SELECT f(a)=3 FROM u",
+      "checked": [
+        "FUN.001"
+      ],
+      "fixed": [
+        "FUN.001"
+      ],
+      "local": [
+        "FUN.001"
+      ],
+      "verifiedLevels": {
+        "FUN.001": "L2"
+      }
+    },
+    {
+      "input": "SELECT a FROM t WHERE f(a) IN (1,2)",
+      "checked": [
+        "FUN.001"
+      ],
+      "fixed": [
+        "FUN.001"
+      ],
+      "local": [
+        "FUN.001"
+      ],
+      "verifiedLevels": {
+        "FUN.001": "L2"
+      }
+    },
+    {
+      "input": "SELECT a FROM t WHERE f(a) LIKE 'ab%'",
+      "checked": [
+        "FUN.001"
+      ],
+      "fixed": [
+        "FUN.001"
+      ],
+      "local": [
+        "FUN.001"
+      ],
+      "verifiedLevels": {
+        "FUN.001": "L2"
+      }
+    },
+    {
+      "input": "SELECT a FROM t WHERE f(a) IS NULL",
+      "checked": [
+        "FUN.001"
+      ],
+      "fixed": [],
+      "local": [],
+      "verifiedLevels": {}
+    },
+    {
+      "input": "SELECT a FROM t WHERE (a)=1",
+      "checked": [
+        "FUN.001"
+      ],
+      "fixed": [
+        "FUN.001"
+      ],
+      "local": [
+        "FUN.001"
+      ],
+      "verifiedLevels": {
+        "FUN.001": "L2"
+      }
+    },
+    {
+      "input": "SELECT a FROM t WHERE a=b=c AND f(z)=1",
+      "checked": [
+        "FUN.001"
+      ],
+      "fixed": [],
+      "local": [],
+      "verifiedLevels": {}
+    },
+    {
+      "input": "SELECT a FROM t WHERE (a=b)=c",
+      "checked": [
+        "FUN.001"
+      ],
+      "fixed": [
+        "FUN.001"
+      ],
+      "local": [
+        "FUN.001"
+      ],
+      "verifiedLevels": {
+        "FUN.001": "L2"
+      }
+    },
+    {
+      "input": "SELECT a FROM t WHERE NULL=a",
+      "checked": [
+        "FUN.001"
+      ],
+      "fixed": [
+        "FUN.001"
+      ],
+      "local": [
+        "FUN.001"
+      ],
+      "verifiedLevels": {
+        "FUN.001": "L2"
+      }
+    },
+    {
+      "input": "SELECT a FROM t WHERE -1=a",
+      "checked": [
+        "FUN.001"
+      ],
+      "fixed": [],
+      "local": [],
+      "verifiedLevels": {}
+    },
+    {
+      "input": "SELECT a FROM t WHERE +a=b",
+      "checked": [
+        "FUN.001"
+      ],
+      "fixed": [
+        "FUN.001"
+      ],
+      "local": [
+        "FUN.001"
+      ],
+      "verifiedLevels": {
+        "FUN.001": "L2"
+      }
+    },
+    {
+      "input": "SELECT a FROM t WHERE -1.2=b",
+      "checked": [
+        "FUN.001"
+      ],
+      "fixed": [
+        "FUN.001"
+      ],
+      "local": [
+        "FUN.001"
+      ],
+      "verifiedLevels": {
+        "FUN.001": "L2"
+      }
+    },
+    {
+      "input": "SELECT a FROM t WHERE 0xff=b",
+      "checked": [
+        "FUN.001"
+      ],
+      "fixed": [],
+      "local": [],
+      "verifiedLevels": {}
+    },
+    {
+      "input": "SELECT a FROM t WHERE DATE '2020-01-01'=b",
+      "checked": [
+        "FUN.001"
+      ],
+      "fixed": [],
+      "local": [],
+      "verifiedLevels": {}
+    },
+    {
+      "input": "SELECT a FROM t WHERE f(a)<=>b",
+      "checked": [
+        "FUN.001"
+      ],
+      "fixed": [
+        "FUN.001"
+      ],
+      "local": [
+        "FUN.001"
+      ],
+      "verifiedLevels": {
+        "FUN.001": "L2"
+      }
+    },
+    {
+      "input": "SELECT a FROM t WHERE TRUE=a",
+      "checked": [
+        "FUN.001"
+      ],
+      "fixed": [
+        "FUN.001"
+      ],
+      "local": [
+        "FUN.001"
+      ],
+      "verifiedLevels": {
+        "FUN.001": "L2"
+      }
+    },
+    {
+      "input": "SELECT a FROM t WHERE `true`=a",
+      "checked": [
+        "FUN.001"
+      ],
+      "fixed": [],
+      "local": [],
+      "verifiedLevels": {}
+    }
+  ]
+}

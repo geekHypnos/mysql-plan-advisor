@@ -43,6 +43,25 @@ class ComparisonMetadataTest {
             assertEquals(List.of(List.of("id")),r.indexCandidates().stream().map(IndexCandidate::columns).toList());
         }
     }
+    @Test void usingComparisonResolvesTwoDefinitionsAtOneWrittenToken()throws Exception{
+        String sql="SELECT * FROM t x LEFT JOIN u y USING (key_a)";
+        f.columnsByTable=Map.of("t",Collections.singletonList(col("key_a","varchar","utf8mb4","utf8mb4_bin")),
+                                "u",Collections.singletonList(col("key_a","bigint",null,null)));
+        var sdk=new MysqlAdvisor();
+        for(var report:List.of(run(sql),sdk.reviewComparisons(f.connection(),sql),sdk.reviewQueryIndexes(f.connection(),sql,AnalyzeOptions.DEFAULT))){
+            var mismatch=conversion(report);assertEquals(1,mismatch.size());
+            var ev=mismatch.getFirst().evidence();
+            for(String side:List.of("leftType","rightType")){
+                var e=ev.stream().filter(x->x.metric().equals(side)).findFirst().orElseThrow();
+                assertEquals(side.equals("leftType")?"varchar":"bigint",e.value());assertEquals(sql.indexOf("key_a"),e.span().start());
+                assertEquals("key_a",sql.substring(e.span().start(),e.span().end()));
+            }
+        }
+        String chained=sql+" JOIN t z USING(key_a)";
+        assertEquals(1,conversion(sdk.reviewComparisons(f.connection(),chained)).size(),"a merged left operand has no unique base-table owner");
+        f.columnsByTable=Map.of("t",Collections.singletonList(col("key_a","int",null,null)),"u",Collections.singletonList(col("key_a","int",null,null)));
+        assertTrue(conversion(sdk.reviewComparisons(f.connection(),sql)).isEmpty());
+    }
     @Test void ordinaryTextKeyIsFixedUnderItsOwnKnownCollationNotByNumericCoercion()throws Exception{
         columns("varchar","utf8mb4","utf8mb4_general_ci","varchar",null,null);
         assertTrue(run("SELECT key_a FROM t WHERE key_a='a' ORDER BY key_a").findings().stream().anyMatch(h->h.code().equals("CLA.005")));
@@ -119,6 +138,19 @@ class ComparisonMetadataTest {
                 "SELECT * FROM t1 WHERE title IN ('60',60,NOW())","SELECT * FROM t1 WHERE title IN ('60',60) FOR UPDATE"))
             assertThrows(IllegalArgumentException.class,()->sdk.reviewComparisons(f.connection(),sql));
         assertEquals(calls,f.calls);
+    }
+    @Test void nullSafeComparisonUsesTheSameColumnDefinitionsWithoutExecutingTheQuery(){
+        var sdk=new MysqlAdvisor();
+        columns("varchar","utf8mb4","utf8mb4_bin","int",null,null);
+        for(var sql:List.of("SELECT * FROM t x JOIN t y ON x.key_a <=> y.id",
+                "SELECT * FROM t x WHERE x.id <=> '7'","SELECT * FROM t x WHERE '7' <=> x.id"))
+            assertEquals(1,sdk.reviewComparisons(f.connection(),sql).findings().size(),sql);
+        for(var p:List.of("id <=> NULL","NULL <=> id","id <=> 7","key_a <=> '7'"))
+            assertTrue(sdk.reviewComparisons(f.connection(),"SELECT * FROM t WHERE "+p).findings().isEmpty(),p);
+        int before=f.calls;
+        for(var p:List.of("id <=> ?","id <= > 7","id <=> 7 FOR UPDATE"))
+            assertThrows(IllegalArgumentException.class,()->sdk.reviewComparisons(f.connection(),"SELECT * FROM t WHERE "+p));
+        assertEquals(before,f.calls);
     }
     @Test void resolvesCorrelatedAndShadowedAliasesInTheirActualBlocks()throws Exception{
         columns("varchar","utf8mb4","utf8mb4_bin","int",null,null);

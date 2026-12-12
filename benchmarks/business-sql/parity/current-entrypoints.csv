@@ -1,0 +1,189 @@
+清单,编号,固定版定义或本地对应方法,当前入口状态（非等价验收）,证据或限制,逐项验收标准
+diagnostics,ALI.001,建议使用 AS 关键字显示声明一个别名,workload,见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。,仅启用 ALI.001；按“建议使用 AS 关键字显示声明一个别名”核对固定回调 RuleImplicitAlias 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。
+diagnostics,ALI.002,不建议给列通配符'*'设置别名,workload,见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。,仅启用 ALI.002；按“不建议给列通配符'*'设置别名”核对固定回调 RuleStarAlias 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。
+diagnostics,ALI.003,别名不要与表或列的名字相同,workload,见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。,仅启用 ALI.003；按“别名不要与表或列的名字相同”核对固定回调 RuleSameAlias 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。
+diagnostics,ALT.001,修改表的默认字符集不会改表各个字段的字符集,workload,见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。,仅启用 ALT.001；按“修改表的默认字符集不会改表各个字段的字符集”核对固定回调 RuleAlterCharset 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。
+diagnostics,ALT.002,同一张表的多条 ALTER 请求建议合为一条,workload,仅显式 --ordered-ddl，有序关联不从排名反推。,同表两条独立 ALTER 与不同表/顺序未知对照；不得按累计耗时排序拼接 DDL 再执行 D 门禁。
+diagnostics,ALT.003,删除列为高危操作，操作前请注意检查业务逻辑是否还有依赖,workload,见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。,仅启用 ALT.003；按“删除列为高危操作，操作前请注意检查业务逻辑是否还有依赖”核对固定回调 RuleAlterDropColumn 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。
+diagnostics,ALT.004,删除主键和外键为高危操作，操作前请与 DBA 确认影响,workload,见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。,仅启用 ALT.004；按“删除主键和外键为高危操作，操作前请与 DBA 确认影响”核对固定回调 RuleAlterDropKey 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。
+diagnostics,ARG.001,不建议使用前项通配符查找,workload,见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。,仅启用 ARG.001；按“不建议使用前项通配符查找”核对固定回调 RulePrefixLike 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。
+diagnostics,ARG.002,没有通配符的 LIKE 查询,workload,见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。,仅启用 ARG.002；按“没有通配符的 LIKE 查询”核对固定回调 RuleEqualLike 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。
+diagnostics,ARG.003,参数比较包含隐式转换，无法使用索引,workload,见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。,JOIN 两侧列类型/字符域不同与相同；另测字符串列对数字、同名临时表与无字典 再执行 D 门禁。
+diagnostics,ARG.004,IN (NULL)/NOT IN (NULL) 永远非真,workload,见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。,仅启用 ARG.004；按“IN (NULL)/NOT IN (NULL) 永远非真”核对固定回调 RuleIn 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。
+diagnostics,ARG.005,IN 要慎用，元素过多会导致全表扫描,workload,见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。,仅启用 ARG.005；按“IN 要慎用，元素过多会导致全表扫描”核对固定回调 RuleIn 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。
+diagnostics,ARG.006,应尽量避免在 WHERE 子句中对字段进行 NULL 值判断,workload,见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。,仅启用 ARG.006；按“应尽量避免在 WHERE 子句中对字段进行 NULL 值判断”核对固定回调 RuleIsNullIsNotNull 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。
+diagnostics,ARG.007,避免使用模式匹配,workload,见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。,仅启用 ARG.007；按“避免使用模式匹配”核对固定回调 RulePatternMatchingUsage 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。
+diagnostics,ARG.008,OR 查询索引列时请尽量使用 IN 谓词,workload,见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。,仅启用 ARG.008；按“OR 查询索引列时请尽量使用 IN 谓词”核对固定回调 RuleORUsage 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。
+diagnostics,ARG.009,引号中的字符串开头或结尾包含空格,workload,见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。,仅启用 ARG.009；按“引号中的字符串开头或结尾包含空格”核对固定回调 RuleSpaceWithQuote 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。
+diagnostics,ARG.010,"不要使用 hint，如：sql_no_cache, force index, ignore key, straight join等",workload,见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。,"仅启用 ARG.010；按“不要使用 hint，如：sql_no_cache, force index, ignore key, straight join等”核对固定回调 RuleHint 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。"
+diagnostics,ARG.011,不要使用负向查询，如：NOT IN/NOT LIKE,workload,见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。,仅启用 ARG.011；按“不要使用负向查询，如：NOT IN/NOT LIKE”核对固定回调 RuleNot 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。
+diagnostics,ARG.012,一次性 INSERT/REPLACE 的数据过多,workload,见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。,仅启用 ARG.012；按“一次性 INSERT/REPLACE 的数据过多”核对固定回调 RuleInsertValues 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。
+diagnostics,CLA.001,最外层 SELECT 未指定 WHERE 条件,workload,见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。,仅启用 CLA.001；按“最外层 SELECT 未指定 WHERE 条件”核对固定回调 RuleNoWhere 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。
+diagnostics,CLA.002,不建议使用 ORDER BY RAND(),workload,见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。,仅启用 CLA.002；按“不建议使用 ORDER BY RAND()”核对固定回调 RuleOrderByRand 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。
+diagnostics,CLA.003,不建议使用带 OFFSET 的LIMIT 查询,workload,见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。,仅启用 CLA.003；按“不建议使用带 OFFSET 的LIMIT 查询”核对固定回调 RuleOffsetLimit 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。
+diagnostics,CLA.004,不建议对常量进行 GROUP BY,workload,见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。,仅启用 CLA.004；按“不建议对常量进行 GROUP BY”核对固定回调 RuleGroupByConst 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。
+diagnostics,CLA.005,ORDER BY 常数列没有任何意义,workload,见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。,ORDER BY 常量、WHERE 单值固定列、不同表同名列、多值过滤分别断言，以 SQL 片段区分触发来源。 执行 D 门禁。
+diagnostics,CLA.006,在不同的表中 GROUP BY 或 ORDER BY,workload,见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。,仅启用 CLA.006；按“在不同的表中 GROUP BY 或 ORDER BY”核对固定回调 RuleDiffGroupByOrderBy 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。
+diagnostics,CLA.007,ORDER BY 语句对多个不同条件使用不同方向的排序无法使用索引,workload,见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。,仅启用 CLA.007；按“ORDER BY 语句对多个不同条件使用不同方向的排序无法使用索引”核对固定回调 RuleMixOrderBy 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。
+diagnostics,CLA.008,请为 GROUP BY 显示添加 ORDER BY 条件,workload,见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。,仅启用 CLA.008；按“请为 GROUP BY 显示添加 ORDER BY 条件”核对固定回调 RuleExplicitOrderBy 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。
+diagnostics,CLA.009,ORDER BY 的条件为表达式,workload,见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。,仅启用 CLA.009；按“ORDER BY 的条件为表达式”核对固定回调 RuleOrderByExpr 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。
+diagnostics,CLA.010,GROUP BY 的条件为表达式,workload,见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。,仅启用 CLA.010；按“GROUP BY 的条件为表达式”核对固定回调 RuleGroupByExpr 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。
+diagnostics,CLA.011,建议为表添加注释,workload,见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。,仅启用 CLA.011；按“建议为表添加注释”核对固定回调 RuleTblCommentCheck 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。
+diagnostics,CLA.012,将复杂的裹脚布式查询分解成几个简单的查询,workload,见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。,同文本不同指纹；UTF-8 字节在阈值两侧，只定位 fingerprintBytes 再执行 D 门禁。
+diagnostics,CLA.013,不建议使用 HAVING 子句,workload,见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。,仅启用 CLA.013；按“不建议使用 HAVING 子句”核对固定回调 RuleHavingClause 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。
+diagnostics,CLA.014,删除全表时建议使用 TRUNCATE 替代 DELETE,workload,见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。,仅启用 CLA.014；按“删除全表时建议使用 TRUNCATE 替代 DELETE”核对固定回调 RuleNoWhere 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。
+diagnostics,CLA.015,UPDATE 未指定 WHERE 条件,workload,见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。,仅启用 CLA.015；按“UPDATE 未指定 WHERE 条件”核对固定回调 RuleNoWhere 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。
+diagnostics,CLA.016,不要 UPDATE 主键,workload,见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。,UPDATE SET 主键 vs 仅 WHERE 引用；表遮蔽不报，绝不执行 UPDATE 再执行 D 门禁。
+diagnostics,COL.001,不建议使用 SELECT * 类型查询,workload,见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。,仅启用 COL.001；按“不建议使用 SELECT * 类型查询”核对固定回调 RuleSelectStar 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。
+diagnostics,COL.002,INSERT/REPLACE 未指定列名,workload,见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。,仅启用 COL.002；按“INSERT/REPLACE 未指定列名”核对固定回调 RuleInsertColDef 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。
+diagnostics,COL.003,建议修改自增 ID 为无符号类型,workload,见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。,仅启用 COL.003；按“建议修改自增 ID 为无符号类型”核对固定回调 RuleAutoIncUnsigned 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。
+diagnostics,COL.004,请为列添加默认值,workload,见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。,仅启用 COL.004；按“请为列添加默认值”核对固定回调 RuleAddDefaultValue 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。
+diagnostics,COL.005,列未添加注释,workload,见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。,仅启用 COL.005；按“列未添加注释”核对固定回调 RuleColCommentCheck 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。
+diagnostics,COL.006,表中包含有太多的列,workload,见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。,仅启用 COL.006；按“表中包含有太多的列”核对固定回调 RuleTooManyFields 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。
+diagnostics,COL.007,表中包含有太多的 text/blob 列,workload,原生 CREATE LOB 数量诊断保留；固定版静态注册的字段数回调不返回 COL.007，ALTER 字典分派单独核对。,以相同最终定义做 CREATE 和 ALTER；LOB 数量恰好等于/超过阈值，另测同名临时表和不可读字典。 执行 D 门禁。
+diagnostics,COL.008,可使用 VARCHAR 代替 CHAR， VARBINARY 代替 BINARY,workload,见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。,仅启用 COL.008；按“可使用 VARCHAR 代替 CHAR， VARBINARY 代替 BINARY”核对固定回调 RuleVarcharVSChar 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。
+diagnostics,COL.009,建议使用精确的数据类型,workload,见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。,仅启用 COL.009；按“建议使用精确的数据类型”核对固定回调 RuleImpreciseDataType 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。
+diagnostics,COL.010,不建议使用 ENUM 数据类型,workload,见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。,仅启用 COL.010；按“不建议使用 ENUM 数据类型”核对固定回调 RuleValuesInDefinition 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。
+diagnostics,COL.011,当需要唯一约束时才使用 NULL，仅当列不能有缺失值时才使用 NOT NULL,workload,见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。,仅启用 COL.011；按“当需要唯一约束时才使用 NULL，仅当列不能有缺失值时才使用 NOT NULL”核对固定回调 RuleNullUsage 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。
+diagnostics,COL.012,BLOB 和 TEXT 类型的字段不建议设置为 NOT NULL,workload,见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。,仅启用 COL.012；按“BLOB 和 TEXT 类型的字段不建议设置为 NOT NULL”核对固定回调 RuleBLOBNotNull 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。
+diagnostics,COL.013,TIMESTAMP 类型未设置默认值,workload,见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。,仅启用 COL.013；按“TIMESTAMP 类型未设置默认值”核对固定回调 RuleTimestampDefault 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。
+diagnostics,COL.014,为列指定了字符集,workload,见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。,仅启用 COL.014；按“为列指定了字符集”核对固定回调 RuleColumnWithCharset 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。
+diagnostics,COL.015,TEXT 和 BLOB 类型的字段不可指定非 NULL 的默认值,workload,见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。,仅启用 COL.015；按“TEXT 和 BLOB 类型的字段不可指定非 NULL 的默认值”核对固定回调 RuleBlobDefaultValue 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。
+diagnostics,COL.016,整型定义建议采用 INT(10) 或 BIGINT(20),workload,见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。,仅启用 COL.016；按“整型定义建议采用 INT(10) 或 BIGINT(20)”核对固定回调 RuleIntPrecision 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。
+diagnostics,COL.017,VARCHAR 定义长度过长,workload,见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。,仅启用 COL.017；按“VARCHAR 定义长度过长”核对固定回调 RuleVarcharLength 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。
+diagnostics,COL.018,建表语句中使用了不推荐的字段类型,workload,见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。,仅启用 COL.018；按“建表语句中使用了不推荐的字段类型”核对固定回调 RuleColumnNotAllowType 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。
+diagnostics,COL.019,不建议使用精度在秒级以下的时间数据类型,workload,见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。,仅启用 COL.019；按“不建议使用精度在秒级以下的时间数据类型”核对固定回调 RuleTimePrecision 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。
+diagnostics,DIS.001,消除不必要的 DISTINCT 条件,workload,见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。,仅启用 DIS.001；按“消除不必要的 DISTINCT 条件”核对固定回调 RuleDistinctUsage 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。
+diagnostics,DIS.002,COUNT(DISTINCT) 多列时结果可能和你预想的不同,workload,见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。,仅启用 DIS.002；按“COUNT(DISTINCT) 多列时结果可能和你预想的不同”核对固定回调 RuleCountDistinctMultiCol 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。
+diagnostics,DIS.003,DISTINCT * 对有主键的表没有意义,workload,见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。,仅启用 DIS.003；按“DISTINCT * 对有主键的表没有意义”核对固定回调 RuleDistinctStar 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。
+diagnostics,FUN.001,避免在 WHERE 条件中使用函数或其他运算符,workload,见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。,仅启用 FUN.001；按“避免在 WHERE 条件中使用函数或其他运算符”核对固定回调 RuleCompareWithFunction 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。
+diagnostics,FUN.002,指定了 WHERE 条件或非 MyISAM 引擎时使用 COUNT(*) 操作性能不佳,workload,见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。,仅启用 FUN.002；按“指定了 WHERE 条件或非 MyISAM 引擎时使用 COUNT(*) 操作性能不佳”核对固定回调 RuleCountStar 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。
+diagnostics,FUN.003,使用了合并为可空列的字符串连接,workload,见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。,仅启用 FUN.003；按“使用了合并为可空列的字符串连接”核对固定回调 RuleStringConcatenation 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。
+diagnostics,FUN.004,不建议使用 SYSDATE() 函数,workload,见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。,仅启用 FUN.004；按“不建议使用 SYSDATE() 函数”核对固定回调 RuleSysdate 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。
+diagnostics,FUN.005,不建议使用 COUNT(col) 或 COUNT(常量),workload,见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。,仅启用 FUN.005；按“不建议使用 COUNT(col) 或 COUNT(常量)”核对固定回调 RuleCountConst 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。
+diagnostics,FUN.006,使用 SUM(COL) 时需注意 NPE 问题,workload,见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。,仅启用 FUN.006；按“使用 SUM(COL) 时需注意 NPE 问题”核对固定回调 RuleSumNPE 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。
+diagnostics,FUN.007,不建议使用触发器,workload,见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。,仅启用 FUN.007；按“不建议使用触发器”核对固定回调 RuleForbiddenTrigger 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。
+diagnostics,FUN.008,不建议使用存储过程,workload,见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。,仅启用 FUN.008；按“不建议使用存储过程”核对固定回调 RuleForbiddenProcedure 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。
+diagnostics,FUN.009,不建议使用自定义函数,workload,见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。,仅启用 FUN.009；按“不建议使用自定义函数”核对固定回调 RuleForbiddenFunction 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。
+diagnostics,GRP.001,不建议对等值查询列使用 GROUP BY,workload,见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。,同块 WHERE 固定 GROUP BY 键 vs 不同别名/多值；缺字典不可证明 再执行 D 门禁。
+diagnostics,JOI.001,JOIN 语句混用逗号和 ANSI 模式,workload,见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。,仅启用 JOI.001；按“JOIN 语句混用逗号和 ANSI 模式”核对固定回调 RuleCommaAnsiJoin 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。
+diagnostics,JOI.002,同一张表被连接两次,workload,见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。,仅启用 JOI.002；按“同一张表被连接两次”核对固定回调 RuleDupJoin 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。
+diagnostics,JOI.003,OUTER JOIN 失效,上游未启用,见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。,默认 CLI 不产生此编号；实验函数另测保留侧与补 NULL 侧 再执行 D 门禁。
+diagnostics,JOI.004,不建议使用排它 JOIN,上游未启用,见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。,普通外连接与内连接均不产生该编号 再执行 D 门禁。
+diagnostics,JOI.005,减少 JOIN 的数量,workload,见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。,仅启用 JOI.005；按“减少 JOIN 的数量”核对固定回调 RuleReduceNumberOfJoin 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。
+diagnostics,JOI.006,将嵌套查询重写为 JOIN 通常会导致更高效的执行和更有效的优化,workload,见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。,分别跑回调、最终报告；子查询触发后按 SUB.001/JOI.002 抑制，纯 JOIN 不当作子查询 再执行 D 门禁。
+diagnostics,JOI.007,不建议使用联表删除或更新,workload,见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。,仅启用 JOI.007；按“不建议使用联表删除或更新”核对固定回调 RuleMultiDeleteUpdate 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。
+diagnostics,JOI.008,不要使用跨数据库的 JOIN 查询,workload,见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。,仅启用 JOI.008；按“不要使用跨数据库的 JOIN 查询”核对固定回调 RuleMultiDBJoin 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。
+diagnostics,KEY.001,建议使用自增列作为主键，如使用联合自增主键时请将自增键作为第一列,workload,见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。,仅启用 KEY.001；按“建议使用自增列作为主键，如使用联合自增主键时请将自增键作为第一列”核对固定回调 RulePKNotInt 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。
+diagnostics,KEY.002,无主键或唯一键，无法在线变更表结构,workload,固定 CREATE VIEW 分派保留上游文本判断，不是视图索引建议；其他 DDL 仍按实测差异单列验收。,仅启用 KEY.002；按“无主键或唯一键，无法在线变更表结构”核对固定回调 RuleNoOSCKey 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。
+diagnostics,KEY.003,避免外键等递归关系,workload,见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。,仅启用 KEY.003；按“避免外键等递归关系”核对固定回调 RuleRecursiveDependency 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。
+diagnostics,KEY.004,提醒：请将索引属性顺序与查询对齐,workload,见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。,仅启用 KEY.004；按“提醒：请将索引属性顺序与查询对齐”核对固定回调 RuleIndexAttributeOrder 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。
+diagnostics,KEY.005,表建的索引过多,workload,见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。,仅启用 KEY.005；按“表建的索引过多”核对固定回调 RuleTooManyKeys 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。
+diagnostics,KEY.006,主键中的列过多,workload,见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。,仅启用 KEY.006；按“主键中的列过多”核对固定回调 RuleTooManyKeyParts 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。
+diagnostics,KEY.007,未指定主键或主键非 int 或 bigint,workload,见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。,仅启用 KEY.007；按“未指定主键或主键非 int 或 bigint”核对固定回调 RulePKNotInt 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。
+diagnostics,KEY.008,ORDER BY 多个列但排序方向不同时可能无法使用索引,workload,独立编号；同一 ORDER BY 首个混合方向的键提供原文证据。不同查询块、函数内部逗号不合并。,双列 ASC/DESC 与 ASC/ASC；保留两个上游编号的溯源关系并对照去重后结果 再执行 D 门禁。
+diagnostics,KEY.009,添加唯一索引前请注意检查数据唯一性,workload,见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。,仅启用 KEY.009；按“添加唯一索引前请注意检查数据唯一性”核对固定回调 RuleUniqueKeyDup 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。
+diagnostics,KEY.010,全文索引不是银弹,workload,见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。,仅启用 KEY.010；按“全文索引不是银弹”核对固定回调 RuleFulltextIndex 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。
+diagnostics,KWR.001,SQL_CALC_FOUND_ROWS 效率低下,workload,见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。,仅启用 KWR.001；按“SQL_CALC_FOUND_ROWS 效率低下”核对固定回调 RuleSQLCalcFoundRows 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。
+diagnostics,KWR.002,不建议使用 MySQL 关键字做列名或表名,workload,见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。,仅启用 KWR.002；按“不建议使用 MySQL 关键字做列名或表名”核对固定回调 RuleUseKeyWord 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。
+diagnostics,KWR.003,不建议使用复数做列名或表名,workload,见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。,仅启用 KWR.003；按“不建议使用复数做列名或表名”核对固定回调 RulePluralWord 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。
+diagnostics,KWR.004,不建议使用使用多字节编码字符(中文)命名,workload,见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。,仅启用 KWR.004；按“不建议使用使用多字节编码字符(中文)命名”核对固定回调 RuleMultiBytesWord 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。
+diagnostics,LCK.001,INSERT INTO xx SELECT 加锁粒度较大请谨慎,workload,见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。,仅启用 LCK.001；按“INSERT INTO xx SELECT 加锁粒度较大请谨慎”核对固定回调 RuleInsertSelect 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。
+diagnostics,LCK.002,请慎用 INSERT ON DUPLICATE KEY UPDATE,workload,见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。,仅启用 LCK.002；按“请慎用 INSERT ON DUPLICATE KEY UPDATE”核对固定回调 RuleInsertOnDup 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。
+diagnostics,LIT.001,用字符类型存储IP地址,workload,见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。,仅启用 LIT.001；按“用字符类型存储IP地址”核对固定回调 RuleIPString 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。
+diagnostics,LIT.002,日期/时间未使用引号括起,workload,见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。,仅启用 LIT.002；按“日期/时间未使用引号括起”核对固定回调 RuleDataNotQuote 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。
+diagnostics,LIT.003,一列中存储一系列相关数据的集合,workload,见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。,仅启用 LIT.003；按“一列中存储一系列相关数据的集合”核对固定回调 RuleMultiValueAttribute 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。
+diagnostics,LIT.004,请使用分号或已设定的 DELIMITER 结尾,workload,见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。,分别对照固定版默认 CLI 与 RuleAddDelimiter；USE/SHOW 有、无末尾 delimiter 和 SELECT 对照。 执行 D 门禁。
+diagnostics,RES.001,非确定性的 GROUP BY,workload,见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。,仅启用 RES.001；按“非确定性的 GROUP BY”核对固定回调 RuleNoDeterministicGroupby 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。
+diagnostics,RES.002,未使用 ORDER BY 的 LIMIT 查询,workload,见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。,仅启用 RES.002；按“未使用 ORDER BY 的 LIMIT 查询”核对固定回调 RuleNoDeterministicLimit 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。
+diagnostics,RES.003,UPDATE/DELETE 操作使用了 LIMIT 条件,workload,见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。,仅启用 RES.003；按“UPDATE/DELETE 操作使用了 LIMIT 条件”核对固定回调 RuleUpdateDeleteWithLimit 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。
+diagnostics,RES.004,UPDATE/DELETE 操作指定了 ORDER BY 条件,workload,见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。,仅启用 RES.004；按“UPDATE/DELETE 操作指定了 ORDER BY 条件”核对固定回调 RuleUpdateDeleteWithOrderby 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。
+diagnostics,RES.005,UPDATE 语句可能存在逻辑错误，导致数据损坏,workload,见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。,仅启用 RES.005；按“UPDATE 语句可能存在逻辑错误，导致数据损坏”核对固定回调 RuleUpdateSetAnd 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。
+diagnostics,RES.006,永远不真的比较条件,workload,见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。,仅启用 RES.006；按“永远不真的比较条件”核对固定回调 RuleImpossibleWhere 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。
+diagnostics,RES.007,永远为真的比较条件,workload,见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。,仅启用 RES.007；按“永远为真的比较条件”核对固定回调 RuleMeaninglessWhere 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。
+diagnostics,RES.008,不建议使用LOAD DATA/SELECT ... INTO OUTFILE,workload,见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。,仅启用 RES.008；按“不建议使用LOAD DATA/SELECT ... INTO OUTFILE”核对固定回调 RuleLoadFile 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。
+diagnostics,RES.009,不建议使用连续判断,workload,见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。,仅启用 RES.009；按“不建议使用连续判断”核对固定回调 RuleMultiCompare 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。
+diagnostics,SEC.001,请谨慎使用TRUNCATE操作,workload,见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。,仅启用 SEC.001；按“请谨慎使用TRUNCATE操作”核对固定回调 RuleTruncateTable 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。
+diagnostics,SEC.002,不使用明文存储密码,workload,见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。,仅启用 SEC.002；按“不使用明文存储密码”核对固定回调 RuleReadablePasswords 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。
+diagnostics,SEC.003,使用DELETE/DROP/TRUNCATE等操作时注意备份,workload,见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。,仅启用 SEC.003；按“使用DELETE/DROP/TRUNCATE等操作时注意备份”核对固定回调 RuleDataDrop 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。
+diagnostics,STA.001,'!=' 运算符是非标准的,workload,见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。,仅启用 STA.001；按“'!=' 运算符是非标准的”核对固定回调 RuleStandardINEQ 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。
+diagnostics,STA.002,库名或表名点后建议不要加空格,workload,见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。,仅启用 STA.002；按“库名或表名点后建议不要加空格”核对固定回调 RuleSpaceAfterDot 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。
+diagnostics,STA.003,索引起名不规范,workload,普通和唯一表级索引若未显式命名，按已配置前缀诊断；不推断实际分配名，不含列内联 UNIQUE 或 PRIMARY KEY。 固定策略的独立 CREATE INDEX 不走 CREATE TABLE / ALTER TABLE 约束回调。,仅启用 STA.003；按“索引起名不规范”核对固定回调 RuleIdxPrefix 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。
+diagnostics,STA.004,起名时请不要使用字母、数字和下划线之外的字符,workload,见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。,仅启用 STA.004；按“起名时请不要使用字母、数字和下划线之外的字符”核对固定回调 RuleStandardName 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。
+diagnostics,SUB.001,MySQL 对子查询的优化效果不佳,workload,见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。,仅启用 SUB.001；按“MySQL 对子查询的优化效果不佳”核对固定回调 RuleInSubquery 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。
+diagnostics,SUB.002,如果您不在乎重复的话，建议使用 UNION ALL 替代 UNION,workload,见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。,仅启用 SUB.002；按“如果您不在乎重复的话，建议使用 UNION ALL 替代 UNION”核对固定回调 RuleUNIONUsage 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。
+diagnostics,SUB.003,考虑使用 EXISTS 而不是 DISTINCT 子查询,workload,见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。,仅启用 SUB.003；按“考虑使用 EXISTS 而不是 DISTINCT 子查询”核对固定回调 RuleDistinctJoinUsage 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。
+diagnostics,SUB.004,执行计划中嵌套连接深度过深,workload,见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。,仅启用 SUB.004；按“执行计划中嵌套连接深度过深”核对固定回调 RuleSubqueryDepth 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。
+diagnostics,SUB.005,子查询不支持LIMIT,workload,见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。,仅启用 SUB.005；按“子查询不支持LIMIT”核对固定回调 RuleSubQueryLimit 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。
+diagnostics,SUB.006,不建议在子查询中使用函数,workload,见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。,仅启用 SUB.006；按“不建议在子查询中使用函数”核对固定回调 RuleSubQueryFunctions 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。
+diagnostics,TBL.001,不建议使用分区表,workload,见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。,仅启用 TBL.001；按“不建议使用分区表”核对固定回调 RulePartitionNotAllowed 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。
+diagnostics,TBL.002,请为表选择合适的存储引擎,workload,见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。,仅启用 TBL.002；按“请为表选择合适的存储引擎”核对固定回调 RuleAllowEngine 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。
+diagnostics,TBL.003,以DUAL命名的表在数据库中有特殊含义,workload,见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。,仅启用 TBL.003；按“以DUAL命名的表在数据库中有特殊含义”核对固定回调 RuleCreateDualTable 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。
+diagnostics,TBL.004,表的初始AUTO_INCREMENT值不为0,workload,见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。,仅启用 TBL.004；按“表的初始AUTO_INCREMENT值不为0”核对固定回调 RuleAutoIncrementInitNotZero 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。
+diagnostics,TBL.005,请使用推荐的字符集,workload,见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。,仅启用 TBL.005；按“请使用推荐的字符集”核对固定回调 RuleTableCharsetCheck 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。
+diagnostics,TBL.006,不建议使用视图,workload,见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。,仅启用 TBL.006；按“不建议使用视图”核对固定回调 RuleForbiddenView 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。
+diagnostics,TBL.007,不建议使用临时表,workload,见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。,仅启用 TBL.007；按“不建议使用临时表”核对固定回调 RuleForbiddenTempTable 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。
+diagnostics,TBL.008,请使用推荐的COLLATE,workload,见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。,只改表级 COLLATE、只改字符集、改列级 COLLATE，逐一比注册 RuleTableCharsetCheck 与直接 RuleTableCollateCheck。 执行 D 门禁。
+rewrites,dml2select,previewDml,workload,7 个固定样本的访问预览在两版 MySQL 与上游 SELECT 的标签、类型及行多重集一致；不模拟原写语句影响行数。见 dual-mysql/*-dml-preview.json。,UPDATE/DELETE 转完整只读预览，目标/过滤正确；写副作用不可标等价。 执行 R 门禁。
+rewrites,star2columns,expandSelectStar,workload,--soar-rewrite；语义改变、缺字典和不适用分别报告；见离线回放。,限定星、JOIN、UNION、不可见列；按列序和列标签相等，歧义不能猜。 执行 R 门禁。
+rewrites,insertcolumns,nameInsertColumns,workload,--soar-rewrite；语义改变、缺字典和不适用分别报告；见离线回放。,多行 VALUES、INSERT SELECT、REPLACE 与不可见/生成列；列数不符拒绝，不执行写入。 执行 R 门禁。
+rewrites,having,pushHaving,workload,元数据专用 analyze；两版 fixture 218/222/226 用有序行、列标签和类型与固定 CLI 候选三方比对；仅当前合成表的精确文本域，不推断其他排序规则。 详见 IMPLEMENTATION.md 的 12 例真库核对。,可前移列过滤与聚合/别名 HAVING 对照，GROUP 和 NULL 行集不变。 执行 R 门禁。
+rewrites,orderbynull,rewriteUnorderedGroups,workload,--soar-rewrite；语义改变、缺字典和不适用分别报告；见离线回放。,分组无显式排序才可加；已有 ORDER BY 不覆盖，不许承诺输出顺序。 执行 R 门禁。
+rewrites,unionall,rewriteUnionAll,workload,--soar-rewrite；语义改变、缺字典和不适用分别报告；见离线回放。,含重复值的 UNION 对照 UNION ALL；未证明互斥或未经显式接受时不得标等价。 执行 R 门禁。
+rewrites,or2in,OR_EQ_TO_IN,workload,固定输入 720/734/738/742/746 按重复数、NULL、列类型及标签三方比对；保留元数据准入和 compare 单表边界。 详见 IMPLEMENTATION.md 的 12 例真库核对。,同列等值 OR 合并；跨别名、NULL、混合类型、外连接 ON 不跨块；核对重复数。 执行 R 门禁。
+rewrites,innull,—,上游空操作,见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。,"IN(1,NULL)、NOT IN(1,NULL) 均保持原输入。 执行 R 门禁。"
+rewrites,or2union,—,上游空操作,见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。,同列及跨列 OR 均不生成 UNION。 执行 R 门禁。
+rewrites,dmlorderby,removeDmlOrderBy,workload,--soar-rewrite；语义改变、缺字典和不适用分别报告；见离线回放。,无 LIMIT 删除排序也可能影响唯一键更新；有 LIMIT 必须保留，无序依赖需显式确认。 执行 R 门禁。
+rewrites,sub2join,joinMembership,workload,--soar-rewrite；语义改变、缺字典和不适用分别报告；见离线回放。,IN/NOT IN：内层空集、含 NULL、重复值、外层重复逐行验证，不能简单用 INNER JOIN。 执行 R 门禁。
+rewrites,join2sub,—,上游空操作,见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。,含重复键 JOIN 不生成子查询。 执行 R 门禁。
+rewrites,distinctstar,removeDistinctStar,workload,元数据专用 analyze；固定输入 594/602 验证可见主键上的等价；无唯一键的 903 保留重复行语义，不去重写。 详见 IMPLEMENTATION.md 的 12 例真库核对。,有完整可见唯一标识才去 DISTINCT；可空唯一键、裁剪投影、重复行作反例。 执行 R 门禁。
+rewrites,standard,standardize,workload,--soar-rewrite；语义改变、缺字典和不适用分别报告；见离线回放。,固定 SQL 的序列化与固定版比对；字符串、注释、标识符不得改变语义。 执行 R 门禁。
+rewrites,mergealter,mergeAlter,workload,--ordered-ddl 批量预览。,有序同表批保留依赖、LOCK 与索引属性；同名冲突、顺序未知不能合并；复核终态表定义。 执行 R 门禁。
+rewrites,alwaystrue,removeTrueFilters,workload,默认保持三值逻辑；显式接受语义时仅离线复现简单 WHERE 比较的字节删除行为。17 个上游输入与独立控制见 fixed-true-controls.json，4 个非等价反例见 dual-mysql/*-fixed-alwaystrue.json。,移除恒真谓词；含 NULL/UNKNOWN 或 OR 短路的反例不得变真。 执行 R 门禁。
+rewrites,countstar,rewriteCountStar,workload,元数据专用 analyze；固定输入 329/333 原语句无效，不能算等价改写；独立对照 901/902 区分非空列和可空列（保留列名）。 详见 IMPLEMENTATION.md 的 12 例真库核对。,COUNT(非空列) 与可空列、外连接扩空分别比；保留标签。 执行 R 门禁。
+rewrites,innodb,rewriteCreateEngine,workload,--soar-rewrite；语义改变、缺字典和不适用分别报告；见离线回放。,显式策略转换建表引擎，保留其他选项；已是 InnoDB 不变，不声称行为等价。 执行 R 门禁。
+rewrites,autoincrement,resetCreateAutoIncrement,workload,--soar-rewrite；语义改变、缺字典和不适用分别报告；见离线回放。,仅表级初值变化，列 AUTO_INCREMENT 属性保留；重复运行幂等，明确下一个编号会变。 执行 R 门禁。
+rewrites,intwidth,normalizeIntegerWidths,workload,--soar-rewrite；语义改变、缺字典和不适用分别报告；见离线回放。,整数显示宽度与类型精度区分，ZEROFILL/非整数作反例，对两版核对 SHOW CREATE。 执行 R 门禁。
+rewrites,truncate,previewTruncate,workload,--soar-rewrite；语义改变、缺字典和不适用分别报告；见离线回放。,全表 DELETE 只给非等价 TRUNCATE 预览；WHERE、事务回滚、触发器与自增差异不可忽略。 执行 R 门禁。
+rewrites,rmparenthesis,removePredicateParentheses,workload,--soar-rewrite；语义改变、缺字典和不适用分别报告；见离线回放。,去冗余括号；AND/OR/NOT 优先级、子查询及 ON 作用域不变。 执行 R 门禁。
+rewrites,delimiter,finishDelimiter,workload,--soar-rewrite；语义改变、缺字典和不适用分别报告；见离线回放。,已有终止符幂等，缺少时补一个；字符串内分号、自定义 delimiter 及脚本边界单测。 执行 R 门禁。
+indexes,I01,无字典 SELECT 单列提示,workload,见 workload-index.csv 与双版本证据；含受限子集。,回放无环境夹具；已绑定表逐列标 SCHEMA_UNVERIFIED，不明表不得猜测。
+indexes,I02,无字典写语句读侧,workload,见 workload-index.csv 与双版本证据；含受限子集。,UPDATE/DELETE 条件及 INSERT SELECT 来源有提示；仅 VALUES/SET 写目标不当成查找，不发 JDBC。
+indexes,I03,等值键组合,workload,见 workload-index.csv 与双版本证据；含受限子集。,两个 AND 等值列形成同一表的有序候选；跨表同名列及 OR 不得拼接。
+indexes,I04,范围列,workload,见 workload-index.csv 与双版本证据；含受限子集。,等值列在前再取可用范围，分别覆盖 >、>=、BETWEEN、首字符通配 LIKE 与多范围。
+indexes,I05,连接查找侧,workload,见 workload-index.csv 与双版本证据；含受限子集。,显式 ON、USING、LEFT/RIGHT、内连接分别断言具体表；不把不可定位的公共列派给两侧。
+indexes,I06,子查询和别名,workload,物理键按查询块绑定；另含受限的顺序相关 UNION 展示参考（非物理键）。,自连接、相关子查询、UNION 分支；每个候选有 block/table 身份，不跨块合并。
+indexes,I07,GROUP BY 后缀,workload,见 workload-index.csv 与双版本证据；含受限子集。,等值前缀可接分组键；不可用 WHERE、范围、重复键有对照。
+indexes,I08,ORDER BY 后缀,workload,见 workload-index.csv 与双版本证据；含受限子集。,有无 WHERE、无 GROUP 与有 GROUP、ASC/DESC 混合分别比候选及拒绝原因。
+indexes,I09,写语句读侧有字典复核,workload,见 workload-index.csv 与双版本证据；含受限子集。,UPDATE JOIN、DELETE、INSERT/REPLACE SELECT 各核对源表；仅 VALUES 无动作；不 EXPLAIN 写语句。
+indexes,I10,补全列归属及类型,workload,见 workload-index.csv 与双版本证据；含受限子集。,同名跨库、别名、同名临时表、缺权限与隐式转换，不能用错误字典出建议。
+indexes,I11,统计散粒度与过滤排序,workload,显式有界快照采样；不外推全表。,已知非 NULL 不同值与全表行数，断言分子分母、等值键排序、最低阈值两侧；空表/超预算不可填零。
+indexes,I12,主键/唯一键统计捷径,workload,双版本固定二进制与打包 workload 核验单列主键、非空唯一、可空唯一、复合唯一。默认不虚报可空列；显式兼容只标记 100% 排名假设；服务器 独立核对 0/1 次统计请求。见 dual-mysql/*-unique-sampling.json。,非空单列唯一与可空、复合唯一对照，记录实际统计请求数，不错误证明散粒度 1。
+indexes,I13,列数与键长预算、类型及列前缀,workload,见 workload-index.csv 与双版本证据；含受限子集。,同一列数上限、行格式、字符集字节数；测试刚好/超限、TEXT/BLOB、不可索引类型、整列和前缀区别。
+indexes,I14,候选间去重与已有索引覆盖,workload,见 workload-index.csv 与双版本证据；含受限子集。,完全重复、左前缀、逆序、截短前缀、不可见键；同列多条件只出一条，区分已有与拟议索引。
+indexes,I15,生成名称和解决已占用名,workload,避让已占用名；不预留多个新键名字。,自定义前缀、64 字符及已占用含不可见键；接受不同后缀但需合法无冲突，不承诺预留。
+indexes,I16,ADD INDEX 完整文本,workload,见 workload-index.csv 与双版本证据；含受限子集。,schema、表、列序、前缀、标识符转义可解析；只预览，不执行。
+indexes,I17,移除被覆盖的旧索引,workload,已存在的严格覆盖须实名复核后才预览；拟建覆盖按 ADD 证据路径给出有序步骤，不生成 DROP。,分别报告已存在与拟议替代的有序方案；未复核依赖、唯一键、外键场景不直接 DROP。
+indexes,I18,检查现有重复键与模式扫描,workload,显式 schema 页，保留每表证据与游标；不跨库，不读取业务行。,多表跨页、等长与左前缀、方向、唯一约束；有错误的表单独标缺失，不漏表或建议删主键。
+indexes,I19,按表合并建议及稳定关联动态编号,workload,已按表分组；动态编号的行为等价待验。,同名异库不聚合；一表两建议与多表序号，按 schema/table/列序/动作对齐，不以 IDX.001 作固定含义。
+indexes,I20,重复索引名诊断（创建环境错误 1061）,workload,显式 analyze 比对持久表已占用名；有序侧车独立报告条件性冲突。区分名字和列，不向源连接提交 DDL。,已有同名键 vs 仅同列异名；区分动态编号；不可在借用连接试建索引。
+indexes,I21,虚拟环境中的顺序 DDL 与字典演进,workload,有序 DDL 可在指定下标用投影后的列/键审核 SELECT；原文不执行，支持显式快照及部分列/键变更，复杂 DDL、未知类型和无法绑定分别降级。,固定 schema 快照上按顺序 CREATE/ALTER 后再给建议；源库无写入、未知历史要降级，不将 digest 排名当执行顺序。
+dispatch,P01,select_type 告警,workload,见实施记录；含受限子集。,配置命中与关闭；按固定版区分 JSON 与传统计划，定位对应行。
+dispatch,P02,access_type 告警,workload,见实施记录；含受限子集。,自定义 ALL/index 白名单与非命中；JSON 转行保留节点路径。
+dispatch,P03,ref 空值,workload,见实施记录；含受限子集。,单行、多行第一行跳过与后续空 ref 分测。
+dispatch,P04,rows 预计行数,workload,见实施记录；含受限子集。,阈值前/等于/超过，阈值关闭；不与实际扫描行数混用。
+dispatch,P05,filtered 百分比,workload,见实施记录；含受限子集。,比较方向为 >=，覆盖第一行例外与关闭阈值。
+dispatch,P06,EXP.000 计划解读及高亮,workload,见实施记录；含受限子集。,说明与告警分列，未知词保留；possible_keys/key_len/key/extra 空检查不造告警。
+dispatch,P07,SHOW WARNINGS,workload,见实施记录；含受限子集。,同一会话紧随 EXPLAIN；关闭无请求，权限不足与无警告区分。
+dispatch,P08,last_query_cost,workload,见实施记录；含受限子集。,显示值、单位与严格超限告警；未采集不填零，不把 cost 当毫秒。
+dispatch,P09,语法 ERR.000,workload,固定策略输出有原文位置的 ERR.000/L8；已验证的离线方言限制，不等同完整 TiDB 解析器或实际 MySQL 错误。见 dialect-controls.json。,合法未支持语法 vs 真语法错误；比最终报告及 KWR.001 抑制，不因关键词命中报已审完。
+dispatch,P10,环境 ERR.001,workload,--ordered-scratch-mysql：仅有序输入中的简单 CREATE / ALTER ADD；真实隔离 MySQL errno、失败下标与清理状态。声明结构推演仍明确为非实错；不复制来源库，不宣称任意 DDL 均可重放。,虚拟表缺依赖 vs 普通连接失败；保留错误来源与优先级。
+dispatch,P11,EXPLAIN ERR.002,workload,见实施记录；含受限子集。,同样输入分别模拟语法失败、EXPLAIN 被拒、超时；只在对应阶段返回机器码及经过脱敏的原因。
+dispatch,P12,重复键扫描 ERR.003,workload,字典列表或 SHOW INDEX 读取失败标 ERR.003；双版本管理员改名夹具验证 1146 与同页结果保留。,部分表不可见：保留已扫描结果，错误数与总范围可复核。
+dispatch,P13,PRO.001 profiling,workload,仅已准入的 compare 预热，不执行写语句。,专用实例显式开启，支持则逐阶段展示；不支持或超时明确原因，默认无额外执行。
+dispatch,P14,TRA.001 optimizer trace,workload,仅普通 EXPLAIN trace。,专用会话捕获本条 trace、截断标识；关闭/权限不足不复用上一条。
+dispatch,P15,ignore-rules 及黑名单,workload,见实施记录；含受限子集。,精确码、前缀、OK 特例、SQL/指纹黑名单逐一比；保留排名和跳过原因。
+dispatch,P16,冲突规则合并,workload,见实施记录；含受限子集。,回放函数内每一对及多对同时命中，断言抑制顺序与编号；保留原始命中证据。
+dispatch,P17,配置化阈值与 DDL 策略,workload,仅文档所列配置子集。,固定版默认和逐项覆盖；测试 n-1/n/n+1、空名单、引擎/字符集/排序规则、键前缀；请求间隔离。
+dispatch,P18,有序改写组合,workload,见实施记录；含受限子集。,按上游注册次序和配置执行，不用摘要顺序；审查每步 SQL、输入 span、幂等、前步拒绝与后步可执行条件。
+dispatch,P19,groupbyconst 直接函数（未注册）,workload,独立离线 --direct-groupbyconst；21 个固定回调对照及双版本空输入反例。不是注册规则；不宣告任意字面量语法或格式完全一致。,默认不得启用；独立调用对照常量分组、序数和空表，不得把非等价删分组当优化。

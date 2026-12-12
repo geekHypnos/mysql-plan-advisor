@@ -1,0 +1,128 @@
+[
+  {
+    "input": "select count(*) from t group by 'abc'",
+    "upstream": "select count(*) from t",
+    "candidateOrOriginal": "select count(*) from t",
+    "reason": "SEMANTICS_CHANGE_PREVIEW"
+  },
+  {
+    "input": "select k from t group by 1",
+    "upstream": "select k from t",
+    "candidateOrOriginal": "select k from t",
+    "reason": "SEMANTICS_CHANGE_PREVIEW"
+  },
+  {
+    "input": "select k from t group by k,1",
+    "upstream": "select k from t group by k, 1",
+    "candidateOrOriginal": "select k from t group by k,1",
+    "reason": "NO_LITERAL_ONLY_GROUP"
+  },
+  {
+    "input": "select * from (select k from t group by 1) as v",
+    "upstream": "select * from (select k from t) as v",
+    "candidateOrOriginal": "select * from (select k from t ) as v",
+    "reason": "SEMANTICS_CHANGE_PREVIEW"
+  },
+  {
+    "input": "select count(*) from t group by null",
+    "upstream": "select count(*) from t group by null",
+    "candidateOrOriginal": "select count(*) from t group by null",
+    "reason": "NO_LITERAL_ONLY_GROUP"
+  },
+  {
+    "input": "select k from t group by -1",
+    "upstream": "select k from t",
+    "candidateOrOriginal": "select k from t",
+    "reason": "SEMANTICS_CHANGE_PREVIEW"
+  },
+  {
+    "input": "select k from t group by -1.50",
+    "upstream": "select k from t group by -1.50",
+    "candidateOrOriginal": "select k from t group by -1.50",
+    "reason": "NO_LITERAL_ONLY_GROUP"
+  },
+  {
+    "input": "select k from t group by ?",
+    "upstream": "select k from t",
+    "candidateOrOriginal": "select k from t",
+    "reason": "SEMANTICS_CHANGE_PREVIEW"
+  },
+  {
+    "input": "select k from t group by \"abc\"",
+    "upstream": "select k from t",
+    "candidateOrOriginal": "select k from t",
+    "reason": "SEMANTICS_CHANGE_PREVIEW"
+  },
+  {
+    "input": "select k from t group by :param",
+    "upstream": "select k from t",
+    "candidateOrOriginal": "select k from t",
+    "reason": "SEMANTICS_CHANGE_PREVIEW"
+  },
+  {
+    "input": "select k from t group by b'01'",
+    "upstream": "select k from t",
+    "candidateOrOriginal": "select k from t",
+    "reason": "SEMANTICS_CHANGE_PREVIEW"
+  },
+  {
+    "input": "select k from t group by x'01'",
+    "upstream": "select k from t",
+    "candidateOrOriginal": "select k from t",
+    "reason": "SEMANTICS_CHANGE_PREVIEW"
+  },
+  {
+    "input": "select k from t group by 0xFF",
+    "upstream": "select k from t",
+    "candidateOrOriginal": "select k from t",
+    "reason": "SEMANTICS_CHANGE_PREVIEW"
+  },
+  {
+    "input": "select k from t group by 'tag#1'",
+    "upstream": "select k from t",
+    "candidateOrOriginal": "select k from t",
+    "reason": "SEMANTICS_CHANGE_PREVIEW"
+  },
+  {
+    "input": "select k from t group by 'a/*b'",
+    "upstream": "select k from t",
+    "candidateOrOriginal": "select k from t",
+    "reason": "SEMANTICS_CHANGE_PREVIEW"
+  },
+  {
+    "input": "select k from t group by 'a--b'",
+    "upstream": "select k from t",
+    "candidateOrOriginal": "select k from t",
+    "reason": "SEMANTICS_CHANGE_PREVIEW"
+  },
+  {
+    "input": "select k from t group by (1)",
+    "upstream": "select k from t group by (1)",
+    "candidateOrOriginal": "select k from t group by (1)",
+    "reason": "NO_LITERAL_ONLY_GROUP"
+  },
+  {
+    "input": "select k from t group by -0x20",
+    "upstream": "select k from t group by -0x20",
+    "candidateOrOriginal": "select k from t group by -0x20",
+    "reason": "NO_LITERAL_ONLY_GROUP"
+  },
+  {
+    "input": "select k from t group by true",
+    "upstream": "select k from t group by true",
+    "candidateOrOriginal": "select k from t group by true",
+    "reason": "NO_LITERAL_ONLY_GROUP"
+  },
+  {
+    "input": "select k from t group by 'tag#1', :param",
+    "upstream": "select k from t",
+    "candidateOrOriginal": "select k from t",
+    "reason": "SEMANTICS_CHANGE_PREVIEW"
+  },
+  {
+    "input": "select count(*) from probe_rows where 0 = 1 group by 'constant'",
+    "upstream": "select count(*) from probe_rows where 0 = 1",
+    "candidateOrOriginal": "select count(*) from probe_rows where 0 = 1",
+    "reason": "SEMANTICS_CHANGE_PREVIEW"
+  }
+]

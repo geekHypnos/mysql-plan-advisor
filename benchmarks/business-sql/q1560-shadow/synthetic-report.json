@@ -1,0 +1,16 @@
+{
+  "source": "synthetic",
+  "sample_requests": 5,
+  "N": 16,
+  "Z": 13,
+  "S": 4,
+  "C": 1,
+  "window_complete": true,
+  "conflict_observed": true,
+  "sample_saved_fraction_of_queries": 0.25,
+  "sample_saved_fraction_of_zeros": 0.3076923076923077,
+  "estimated_saved_queries": 4,
+  "estimated_saved_fraction_of_queries": 0.25,
+  "request_selected": 5,
+  "issues": {}
+}

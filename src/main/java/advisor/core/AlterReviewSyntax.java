@@ -1,6 +1,7 @@
 package advisor.core;
 
 import java.util.regex.Pattern;
+import net.sf.jsqlparser.parser.Token;
 import net.sf.jsqlparser.parser.CCJSqlParserUtil;
 import net.sf.jsqlparser.statement.alter.Alter;
 import net.sf.jsqlparser.statement.alter.AlterExpression;
@@ -22,6 +23,27 @@ final class AlterReviewSyntax {
         if(e.getOperation()!=AlterOperation.UNSPECIFIC || e.getOptionalSpecifier()==null)return null;
         var m=CHARSET_ALIAS.matcher(e.getOptionalSpecifier());
         return m.matches()?m:null;
+    }
+
+    static Token afterClause(Token start){
+        int depth=0;
+        for(Token t=start;t!=null && t.kind!=0;t=t.next){
+            if(depth==0 && ",".equals(t.image))return t.next;
+            if("(".equals(t.image))depth++;else if(")".equals(t.image))depth--;
+        }
+        return null;
+    }
+    // Only locate the value already proven by the ALTER AST, inside its own clause.
+    static Evidence optionValue(String sql,Token start,String kind,String value){
+        for(Token t=start;t!=null && t.kind!=0 && !",".equals(t.image);t=t.next){
+            if(kind.equals("COLLATE")?!t.image.equalsIgnoreCase("COLLATE"):
+                    !(t.image.equalsIgnoreCase("CHARSET")||t.image.equalsIgnoreCase("SET")))continue;
+            Token v=t.next;if(v!=null && "=".equals(v.image))v=v.next;
+            if(v==null || !v.image.replace("'","").equalsIgnoreCase(value.replace("'","")))continue;
+            int from=v.absoluteBegin-1,to=v.absoluteEnd-1;
+            return Evidence.sql(new Evidence.Span(from,to),"fragment",sql.substring(from,to),"sql");
+        }
+        return null;
     }
 
     /** Reparse only after a native parser error; retain the original UTF-16 offsets. */

@@ -38,6 +38,8 @@ class VerifyReleaseIT {
                 s.execute("CREATE TABLE Drivers(state VARCHAR(8) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_bin, col INT, col1 INT)");
                 s.execute("INSERT INTO Drivers VALUES ('GA',1,0),('GA',0,2),('TX',0,2),('ga',1,2),('GA ',1,2),(NULL,1,2)");
                 s.execute("CREATE TABLE or_terms(id INT PRIMARY KEY, v INT, label VARCHAR(30) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci)");
+                s.execute("CREATE TABLE byte_keys(id INT PRIMARY KEY, bytes_key VARBINARY(16)) ENGINE=InnoDB");
+                s.execute("INSERT INTO byte_keys VALUES (1,X'41'),(2,X'61'),(3,X'4100'),(4,X'41'),(5,NULL),(6,X'4120')");
                 for(String table:List.of("typed_uq","nullable_uq")){
                     boolean nullable=table.equals("nullable_uq");
                     s.execute("CREATE TABLE "+table+"(day_key DATE NOT NULL, price DECIMAL(8,2) "+
@@ -56,6 +58,12 @@ class VerifyReleaseIT {
                 if(!old)for(String table:List.of("star_l","star_r"))s.execute("ALTER TABLE "+table+" ADD hidden INT INVISIBLE DEFAULT 1");
                 s.execute("CREATE TABLE t1 (id int, title text)");
                 s.execute("CREATE TABLE t2 (id int, title text)");
+                s.execute("INSERT INTO t1(id) VALUES(1),(2),(NULL)");
+                s.execute("INSERT INTO t2(id) VALUES(1),(1),(NULL)");
+                s.execute("CREATE TABLE lob_group LIKE t1");
+                s.execute("ALTER TABLE lob_group ADD COLUMN (body LONGTEXT, payload BLOB, price DECIMAL(12,2)), ADD note VARCHAR(40)");
+                s.execute("CREATE TABLE lob_control LIKE t1");
+                s.execute("ALTER TABLE lob_control CHANGE COLUMN id body MEDIUMTEXT");
                 s.execute("CREATE TABLE film(release_year YEAR)");
                 s.execute("INSERT INTO film VALUES (2006),(2006),(2007),(NULL)");
                 s.execute("CREATE TABLE compare_a(code VARCHAR(12) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci)");
@@ -129,7 +137,10 @@ class VerifyReleaseIT {
                     }
                 }
                 verifyMembershipMultiplicity(reader,sdk);
+                verifyFixedMembership(reader,sdk);
+                MembershipReferenceEffects.verify(jar,dir,version,url,reader,sdk);
                 verifyBooleanFilters(reader,sdk);
+                verifyUnionParentheses(reader,sdk);
                 verifyMergedStar(reader,sdk,old);
                 verifyCountLabels(reader,sdk);
                 verifyOuterUnionCounts(reader,sdk);
@@ -158,6 +169,16 @@ class VerifyReleaseIT {
                         }
                     }
                 }
+                for(String clause:List.of("GROUP BY","ORDER BY")){
+                    String grouped="SELECT release_year AS selected_year FROM film WHERE release_year=2006 "+clause+" selected_year";
+                    var rr=sdk.analyze(reader,grouped,advisor.core.AnalyzeOptions.DEFAULT);
+                    assertTrue(rr.findings().stream().anyMatch(f->f.code().equals(clause.equals("GROUP BY")?"GRP.001":"CLA.005") &&
+                            f.evidence().stream().anyMatch(e->e.metric().equals("projection_source"))));
+                    try(var st=reader.createStatement();var rows=st.executeQuery(grouped)){
+                        int count=0;while(rows.next()){assertEquals("2006",rows.getString(1).substring(0,4));count++;}
+                        assertEquals(clause.equals("GROUP BY")?1:2,count);
+                    }
+                }
                 verifyFractionalComparisons(reader,sdk);
                 String incompatible="SELECT * FROM compare_a a JOIN compare_b b ON a.code=b.code";
                 var mismatch=sdk.reviewComparisons(reader,incompatible);
@@ -172,6 +193,19 @@ class VerifyReleaseIT {
                 var lobLimits=new advisor.core.ReviewLimits(Map.of(advisor.core.ReviewLimits.Limit.LOB_COLUMNS,1));
                 assertEquals("COL.007",sdk.reviewAlterLobCount(reader,"alter table t1 add column other text;",lobLimits).getFirst().code());
                 assertTrue(sdk.reviewAlterLobCount(reader,"alter table t2 add column col varchar(10);",lobLimits).isEmpty());
+                var grouped=sdk.reviewAlterLobCount(reader,"ALTER TABLE t1 ADD COLUMN (body LONGTEXT, payload BLOB, price DECIMAL(12,2)), ADD note VARCHAR(40)",lobLimits).getFirst();
+                try(var st=reader.createStatement();var rs=st.executeQuery(
+                        "SELECT COUNT(*) FROM information_schema.columns WHERE table_schema=DATABASE() AND table_name='lob_group' AND data_type IN ('text','longtext','blob')")){
+                    assertTrue(rs.next());assertEquals(3,rs.getInt(1));assertEquals(rs.getInt(1),grouped.evidence().getFirst().value());
+                }
+                var projected=sdk.reviewAlterLobCount(reader,"ALTER TABLE t1 CHANGE COLUMN id body MEDIUMTEXT",lobLimits).getFirst();
+                try(var st=reader.createStatement();var rs=st.executeQuery(
+                        "SELECT COUNT(*) FROM information_schema.columns WHERE table_schema=DATABASE() AND table_name='lob_control' AND data_type IN ('text','mediumtext')")){
+                    assertTrue(rs.next());assertEquals(2,rs.getInt(1));assertEquals(rs.getInt(1),projected.evidence().getFirst().value());
+                }
+                try(var st=reader.createStatement();var rs=st.executeQuery("SELECT id FROM t1 LIMIT 0")){
+                    assertEquals("id",rs.getMetaData().getColumnName(1)); // the reviewed source stayed unchanged
+                }
                 var tight=new advisor.core.AnalyzeOptions(1,10,99,2,3);
                 var packed=sdk.analyze(reader,"SELECT * FROM packed_keys WHERE flags='r,w' AND bits=257",tight).indexCandidates().getFirst();
                 assertEquals(List.of("flags","bits"),packed.columns());assertTrue(packed.prefixLengths().isEmpty());
@@ -314,6 +348,18 @@ class VerifyReleaseIT {
         }
     }
     private static void verifyOuterUnionCounts(Connection reader,MysqlAdvisor sdk)throws SQLException{
+        for(boolean empty:List.of(false,true)){
+            String filtered="SELECT COUNT(r.v) AS n FROM items l LEFT JOIN or_terms r ON l.id=r.id WHERE r.v IS NOT NULL"+
+                    (empty?" AND l.id>999":"");
+            var rewrite=sdk.rewriteCountStar(reader,filtered);
+            assertEquals(filtered.replace("COUNT(r.v)","COUNT(*)"),rewrite.candidateSql());
+            for(var q:List.of(filtered,rewrite.candidateSql())){
+                try(var st=reader.createStatement();var r=st.executeQuery(q)){
+                    assertEquals("n",r.getMetaData().getColumnLabel(1));
+                    assertTrue(r.next());assertEquals(empty?0:5,r.getLong(1));assertFalse(r.next());
+                }
+            }
+        }
         String projection="SELECT COUNT(l.id) AS n_l, COUNT(r.id) AS n_r FROM items l ";
         String right=" JOIN or_terms r ON l.id=r.id AND l.id=1";
         String sql=projection+"LEFT"+right+" UNION ALL "+projection+"RIGHT"+right;
@@ -345,6 +391,32 @@ class VerifyReleaseIT {
         try(var st=reader.createStatement();var rs=st.executeQuery("SELECT (SELECT COUNT(*) FROM nullable_uq),"+
                 "(SELECT COUNT(*) FROM (SELECT DISTINCT * FROM nullable_uq) AS d)")){
             assertTrue(rs.next());assertEquals(5,rs.getInt(1));assertEquals(4,rs.getInt(2));
+        }
+    }
+    private static void verifyUnionParentheses(Connection reader,MysqlAdvisor sdk)throws Exception{
+        try(var stream=VerifyReleaseIT.class.getResourceAsStream("/fixtures/parens-union-semantics.json");
+            var st=reader.createStatement()){
+            for(var c:JSON.readTree(Objects.requireNonNull(stream))){
+                String sql=c.required("sql").asText();
+                String candidate=sdk.removePredicateParentheses(sql).candidateSql();
+                assertNotEquals(sql,candidate);
+                for(String q:List.of(sql,candidate)){
+                    if(c.has("mysqlError")){
+                        var err=assertThrows(SQLException.class,()->{try(var rs=st.executeQuery(q)){rs.next();}});
+                        assertEquals(c.required("mysqlError").intValue(),err.getErrorCode(),q);
+                        continue;
+                    }
+                    var rows=JSON.createArrayNode();
+                    try(var rs=st.executeQuery(q)){
+                        assertEquals("k",rs.getMetaData().getColumnLabel(1));
+                        while(rs.next()){
+                            int v=rs.getInt(1);
+                            if(rs.wasNull())rows.addNull();else rows.add(v);
+                        }
+                    }
+                    assertEquals(c.required("rows"),rows,q);
+                }
+            }
         }
     }
     private static void verifyBooleanFilters(Connection reader,MysqlAdvisor sdk)throws SQLException{
@@ -451,7 +523,47 @@ class VerifyReleaseIT {
             }
         }
     }
+    // The fixture contains only public SELECTs, but the file itself is never execution authority.
+    private static void verifyFixedMembership(Connection reader,MysqlAdvisor sdk)throws Exception{
+        var lines=Files.readAllLines(Path.of("benchmarks/business-sql/parity/direct/subquery-join.jsonl"));
+        var expected=List.of(List.of("1"),List.<String>of(),List.of("2","NULL"));
+        var fixed=List.of("select t1.* from t1, t2 where t1.id = t2.id",
+                "select t1.* from t1 where t1.id = t2.id",
+                "select * from t1 where not exists (select id from t2 where t1.id = t2.id)");
+        var inputs=List.of("SELECT * FROM t1 WHERE id IN (SELECT id FROM t2);",
+                "SELECT * FROM t1 WHERE id NOT IN (SELECT id FROM t2);",
+                "SELECT * FROM t1 WHERE NOT EXISTS (SELECT id FROM t2 WHERE t1.id=t2.id);");
+        assertEquals(inputs.size(),lines.size());
+        for(int i=0;i<inputs.size();i++){
+            var row=JSON.readTree(lines.get(i));assertEquals(inputs.get(i),row.path("input").asText());
+            assertEquals(fixed.get(i),row.path("fixed").asText());
+            for(String q:List.of(inputs.get(i),sdk.joinMembership(reader,inputs.get(i)).candidateSql()))
+                assertEquals(expected.get(i),fixedMembershipIds(reader,q));
+            if(i==1){
+                String invalid=fixed.get(i);
+                assertEquals(1054,assertThrows(SQLException.class,()->fixedMembershipIds(reader,invalid)).getErrorCode());
+            }else assertEquals(i==0?List.of("1","1"):expected.get(i),fixedMembershipIds(reader,fixed.get(i)));
+        }
+    }
+    private static List<String> fixedMembershipIds(Connection reader,String sql)throws SQLException{
+        var rows=new ArrayList<String>();
+        try(var st=reader.createStatement();var r=st.executeQuery(sql)){
+            assertEquals(2,r.getMetaData().getColumnCount());assertEquals("id",r.getMetaData().getColumnLabel(1));
+            assertEquals("title",r.getMetaData().getColumnLabel(2));
+            while(r.next()){rows.add(Objects.toString(r.getObject(1),"NULL"));assertNull(r.getObject(2));}
+        }
+        Collections.sort(rows);return rows;
+    }
     private static void verifyMembershipMultiplicity(Connection reader,MysqlAdvisor sdk)throws SQLException{
+        for(boolean negative:List.of(false,true)){
+            String original="SELECT o.id FROM byte_keys o WHERE o.bytes_key "+(negative?"NOT ":"")+
+                    "IN (SELECT i.bytes_key FROM byte_keys i WHERE i.id IN (1,4)) ORDER BY o.id";
+            for(var query:List.of(original,sdk.joinMembership(reader,original).candidateSql())){
+                var ids=new ArrayList<Integer>();
+                try(var st=reader.createStatement();var r=st.executeQuery(query)){while(r.next())ids.add(r.getInt(1));}
+                assertEquals(negative?List.of(2,3,6):List.of(1,4),ids);
+            }
+        }
         for(boolean empty:List.of(false,true))for(boolean negated:List.of(false,true)){
             String sql="SELECT o.id FROM or_terms o WHERE (o.id,o.v) "+(negated?"NOT ":"")+
                     "IN (SELECT i.id,i.v FROM or_terms i WHERE "+(empty?"i.id=99":"i.id IN (1,3,7)")+") ORDER BY o.id";
@@ -477,9 +589,9 @@ class VerifyReleaseIT {
         }
         // Inner rows 3 and 7 both match v=2; other selected keys include NULL.
         String filter=" FROM or_terms o WHERE o.v IN (SELECT i.v FROM or_terms i WHERE i.id=3 OR i.id>=6) ORDER BY o.id";
-        for(String projection:List.of("o.v","*")){
-            String original="SELECT "+projection+filter;
-            var expected=projection.equals("*")?List.of("2:2:A","3:2:a","7:2:null"):List.of("2","2","2");
+        for(String projection:List.of("o.v","*","DISTINCT o.v")){
+            String original="SELECT "+projection+(projection.startsWith("DISTINCT")?filter.replace("ORDER BY o.id","ORDER BY o.v"):filter);
+            var expected=projection.equals("*")?List.of("2:2:A","3:2:a","7:2:null"):projection.startsWith("DISTINCT")?List.of("2"):List.of("2","2","2");
             for(String q:List.of(original,sdk.joinMembership(reader,original).candidateSql())){
                 var rows=new ArrayList<String>();
                 try(var st=reader.createStatement();var rs=st.executeQuery(q)){

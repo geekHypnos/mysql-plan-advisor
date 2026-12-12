@@ -1,0 +1,8 @@
+{"code":"OK","resultingDefinition":"CREATE TABLE t(old_name INT,a LONGTEXT,b TINYBLOB)","severity":"L0"}
+{"code":"COL.007","resultingDefinition":"CREATE TABLE t(id INT, new_lob LONGTEXT, old_a TEXT, old_b BLOB)","severity":"L3"}
+{"code":"COL.007","resultingDefinition":"CREATE TABLE t(new_lob TEXT, id INT, old_a TEXT, old_b BLOB)","severity":"L3"}
+{"code":"OK","resultingDefinition":"CREATE TABLE t(id INT, old_a TEXT, new_lob VARCHAR(40), old_b BLOB)","severity":"L0"}
+{"code":"COL.007","resultingDefinition":"CREATE TABLE t(new_name MEDIUMTEXT,a LONGTEXT,b TINYBLOB)","severity":"L3"}
+{"code":"OK","resultingDefinition":"CREATE TABLE t(old_name INT,renamed VARCHAR(20),b TINYBLOB)","severity":"L0"}
+{"code":"COL.007","resultingDefinition":"CREATE TABLE t(id INT, history TEXT, title TEXT, payload BLOB, price DECIMAL(12,2), label VARCHAR(40))","severity":"L3"}
+{"code":"OK","resultingDefinition":"CREATE TABLE t(id INT, history TEXT, price DECIMAL(12,2), payload BLOB)","severity":"L0"}

@@ -1,0 +1,500 @@
+{
+  "commit": "c12ae96ca63adac5eda38ca07b6d0fdf33a8552b",
+  "soarSha256": "a07b4750e2b5f9a650b8876f98eaa4787ebd4bfabdc60e520124ec157bc1469c",
+  "jarSha256": "3b227992c406574a853f24eeb695074bae0130ad36a4766fc0aac14fd086abf2",
+  "inputSha256": "566e0928fe83c004398729f4acd38d02fe2ba3497f677c45913fd2d85c25cb91",
+  "rows": [
+    {
+      "line": 1,
+      "fixed": "select a, b from t where id in (1, 2)",
+      "local": [],
+      "steps": [
+        "RULE_PRECONDITION_NOT_MET"
+      ],
+      "matched": false,
+      "repeated": [],
+      "secondSteps": [
+        "RULE_PRECONDITION_NOT_MET"
+      ]
+    },
+    {
+      "line": 2,
+      "fixed": "select id from t where (a = 1 or b = 2)",
+      "local": [],
+      "steps": [
+        "RULE_PRECONDITION_NOT_MET"
+      ],
+      "matched": false,
+      "repeated": [],
+      "secondSteps": [
+        "RULE_PRECONDITION_NOT_MET"
+      ]
+    },
+    {
+      "line": 3,
+      "fixed": "select a from t where a = 1 and (b = 1 or b = 2)",
+      "local": [],
+      "steps": [
+        "RULE_PRECONDITION_NOT_MET"
+      ],
+      "matched": false,
+      "repeated": [],
+      "secondSteps": [
+        "RULE_PRECONDITION_NOT_MET"
+      ]
+    },
+    {
+      "line": 4,
+      "fixed": "select a from t where a = 1 or (b = 1 and c = 2)",
+      "local": [],
+      "steps": [
+        "RULE_PRECONDITION_NOT_MET"
+      ],
+      "matched": false,
+      "repeated": [],
+      "secondSteps": [
+        "RULE_PRECONDITION_NOT_MET"
+      ]
+    },
+    {
+      "line": 5,
+      "fixed": "insert into t(a, b) values (1, 2), (3, 4)",
+      "local": [],
+      "steps": [
+        "RULE_PRECONDITION_NOT_MET"
+      ],
+      "matched": false,
+      "repeated": [],
+      "secondSteps": [
+        "RULE_PRECONDITION_NOT_MET"
+      ]
+    },
+    {
+      "line": 6,
+      "fixed": "select id from t where id not in (1, 2)",
+      "local": [],
+      "steps": [
+        "RULE_PRECONDITION_NOT_MET"
+      ],
+      "matched": false,
+      "repeated": [],
+      "secondSteps": [
+        "RULE_PRECONDITION_NOT_MET"
+      ]
+    },
+    {
+      "line": 7,
+      "fixed": "select a from t join u on (t.id = u.id)",
+      "local": [],
+      "steps": [
+        "RULE_PRECONDITION_NOT_MET"
+      ],
+      "matched": false,
+      "repeated": [],
+      "secondSteps": [
+        "RULE_PRECONDITION_NOT_MET"
+      ]
+    },
+    {
+      "line": 8,
+      "fixed": "select count(*) as n from t where id in (1, 2)",
+      "local": [],
+      "steps": [
+        "RULE_PRECONDITION_NOT_MET"
+      ],
+      "matched": false,
+      "repeated": [],
+      "secondSteps": [
+        "RULE_PRECONDITION_NOT_MET"
+      ]
+    },
+    {
+      "line": 9,
+      "fixed": "select a from t where a in (select a from u)",
+      "local": [],
+      "steps": [
+        "RULE_PRECONDITION_NOT_MET"
+      ],
+      "matched": false,
+      "repeated": [],
+      "secondSteps": [
+        "RULE_PRECONDITION_NOT_MET"
+      ]
+    },
+    {
+      "line": 10,
+      "fixed": "select Mixed from CaseTable where a = 'UP'",
+      "local": [
+        "SELECT `Mixed` FROM CaseTable WHERE a = 'UP'"
+      ],
+      "steps": [
+        "CANDIDATE_GENERATED"
+      ],
+      "matched": true,
+      "repeated": [],
+      "secondSteps": [
+        "RULE_PRECONDITION_NOT_MET"
+      ]
+    },
+    {
+      "line": 11,
+      "fixed": "select x.id, y.id from t as x left join u as y on x.id = y.id where y.k = 1",
+      "local": [
+        "SELECT x.id, y.id FROM t x LEFT JOIN u y ON x.id = y.id WHERE y.k = 1"
+      ],
+      "steps": [
+        "CANDIDATE_GENERATED"
+      ],
+      "matched": true,
+      "repeated": [],
+      "secondSteps": [
+        "RULE_PRECONDITION_NOT_MET"
+      ]
+    },
+    {
+      "line": 12,
+      "fixed": "select a from t order by a asc limit 5, 1",
+      "local": [
+        "SELECT a FROM t ORDER BY a LIMIT 1 OFFSET 5"
+      ],
+      "steps": [
+        "CANDIDATE_GENERATED"
+      ],
+      "matched": true,
+      "repeated": [],
+      "secondSteps": [
+        "RULE_PRECONDITION_NOT_MET"
+      ]
+    },
+    {
+      "line": 13,
+      "fixed": "select 'semi;colon' as note from dual",
+      "local": [
+        "SELECT 'semi;colon' AS note"
+      ],
+      "steps": [
+        "CANDIDATE_GENERATED"
+      ],
+      "matched": true,
+      "repeated": [],
+      "secondSteps": [
+        "RULE_PRECONDITION_NOT_MET"
+      ]
+    },
+    {
+      "line": 14,
+      "fixed": "select (a + b) * c from t",
+      "local": [
+        "SELECT (a + b) * c FROM t"
+      ],
+      "steps": [
+        "CANDIDATE_GENERATED"
+      ],
+      "matched": true,
+      "repeated": [],
+      "secondSteps": [
+        "RULE_PRECONDITION_NOT_MET"
+      ]
+    },
+    {
+      "line": 15,
+      "fixed": "update t set k = 1 where (id = 1 or id = 2)",
+      "local": [],
+      "steps": [
+        "RULE_PRECONDITION_NOT_MET"
+      ],
+      "matched": false,
+      "repeated": [],
+      "secondSteps": [
+        "RULE_PRECONDITION_NOT_MET"
+      ]
+    },
+    {
+      "line": 16,
+      "fixed": "delete from t where id in (2, 3)",
+      "local": [],
+      "steps": [
+        "RULE_PRECONDITION_NOT_MET"
+      ],
+      "matched": false,
+      "repeated": [],
+      "secondSteps": [
+        "RULE_PRECONDITION_NOT_MET"
+      ]
+    },
+    {
+      "line": 17,
+      "fixed": "select 1 from dual",
+      "local": [
+        "SELECT 1"
+      ],
+      "steps": [
+        "CANDIDATE_GENERATED"
+      ],
+      "matched": true,
+      "repeated": [],
+      "secondSteps": [
+        "RULE_PRECONDITION_NOT_MET"
+      ]
+    },
+    {
+      "line": 18,
+      "fixed": "select id from t where (a = 1) and (b = 2)",
+      "local": [],
+      "steps": [
+        "RULE_PRECONDITION_NOT_MET"
+      ],
+      "matched": false,
+      "repeated": [],
+      "secondSteps": [
+        "RULE_PRECONDITION_NOT_MET"
+      ]
+    },
+    {
+      "line": 19,
+      "fixed": "select x.id from (select id from t) as x",
+      "local": [
+        "SELECT x.id FROM (SELECT id FROM t) x"
+      ],
+      "steps": [
+        "CANDIDATE_GENERATED"
+      ],
+      "matched": true,
+      "repeated": [],
+      "secondSteps": [
+        "RULE_PRECONDITION_NOT_MET"
+      ]
+    },
+    {
+      "line": 20,
+      "fixed": "select id from t union all select id from u",
+      "local": [
+        "SELECT id FROM t UNION ALL SELECT id FROM u"
+      ],
+      "steps": [
+        "CANDIDATE_GENERATED"
+      ],
+      "matched": true,
+      "repeated": [],
+      "secondSteps": [
+        "RULE_PRECONDITION_NOT_MET"
+      ]
+    },
+    {
+      "line": 21,
+      "fixed": "SELECT 1;",
+      "local": [
+        "SELECT 1;"
+      ],
+      "steps": [
+        "CANDIDATE_GENERATED"
+      ],
+      "matched": true,
+      "repeated": [],
+      "secondSteps": [
+        "RULE_PRECONDITION_NOT_MET"
+      ]
+    },
+    {
+      "line": 22,
+      "fixed": "SELECT 1;",
+      "local": [],
+      "steps": [
+        "RULE_PRECONDITION_NOT_MET"
+      ],
+      "matched": true,
+      "repeated": [],
+      "secondSteps": [
+        "RULE_PRECONDITION_NOT_MET"
+      ]
+    },
+    {
+      "line": 23,
+      "fixed": "SELECT 1//",
+      "local": [
+        "SELECT 1//"
+      ],
+      "steps": [
+        "CANDIDATE_GENERATED"
+      ],
+      "matched": false,
+      "repeated": [
+        "SELECT 1////"
+      ],
+      "secondSteps": [
+        "CANDIDATE_GENERATED"
+      ]
+    },
+    {
+      "line": 24,
+      "fixed": "SELECT 1;//",
+      "local": [],
+      "steps": [
+        "RULE_PRECONDITION_NOT_MET"
+      ],
+      "matched": false,
+      "repeated": [],
+      "secondSteps": [
+        "RULE_PRECONDITION_NOT_MET"
+      ]
+    },
+    {
+      "line": 25,
+      "fixed": "SELECT 1;$$",
+      "local": [],
+      "steps": [
+        "RULE_PRECONDITION_NOT_MET"
+      ],
+      "matched": false,
+      "repeated": [],
+      "secondSteps": [
+        "RULE_PRECONDITION_NOT_MET"
+      ]
+    },
+    {
+      "line": 26,
+      "fixed": "SELECT 'a;b' AS v$$",
+      "local": [
+        "SELECT 'a;b' AS v$$"
+      ],
+      "steps": [
+        "CANDIDATE_GENERATED"
+      ],
+      "matched": true,
+      "repeated": [],
+      "secondSteps": [
+        "RULE_PRECONDITION_NOT_MET"
+      ]
+    },
+    {
+      "line": 27,
+      "fixed": "SELECT '//' AS v//",
+      "local": [
+        "SELECT '//' AS v//"
+      ],
+      "steps": [
+        "CANDIDATE_GENERATED"
+      ],
+      "matched": false,
+      "repeated": [
+        "SELECT '//' AS v////"
+      ],
+      "secondSteps": [
+        "CANDIDATE_GENERATED"
+      ]
+    },
+    {
+      "line": 28,
+      "fixed": "SELECT '$$' AS v$$",
+      "local": [
+        "SELECT '$$' AS v$$"
+      ],
+      "steps": [
+        "CANDIDATE_GENERATED"
+      ],
+      "matched": true,
+      "repeated": [],
+      "secondSteps": [
+        "RULE_PRECONDITION_NOT_MET"
+      ]
+    },
+    {
+      "line": 29,
+      "fixed": "SELECT 1//",
+      "local": [
+        "SELECT 1////"
+      ],
+      "steps": [
+        "CANDIDATE_GENERATED"
+      ],
+      "matched": false,
+      "repeated": [
+        "SELECT 1//////"
+      ],
+      "secondSteps": [
+        "CANDIDATE_GENERATED"
+      ]
+    },
+    {
+      "line": 30,
+      "fixed": "SELECT 1$$",
+      "local": [],
+      "steps": [
+        "RULE_PRECONDITION_NOT_MET"
+      ],
+      "matched": true,
+      "repeated": [],
+      "secondSteps": [
+        "RULE_PRECONDITION_NOT_MET"
+      ]
+    },
+    {
+      "line": 31,
+      "fixed": "select id from t where id in (1, 2)//",
+      "local": [],
+      "steps": [
+        "RULE_PRECONDITION_NOT_MET",
+        "RULE_PRECONDITION_NOT_MET"
+      ],
+      "matched": false,
+      "repeated": [],
+      "secondSteps": [
+        "RULE_PRECONDITION_NOT_MET",
+        "RULE_PRECONDITION_NOT_MET"
+      ]
+    },
+    {
+      "line": 32,
+      "fixed": "select id from t where (id = 1 or id = 2);",
+      "local": [
+        "select id from t where(id=1 or id=2);"
+      ],
+      "steps": [
+        "RULE_PRECONDITION_NOT_MET",
+        "CANDIDATE_GENERATED"
+      ],
+      "matched": false,
+      "repeated": [],
+      "secondSteps": [
+        "RULE_PRECONDITION_NOT_MET",
+        "RULE_PRECONDITION_NOT_MET"
+      ]
+    },
+    {
+      "line": 33,
+      "fixed": "select 1 from dual$$",
+      "local": [
+        "SELECT 1$$"
+      ],
+      "steps": [
+        "CANDIDATE_GENERATED",
+        "CANDIDATE_GENERATED"
+      ],
+      "matched": true,
+      "repeated": [],
+      "secondSteps": [
+        "RULE_PRECONDITION_NOT_MET",
+        "RULE_PRECONDITION_NOT_MET"
+      ]
+    },
+    {
+      "line": 34,
+      "fixed": "select a, b from t where id in (1, 2)//",
+      "local": [
+        "select  a,b from t where id in(1,2)//"
+      ],
+      "steps": [
+        "RULE_PRECONDITION_NOT_MET",
+        "CANDIDATE_GENERATED"
+      ],
+      "matched": false,
+      "repeated": [
+        "select  a,b from t where id in(1,2)////"
+      ],
+      "secondSteps": [
+        "RULE_PRECONDITION_NOT_MET",
+        "CANDIDATE_GENERATED"
+      ]
+    }
+  ]
+}

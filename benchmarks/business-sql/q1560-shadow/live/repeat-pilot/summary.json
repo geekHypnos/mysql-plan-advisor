@@ -1,0 +1,65 @@
+[
+  {
+    "round": 1,
+    "off_p95": 1082.913,
+    "on_p95": 1098.696,
+    "off_p99": 1407.819,
+    "on_p99": 1428.351,
+    "delta_ms": 20.532,
+    "delta_pct": 1.46,
+    "interval_ms": [
+      -384.656,
+      130.394
+    ],
+    "entry_data_receipt_response": [
+      45,
+      45,
+      45,
+      45
+    ],
+    "reconciled": true,
+    "issues": {}
+  },
+  {
+    "round": 2,
+    "off_p95": 1204.142,
+    "on_p95": 1088.386,
+    "off_p99": 1873.869,
+    "on_p99": 1857.072,
+    "delta_ms": -16.797,
+    "delta_pct": -0.9,
+    "interval_ms": [
+      -383.615,
+      269.539
+    ],
+    "entry_data_receipt_response": [
+      50,
+      50,
+      50,
+      50
+    ],
+    "reconciled": true,
+    "issues": {}
+  },
+  {
+    "round": 3,
+    "off_p95": 1229.434,
+    "on_p95": 1193.151,
+    "off_p99": 1623.374,
+    "on_p99": 1436.017,
+    "delta_ms": -187.357,
+    "delta_pct": -11.54,
+    "interval_ms": [
+      -249.179,
+      10.877
+    ],
+    "entry_data_receipt_response": [
+      45,
+      45,
+      45,
+      45
+    ],
+    "reconciled": true,
+    "issues": {}
+  }
+]

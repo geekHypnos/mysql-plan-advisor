@@ -1,0 +1,21 @@
+{"countedKey":"`app`.`t`","sql":"CREATE TABLE App.T(id INT)"}
+{"countedKey":"`app`.`t`","sql":"ALTER TABLE app.t ADD x INT"}
+{"countedKey":"`app`.`t`","sql":"CREATE INDEX ix ON app.t(id)"}
+{"countedKey":"","sql":"DROP INDEX ix ON app.t"}
+{"countedKey":"","sql":"RENAME TABLE app.t TO app.u"}
+{"countedKey":"","sql":"ALTER TABLE app.t RENAME TO app.u"}
+{"countedKey":"`app`.`t`","sql":"ALTER TABLE app.t RENAME INDEX ix TO iy"}
+{"countedKey":"","sql":"ALTER TABLE app.t RENAME AS app.u"}
+{"countedKey":"","sql":"ALTER TABLE app.t RENAME app.u"}
+{"countedKey":"`other`.`t`","sql":"ALTER TABLE other.t ADD y INT"}
+{"countedKey":"`t`","sql":"ALTER TABLE t ADD x INT"}
+{"countedKey":"","sql":"ALTER TABLE `dual` ADD x INT"}
+{"countedKey":"","sql":"ALTER TABLE app.`dual` ADD y INT"}
+{"countedKey":"`app`.`v`","sql":"CREATE VIEW App.v AS SELECT id FROM docs"}
+{"countedKey":"`app`.`v`","sql":"CREATE OR REPLACE VIEW app.v AS SELECT id FROM docs"}
+{"countedKey":"`docs`","sql":"CREATE UNIQUE INDEX ux ON docs(id)"}
+{"countedKey":"`docs`","sql":"ALTER TABLE docs ADD tag INT"}
+{"countedKey":"`app`.`docs`","sql":"CREATE TABLE IF NOT EXISTS app.docs(id INT)"}
+{"countedKey":"`app`.`docs`","sql":" CREATE INDEX ix ON app.docs(id)"}
+{"countedKey":"`clone`","sql":"CREATE TABLE clone LIKE docs"}
+{"countedKey":"`clone`","sql":"ALTER TABLE clone ADD a INT"}

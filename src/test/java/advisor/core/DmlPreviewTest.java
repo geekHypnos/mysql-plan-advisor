@@ -34,6 +34,15 @@ class DmlPreviewTest {
                 sdk.previewDml("UPDATE t a,u b SET a.k=1,b.k=NULL WHERE a.id=b.id").candidateSql());
         assertEquals("SELECT * FROM t a JOIN u b USING(id)",sdk.previewDml("DELETE b FROM t a JOIN u b USING(id)").candidateSql());
     }
+    @Test void fixedSpellingChangesOnlyAstJoinModifiersAndTheBareDummySource(){
+        String from="city a INNER   JOIN country b ON a.id=b.id LEFT JOIN c ON b.id=c.id";
+        String sql="DELETE a FROM "+from+" WHERE a.note='INNER JOIN'";
+        var preview=sdk.previewDml(sql);
+        assertEquals("SELECT * FROM city a JOIN country b ON a.id=b.id LEFT JOIN c ON b.id=c.id WHERE a.note='INNER JOIN'",preview.candidateSql());
+        for(var e:preview.evidence())assertEquals(e.value(),sql.substring(e.span().start(),e.span().end()));
+        assertEquals("SELECT 'DUAL' FROM dual",sdk.previewDml("INSERT INTO d SELECT 'DUAL' FROM DUAL").candidateSql());
+        assertEquals("SELECT k FROM app.DUAL",sdk.previewDml("INSERT INTO d SELECT k FROM app.DUAL").candidateSql());
+    }
     @Test void joinedPreviewRefusesUnprovedAssignmentReadsOrWriteModifiers(){
         for(String sql:List.of("UPDATE t a JOIN u b USING(id) SET a.v=(SELECT x FROM w)",
                 "UPDATE t a JOIN u b USING(id) SET v=1","UPDATE IGNORE t a JOIN u b USING(id) SET a.v=1",

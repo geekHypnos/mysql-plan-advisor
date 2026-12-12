@@ -2,6 +2,8 @@ package advisor.core;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Set;
+import java.util.HashSet;
 import net.sf.jsqlparser.expression.*;
 import net.sf.jsqlparser.expression.operators.relational.*;
 import net.sf.jsqlparser.expression.operators.arithmetic.*;
@@ -21,15 +23,21 @@ final class OfflineReview extends TablesNamesFinder<Void> {
 
     private OfflineReview(String sql,ReviewLimits limits){this.sql=sql;this.limits=limits;}
 
-    static List<Finding> review(String sql,ReviewLimits limits){
+    private boolean fixedSoarReview;
+    private PlainSelect root;
+    static List<Finding> review(String sql,ReviewLimits limits){return review(sql,limits,false);}
+    static List<Finding> review(String sql,ReviewLimits limits,boolean fixedSoarReview){
         var into=FileTransferReview.select(sql);
         if(into!=null && into.file()!=null)return List.of(into.file());
-        if(!((into==null ? OfflineInput.single(sql) : into.query()) instanceof Select select))
+        if(!((into!=null ? into.query() : fixedSoarReview ? FixedPredicateCallback.parseForReview(sql,OfflineInput::single) : OfflineInput.single(sql)) instanceof Select select))
             throw new IllegalArgumentException("Expected one SELECT");
         var reviewer=new OfflineReview(sql,limits);
+        reviewer.fixedSoarReview=fixedSoarReview;reviewer.root=select instanceof PlainSelect p?p:null;
+        if(fixedSoarReview && select instanceof SetOperationList set)reviewer.fixedUnion(set);
+        if(fixedSoarReview && reviewer.root!=null)reviewer.fixedDistinctWords();
         reviewer.reviewOr=select instanceof PlainSelect;
         reviewer.getTables((net.sf.jsqlparser.statement.Statement)select);
-        QueryExpressionReview.inspect(sql,select,select,reviewer.hits,limits);
+        QueryExpressionReview.inspect(sql,select,select,reviewer.hits,limits,fixedSoarReview);
         SourceTokenReview.inspect(sql,reviewer.hits);
         return List.copyOf(reviewer.hits);
     }
@@ -39,9 +47,9 @@ final class OfflineReview extends TablesNamesFinder<Void> {
         selectPolicy(block);
         whereExpression(block.getWhere());
         if(block.getDistinct()!=null)distinct(block);
-        if(block.getLimit()!=null && SelectGuard.list(block.getOrderByElements()).isEmpty())
+        if(!fixedSoarReview && block.getLimit()!=null && SelectGuard.list(block.getOrderByElements()).isEmpty())
             hit("RES.002",block,"LIMIT 未指定选择行的顺序。","需要稳定结果时使用唯一且明确的排序；任意采样可忽略。");
-        QueryExpressionReview.checkMissingWhere(sql,block,hits);
+        if(!fixedSoarReview)QueryExpressionReview.checkMissingWhere(sql,block,hits);
         for(var item:block.getSelectItems())
             if(item.getExpression() instanceof AllColumns){
                 if(item.getAlias()!=null)hit("ALI.002",item,"通配符投影指定了别名。","检查是否漏写了逗号或列名。");
@@ -52,9 +60,9 @@ final class OfflineReview extends TablesNamesFinder<Void> {
             hit("DIS.003",block.getSelectItem(0),"单表通配符投影要求去重。","只有在唯一性得到证明时才能移除 DISTINCT。");
         if(block.getGroupBy()!=null && block.getGroupBy().getGroupByExpressionList()!=null)
             for(var e:block.getGroupBy().getGroupByExpressionList())
-                if(computed(e))hit("CLA.010",(Expression)e,"按计算表达式分组。","结合执行计划检查分组开销。");
-                else if(e instanceof Expression expr && literal(expr))hit("CLA.004",expr,"GROUP BY 使用字面量或投影序号。","若为投影序号，确认绑定后改用显式表达式。");
-        if(block.getHaving()!=null)
+                if(!fixedSoarReview && computedGrouping(e))hit("CLA.010",(Expression)e,"按计算表达式分组。","结合执行计划检查分组开销。");
+                else if(!fixedSoarReview && e instanceof Expression expr && literal(expr))hit("CLA.004",expr,"GROUP BY 使用字面量或投影序号。","若为投影序号，确认绑定后改用显式表达式。");
+        if(!fixedSoarReview && block.getHaving()!=null)
             hit("CLA.013",block.getHaving(),"存在分组后过滤。","仅非聚合且语义等价的条件可考虑前移；不能机械替换 HAVING。");
         ordering(block);
         var result=super.visit(block,context);
@@ -79,8 +87,8 @@ final class OfflineReview extends TablesNamesFinder<Void> {
         sources.add(block.getFromItem());
         var joins=SelectGuard.list(block.getJoins());
         for(var j:joins)sources.add(j.getRightItem());
-        if(block.getMySqlHintStraightJoin() || block.getMySqlSqlCacheFlag()!=null || joins.stream().anyMatch(Join::isStraight)
-                || sources.stream().anyMatch(s->s instanceof Table t && t.getIndexHint()!=null))
+        if(!fixedSoarReview && (block.getMySqlHintStraightJoin() || block.getMySqlSqlCacheFlag()!=null || joins.stream().anyMatch(Join::isStraight)
+                || sources.stream().anyMatch(s->s instanceof Table t && t.getIndexHint()!=null)))
             hit("ARG.010",block,"显式指定了连接、索引或缓存提示。","比较当前版本和数据分布下有无提示的计划，不自动移除提示。");
         for(var item:block.getSelectItems()){
             LiteralReview.doubleQuotedExpression(sql,item.getExpression(),hits);
@@ -89,6 +97,7 @@ final class OfflineReview extends TablesNamesFinder<Void> {
                             f.getParameters().getFirst() instanceof LongValue || f.getParameters().getFirst() instanceof DoubleValue))
                 hit("FUN.006",f,"SUM 的返回值可能为 NULL。","确认无输入或全部为空时调用方需要 NULL 还是零。");
         }
+        if(fixedSoarReview)return; // fixed qualifier policy spans query blocks
         var owners=new java.util.HashSet<String>();
         for(var source:sources)if(source instanceof Table t){
             String owner=t.getAlias()==null?t.getName():t.getAlias().getName();
@@ -118,10 +127,10 @@ final class OfflineReview extends TablesNamesFinder<Void> {
                 e instanceof net.sf.jsqlparser.expression.operators.conditional.OrExpression){
             var b=(BinaryExpression)e;whereExpression(b.getLeftExpression());whereExpression(b.getRightExpression());return;
         }
-        LiteralReview.stringPredicate(sql,e,hits);
+        if(!fixedSoarReview){LiteralReview.stringPredicate(sql,e,hits);
         ConstantFilter.integerTruth(e).ifPresent(truth->hit(truth?"RES.007":"RES.006",e,
-                truth?"这个整数条件恒真。":"这个整数条件恒假。","结论仅针对标出的子表达式；结合外层 AND/OR 审查过滤逻辑。"));
-        if(e instanceof Between range && !range.isNot()){
+                truth?"这个整数条件恒真。":"这个整数条件恒假。","结论仅针对标出的子表达式；结合外层 AND/OR 审查过滤逻辑。"));}
+        if(!fixedSoarReview && e instanceof Between range && !range.isNot()){
             var from=ConstantFilter.integer(range.getBetweenExpressionStart());
             var to=ConstantFilter.integer(range.getBetweenExpressionEnd());
             if(from.isPresent() && to.isPresent() && from.get().compareTo(to.get())>0)
@@ -134,9 +143,9 @@ final class OfflineReview extends TablesNamesFinder<Void> {
             if(left instanceof Column)LiteralReview.precision(sql,unwrap(b.getRightExpression()),hits);
             else if(unwrap(b.getRightExpression()) instanceof Column)LiteralReview.precision(sql,left,hits);
             if(b instanceof EqualsTo && left instanceof EqualsTo)ChainedComparison.inspectWhere(sql,e,hits);
-            if(left instanceof Function f && f.getParameters()!=null && f.getParameters().stream().anyMatch(Column.class::isInstance)
+            if(!fixedSoarReview && (left instanceof Function f && f.getParameters()!=null && f.getParameters().stream().anyMatch(Column.class::isInstance)
                     || left instanceof BinaryExpression op && (op instanceof Addition || op instanceof Subtraction || op instanceof Multiplication || op instanceof Division || op instanceof Modulo)
-                        && (op.getLeftExpression() instanceof Column || op.getRightExpression() instanceof Column))
+                        && (op.getLeftExpression() instanceof Column || op.getRightExpression() instanceof Column)))
                 hit("FUN.001",e,"比较左侧对过滤列进行了函数调用或运算。","结合类型、函数索引和执行计划评估，不断言一定全表扫描。");
         }
     }
@@ -149,14 +158,14 @@ final class OfflineReview extends TablesNamesFinder<Void> {
         tableStyle(block.getFromItem(),tables,schemas);
         for(var join:joins)tableStyle(join.getRightItem(),tables,schemas);
         boolean usesDefault=schemas.remove("");
-        if(schemas.size()>1)hit("JOI.008",block,"连接表来自多个显式 schema。","核对跨库依赖和部署约定，不将其等同于跨服务器传输。");
-        else if(usesDefault && !schemas.isEmpty() && joins.stream().anyMatch(j->!j.isSimple()))
+        if(!fixedSoarReview && schemas.size()>1)hit("JOI.008",block,"连接表来自多个显式 schema。","核对跨库依赖和部署约定，不将其等同于跨服务器传输。");
+        else if(!fixedSoarReview && usesDefault && !schemas.isEmpty() && joins.stream().anyMatch(j->!j.isSimple()))
             hit("JOI.008",block,"连接混用显式和默认 schema；离线无法确认是否跨库。","比较实际连接的默认数据库与显式名称；不要据此推断跨服务器或性能问题。");
-        if(block.getDistinct()!=null && !joins.isEmpty())
+        if(block.getDistinct()!=null && (fixedSoarReview?block==root && joins.stream().anyMatch(Join::isSimple):!joins.isEmpty()))
             hit("SUB.003",block,"连接结果需要 DISTINCT。","若只关心另一侧是否存在，可评估 EXISTS；不能在未核实重复语义时直接替换。");
-        if(joins.stream().anyMatch(Join::isSimple) && joins.stream().anyMatch(j->!j.isSimple()))
+        if(!fixedSoarReview && joins.stream().anyMatch(Join::isSimple) && joins.stream().anyMatch(j->!j.isSimple()))
             hit("JOI.001",block,"同一 FROM 混用了逗号与显式 JOIN。","复核连接优先级和 ON 条件的可见范围。");
-        if(block.getGroupBy()!=null && SelectGuard.list(block.getOrderByElements()).isEmpty())
+        if(!fixedSoarReview && block.getGroupBy()!=null && SelectGuard.list(block.getOrderByElements()).isEmpty())
             hit("CLA.008",block,"分组结果没有显式排序。","只有业务依赖顺序时才添加确定性 ORDER BY。");
     }
     private void tableStyle(FromItem item,java.util.Set<String> tables,java.util.Set<String> schemas){
@@ -167,23 +176,42 @@ final class OfflineReview extends TablesNamesFinder<Void> {
         }else if(item instanceof Table t){
             schemas.add(t.getSchemaName()==null?"":TableUniqueness.unquote(t.getSchemaName()));
             alias(t.getAlias(),t.getName(),t);
-            if(!tables.add(t.getFullyQualifiedName()))
+            if(!fixedSoarReview && !tables.add(t.getFullyQualifiedName()))
                 hit("JOI.002",t,"查询块多次引用同一表。","自连接可以是有意的；请核对各实例用途，不自动删除连接。");
         }
     }
     private void alias(Alias a,String name,ASTNodeAccess node){
         if(a==null)return;
         if(!a.isUseAs())hit("ALI.001",node,"使用隐式别名。","可用 AS 明确声明别名。");
-        if(a.getName().equals(name))hit("ALI.003",node,"别名与原名称相同。","核对是否需要该别名。");
+        if(!fixedSoarReview && a.getName().equals(name))hit("ALI.003",node,"别名与原名称相同。","核对是否需要该别名。");
+    }
+    private void fixedUnion(SetOperationList set){
+        // Vitess nests UNIONs to the left; the final separator is its root operator.
+        var ops=set.getOperations();
+        if(ops.isEmpty() || ops.stream().anyMatch(op->!(op instanceof UnionOp)) ||
+                !(ops.getLast() instanceof UnionOp last) || last.isAll() || last.isDistinct())return;
+        var lhs=set.getSelects().get(ops.size()-1).getASTNode();
+        if(lhs==null || lhs.jjtGetLastToken()==null)return;
+        var token=lhs.jjtGetLastToken().next;
+        if(token==null || !token.image.equalsIgnoreCase("UNION"))return;
+        int start=token.absoluteBegin-1,end=token.absoluteEnd-1;
+        if(start<0 || end>sql.length() || !sql.substring(start,end).equalsIgnoreCase("UNION"))return;
+        hits.add(new Finding("SUB.002",Finding.Severity.INFO,"最外层 UNION 请求去重。",
+                List.of(Evidence.sql(new Evidence.Span(start,end),"set_operator","UNION","sql")),
+                "不能仅因去重有成本就替换为 UNION ALL；先核对重复行是否允许。"));
     }
     @Override public <S> Void visit(SetOperationList set,S context){
-        if(set.getOperations().stream().anyMatch(op->op instanceof UnionOp u && !u.isAll()))
+        if(!fixedSoarReview && set.getOperations().stream().anyMatch(op->op instanceof UnionOp u && !u.isAll()))
             hit("SUB.002",set,"UNION 需要去重。","只有接受重复行时才考虑 UNION ALL。");
         ordering(set);
         return super.visit(set,context);
     }
     private static boolean literal(Object e){
         return e instanceof LongValue || e instanceof DoubleValue || e instanceof StringValue || e instanceof HexValue;
+    }
+    private static boolean computedGrouping(Object e){
+        while(e instanceof ParenthesedExpressionList<?> g && g.size()==1)e=g.getFirst();
+        return computed(e);
     }
     private static boolean computed(Object e){
         return e instanceof Function || e instanceof BinaryExpression || e instanceof CaseExpression || e instanceof CastExpression;
@@ -204,7 +232,7 @@ final class OfflineReview extends TablesNamesFinder<Void> {
         return found;
     }
     private void ordering(Select select){
-        if(select.getLimit()!=null){
+        if(!fixedSoarReview && select.getLimit()!=null){
             var offset=select.getOffset()!=null?select.getOffset().getOffset():select.getLimit().getOffset();
             if(ConstantFilter.integer(offset).filter(n->n.bitLength()<=63 && n.longValue()>1000).isPresent())
                 hit("CLA.003",offset,"分页偏移超过静态规则的 1000 行阈值。","核对扫描代价；若需要随机跳页，不直接改成游标分页。");
@@ -215,23 +243,54 @@ final class OfflineReview extends TablesNamesFinder<Void> {
             boolean ascending=!o.isAscDescPresent() || o.isAsc();
             if(firstAscending==null)firstAscending=ascending;
             else if(!reported && firstAscending!=ascending){
-                hit("CLA.007",o.getExpression(),"同一排序混用升序和降序。","检查索引各列的排序方向和执行计划，不改变业务排序。");
+                if(!fixedSoarReview)hit("CLA.007",o.getExpression(),"同一排序混用升序和降序。","检查索引各列的排序方向和执行计划，不改变业务排序。");
+                if(!fixedSoarReview)hit("KEY.008",o.getExpression(),"混合排序方向需要匹配的索引方向。",
+                        "MySQL 8.0 可使用降序索引。核对各列方向和执行计划，不据此断定索引失效。");
                 reported=true;
             }
             var e=o.getExpression();
-            if(computed(e) || computedProjection(select,e)!=null)hit("CLA.009",e,"按计算表达式排序。","结合执行计划检查排序开销；不要假定一定发生 filesort。");
-            if(literal(e))hit("CLA.005",e,"ORDER BY 使用字面量或投影序号。","区分常量与位置引用，避免投影变化导致排序改变。");
-            if(e instanceof Function f && "rand".equalsIgnoreCase(f.getName()))
+            if(!fixedSoarReview && (computed(e) || computedProjection(select,e)!=null))hit("CLA.009",e,"按计算表达式排序。","结合执行计划检查排序开销；不要假定一定发生 filesort。");
+            if(!fixedSoarReview && literal(e))hit("CLA.005",e,"ORDER BY 使用字面量或投影序号。","区分常量与位置引用，避免投影变化导致排序改变。");
+            if(!fixedSoarReview && e instanceof Function f && "rand".equalsIgnoreCase(f.getName()))
                 hit("CLA.002",e,"按随机值排序。","检查参与随机排序的行数；替代采样方式需满足业务分布要求。");
         }
     }
+    private static final java.util.regex.Pattern DISTINCT_WORD=java.util.regex.Pattern.compile("(?i)(?<![a-z0-9_])distinct(?![a-z0-9_])");
+    private void fixedDistinctWords(){
+        var block=root.getASTNode();
+        if(block==null)return;
+        int count=0,max=limits.get(ReviewLimits.Limit.DISTINCT_USES);
+        // The fixed CLI drops comments before the callback, but keeps quoted text.
+        var match=DISTINCT_WORD.matcher(sql).useTransparentBounds(true);
+        for(var token=block.jjtGetFirstToken();token!=null && token.kind!=0;token=token.next){
+            int a=token.absoluteBegin-1,b=token.absoluteEnd-1;
+            if(a>=0 && b>=a && b<=sql.length()){
+                match.region(a,b);
+                while(match.find())if(++count>max){
+                    hits.add(new Finding("DIS.001",Finding.Severity.INFO,"SQL 文本中的 DISTINCT 词数超过 "+max+"。",
+                            List.of(Evidence.sql(new Evidence.Span(match.start(),match.end()),"distinct_words",count,"sql")),
+                            "固定版也计入引号中的文字；不能仅凭词数判断实际去重次数。"));
+                    return;
+                }
+            }
+            if(token==block.jjtGetLastToken())break;
+        }
+    }
     private void distinct(ASTNodeAccess node){
+        if(fixedSoarReview)return;
         int max=limits.get(ReviewLimits.Limit.DISTINCT_USES);
         if(distinctCount++==max)hit("DIS.001",node,"整条语句的投影和函数累计使用 DISTINCT 超过 "+max+" 次。","检查各处是否有独立去重需求，不自动移除。");
     }
     @Override public <S> Void visit(net.sf.jsqlparser.expression.operators.conditional.OrExpression or,S context){
         reportOr(or);
         return super.visit(or,context);
+    }
+    @Override public <S> Void visit(Concat pipes,S context){
+        if(fixedSoarReview&&reviewOr){
+            hit("ARG.008",pipes,"固定版 Vitess 将双竖线解析为 OR。","目标会话可能启用 PIPES_AS_CONCAT，未验证 SQL 模式，不自动改写。");
+            reviewOr=false;
+        }
+        return super.visit(pipes,context);
     }
     private void reportOr(net.sf.jsqlparser.expression.operators.conditional.OrExpression or){
         if(reviewOr){
@@ -245,17 +304,29 @@ final class OfflineReview extends TablesNamesFinder<Void> {
     }
     @Override public <S> Void visit(Function f,S context){
         if(f.isDistinct())distinct(f);
-        if("sysdate".equalsIgnoreCase(f.getName()))
+        if(fixedSoarReview && f.getParameters()!=null && f.getParameters().stream().anyMatch(AllColumns.class::isInstance)){
+            // Vitess sees a wildcard argument; its COL.001 callback exempts ordinary COUNT(*).
+            boolean plainCount="count".equalsIgnoreCase(f.getName()) && !f.isDistinct() && !f.isAllColumns()
+                    && f.getParameters().size()==1 && !(f.getParameters().getFirst() instanceof AllTableColumns);
+            if(!plainCount){
+                if(!f.isAllColumns())hit("COL.001",f,"固定规则在函数参数中发现通配符。","这不是可直接展开为列清单的投影。");
+                var span=OfflineInput.fragment(sql,f);
+                hits.add(new Finding("ERR.000",Finding.Severity.INFO,"固定版内置解析器不接受此通配符参数。",
+                        List.of(Evidence.sql(span.span(),"fixed_select_syntax_FUNCTION_STAR_ARGUMENT",true,"sql")),
+                        "这是固定解析器的诊断，不是服务器报错。"));
+            }
+        }
+        if(!fixedSoarReview && "sysdate".equalsIgnoreCase(f.getName()))
             hit("FUN.004",f,"使用 SYSDATE 获取执行时刻。","核对时间语义，不直接替换为语句开始时刻。");
         if("count".equalsIgnoreCase(f.getName()) && !f.isDistinct() && f.getParameters()!=null && f.getParameters().size()==1
                 && (literal(f.getParameters().getFirst()) || f.getParameters().getFirst() instanceof net.sf.jsqlparser.schema.Column))
             hit("FUN.005",f,"COUNT 统计表达式的非 NULL 值。","仅在确认表达式非空且业务要计行数时考虑 COUNT(*)。");
-        if("count".equalsIgnoreCase(f.getName()) && f.isDistinct() && f.getParameters()!=null && f.getParameters().size()>1)
+        if(!fixedSoarReview && "count".equalsIgnoreCase(f.getName()) && f.isDistinct() && f.getParameters()!=null && f.getParameters().size()>1)
             hit("DIS.002",f,"对多个表达式的组合计算去重计数。","评估组合基数、NULL 和索引，不能简单拆为多个 COUNT。");
         return super.visit(f,context);
     }
     @Override public <S> Void visit(InExpression in,S context){
-        if(in.isNot())negative(in);
+        if(!fixedSoarReview && in.isNot())negative(in);
         if(!in.isNot() && in.getRightExpression() instanceof ParenthesedSelect sub && sub.getSelect().getLimit()!=null)
             hit("SUB.005",in,"IN 子查询直接使用 LIMIT。","核对目标 MySQL 版本对此语法的支持和所需的行选择顺序。");
         return super.visit(in,context);
@@ -270,13 +341,14 @@ final class OfflineReview extends TablesNamesFinder<Void> {
         return super.visit(v,context);
     }
     @Override public <S> Void visit(LikeExpression like,S context){
-        if(like.isNot())negative(like);
+        if(!fixedSoarReview && like.isNot())negative(like);
         if(like.getLikeKeyWord()!=LikeExpression.KeyWord.LIKE){
             if(like.getLikeKeyWord()==LikeExpression.KeyWord.REGEXP || like.getLikeKeyWord()==LikeExpression.KeyWord.RLIKE ||
                     like.getLikeKeyWord()==LikeExpression.KeyWord.SIMILAR_TO)
                 hit("ARG.007",like,"使用正则模式匹配。","核对输入规模和匹配语义，不直接改成等号或 LIKE。");
             return super.visit(like,context);
         }
+        if(fixedSoarReview)return super.visit(like,context); // shared original-tree walk also covers DML and ORDER BY
         if(!like.isNot() && (like.getRightExpression() instanceof LongValue || like.getRightExpression() instanceof DoubleValue))
             hit("ARG.002",like,"LIKE 使用不含通配符的数字字面量。","先核对字符串转换及排序规则；不直接改写为数值等号。");
         if(like.getRightExpression() instanceof StringValue pattern && !pattern.getValue().contains("\\")){

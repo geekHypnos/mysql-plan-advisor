@@ -46,14 +46,19 @@ final class TableUniqueness {
         return false;
     }
     /** Equality for membership regrouping must have the same equivalence classes
-     * as the join predicate. Never infer this for strings, floating point or timestamps. */
+     * as the join predicate. Never infer this for collated text, floating point or timestamps. */
     record MembershipDomain(String family,boolean notNull){}
+    private static final java.util.regex.Pattern SHORT_BYTES=java.util.regex.Pattern.compile("(?:VAR)?BINARY\\(([1-9][0-9]{0,2})\\)");
     static MembershipDomain membershipDomain(CreateTable ddl,String name){
         for(var col:SelectGuard.list(ddl.getColumnDefinitions())){
             if(!unquote(col.getColumnName()).equalsIgnoreCase(name) || col.getColDataType()==null)continue;
             if(integer(ddl,name,false))return new MembershipDomain("INTEGER",integer(ddl,name,true));
             String type=col.getColDataType().toString().toUpperCase(Locale.ROOT).replace(" ","");
-            if(!type.matches("DATE|DATETIME(\\([0-6]\\))?|(DECIMAL|NUMERIC)\\([0-9]{1,2},[0-9]{1,2}\\)"))return null;
+            // The complete type (including padding kind and width) is the domain key.
+            // Do not treat CHAR/VARCHAR ... BINARY as binary-string storage.
+            var bytes=SHORT_BYTES.matcher(type);
+            boolean shortBytes=bytes.matches() && Integer.parseInt(bytes.group(1))<=255;
+            if(!shortBytes && !type.matches("DATE|DATETIME(\\([0-6]\\))?|(DECIMAL|NUMERIC)\\([0-9]{1,2},[0-9]{1,2}\\)"))return null;
             var specs=SelectGuard.list(col.getColumnSpecs());
             boolean notNull=specs.size()>=2 && "NOT".equalsIgnoreCase(specs.get(0)) && "NULL".equalsIgnoreCase(specs.get(1));
             return new MembershipDomain(type,notNull);

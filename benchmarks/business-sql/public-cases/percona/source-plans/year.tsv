@@ -1,0 +1,2 @@
+select_type	table	type	key	rows
+SIMPLE	ontime	ALL	NULL	151253427

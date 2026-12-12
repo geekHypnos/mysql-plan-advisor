@@ -1,0 +1,33 @@
+{
+  "mysql": "8.0.20",
+  "rule": "or2in",
+  "equalResults": true,
+  "resultRows": 3,
+  "pairs": 8,
+  "reason": "MEASURED",
+  "comparison": "COLUMN_LABEL_TYPE_AND_UNORDERED_ROW_MULTISET",
+  "before": {
+    "rowsExaminedMedian": 3.0,
+    "serverMsMedian": 1.230775,
+    "plan": [
+      {
+        "path": "root/table",
+        "access": "range",
+        "key": "idx_bucket",
+        "estimatedRows": "3"
+      }
+    ]
+  },
+  "after": {
+    "rowsExaminedMedian": 3.0,
+    "serverMsMedian": 1.2330585,
+    "plan": [
+      {
+        "path": "root/table",
+        "access": "range",
+        "key": "idx_bucket",
+        "estimatedRows": "3"
+      }
+    ]
+  }
+}

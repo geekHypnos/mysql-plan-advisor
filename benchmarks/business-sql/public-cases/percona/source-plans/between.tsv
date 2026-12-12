@@ -1,0 +1,2 @@
+select_type	table	type	key	rows
+SIMPLE	ontime	range	FlightDate	10434762

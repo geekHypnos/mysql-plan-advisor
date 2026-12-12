@@ -1,0 +1,92 @@
+{
+ "commit": "c12ae96ca63adac5eda38ca07b6d0fdf33a8552b",
+ "jarSha256": "ebf233dacb98beaf832500d3a12e36b67e1dad9bf019c6aece2ac068d30bf491",
+ "files": {
+  "acceptance-balance.json": [
+   "e32f4cbb48bd96dd4062a262c286df3bff74bc372a21698c08cda275aa74c280",
+   "e32f4cbb48bd96dd4062a262c286df3bff74bc372a21698c08cda275aa74c280"
+  ],
+  "balance-controls/diagnostic-pairs.json": [
+   "452af6d6ae8cb0173bbd070aad40a300c838adbee26942b3d502cfff6d04a24c",
+   "452af6d6ae8cb0173bbd070aad40a300c838adbee26942b3d502cfff6d04a24c"
+  ],
+  "balance-controls/index-common-ddl.json": [
+   "d23b37c59c443e169abb9ae8111b2b37ade3851688d900695a804ef7271b79b6",
+   "d23b37c59c443e169abb9ae8111b2b37ade3851688d900695a804ef7271b79b6"
+  ],
+  "balance-controls/index-input-diagnostics.json": [
+   "5b62fe7d4f063f2fd85c9d2e125174a6008507129c7be3bbd94c2da6c58cc30c",
+   "5b62fe7d4f063f2fd85c9d2e125174a6008507129c7be3bbd94c2da6c58cc30c"
+  ],
+  "balance-controls/literal-callbacks.json": [
+   "342072b06b2ae25614d6ce2f457b315f285818b26fde39b3253d3ace4c3ee2c9",
+   "342072b06b2ae25614d6ce2f457b315f285818b26fde39b3253d3ace4c3ee2c9"
+  ],
+  "balance-controls/name-history.json": [
+   "1b3524251337c6a1a4b380155a1c848944ea442013d2f71243c9307ee433e962",
+   "1b3524251337c6a1a4b380155a1c848944ea442013d2f71243c9307ee433e962"
+  ],
+  "balance-controls/projection-8.0.20.json": [
+   "b03f166ea12d81f3ca21e1f4eecc45dc4e61827f347afac8b9f71e7b9e565c12",
+   "b03f166ea12d81f3ca21e1f4eecc45dc4e61827f347afac8b9f71e7b9e565c12"
+  ],
+  "balance-controls/projection-8.0.44.json": [
+   "096b80efcbf4ce16eaf1d4623100445d9d41d8175abe226ed67044787d0a57ce",
+   "096b80efcbf4ce16eaf1d4623100445d9d41d8175abe226ed67044787d0a57ce"
+  ],
+  "balance-controls/rewrite-input-diagnostics.json": [
+   "06e2a5a73656b9442ff80d8b0f4b8274f72716e6ab577d8f45093a249ce4d79d",
+   "06e2a5a73656b9442ff80d8b0f4b8274f72716e6ab577d8f45093a249ce4d79d"
+  ],
+  "balance-controls/rewrite-lifecycle.json": [
+   "fda3f33a2e150ee335cf71cba6b0314ef19ed4ec752f81e7b52391e8a0371e70",
+   "fda3f33a2e150ee335cf71cba6b0314ef19ed4ec752f81e7b52391e8a0371e70"
+  ],
+  "balance-controls/rewrite-residuals.json": [
+   "e1102830b77deea2f73f6e10a80611eaf137bdc7b397f067326833ea4f708eec",
+   "e1102830b77deea2f73f6e10a80611eaf137bdc7b397f067326833ea4f708eec"
+  ],
+  "balance-controls/single-rewrites.json": [
+   "79bf14a95e2de5e67ce389205c0b38fedcbdee5fe3c86882d0ad8f117b62c65c",
+   "79bf14a95e2de5e67ce389205c0b38fedcbdee5fe3c86882d0ad8f117b62c65c"
+  ],
+  "balance-controls/statement-diagnostics.json": [
+   "ade36f634b333c4a02eb0c04bde62ff1713c1d8f9928415a1d85196f56415e07",
+   "ade36f634b333c4a02eb0c04bde62ff1713c1d8f9928415a1d85196f56415e07"
+  ],
+  "balance-controls/thresholds.json": [
+   "db27d791a0426d5f23d967e79ac811660aa93766d5d88151b1aa1a929d23120b",
+   "db27d791a0426d5f23d967e79ac811660aa93766d5d88151b1aa1a929d23120b"
+  ],
+  "balance-controls/unmasked.json": [
+   "a2248218a62d423c37228fcd0d1f1854bf2010cca0d15bcfc6587c90a0ee705c",
+   "a2248218a62d423c37228fcd0d1f1854bf2010cca0d15bcfc6587c90a0ee705c"
+  ],
+  "diagnostics.json": [
+   "6f87b7bf7469dd4a44af26755f37fe27030e77d23ce618f80c605ca62ff4cb3b",
+   "6f87b7bf7469dd4a44af26755f37fe27030e77d23ce618f80c605ca62ff4cb3b"
+  ],
+  "release-rows.json": [
+   "1d2f5737393707f17629bf971e699bef11af16eb61eab6599ebd1d4511dcb745",
+   "1d2f5737393707f17629bf971e699bef11af16eb61eab6599ebd1d4511dcb745"
+  ],
+  "rewrites.json": [
+   "f9412843825bb7f485fb668535ebf89e65345f6d91f814109b188003eb99b94b",
+   "f9412843825bb7f485fb668535ebf89e65345f6d91f814109b188003eb99b94b"
+  ]
+ },
+ "diagnosticControls": {
+  "isolated.json": [
+   "983f3c10b7ee1c967ba4372611c69f4aac43b8b96d5d1dca0e8516d6209424d7",
+   "983f3c10b7ee1c967ba4372611c69f4aac43b8b96d5d1dca0e8516d6209424d7"
+  ],
+  "registry.json": [
+   "d313d51143ace68c267f62dfcfae050aff6d5fac6d7b444e75d2c0f63763b9f3",
+   "d313d51143ace68c267f62dfcfae050aff6d5fac6d7b444e75d2c0f63763b9f3"
+  ],
+  "grammar.json": [
+   "d8f978d7df7e97e5a7ab69245e6aceb5d792554f735db693448742204175e203",
+   "d8f978d7df7e97e5a7ab69245e6aceb5d792554f735db693448742204175e203"
+  ]
+ }
+}

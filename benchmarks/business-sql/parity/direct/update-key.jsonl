@@ -1,0 +1,8 @@
+{"code":"CLA.016","sql":"UPDATE t SET id=2 WHERE v=1"}
+{"code":"CLA.016","sql":"UPDATE t SET v=id WHERE v=1"}
+{"code":"CLA.016","sql":"UPDATE t SET v=id+1"}
+{"code":"CLA.016","sql":"UPDATE t SET v=ABS(id)"}
+{"code":"OK","sql":"UPDATE t SET v=1 WHERE id=1"}
+{"code":"OK","sql":"UPDATE t SET v=v+1"}
+{"code":"CLA.016","sql":"UPDATE t x SET x.v=x.id WHERE x.v=1"}
+{"code":"OK","sql":"UPDATE t SET v='id'"}

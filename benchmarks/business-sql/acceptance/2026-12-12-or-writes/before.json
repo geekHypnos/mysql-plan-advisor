@@ -1,0 +1,347 @@
+{
+  "commit": "c12ae96ca63adac5eda38ca07b6d0fdf33a8552b",
+  "soarSha256": "a07b4750e2b5f9a650b8876f98eaa4787ebd4bfabdc60e520124ec157bc1469c",
+  "jarSha256": "b31bfda23be843e5f749a1fb40c742bf6bc161dfa047e66b4d10e88ab6bf3ad6",
+  "executed": false,
+  "matched": 4,
+  "rows": [
+    {
+      "line": 1,
+      "sql": "update t set k = 5 where id = 1 or id = 2",
+      "fixed": "update t set k = 5 where id in (1, 2)",
+      "expectedChange": true,
+      "local": [],
+      "comparison": "DIFFERENT",
+      "standard": "update t set k = 5 where id = 1 or id = 2",
+      "steps": [
+        "or2in:RULE_PRECONDITION_NOT_MET"
+      ],
+      "matched": false
+    },
+    {
+      "line": 2,
+      "sql": "update t as a set k = 5 where a.id = 1 or a.id = 2",
+      "fixed": "update t as a set k = 5 where a.id in (1, 2)",
+      "expectedChange": true,
+      "local": [],
+      "comparison": "DIFFERENT",
+      "standard": "update t as a set k = 5 where a.id = 1 or a.id = 2",
+      "steps": [
+        "or2in:RULE_PRECONDITION_NOT_MET"
+      ],
+      "matched": false
+    },
+    {
+      "line": 3,
+      "sql": "update t set k = 5 where id = 1 or id = 2 or id = 3",
+      "fixed": "update t set k = 5 where id in (1, 2, 3)",
+      "expectedChange": true,
+      "local": [],
+      "comparison": "DIFFERENT",
+      "standard": "update t set k = 5 where id = 1 or id = 2 or id = 3",
+      "steps": [
+        "or2in:RULE_PRECONDITION_NOT_MET"
+      ],
+      "matched": false
+    },
+    {
+      "line": 4,
+      "sql": "update t set k = 5 where active = 1 and (id = 1 or id = 2)",
+      "fixed": "update t set k = 5 where active = 1 and (id in (1, 2))",
+      "expectedChange": true,
+      "local": [],
+      "comparison": "DIFFERENT",
+      "standard": "update t set k = 5 where active = 1 and (id = 1 or id = 2)",
+      "steps": [
+        "or2in:RULE_PRECONDITION_NOT_MET"
+      ],
+      "matched": false
+    },
+    {
+      "line": 5,
+      "sql": "update t set k = 5 where id in (1, 2) or id = 3",
+      "fixed": "update t set k = 5 where id in (1, 2, 3)",
+      "expectedChange": true,
+      "local": [],
+      "comparison": "DIFFERENT",
+      "standard": "update t set k = 5 where id in (1, 2) or id = 3",
+      "steps": [
+        "or2in:RULE_PRECONDITION_NOT_MET"
+      ],
+      "matched": false
+    },
+    {
+      "line": 6,
+      "sql": "update t set k = 5 where id = 1 or id = 1",
+      "fixed": "update t set k = 5 where id = 1",
+      "expectedChange": true,
+      "local": [],
+      "comparison": "DIFFERENT",
+      "standard": "update t set k = 5 where id = 1 or id = 1",
+      "steps": [
+        "or2in:RULE_PRECONDITION_NOT_MET"
+      ],
+      "matched": false
+    },
+    {
+      "line": 7,
+      "sql": "update t set k = 5 where id = 1 or id = 2 order by id asc limit 10",
+      "fixed": "update t set k = 5 where id in (1, 2) order by id asc limit 10",
+      "expectedChange": true,
+      "local": [],
+      "comparison": "DIFFERENT",
+      "standard": "update t set k = 5 where id = 1 or id = 2 order by id asc limit 10",
+      "steps": [
+        "or2in:RULE_PRECONDITION_NOT_MET"
+      ],
+      "matched": false
+    },
+    {
+      "line": 8,
+      "sql": "update t set k = 5 where id = 1 or k = 2",
+      "fixed": "update t set k = 5 where id = 1 or k = 2",
+      "expectedChange": false,
+      "local": [],
+      "comparison": "EXACT",
+      "standard": "update t set k = 5 where id = 1 or k = 2",
+      "steps": [
+        "or2in:RULE_PRECONDITION_NOT_MET"
+      ],
+      "matched": true
+    },
+    {
+      "line": 9,
+      "sql": "update t set k = 5 where (id = 1 or id = 2) or id = 3",
+      "fixed": "update t set k = 5 where (id in (1, 2)) or id = 3",
+      "expectedChange": true,
+      "local": [],
+      "comparison": "DIFFERENT",
+      "standard": "update t set k = 5 where (id = 1 or id = 2) or id = 3",
+      "steps": [
+        "or2in:RULE_PRECONDITION_NOT_MET"
+      ],
+      "matched": false
+    },
+    {
+      "line": 10,
+      "sql": "delete from t where id = 1 or id = 2",
+      "fixed": "delete from t where id in (1, 2)",
+      "expectedChange": true,
+      "local": [],
+      "comparison": "DIFFERENT",
+      "standard": "delete from t where id = 1 or id = 2",
+      "steps": [
+        "or2in:RULE_PRECONDITION_NOT_MET"
+      ],
+      "matched": false
+    },
+    {
+      "line": 11,
+      "sql": "delete from t where id = 1 or id = 2 order by id desc limit 1",
+      "fixed": "delete from t where id in (1, 2) order by id desc limit 1",
+      "expectedChange": true,
+      "local": [],
+      "comparison": "DIFFERENT",
+      "standard": "delete from t where id = 1 or id = 2 order by id desc limit 1",
+      "steps": [
+        "or2in:RULE_PRECONDITION_NOT_MET"
+      ],
+      "matched": false
+    },
+    {
+      "line": 12,
+      "sql": "delete from t where id = 1 or id in (2, 3)",
+      "fixed": "delete from t where id in (1, 2, 3)",
+      "expectedChange": true,
+      "local": [],
+      "comparison": "DIFFERENT",
+      "standard": "delete from t where id = 1 or id in (2, 3)",
+      "steps": [
+        "or2in:RULE_PRECONDITION_NOT_MET"
+      ],
+      "matched": false
+    },
+    {
+      "line": 13,
+      "sql": "delete from t where k = 1 and (id = 1 or id = 2)",
+      "fixed": "delete from t where k = 1 and (id in (1, 2))",
+      "expectedChange": true,
+      "local": [],
+      "comparison": "DIFFERENT",
+      "standard": "delete from t where k = 1 and (id = 1 or id = 2)",
+      "steps": [
+        "or2in:RULE_PRECONDITION_NOT_MET"
+      ],
+      "matched": false
+    },
+    {
+      "line": 14,
+      "sql": "delete from t where id = 1 or id is null",
+      "fixed": "delete from t where id = 1 or id is null",
+      "expectedChange": false,
+      "local": [],
+      "comparison": "EXACT",
+      "standard": "delete from t where id = 1 or id is null",
+      "steps": [
+        "or2in:RULE_PRECONDITION_NOT_MET"
+      ],
+      "matched": true
+    },
+    {
+      "line": 15,
+      "sql": "delete from t where id = 1 or k = 2",
+      "fixed": "delete from t where id = 1 or k = 2",
+      "expectedChange": false,
+      "local": [],
+      "comparison": "EXACT",
+      "standard": "delete from t where id = 1 or k = 2",
+      "steps": [
+        "or2in:RULE_PRECONDITION_NOT_MET"
+      ],
+      "matched": true
+    },
+    {
+      "line": 16,
+      "sql": "insert into dest select id from t where id = 1 or id = 2",
+      "fixed": "insert into dest select id from t where id in (1, 2)",
+      "expectedChange": true,
+      "local": [],
+      "comparison": "DIFFERENT",
+      "standard": "insert into dest select id from t where id = 1 or id = 2",
+      "steps": [
+        "or2in:RULE_PRECONDITION_NOT_MET"
+      ],
+      "matched": false
+    },
+    {
+      "line": 17,
+      "sql": "insert into dest (id) select id from t where id = 1 or id = 2",
+      "fixed": "insert into dest(id) select id from t where id in (1, 2)",
+      "expectedChange": true,
+      "local": [],
+      "comparison": "DIFFERENT",
+      "standard": "insert into dest(id) select id from t where id = 1 or id = 2",
+      "steps": [
+        "or2in:RULE_PRECONDITION_NOT_MET"
+      ],
+      "matched": false
+    },
+    {
+      "line": 18,
+      "sql": "replace into dest select id from t where id = 1 or id = 2",
+      "fixed": "replace into dest select id from t where id in (1, 2)",
+      "expectedChange": true,
+      "local": [],
+      "comparison": "DIFFERENT",
+      "standard": "replace into dest select id from t where id = 1 or id = 2",
+      "steps": [
+        "or2in:RULE_PRECONDITION_NOT_MET"
+      ],
+      "matched": false
+    },
+    {
+      "line": 19,
+      "sql": "replace into dest (id) select id from t where id = 1 or id = 2",
+      "fixed": "replace into dest(id) select id from t where id in (1, 2)",
+      "expectedChange": true,
+      "local": [],
+      "comparison": "DIFFERENT",
+      "standard": "replace into dest(id) select id from t where id = 1 or id = 2",
+      "steps": [
+        "or2in:RULE_PRECONDITION_NOT_MET"
+      ],
+      "matched": false
+    },
+    {
+      "line": 20,
+      "sql": "select id from t where id = 1 or id = 2 union all select id from u where id = 3 or id = 4",
+      "fixed": "select id from t where id in (1, 2) union all select id from u where id in (3, 4)",
+      "expectedChange": true,
+      "local": [],
+      "comparison": "DIFFERENT",
+      "standard": "select id from t where id = 1 or id = 2 union all select id from u where id = 3 or id = 4",
+      "steps": [
+        "or2in:RULE_PRECONDITION_NOT_MET"
+      ],
+      "matched": false
+    },
+    {
+      "line": 21,
+      "sql": "select id from t where id = 1 or id = 2 union select id from u where id = 3",
+      "fixed": "select id from t where id in (1, 2) union select id from u where id = 3",
+      "expectedChange": true,
+      "local": [],
+      "comparison": "DIFFERENT",
+      "standard": "select id from t where id = 1 or id = 2 union select id from u where id = 3",
+      "steps": [
+        "or2in:RULE_PRECONDITION_NOT_MET"
+      ],
+      "matched": false
+    },
+    {
+      "line": 22,
+      "sql": "select id from t union all select id from u where id = 1 or id = 2",
+      "fixed": "select id from t union all select id from u where id in (1, 2)",
+      "expectedChange": true,
+      "local": [],
+      "comparison": "DIFFERENT",
+      "standard": "select id from t union all select id from u where id = 1 or id = 2",
+      "steps": [
+        "or2in:RULE_PRECONDITION_NOT_MET"
+      ],
+      "matched": false
+    },
+    {
+      "line": 23,
+      "sql": "insert into dest select id from t where id = 1 or id = 2 union all select id from u where id = 3 or id = 4",
+      "fixed": "insert into dest select id from t where id in (1, 2) union all select id from u where id in (3, 4)",
+      "expectedChange": true,
+      "local": [],
+      "comparison": "DIFFERENT",
+      "standard": "insert into dest select id from t where id = 1 or id = 2 union all select id from u where id = 3 or id = 4",
+      "steps": [
+        "or2in:RULE_PRECONDITION_NOT_MET"
+      ],
+      "matched": false
+    },
+    {
+      "line": 24,
+      "sql": "replace into dest select id from t where id = 1 or id = 2 union all select id from u where id = 3 or id = 4",
+      "fixed": "replace into dest select id from t where id in (1, 2) union all select id from u where id in (3, 4)",
+      "expectedChange": true,
+      "local": [],
+      "comparison": "DIFFERENT",
+      "standard": "replace into dest select id from t where id = 1 or id = 2 union all select id from u where id = 3 or id = 4",
+      "steps": [
+        "or2in:RULE_PRECONDITION_NOT_MET"
+      ],
+      "matched": false
+    },
+    {
+      "line": 25,
+      "sql": "select a.id from t as a where a.id = 1 or a.id = 2 union all select a.id from u as a where a.id = 1 or a.id = 2",
+      "fixed": "select a.id from t as a where a.id in (1, 2) union all select a.id from u as a where a.id in (1, 2)",
+      "expectedChange": true,
+      "local": [],
+      "comparison": "DIFFERENT",
+      "standard": "select a.id from t as a where a.id = 1 or a.id = 2 union all select a.id from u as a where a.id = 1 or a.id = 2",
+      "steps": [
+        "or2in:RULE_PRECONDITION_NOT_MET"
+      ],
+      "matched": false
+    },
+    {
+      "line": 26,
+      "sql": "select id from t where id = 1 union all select id from u where id = 2",
+      "fixed": "select id from t where id = 1 union all select id from u where id = 2",
+      "expectedChange": false,
+      "local": [],
+      "comparison": "EXACT",
+      "standard": "select id from t where id = 1 union all select id from u where id = 2",
+      "steps": [
+        "or2in:RULE_PRECONDITION_NOT_MET"
+      ],
+      "matched": true
+    }
+  ]
+}

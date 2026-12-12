@@ -1,0 +1,29 @@
+{
+  "commit": "c12ae96ca63adac5eda38ca07b6d0fdf33a8552b",
+  "jarSha256": "71421d840a0c5c31205b5084d1097e19c67ee3af624457cd25b047c3d7869395",
+  "soarSha256": "a07b4750e2b5f9a650b8876f98eaa4787ebd4bfabdc60e520124ec157bc1469c",
+  "executed": false,
+  "cases": [
+    {
+      "line": 218,
+      "original": "SELECT state, COUNT(*) FROM Drivers GROUP BY state HAVING state IN ('GA', 'TX') ORDER BY state",
+      "localPreview": "SELECT state, COUNT(*) FROM Drivers WHERE state IN ('GA', 'TX') GROUP BY state ORDER BY state",
+      "fixedOutput": "select state, COUNT(*) from Drivers where state in ('GA', 'TX') group by state order by state asc",
+      "sameAfterFixedStandard": true
+    },
+    {
+      "line": 222,
+      "original": "SELECT state, COUNT(*) FROM Drivers WHERE col =1 GROUP BY state HAVING state IN ('GA', 'TX') ORDER BY state",
+      "localPreview": "SELECT state, COUNT(*) FROM Drivers WHERE (col =1) AND state IN ('GA', 'TX') GROUP BY state ORDER BY state",
+      "fixedOutput": "select state, COUNT(*) from Drivers where (col = 1) and state in ('GA', 'TX') group by state order by state asc",
+      "sameAfterFixedStandard": true
+    },
+    {
+      "line": 226,
+      "original": "SELECT state, COUNT(*) FROM Drivers WHERE col =1 or col1 =2 GROUP BY state HAVING state IN ('GA', 'TX') ORDER BY state",
+      "localPreview": "SELECT state, COUNT(*) FROM Drivers WHERE (col =1 or col1 =2) AND state IN ('GA', 'TX') GROUP BY state ORDER BY state",
+      "fixedOutput": "select state, COUNT(*) from Drivers where (col = 1 or col1 = 2) and state in ('GA', 'TX') group by state order by state asc",
+      "sameAfterFixedStandard": true
+    }
+  ]
+}

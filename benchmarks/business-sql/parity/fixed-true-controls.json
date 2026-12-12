@@ -1,0 +1,215 @@
+{
+ "commit": "c12ae96ca63adac5eda38ca07b6d0fdf33a8552b",
+ "jarSha256": "62281cc38c3d5b78fa5bc4a901703ce9077db398aacbb64df95a63b06c8f7cfc",
+ "soarBinarySha256": "a07b4750e2b5f9a650b8876f98eaa4787ebd4bfabdc60e520124ec157bc1469c",
+ "cases": [
+  {
+   "source": "TestRewriteAlwaysTrue",
+   "line": 421,
+   "sql": "SELECT count(col) FROM tbl where 1=1;",
+   "fixed": "select count(col) from tbl",
+   "candidate": "SELECT count(col) FROM tbl  ;",
+   "comparison": "LEXICAL"
+  },
+  {
+   "source": "TestRewriteAlwaysTrue",
+   "line": 425,
+   "sql": "SELECT count(col) FROM tbl where col=col;",
+   "fixed": "select count(col) from tbl where col = col",
+   "candidate": null,
+   "comparison": "UPSTREAM_LEXICAL_IDENTITY_NO_CANDIDATE"
+  },
+  {
+   "source": "TestRewriteAlwaysTrue",
+   "line": 429,
+   "sql": "SELECT count(col) FROM tbl where col=col2;",
+   "fixed": "select count(col) from tbl where col = col2",
+   "candidate": null,
+   "comparison": "UPSTREAM_LEXICAL_IDENTITY_NO_CANDIDATE"
+  },
+  {
+   "source": "TestRewriteAlwaysTrue",
+   "line": 433,
+   "sql": "SELECT count(col) FROM tbl where 1>=1;",
+   "fixed": "select count(col) from tbl",
+   "candidate": "SELECT count(col) FROM tbl  ;",
+   "comparison": "LEXICAL"
+  },
+  {
+   "source": "TestRewriteAlwaysTrue",
+   "line": 437,
+   "sql": "SELECT count(col) FROM tbl where 2>1;",
+   "fixed": "select count(col) from tbl",
+   "candidate": "SELECT count(col) FROM tbl  ;",
+   "comparison": "LEXICAL"
+  },
+  {
+   "source": "TestRewriteAlwaysTrue",
+   "line": 441,
+   "sql": "SELECT count(col) FROM tbl where 1<=1;",
+   "fixed": "select count(col) from tbl",
+   "candidate": "SELECT count(col) FROM tbl  ;",
+   "comparison": "LEXICAL"
+  },
+  {
+   "source": "TestRewriteAlwaysTrue",
+   "line": 445,
+   "sql": "SELECT count(col) FROM tbl where 1<2;",
+   "fixed": "select count(col) from tbl",
+   "candidate": "SELECT count(col) FROM tbl  ;",
+   "comparison": "LEXICAL"
+  },
+  {
+   "source": "TestRewriteAlwaysTrue",
+   "line": 449,
+   "sql": "SELECT count(col) FROM tbl where 1=1 and 2=2;",
+   "fixed": "select count(col) from tbl",
+   "candidate": "SELECT count(col) FROM tbl  ;",
+   "comparison": "LEXICAL"
+  },
+  {
+   "source": "TestRewriteAlwaysTrue",
+   "line": 453,
+   "sql": "SELECT count(col) FROM tbl where 1=1 or 2=3;",
+   "fixed": "select count(col) from tbl where 2 = 3",
+   "candidate": "SELECT count(col) FROM tbl where  2=3 ;",
+   "comparison": "LEXICAL"
+  },
+  {
+   "source": "TestRewriteAlwaysTrue",
+   "line": 457,
+   "sql": "SELECT count(col) FROM tbl where 1=1 and 3=3 or 2=3;",
+   "fixed": "select count(col) from tbl where 2 = 3",
+   "candidate": "SELECT count(col) FROM tbl where  2=3 ;",
+   "comparison": "LEXICAL"
+  },
+  {
+   "source": "TestRewriteAlwaysTrue",
+   "line": 461,
+   "sql": "SELECT count(col) FROM tbl where 1=1 and 3=3 or 2!=3;",
+   "fixed": "select count(col) from tbl",
+   "candidate": "SELECT count(col) FROM tbl  ;",
+   "comparison": "LEXICAL"
+  },
+  {
+   "source": "TestRewriteAlwaysTrue",
+   "line": 465,
+   "sql": "SELECT count(col) FROM tbl where 1=1 or 2=3 and 3=3 ;",
+   "fixed": "select count(col) from tbl where 2 = 3",
+   "candidate": "SELECT count(col) FROM tbl where  2=3  ;",
+   "comparison": "LEXICAL"
+  },
+  {
+   "source": "TestRewriteAlwaysTrue",
+   "line": 469,
+   "sql": "SELECT count(col) FROM tbl where (1=1);",
+   "fixed": "select count(col) from tbl",
+   "candidate": "SELECT count(col) FROM tbl  ;",
+   "comparison": "LEXICAL"
+  },
+  {
+   "source": "TestRewriteAlwaysTrue",
+   "line": 473,
+   "sql": "SELECT count(col) FROM tbl where a=1;",
+   "fixed": "select count(col) from tbl where a = 1",
+   "candidate": null,
+   "comparison": "UPSTREAM_LEXICAL_IDENTITY_NO_CANDIDATE"
+  },
+  {
+   "source": "TestRewriteAlwaysTrue",
+   "line": 477,
+   "sql": "SELECT count(col) FROM tbl where ('a'= 'a' or 'b' = 'b') and a = 'b';",
+   "fixed": "select count(col) from tbl where a = 'b'",
+   "candidate": "SELECT count(col) FROM tbl where  a = 'b' ;",
+   "comparison": "LEXICAL"
+  },
+  {
+   "source": "TestRewriteAlwaysTrue",
+   "line": 481,
+   "sql": "SELECT count(col) FROM tbl where (('a'= 'a' or 'b' = 'b') and a = 'b');",
+   "fixed": "select count(col) from tbl where (a = 'b')",
+   "candidate": "SELECT count(col) FROM tbl where  (a = 'b') ;",
+   "comparison": "LEXICAL"
+  },
+  {
+   "source": "TestRewriteAlwaysTrue",
+   "line": 485,
+   "sql": "SELECT count(col) FROM tbl where 'a'= 'a' or ('b' = 'b' and a = 'b');",
+   "fixed": "select count(col) from tbl where (a = 'b')",
+   "candidate": "SELECT count(col) FROM tbl where  (a = 'b') ;",
+   "comparison": "LEXICAL"
+  },
+  {
+   "source": "IndependentByteControl",
+   "line": 0,
+   "sql": "SELECT a FROM tbl WHERE 10<2 OR a=1",
+   "fixed": "select a from tbl where a = 1",
+   "candidate": "SELECT a FROM tbl WHERE  a=1",
+   "comparison": "LEXICAL"
+  },
+  {
+   "source": "IndependentByteControl",
+   "line": 1,
+   "sql": "SELECT a FROM tbl WHERE 10>2 AND a=1",
+   "fixed": "select a from tbl where 10 > 2 and a = 1",
+   "candidate": null,
+   "comparison": "UPSTREAM_LEXICAL_IDENTITY_NO_CANDIDATE"
+  },
+  {
+   "source": "IndependentByteControl",
+   "line": 2,
+   "sql": "SELECT a FROM tbl WHERE 'B'<'a' OR a=2",
+   "fixed": "select a from tbl where a = 2",
+   "candidate": "SELECT a FROM tbl WHERE  a=2",
+   "comparison": "LEXICAL"
+  },
+  {
+   "source": "IndependentByteControl",
+   "line": 3,
+   "sql": "SELECT a FROM tbl WHERE '1'=1 OR a=2",
+   "fixed": "select a from tbl where a = 2",
+   "candidate": "SELECT a FROM tbl WHERE  a=2",
+   "comparison": "LEXICAL"
+  },
+  {
+   "source": "IndependentByteControl",
+   "line": 4,
+   "sql": "SELECT a FROM tbl WHERE a<>b AND 2=2",
+   "fixed": "select a from tbl where a != b",
+   "candidate": "SELECT a FROM tbl WHERE  a != b",
+   "comparison": "LEXICAL"
+  },
+  {
+   "source": "IndependentWritePreview",
+   "line": 0,
+   "sql": "UPDATE t SET a=2 WHERE 1=1",
+   "fixed": "update t set a = 2",
+   "candidate": "UPDATE t SET a=2",
+   "comparison": "LEXICAL"
+  },
+  {
+   "source": "IndependentWritePreview",
+   "line": 1,
+   "sql": "DELETE FROM t WHERE 1=1 OR k=2",
+   "fixed": "delete from t where k = 2",
+   "candidate": "DELETE FROM t WHERE  k=2",
+   "comparison": "LEXICAL"
+  },
+  {
+   "source": "IndependentWritePreview",
+   "line": 2,
+   "sql": "UPDATE t SET a=3 WHERE 1=1 OR k=4",
+   "fixed": "update t set a = 3 where k = 4",
+   "candidate": "UPDATE t SET a=3 WHERE  k=4",
+   "comparison": "LEXICAL"
+  },
+  {
+   "source": "IndependentWritePreview",
+   "line": 3,
+   "sql": "DELETE FROM t WHERE k=1 AND 1=1",
+   "fixed": "delete from t where k = 1",
+   "candidate": "DELETE FROM t WHERE  k=1",
+   "comparison": "LEXICAL"
+  }
+ ]
+}

@@ -22,6 +22,11 @@ record OrToIn(Evidence predicate,List<Term> terms){
     private static final Set<String> TEXT=Set.of("char","varchar");
 
     static List<OrToIn> match(ParsedQuery q,QueryFacts facts,Map<Column,QueryFacts.Ref> bindings){
+        return match(q,facts,bindings,false);
+    }
+    // A structural miss is final; an unresolved owner might still bind to the
+    // same column, so preflight keys by spelling only and never produces SQL.
+    private static List<OrToIn> match(ParsedQuery q,QueryFacts facts,Map<Column,QueryFacts.Ref> bindings,boolean preflight){
         if(facts.blockCount()!=1 || !flat(q))return List.of();
         var matches=new ArrayList<OrToIn>();
         for(var region:regions(q)){
@@ -34,7 +39,8 @@ record OrToIn(Evidence predicate,List<Term> terms){
                 var term=term(q,e,bindings);
                 if(term==null){terms.clear();break;}
                 terms.add(term);
-                if(!names.add(term.key()))repeated=true;
+                var key=term.key();
+                if(!names.add(preflight?new Key(null,key.name(),null):key))repeated=true;
             }
             if(repeated && !terms.isEmpty()){
                 var span=q.extent(region);
@@ -43,7 +49,7 @@ record OrToIn(Evidence predicate,List<Term> terms){
         }
         return List.copyOf(matches);
     }
-    private static boolean flat(ParsedQuery q){
+    static boolean flat(ParsedQuery q){
         return q.ast().getFromItem() instanceof Table && SelectGuard.list(q.ast().getJoins()).stream()
                 .allMatch(j->j.getRightItem() instanceof Table && j.getOnExpressions().size()<=1);
     }
@@ -69,7 +75,7 @@ record OrToIn(Evidence predicate,List<Term> terms){
         }
         return result;
     }
-    private static Term term(ParsedQuery q,Expression e,Map<Column,QueryFacts.Ref> bindings){
+    static Term term(ParsedQuery q,Expression e,Map<Column,QueryFacts.Ref> bindings){
         Column col; List<? extends Expression> rhs;
         if(e instanceof EqualsTo eq && eq.getLeftExpression() instanceof Column c){
             col=c;rhs=List.of(eq.getRightExpression());
@@ -133,25 +139,34 @@ record OrToIn(Evidence predicate,List<Term> terms){
         });
     }
     static OfflineSqlCandidate rewrite(java.sql.Connection borrowed,String sql){
-        var queries=new ArrayList<ParsedQuery>();
+        record Pending(ParsedQuery query,List<OrToIn> regions){}
+        var queries=new ArrayList<Pending>();
         var tables=new TreeSet<String>();
         for(var branch:SelectGuard.predicateBranches(sql,true)){
             var q=new ParsedQuery(sql,branch);
             if(regions(q).isEmpty())continue;
-            if(!flat(q) || ColumnResolver.resolve(q,Map.of()).blockCount()!=1)throw noMatch();
-            queries.add(q);
+            var structural=ColumnResolver.inspectSources(q);
+            if(!flat(q) || structural.blockCount()!=1)throw noMatch();
+            var regions=match(q,structural,structural.bindings(),true);
+            if(regions.isEmpty())continue;
+            queries.add(new Pending(q,regions));
             tables.add(((Table)branch.getFromItem()).getFullyQualifiedName());
             for(var join:SelectGuard.list(branch.getJoins()))tables.add(((Table)join.getRightItem()).getFullyQualifiedName());
         }
         if(queries.isEmpty())throw noMatch();
+        if(borrowed==null)throw new IllegalArgumentException("该规则需要当前会话的表元数据；离线不推断。");
         var meta=MetadataReader.rewriteColumns(borrowed,tables);
         if(!meta.warnings().isEmpty())throw new IllegalArgumentException(meta.warnings().getFirst());
         record Edit(Evidence proof,String text){}
         var edits=new ArrayList<Edit>();
         var reasons=new ArrayList<String>();
-        for(var q:queries){
-            var facts=ColumnResolver.resolve(q,meta.columns());
-            for(var m:match(q,facts,facts.bindings())){
+        for(var pending:queries){
+            var q=pending.query();var bindings=ColumnResolver.resolve(q,meta.columns()).bindings();
+            for(var region:pending.regions()){
+                // Only resolve ownership again; keep the original AST nodes, lexemes and span.
+                var bound=region.terms.stream().map(t->new Term(bindings.get(t.ref.node()),t.original,t.values,t.family)).toList();
+                if(bound.stream().map(Term::key).distinct().count()==bound.size())continue;
+                var m=new OrToIn(region.predicate,bound);
                 var text=m.replacement(q,meta,reasons).orElseThrow(()->new IllegalArgumentException(reasons.getFirst()));
                 edits.add(new Edit(m.predicate,text));
             }

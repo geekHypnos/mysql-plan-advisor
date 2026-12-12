@@ -1,0 +1,51 @@
+[
+  {
+    "sql": "SELECT id AS k FROM t1 WHERE id IN (SELECT id FROM t2 WHERE (id=1) UNION ALL SELECT id FROM t2 WHERE (id IS NULL)) ORDER BY k",
+    "rows": [
+      1
+    ]
+  },
+  {
+    "sql": "SELECT id AS k FROM t1 WHERE id NOT IN (SELECT id FROM t2 WHERE (id=1) UNION ALL SELECT id FROM t2 WHERE (id IS NULL)) ORDER BY k",
+    "rows": []
+  },
+  {
+    "sql": "SELECT id AS k FROM t1 WHERE id NOT IN (SELECT id FROM t2 WHERE (id=8) UNION ALL SELECT id FROM t2 WHERE (id=9)) ORDER BY k",
+    "rows": [
+      null,
+      1,
+      2
+    ]
+  },
+  {
+    "sql": "SELECT id AS k FROM t1 WHERE NOT EXISTS (SELECT id FROM t2 WHERE (t2.id=t1.id) UNION ALL SELECT id FROM t2 WHERE (id=9)) ORDER BY k",
+    "rows": [
+      null,
+      2
+    ]
+  },
+  {
+    "sql": "SELECT id AS k FROM t1 WHERE EXISTS (SELECT id FROM t2 WHERE (t2.id=t1.id) UNION ALL SELECT id FROM t2 WHERE (id=9)) ORDER BY k",
+    "rows": [
+      1
+    ]
+  },
+  {
+    "sql": "SELECT d.id AS k FROM (SELECT DISTINCT id FROM t1 WHERE (id=1) UNION ALL SELECT id FROM t2 WHERE (id=1)) d ORDER BY k",
+    "rows": [
+      1,
+      1,
+      1
+    ]
+  },
+  {
+    "sql": "SELECT (SELECT id FROM t2 WHERE (id=1) UNION SELECT id FROM t2 WHERE (id=1)) AS k",
+    "rows": [
+      1
+    ]
+  },
+  {
+    "sql": "SELECT (SELECT id FROM t2 WHERE (id=1) UNION ALL SELECT id FROM t2 WHERE (id=1)) AS k",
+    "mysqlError": 1242
+  }
+]

@@ -1,0 +1,417 @@
+{
+  "commit": "c12ae96ca63adac5eda38ca07b6d0fdf33a8552b",
+  "jarSha256": "864d9ea6b4a6e4491312d33a24d88a3d12222d1b9f111e001f639a99e9bd08f3",
+  "controls": [
+    {
+      "input": "SELECT a FROM t",
+      "checked": [
+        "CLA.012"
+      ],
+      "fixed": [],
+      "local": [],
+      "verifiedLevels": {}
+    },
+    {
+      "input": "SELECT aa FROM t",
+      "checked": [
+        "CLA.012"
+      ],
+      "fixed": [],
+      "local": [],
+      "verifiedLevels": {}
+    },
+    {
+      "input": "SELECT aaa FROM t",
+      "checked": [
+        "CLA.012"
+      ],
+      "fixed": [
+        "CLA.012"
+      ],
+      "local": [
+        "CLA.012"
+      ],
+      "verifiedLevels": {
+        "CLA.012": "L2"
+      }
+    },
+    {
+      "input": "SELECT a FROM t WHERE a IN (0)",
+      "checked": [
+        "ARG.005"
+      ],
+      "fixed": [],
+      "local": [],
+      "verifiedLevels": {}
+    },
+    {
+      "input": "INSERT INTO t(a) VALUES (0)",
+      "checked": [
+        "ARG.012"
+      ],
+      "fixed": [],
+      "local": [],
+      "verifiedLevels": {}
+    },
+    {
+      "input": "REPLACE INTO t(a) VALUES (0)",
+      "checked": [
+        "ARG.012"
+      ],
+      "fixed": [],
+      "local": [],
+      "verifiedLevels": {}
+    },
+    {
+      "input": "CREATE TABLE t(a INT)",
+      "checked": [
+        "COL.006"
+      ],
+      "fixed": [],
+      "local": [],
+      "verifiedLevels": {}
+    },
+    {
+      "input": "CREATE TABLE t(a INT,KEY k0(a))",
+      "checked": [
+        "KEY.005"
+      ],
+      "fixed": [],
+      "local": [],
+      "verifiedLevels": {}
+    },
+    {
+      "input": "CREATE TABLE t(a INT,KEY k(a))",
+      "checked": [
+        "KEY.006"
+      ],
+      "fixed": [],
+      "local": [],
+      "verifiedLevels": {}
+    },
+    {
+      "input": "ALTER TABLE t ADD KEY k(a)",
+      "checked": [
+        "KEY.006"
+      ],
+      "fixed": [],
+      "local": [],
+      "verifiedLevels": {}
+    },
+    {
+      "input": "SELECT a FROM t WHERE a IN (0,1)",
+      "checked": [
+        "ARG.005"
+      ],
+      "fixed": [],
+      "local": [],
+      "verifiedLevels": {}
+    },
+    {
+      "input": "INSERT INTO t(a) VALUES (0),(1)",
+      "checked": [
+        "ARG.012"
+      ],
+      "fixed": [],
+      "local": [],
+      "verifiedLevels": {}
+    },
+    {
+      "input": "REPLACE INTO t(a) VALUES (0),(1)",
+      "checked": [
+        "ARG.012"
+      ],
+      "fixed": [],
+      "local": [],
+      "verifiedLevels": {}
+    },
+    {
+      "input": "CREATE TABLE t(a INT,b INT)",
+      "checked": [
+        "COL.006"
+      ],
+      "fixed": [],
+      "local": [],
+      "verifiedLevels": {}
+    },
+    {
+      "input": "CREATE TABLE t(a INT,KEY k0(a),KEY k1(a))",
+      "checked": [
+        "KEY.005"
+      ],
+      "fixed": [],
+      "local": [],
+      "verifiedLevels": {}
+    },
+    {
+      "input": "CREATE TABLE t(a INT,b INT,KEY k(a,b))",
+      "checked": [
+        "KEY.006"
+      ],
+      "fixed": [],
+      "local": [],
+      "verifiedLevels": {}
+    },
+    {
+      "input": "ALTER TABLE t ADD KEY k(a,b)",
+      "checked": [
+        "KEY.006"
+      ],
+      "fixed": [],
+      "local": [],
+      "verifiedLevels": {}
+    },
+    {
+      "input": "SELECT a FROM t WHERE a IN (0,1,2)",
+      "checked": [
+        "ARG.005"
+      ],
+      "fixed": [
+        "ARG.005"
+      ],
+      "local": [
+        "ARG.005"
+      ],
+      "verifiedLevels": {
+        "ARG.005": "L1"
+      }
+    },
+    {
+      "input": "INSERT INTO t(a) VALUES (0),(1),(2)",
+      "checked": [
+        "ARG.012"
+      ],
+      "fixed": [
+        "ARG.012"
+      ],
+      "local": [
+        "ARG.012"
+      ],
+      "verifiedLevels": {
+        "ARG.012": "L2"
+      }
+    },
+    {
+      "input": "REPLACE INTO t(a) VALUES (0),(1),(2)",
+      "checked": [
+        "ARG.012"
+      ],
+      "fixed": [
+        "ARG.012"
+      ],
+      "local": [
+        "ARG.012"
+      ],
+      "verifiedLevels": {
+        "ARG.012": "L2"
+      }
+    },
+    {
+      "input": "CREATE TABLE t(a INT,b INT,c INT)",
+      "checked": [
+        "COL.006"
+      ],
+      "fixed": [
+        "COL.006"
+      ],
+      "local": [
+        "COL.006"
+      ],
+      "verifiedLevels": {
+        "COL.006": "L3"
+      }
+    },
+    {
+      "input": "CREATE TABLE t(a INT,KEY k0(a),KEY k1(a),KEY k2(a))",
+      "checked": [
+        "KEY.005"
+      ],
+      "fixed": [
+        "KEY.005"
+      ],
+      "local": [
+        "KEY.005"
+      ],
+      "verifiedLevels": {
+        "KEY.005": "L2"
+      }
+    },
+    {
+      "input": "CREATE TABLE t(a INT,b INT,c INT,KEY k(a,b,c))",
+      "checked": [
+        "KEY.006"
+      ],
+      "fixed": [
+        "KEY.006"
+      ],
+      "local": [
+        "KEY.006"
+      ],
+      "verifiedLevels": {
+        "KEY.006": "L4"
+      }
+    },
+    {
+      "input": "ALTER TABLE t ADD KEY k(a,b,c)",
+      "checked": [
+        "KEY.006"
+      ],
+      "fixed": [
+        "KEY.006"
+      ],
+      "local": [
+        "KEY.006"
+      ],
+      "verifiedLevels": {
+        "KEY.006": "L4"
+      }
+    },
+    {
+      "input": "SELECT a FROM t WHERE a IN (1,2,NULL)",
+      "checked": [
+        "ARG.004",
+        "ARG.005"
+      ],
+      "fixed": [
+        "ARG.004"
+      ],
+      "local": [
+        "ARG.004"
+      ],
+      "verifiedLevels": {
+        "ARG.004": "L4"
+      }
+    },
+    {
+      "input": "SELECT a FROM t WHERE a NOT IN (1,2,3)",
+      "checked": [
+        "ARG.004",
+        "ARG.005"
+      ],
+      "fixed": [],
+      "local": [],
+      "verifiedLevels": {}
+    },
+    {
+      "input": "SELECT a FROM t WHERE a NOT IN (1,2,NULL)",
+      "checked": [
+        "ARG.004",
+        "ARG.005"
+      ],
+      "fixed": [
+        "ARG.004"
+      ],
+      "local": [
+        "ARG.004"
+      ],
+      "verifiedLevels": {
+        "ARG.004": "L4"
+      }
+    },
+    {
+      "input": "SELECT a FROM t WHERE a IN (1,NULL) OR b IN (1,2,3)",
+      "checked": [
+        "ARG.004",
+        "ARG.005"
+      ],
+      "fixed": [
+        "ARG.005"
+      ],
+      "local": [
+        "ARG.005"
+      ],
+      "verifiedLevels": {
+        "ARG.005": "L1"
+      }
+    },
+    {
+      "input": "SELECT a FROM t WHERE a IN (1,2,3) OR b IN (1,NULL)",
+      "checked": [
+        "ARG.004",
+        "ARG.005"
+      ],
+      "fixed": [
+        "ARG.004"
+      ],
+      "local": [
+        "ARG.004"
+      ],
+      "verifiedLevels": {
+        "ARG.004": "L4"
+      }
+    },
+    {
+      "input": "SELECT a FROM t WHERE (a IN (1,NULL)) IN (1,2,3)",
+      "checked": [
+        "ARG.004",
+        "ARG.005"
+      ],
+      "fixed": [
+        "ARG.005"
+      ],
+      "local": [
+        "ARG.005"
+      ],
+      "verifiedLevels": {
+        "ARG.005": "L1"
+      }
+    },
+    {
+      "input": "SELECT a FROM t",
+      "checked": [
+        "SUB.004"
+      ],
+      "fixed": [],
+      "local": [],
+      "verifiedLevels": {}
+    },
+    {
+      "input": "SELECT a FROM t WHERE a IN (SELECT b FROM u)",
+      "checked": [
+        "SUB.004"
+      ],
+      "fixed": [],
+      "local": [],
+      "verifiedLevels": {}
+    },
+    {
+      "input": "SELECT a FROM t WHERE a IN (SELECT b FROM u WHERE b IN (SELECT c FROM v))",
+      "checked": [
+        "SUB.004"
+      ],
+      "fixed": [
+        "SUB.004"
+      ],
+      "local": [
+        "SUB.004"
+      ],
+      "verifiedLevels": {
+        "SUB.004": "L3"
+      }
+    },
+    {
+      "input": "SELECT a FROM t WHERE a IN (SELECT b FROM u) AND a IN (SELECT c FROM v)",
+      "checked": [
+        "SUB.004"
+      ],
+      "fixed": [
+        "SUB.004"
+      ],
+      "local": [
+        "SUB.004"
+      ],
+      "verifiedLevels": {
+        "SUB.004": "L3"
+      }
+    }
+  ],
+  "sharedConfig": {
+    "max-in-count": 2,
+    "max-value-count": 2,
+    "max-index-cols-count": 2,
+    "max-index-count": 2,
+    "max-column-count": 2,
+    "max-subquery-depth": 2,
+    "spaghetti-query-length": 16
+  }
+}

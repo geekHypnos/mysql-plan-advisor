@@ -1,0 +1,15 @@
+{
+  "custom":{"allow-engines":["MyISAM"],"allow-charsets":["latin1"],"allow-collates":["latin1_bin"],"column-not-allow-type":["int"],"index-prefix":"ix_","unique-key-prefix":"uq_"},
+  "empty":{"allow-engines":[],"allow-charsets":[],"allow-collates":[],"column-not-allow-type":[],"index-prefix":"","unique-key-prefix":""},
+  "cases":[
+    ["CREATE TABLE t(a INT) ENGINE=MyISAM","TBL.002",true,false,false],
+    ["CREATE TABLE t(a INT) ENGINE=InnoDB","TBL.002",false,true,false],
+    ["CREATE TABLE t(a INT) DEFAULT CHARSET=latin1","TBL.005",true,false,true],
+    ["CREATE TABLE t(a INT) DEFAULT COLLATE=latin1_bin","TBL.008",true,false,true],
+    ["CREATE TABLE t(a INT)","COL.018",false,true,false],
+    ["CREATE TABLE t(a INT, INDEX idx_a(a))","STA.003",false,true,false],
+    ["CREATE TABLE t(a INT, INDEX ix_a(a))","STA.003",true,false,false],
+    ["CREATE TABLE t(a INT, UNIQUE KEY uq_a(a))","STA.003",true,false,false],
+    ["CREATE TABLE t(a INT, UNIQUE KEY uk_a(a))","STA.003",false,true,false]
+  ]
+}

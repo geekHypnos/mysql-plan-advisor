@@ -1,0 +1,37 @@
+[
+ {
+  "line": 537,
+  "sql": "DELETE city, country FROM city INNER JOIN country using (country_id) WHERE city.city_id = 1;",
+  "fixed": "select * from city join country using (country_id) where city.city_id = 1"
+ },
+ {
+  "line": 543,
+  "sql": "DELETE a1, a2 FROM city AS a1 INNER JOIN country AS a2 WHERE a1.country_id=a2.country_id",
+  "fixed": "select * from city as a1 join country as a2 where a1.country_id = a2.country_id"
+ },
+ {
+  "line": 546,
+  "sql": "DELETE FROM a1, a2 USING city AS a1 INNER JOIN country AS a2 WHERE a1.country_id=a2.country_id",
+  "fixed": "select * from city as a1 join country as a2 where a1.country_id = a2.country_id"
+ },
+ {
+  "line": 552,
+  "sql": "UPDATE city INNER JOIN country USING(country_id) SET city.city = 'Abha', city.last_update = '2006-02-15 04:45:25', country.country = 'Afghanistan' WHERE city.city_id=10;",
+  "fixed": "select * from city join country using (country_id) where city.city_id = 10"
+ },
+ {
+  "line": 555,
+  "sql": "UPDATE city INNER JOIN country ON city.country_id = country.country_id INNER JOIN address ON city.city_id = address.city_id SET city.city = 'Abha', city.last_update = '2006-02-15 04:45:25', country.country = 'Afghanistan' WHERE city.city_id=10;",
+  "fixed": "select * from city join country on city.country_id = country.country_id join address on city.city_id = address.city_id where city.city_id = 10"
+ },
+ {
+  "line": 573,
+  "sql": "INSERT INTO city (country_id) SELECT 10 FROM DUAL;",
+  "fixed": "select 10 from dual"
+ },
+ {
+  "line": 576,
+  "sql": "replace INTO city (country_id) SELECT 10 FROM DUAL;",
+  "fixed": "select 10 from dual"
+ }
+]

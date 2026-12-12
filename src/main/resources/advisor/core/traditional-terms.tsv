@@ -3,7 +3,7 @@ select_type	SIMPLE	单个查询块，没有子查询或 UNION。
 select_type	PRIMARY	包含子查询或集合运算的语句中，最外层的查询块。
 select_type	UNION	UNION 中第一个分支之后的查询块。
 select_type	DEPENDENT	旧词表中的依赖标记；需结合查询块和当前版本的完整 select_type 判断。
-select_type	DEPENDENT UNION	UNION 中依赖外层数据的后续分支。
+select_type	DEPENDENT UNION	UNION 中依赖外层数据的后续分支。	native
 select_type	UNION RESULT	合并 UNION 分支结果的步骤。
 select_type	SUBQUERY	子查询中的第一个查询块。
 select_type	DEPENDENT SUBQUERY	依赖外层值的子查询块；执行次数不能仅由此标签算出。
@@ -61,8 +61,8 @@ extra	Plan isn't ready yet	查看另一连接时计划尚未准备好。
 extra	Using intersect	索引合并采用交集。
 extra	Using union	索引合并采用并集。
 extra	Using sort_union	索引合并采用排序并集。
-extra	Backward index scan	沿索引的反方向扫描。
-extra	Using index for skip scan	通过索引跳跃扫描访问范围。
-extra	Select tables optimized away	优化阶段即可求得结果，无需按普通方式扫描这些表。
-extra	Recursive	该步骤是递归公用表表达式的递归部分。
-extra	Zero limit	LIMIT 为零，无需返回数据行。
+extra	Backward index scan	沿索引的反方向扫描。	native
+extra	Using index for skip scan	通过索引跳跃扫描访问范围。	native
+extra	Select tables optimized away	优化阶段即可求得结果，无需按普通方式扫描这些表。	native
+extra	Recursive	该步骤是递归公用表表达式的递归部分。	native
+extra	Zero limit	LIMIT 为零，无需返回数据行。	native

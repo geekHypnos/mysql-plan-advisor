@@ -1,0 +1,445 @@
+{
+  "commit": "c12ae96ca63adac5eda38ca07b6d0fdf33a8552b",
+  "jarSha256": "c52be7d0e948c3a649297eb64197679d4b827c6b28d83d7f1d59c99d634b289f",
+  "controls": [
+    {
+      "input": "SELECT x,y FROM t GROUP BY 1",
+      "checked": [
+        "RES.001"
+      ],
+      "fixed": [],
+      "local": []
+    },
+    {
+      "input": "SELECT x FROM t GROUP BY y-x",
+      "checked": [
+        "RES.001"
+      ],
+      "fixed": [],
+      "local": []
+    },
+    {
+      "input": "SELECT x-y y FROM t GROUP BY y",
+      "checked": [
+        "RES.001"
+      ],
+      "fixed": [
+        "RES.001"
+      ],
+      "local": [
+        "RES.001"
+      ]
+    },
+    {
+      "input": "SELECT f(x) y FROM t GROUP BY y",
+      "checked": [
+        "RES.001"
+      ],
+      "fixed": [],
+      "local": []
+    },
+    {
+      "input": "SELECT x FROM t GROUP BY f(y)",
+      "checked": [
+        "RES.001"
+      ],
+      "fixed": [],
+      "local": []
+    },
+    {
+      "input": "SELECT *,x FROM t GROUP BY x",
+      "checked": [
+        "RES.001"
+      ],
+      "fixed": [],
+      "local": []
+    },
+    {
+      "input": "SELECT x,* FROM t GROUP BY x",
+      "checked": [
+        "RES.001"
+      ],
+      "fixed": [
+        "RES.001"
+      ],
+      "local": [
+        "RES.001"
+      ]
+    },
+    {
+      "input": "SELECT t.* FROM t GROUP BY x",
+      "checked": [
+        "RES.001"
+      ],
+      "fixed": [],
+      "local": []
+    },
+    {
+      "input": "SELECT x*y FROM t GROUP BY x,y",
+      "checked": [
+        "RES.001"
+      ],
+      "fixed": [
+        "RES.001"
+      ],
+      "local": [
+        "RES.001"
+      ]
+    },
+    {
+      "input": "SELECT sum(y) FROM t GROUP BY x",
+      "checked": [
+        "RES.001"
+      ],
+      "fixed": [],
+      "local": []
+    },
+    {
+      "input": "SELECT X FROM t GROUP BY x",
+      "checked": [
+        "RES.001"
+      ],
+      "fixed": [
+        "RES.001"
+      ],
+      "local": [
+        "RES.001"
+      ]
+    },
+    {
+      "input": "SELECT x FROM t GROUP BY y having exists(select 1 from s)",
+      "checked": [
+        "RES.001"
+      ],
+      "fixed": [],
+      "local": []
+    },
+    {
+      "input": "CREATE TABLE t(status int)",
+      "checked": [
+        "CLA.011",
+        "KEY.002",
+        "KEY.007"
+      ],
+      "fixed": [
+        "KEY.002"
+      ],
+      "local": [
+        "KEY.002"
+      ]
+    },
+    {
+      "input": "CREATE TABLE t(`status` int)",
+      "checked": [
+        "CLA.011",
+        "KEY.002",
+        "KEY.007"
+      ],
+      "fixed": [
+        "CLA.011",
+        "KEY.007"
+      ],
+      "local": [
+        "CLA.011",
+        "KEY.007"
+      ]
+    },
+    {
+      "input": "CREATE TABLE t(k enum('a','b'))",
+      "checked": [
+        "CLA.011",
+        "KEY.002",
+        "KEY.007"
+      ],
+      "fixed": [
+        "CLA.011",
+        "KEY.007"
+      ],
+      "local": [
+        "CLA.011",
+        "KEY.007"
+      ]
+    },
+    {
+      "input": "CREATE TABLE t(active boolean)",
+      "checked": [
+        "CLA.011",
+        "KEY.002",
+        "KEY.007"
+      ],
+      "fixed": [
+        "KEY.002"
+      ],
+      "local": [
+        "KEY.002"
+      ]
+    },
+    {
+      "input": "CREATE TABLE t(active tinyint(1))",
+      "checked": [
+        "CLA.011",
+        "KEY.002",
+        "KEY.007"
+      ],
+      "fixed": [
+        "CLA.011",
+        "KEY.007"
+      ],
+      "local": [
+        "CLA.011",
+        "KEY.007"
+      ]
+    },
+    {
+      "input": "CREATE TABLE t(a text, fulltext key ix(a))",
+      "checked": [
+        "CLA.011",
+        "KEY.002",
+        "KEY.007"
+      ],
+      "fixed": [
+        "KEY.002"
+      ],
+      "local": [
+        "KEY.002"
+      ]
+    },
+    {
+      "input": "SELECT a b FROM t",
+      "checked": [
+        "ALI.001"
+      ],
+      "fixed": [
+        "ALI.001"
+      ],
+      "local": [
+        "ALI.001"
+      ]
+    },
+    {
+      "input": "SELECT a AS b FROM t",
+      "checked": [
+        "ALI.001"
+      ],
+      "fixed": [],
+      "local": []
+    },
+    {
+      "input": "SELECT f(x) y FROM t",
+      "checked": [
+        "ALI.001"
+      ],
+      "fixed": [],
+      "local": []
+    },
+    {
+      "input": "SELECT 1 y FROM t",
+      "checked": [
+        "ALI.001"
+      ],
+      "fixed": [],
+      "local": []
+    },
+    {
+      "input": "SELECT `select` `order` FROM t",
+      "checked": [
+        "ALI.001"
+      ],
+      "fixed": [
+        "ALI.001"
+      ],
+      "local": [
+        "ALI.001"
+      ]
+    },
+    {
+      "input": "SELECT COUNT(t.a) FROM t WHERE a=1",
+      "checked": [
+        "FUN.002",
+        "FUN.005",
+        "FUN.006"
+      ],
+      "fixed": [],
+      "local": []
+    },
+    {
+      "input": "SELECT COUNT(a_b) FROM t WHERE a=1",
+      "checked": [
+        "FUN.002",
+        "FUN.005",
+        "FUN.006"
+      ],
+      "fixed": [
+        "FUN.002"
+      ],
+      "local": [
+        "FUN.002"
+      ]
+    },
+    {
+      "input": "SELECT COUNT(*) FROM t WHERE a=1",
+      "checked": [
+        "FUN.002",
+        "FUN.005",
+        "FUN.006"
+      ],
+      "fixed": [
+        "FUN.002"
+      ],
+      "local": [
+        "FUN.002"
+      ]
+    },
+    {
+      "input": "SELECT COUNT(a) FROM t WHERE a=1",
+      "checked": [
+        "FUN.002",
+        "FUN.005",
+        "FUN.006"
+      ],
+      "fixed": [
+        "FUN.002",
+        "FUN.005"
+      ],
+      "local": [
+        "FUN.002",
+        "FUN.005"
+      ]
+    },
+    {
+      "input": "SELECT a FROM t GROUP BY SUM(col1)",
+      "checked": [
+        "FUN.002",
+        "FUN.005",
+        "FUN.006"
+      ],
+      "fixed": [
+        "FUN.006"
+      ],
+      "local": [
+        "FUN.006"
+      ]
+    },
+    {
+      "input": "SELECT ISNULL(SUM(a)) FROM t",
+      "checked": [
+        "FUN.002",
+        "FUN.005",
+        "FUN.006"
+      ],
+      "fixed": [],
+      "local": []
+    },
+    {
+      "input": "SELECT ISNULL( SUM(a) ) FROM t",
+      "checked": [
+        "FUN.002",
+        "FUN.005",
+        "FUN.006"
+      ],
+      "fixed": [
+        "FUN.006"
+      ],
+      "local": [
+        "FUN.006"
+      ]
+    },
+    {
+      "input": "SELECT SUM('literal') FROM t",
+      "checked": [
+        "FUN.002",
+        "FUN.005",
+        "FUN.006"
+      ],
+      "fixed": [
+        "FUN.006"
+      ],
+      "local": [
+        "FUN.006"
+      ]
+    },
+    {
+      "input": "SELECT SUM(`a`) FROM t",
+      "checked": [
+        "FUN.002",
+        "FUN.005",
+        "FUN.006"
+      ],
+      "fixed": [],
+      "local": []
+    },
+    {
+      "input": "SELECT 'sum(a)' FROM t",
+      "checked": [
+        "FUN.002",
+        "FUN.005",
+        "FUN.006"
+      ],
+      "fixed": [],
+      "local": []
+    },
+    {
+      "input": "SELECT id,data INTO @x,@y FROM t LIMIT 1",
+      "checked": [
+        "ALI.001",
+        "ERR.000"
+      ],
+      "fixed": [
+        "ERR.000"
+      ],
+      "local": [
+        "ERR.000"
+      ]
+    },
+    {
+      "input": "SELECT a || b FROM t",
+      "checked": [
+        "ARG.008"
+      ],
+      "fixed": [
+        "ARG.008"
+      ],
+      "local": [
+        "ARG.008"
+      ]
+    },
+    {
+      "input": "SELECT 'a || b' FROM t",
+      "checked": [
+        "ARG.008"
+      ],
+      "fixed": [],
+      "local": []
+    },
+    {
+      "input": "SELECT a FROM t WHERE a=b OR b=c=d",
+      "checked": [
+        "ARG.008"
+      ],
+      "fixed": [],
+      "local": []
+    },
+    {
+      "input": "SELECT col AS \u5217 FROM t",
+      "checked": [
+        "CLA.001",
+        "ERR.000"
+      ],
+      "fixed": [],
+      "local": []
+    },
+    {
+      "input": "SELECT col AS `\u5217` FROM t",
+      "checked": [
+        "CLA.001",
+        "ERR.000"
+      ],
+      "fixed": [
+        "CLA.001"
+      ],
+      "local": [
+        "CLA.001"
+      ]
+    }
+  ]
+}

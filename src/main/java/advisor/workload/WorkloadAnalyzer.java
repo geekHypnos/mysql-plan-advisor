@@ -7,11 +7,27 @@ import java.util.*;
 
 /** Read-only in the literal sense: this offline route has no connection API. */
 public final class WorkloadAnalyzer {
-    private final int fingerprintLimit;
+    private final boolean fixedSoarReview;
+    private final SoarBlacklist blacklist;
+    private final String clientDelimiter;
+    private final ReviewLimits limits;
+    private final DdlReviewPolicy policy;
     public WorkloadAnalyzer(){this(2048);}
     public WorkloadAnalyzer(int fingerprintLimit){
-        if(fingerprintLimit<0)throw new IllegalArgumentException("指纹长度阈值不得为负");
-        this.fingerprintLimit=fingerprintLimit;
+        this(new ReviewLimits(Map.of(ReviewLimits.Limit.FINGERPRINT_BYTES,fingerprintLimit)),DdlReviewPolicy.DEFAULT);
+    }
+    public WorkloadAnalyzer(ReviewLimits limits,DdlReviewPolicy policy){
+        this(limits,policy,SoarBlacklist.EMPTY);
+    }
+    public WorkloadAnalyzer(ReviewLimits limits,DdlReviewPolicy policy,SoarBlacklist blacklist){this(limits,policy,blacklist,false);}
+    public WorkloadAnalyzer(ReviewLimits limits,DdlReviewPolicy policy,SoarBlacklist blacklist,boolean fixedSoarReview){
+        this(limits,policy,blacklist,fixedSoarReview,";");
+    }
+    public WorkloadAnalyzer(ReviewLimits limits,DdlReviewPolicy policy,SoarBlacklist blacklist,boolean fixedSoarReview,String clientDelimiter){
+        StatementRewriteSequence.validateClientDelimiter(clientDelimiter);
+        this.clientDelimiter=clientDelimiter;
+        this.fixedSoarReview=fixedSoarReview;this.blacklist=Objects.requireNonNull(blacklist);
+        this.limits=Objects.requireNonNull(limits);this.policy=Objects.requireNonNull(policy);
     }
     private final MysqlAdvisor sdk=new MysqlAdvisor();
     public record Stage(String status,String reasonCode,String explanation){}
@@ -41,24 +57,31 @@ public final class WorkloadAnalyzer {
     }
     private Item inspect(WorkloadRanking.Row row){
         var c=row.template();
+        String excluded=blacklist.skipReason(c);
+        if(excluded!=null){
+            var skipped=skip(excluded,"按配置跳过此类 SQL；仍计入耗时排名，不生成建议、不访问数据库。");
+            return new Item(row.rank(),c.checksum(),c.calls(),c.seconds(),row.meanMs(),row.sharePct(),skipped,List.of(),skipped,skipped);
+        }
         List<Observation> hits=new ArrayList<>();
         String sql=c.sample();
         Stage diagnosis,rewrite,verify=skip("OFFLINE_MODE","离线模式未访问数据库；没有执行或测量任何 SQL。");
         // Even a truncated fingerprint can prove the lower bound is over the threshold.
-        for(var f:sdk.reviewPerconaFingerprint(c.fingerprint(),fingerprintLimit))hits.add(observe(f,"fingerprint"));
+        for(var f:sdk.reviewPerconaFingerprint(c.fingerprint(),limits.get(ReviewLimits.Limit.FINGERPRINT_BYTES)))hits.add(observe(f,"fingerprint"));
         if(sql==null || sql.codePointCount(0,sql.length())>=10000){
             boolean missing=sql==null;
             diagnosis=skip(missing?"NO_SAMPLE":"POSSIBLY_TRUNCATED",missing?"没有代表 SQL；仅可检查已导入指纹。":"代表 SQL 达到固定版导出长度上限，不能当作完整语句审核。");
             rewrite=diagnosis;
         }else{
             String source="example.query";
+            // This callback reads raw client text before tokenization. It does not admit SQL.
+            for(var f:sdk.reviewClientDelimiter(sql,clientDelimiter))hits.add(observe(f,source));
             try{
                 var lexer=CCJSqlParserUtil.newParser(sql);
                 String first=lexer.getNextToken().image.toUpperCase(Locale.ROOT);
                 boolean client=first.equals("USE") || first.equals("SHOW") && lexer.getToken(1).image.equalsIgnoreCase("DATABASES");
                 List<Finding> semantic=first.equals("ALTER") && lexer.getToken(1).image.equalsIgnoreCase("VSCHEMA")?VschemaReview.review(sql):
-                        first.equals("STREAM")?StreamProjectionReview.review(sql):client?sdk.reviewClientDelimiter(sql):Set.of("SELECT","WITH","(").contains(first)?
-                        sdk.reviewSql(sql):sdk.reviewMutationSql(sql);
+                        first.equals("STREAM")?StreamProjectionReview.review(sql):client?List.of():Set.of("SELECT","WITH","(").contains(first)?
+                        sdk.reviewSql(sql,limits,fixedSoarReview):sdk.reviewMutationSql(sql,policy,limits,fixedSoarReview);
                 for(var f:semantic)if(!f.code().equals("CLA.012"))hits.add(observe(f,source));
                 diagnosis=new Stage("COMPLETED",hits.isEmpty()?"NO_STATIC_FINDING":"STATIC_FINDINGS",
                         hits.isEmpty()?"本次静态审核未命中；不是性能无问题的证明。":"静态审核已命中；不据此推断实际扫描或耗时。");
@@ -98,7 +121,8 @@ public final class WorkloadAnalyzer {
     }
     private static Observation observe(Finding f,String source){
         boolean fingerprint=f.code().equals("CLA.012");
-        return new Observation(f.code(),fingerprint?f.message()+f.recommendation():f.recommendation(),f.evidence().stream()
-                .map(e->fingerprint && e.value() instanceof Number n?new Location(source,e.span(),e.metric(),n,e.unit()):new Location(source,e.span(),e.metric())).toList());
+        boolean batch=f.code().equals("ARG.012");
+        return new Observation(f.code(),fingerprint||batch?f.message()+f.recommendation():f.recommendation(),f.evidence().stream()
+                .map(e->(fingerprint || batch && e.metric().equals("input_row_count")) && e.value() instanceof Number n?new Location(source,e.span(),e.metric(),n,e.unit()):new Location(source,e.span(),e.metric())).toList());
     }
 }

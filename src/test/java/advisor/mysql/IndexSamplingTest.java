@@ -23,7 +23,7 @@ class IndexSamplingTest {
     @Test void zeroColumnPolicySkipsMetadataAndSamplingButNotInputValidation()throws Exception{
         var disabled=new AnalyzeOptions(1000,10,10000,767,3072,0);
         var report=sdk.sampleIndexCandidates(()->{throw new AssertionError("unexpected connection");},SQL,disabled,10,0);
-        assertTrue(report.samples().isEmpty());assertTrue(report.indexCandidates().isEmpty());
+        assertEquals(0,report.aggregateRequests());assertTrue(report.samples().isEmpty());assertTrue(report.indexCandidates().isEmpty());
         assertFalse(report.warnings().isEmpty());
         assertTrue(sdk.reviewQueryIndexes(f.connection(),SQL,disabled).indexCandidates().isEmpty());
         assertThrows(UnboundParameterException.class,()->sdk.reviewQueryIndexes(f.connection(),SQL.replace("=99","=?"),disabled));
@@ -33,7 +33,7 @@ class IndexSamplingTest {
         f.sampleCounts=new int[]{10,9,2,3,8}; // columns in alphabetical order: high_key, low_key, r, s
         var report=sample(SQL,10,20);
         assertEquals(List.of("high_key","low_key","s"),report.indexCandidates().getFirst().columns());
-        assertEquals(4,report.samples().size());
+        assertEquals(1,report.aggregateRequests());assertEquals(4,report.samples().size());
         assertTrue(report.samples().stream().anyMatch(s->s.table().equals("fixture.t") && s.column().equals("high_key") && s.distinctNonNull()==9 && s.rows()==10));
         assertEquals(List.of("SELECT /*+ MAX_EXECUTION_TIME(1000) */ COUNT(*), COUNT(DISTINCT `high_key`), COUNT(DISTINCT `low_key`), COUNT(DISTINCT `r`), COUNT(DISTINCT `s`) FROM (SELECT `high_key`, `low_key`, `r`, `s` FROM `fixture`.`t` LIMIT 11) AS sample_rows"),probes());
         assertEquals(1,f.closed);assertFalse(f.queries.contains(SQL));
@@ -48,7 +48,7 @@ class IndexSamplingTest {
     @Test void emptyTruncatedOrInvalidCountsAreNotUsedAsZeroOrAsAnEstimate()throws Exception{
         for(int[] counts:List.of(new int[]{0,0,0,0,0},new int[]{11,9,2,3,8},new int[]{10,11,2,3,8})){
             f.sampleCounts=counts;var r=sample(SQL,10,100);
-            assertTrue(r.samples().isEmpty());assertFalse(r.warnings().isEmpty());
+            assertEquals(1,r.aggregateRequests());assertTrue(r.samples().isEmpty());assertFalse(r.warnings().isEmpty());
             assertEquals(List.of("low_key","high_key","r"),r.indexCandidates().getFirst().columns());
         }
     }
@@ -78,6 +78,15 @@ class IndexSamplingTest {
             assertEquals(List.of("low_key","high_key"),r.indexCandidates().getFirst().columns());
         }
     }
+    @Test void fixedNullableShortcutIsExplicitAndIsNeverReportedAsMeasured()throws Exception{
+        f.tableDefinition="CREATE TABLE t (high_key int, low_key int, UNIQUE KEY uk (high_key)) ENGINE=InnoDB";
+        f.sampleCounts=new int[]{4,2};
+        var r=sdk.sampleOnIsolatedSnapshot(f.connection(),"SELECT low_key FROM t WHERE high_key=2 AND low_key=3",false,AnalyzeOptions.DEFAULT,8,0,true);
+        assertEquals(List.of(new SampledIndexes.UniqueColumn("t","high_key")),r.fixedNullableAssumptions());
+        assertTrue(r.uniqueColumns().isEmpty());assertEquals(1,r.samples().size());assertEquals("low_key",r.samples().getFirst().column());
+        assertEquals(1,r.aggregateRequests());assertFalse(probes().getFirst().contains("high_key"));
+        assertEquals(List.of("high_key","low_key"),r.indexCandidates().getFirst().columns());
+    }
     @Test void declaredWideColumnNoMaterializationAndUnknownSlotDoesNotJump()throws Exception{
         f.columnRows.get(0)[1]="varchar";f.columnRows.get(0)[3]="3000";f.columnRows.get(0)[4]="12000";
         f.sampleCounts=new int[]{100,95,3};
@@ -94,10 +103,24 @@ class IndexSamplingTest {
         assertThrows(SQLTimeoutException.class,()->sample(SQL,10,0));
         assertEquals(2,probes().size());assertEquals(2,f.closed);
     }
+    @Test void metadataTimeoutStopsAtFailingReadEvenBeforeTheFirstAggregate(){
+        for(var stage:List.of("SHOW CREATE TABLE","information_schema.columns","information_schema.statistics")){
+            f.queries.clear();f.failingDictionaryFragment=stage;f.dictionaryError=new SQLTimeoutException("private");
+            assertThrows(SQLTimeoutException.class,()->sample(SQL,10,0),stage);
+            assertTrue(f.queries.getLast().contains(stage));assertTrue(probes().isEmpty());
+        }
+        assertEquals(3,f.closed);
+    }
+    @Test void permissionErrorWithChainedDisconnectDoesNotMasqueradeAsPartialSample(){
+        f.sampleError=new SQLException("private","42000",1142);
+        f.sampleError.setNextException(new SQLRecoverableException("lost","08006"));
+        assertThrows(SQLException.class,()->sample(SQL,10,0));
+        assertEquals(1,f.closed);
+    }
     @Test void lobIsNotMaterializedEvenWhenItsDeclaredWidthFits()throws Exception{
         var t=f.columnRows.getFirst();t[1]="tinytext";t[3]="255";t[4]="255";t[8]="1";
         var r=sample("SELECT * FROM t WHERE low_key='a'",10,100);
-        assertTrue(probes().isEmpty());assertTrue(r.samples().isEmpty());assertFalse(r.warnings().isEmpty());
+        assertTrue(probes().isEmpty());assertEquals(0,r.aggregateRequests());assertTrue(r.samples().isEmpty());assertFalse(r.warnings().isEmpty());
         assertFalse(r.indexCandidates().isEmpty(),"bounded prefix index suggestion remains available");
     }
     @Test void rankingPrecedesColumnCapAndSortOnlyDoesNotReadRows()throws Exception{
@@ -142,5 +165,24 @@ class IndexSamplingTest {
         }
         f.columnRows.getFirst()[4]="8";f.sampleCounts=new int[]{10,2};
         assertEquals(1,sample("SELECT * FROM t WHERE low_key='a'",4096,0).samples().size());
+    }
+    @Test void optionalGuardSeparatesBoundChecksFromAggregatesAndFailsClosed()throws Exception{
+        f.sampleCounts=new int[]{10,9,2,3,8};
+        var c=f.connection();
+        var sampled=sdk.sampleOnIsolatedSnapshot(c,SQL,false,AnalyzeOptions.DEFAULT,10,20,false,SampledIndexes.RowGuard.SOAR_HALF);
+        assertEquals(1,sampled.rowGuardRequests());assertEquals(1,sampled.aggregateRequests());
+        assertEquals("SELECT /*+ MAX_EXECUTION_TIME(1000) */ 1 FROM `fixture`.`t` LIMIT 10,1",probes().getFirst());
+        for(boolean over:List.of(true,false)){
+            f.queries.clear();f.overGuardLimit=over;
+            if(!over)f.guardError=new SQLException("hidden","42000",1142);
+            var skipped=sdk.sampleOnIsolatedSnapshot(c,SQL,false,AnalyzeOptions.DEFAULT,10,20,false,SampledIndexes.RowGuard.SOAR_HALF);
+            assertEquals(over?4:0,skipped.fixedRowAssumptions().size());
+            assertEquals(1,skipped.rowGuardRequests());assertEquals(0,skipped.aggregateRequests());
+            assertEquals(1,probes().size());assertTrue(skipped.samples().isEmpty());
+            assertFalse(skipped.warnings().isEmpty());assertFalse(skipped.warnings().toString().contains("hidden"));
+        }
+        f.queries.clear();f.guardError=new SQLTimeoutException();
+        assertThrows(SQLTimeoutException.class,()->sdk.sampleOnIsolatedSnapshot(c,SQL,false,AnalyzeOptions.DEFAULT,10,20,false,SampledIndexes.RowGuard.SOAR_HALF));
+        assertEquals(1,probes().size());assertEquals(0,f.closed);
     }
 }

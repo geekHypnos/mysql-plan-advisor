@@ -17,6 +17,10 @@ import static org.junit.jupiter.api.Assertions.*;
 class WorkloadReleaseIT {
     static final ObjectMapper M=new ObjectMapper();
     static final Path SAMPLE=Path.of("benchmarks/business-sql/public-cases/percona/grouped-year.sql");
+    static String jarSha256()throws IOException,java.security.NoSuchAlgorithmException{
+        return HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256")
+                .digest(Files.readAllBytes(Path.of("target/mysql-plan-advisor-0.1-SNAPSHOT.jar"))));
+    }
     static void add(ArrayNode rows,String id,String fp,String sum,int calls,String sql){
         var c=rows.addObject().put("attribute","fingerprint").put("checksum",id).put("fingerprint",fp).put("query_count",calls);
         c.putObject("metrics").putObject("Query_time").put("sum",sum);
@@ -52,7 +56,7 @@ class WorkloadReleaseIT {
                 var cfg=run.resolve("profile.json");M.writeValue(cfg.toFile(),profile);
                 var stdout=run.resolve("report.json");var privateFile=run.resolve("complete.json");
                 var proc=new ProcessBuilder(Path.of(System.getProperty("java.home"),"bin","java").toString(),"-jar",
-                    "target/mysql-plan-advisor-0.1-SNAPSHOT.jar","workload","--mode","compare","--isolated-readonly","--password-stdin",
+                    "target/mysql-plan-advisor-0.1-SNAPSHOT.jar","workload","--mode","compare","--soar-profile","--isolated-readonly","--password-stdin",
                     "--target-profile",cfg.toString(),"--digest",digest.toString(),"--include-sql","--private-report",privateFile.toString(),"--format","json")
                     .redirectOutput(stdout.toFile()).redirectError(run.resolve("stderr.txt").toFile()).start();
                 try{
@@ -63,6 +67,9 @@ class WorkloadReleaseIT {
                 assertEquals("AA",report.at("/items/0/checksum").asText());assertTrue(report.at("/items/0/findings").toString().contains("CLA.015"));
                 assertEquals("NO_SAMPLE",report.at("/items/2/verification/reasonCode").asText());
                 assertFalse(publicSql.has("_private"));assertFalse(publicSql.toString().contains("2021-01-01"));assertTrue(publicSql.at("/measurement/equalResults").asBoolean());
+                assertEquals("CAPTURED",publicSql.at("/profiling/reasonCode").asText(),publicSql::toString);
+                assertTrue(publicSql.at("/profiling/stages").size()>0);
+                counterFields(publicSql.required("measurement"));
                 assertEquals(8,publicSql.at("/measurement/measuredPairs").asInt());assertEquals(2,publicSql.at("/measurement/resultGroups").asInt());
                 for(String side:List.of("before","after")){
                     var m=publicSql.at("/measurement/"+side);assertTrue(m.path("accessPlan").get(0).has("path"));
@@ -105,8 +112,153 @@ class WorkloadReleaseIT {
                     M.writeValue(run.resolve("independent-counters.json").toFile(),observed);
                 }
                 try(var r=s.executeQuery("SELECT flag FROM tasks")){assertTrue(r.next());assertEquals(0,r.getInt(1));}
+                explicitCompare(run,profile,s,old);
+                directGroupControl(run,s);
+                collationFailure(run,profile,s);
+                s.execute("REVOKE SELECT ON performance_schema.events_statements_history FROM 'reader'@'%'");
+                missingCounters(run,cfg,digest,false);
+                missingCounters(run,run.resolve("explicit-target.json"),run.resolve("explicit-input.json"),true);
                 Files.writeString(run.resolve("server.txt"),version+"\n");
             }
         }
     }
+    private static void counterFields(JsonNode m){
+        assertEquals("performance_schema.events_statements_history",m.required("counterSource").asText());
+        assertEquals("STATEMENT",m.required("counterScope").asText());
+        assertEquals("ALTERNATING_OPTIMIZED_FIRST",m.required("pairOrder").asText());
+        assertEquals("ROWS_EXAMINED",m.at("/metrics/rowsExamined/column").asText());
+        assertEquals("rows/statement",m.at("/metrics/rowsExamined/unit").asText());
+        assertEquals("TIMER_WAIT",m.at("/metrics/serverMs/column").asText());
+        assertEquals("ps",m.at("/metrics/serverMs/sourceUnit").asText());
+        assertEquals("ms/statement",m.at("/metrics/serverMs/unit").asText());
+        for(String name:List.of("before","after")){
+            var side=m.required(name);var counters=side.required("counters");
+            if(side.hasNonNull("rowsExaminedMedian") && side.hasNonNull("serverMsMedian")){
+                assertEquals("COMPLETE",counters.required("status").asText());
+                assertEquals(8,counters.required("rowsExaminedSamples").asInt());
+                assertEquals(8,counters.required("serverMsSamples").asInt());
+                assertTrue(counters.required("reasons").isEmpty());
+            }
+        }
+    }
+    private static void missingCounters(Path run,Path cfg,Path digest,boolean explicit)throws Exception{
+        var cmd=new ArrayList<>(List.of(Path.of(System.getProperty("java.home"),"bin","java").toString(),"-jar",
+                "target/mysql-plan-advisor-0.1-SNAPSHOT.jar","workload","--mode","compare","--isolated-readonly","--password-stdin",
+                "--target-profile",cfg.toString(),"--digest",digest.toString(),"--format","json"));
+        if(explicit)cmd.addAll(List.of("--soar-rewrite","or2in"));
+        String name=explicit?"denied-explicit":"denied-year";
+        var output=run.resolve(name+".json");
+        var proc=new ProcessBuilder(cmd).redirectOutput(output.toFile()).redirectError(run.resolve(name+".err").toFile()).start();
+        try{
+            try(var w=proc.getOutputStream()){w.write("fixture-pass\n".getBytes(StandardCharsets.UTF_8));}
+            assertTrue(proc.waitFor(90,TimeUnit.SECONDS));assertEquals(0,proc.exitValue());
+        }finally{if(proc.isAlive())proc.destroyForcibly();}
+        var report=M.readTree(output.toFile());
+        assertEquals(1,report.at("/coverage/resultCompared").asInt(-1));
+        assertEquals(0,report.at("/coverage/equalWithCompleteCounters").asInt(-1));
+        var item=report.at(explicit?"/items/0":"/items/1");
+        assertEquals("INCOMPLETE_COUNTERS",item.at("/verification/reasonCode").asText());
+        assertTrue(item.at("/verification/explanation").asText().contains("无权"));
+        var m=item.required("measurement");counterFields(m);
+        assertTrue(m.required("equalResults").asBoolean());assertTrue(m.required("measuredSpeedup").isNull());
+        for(String k:List.of("rowsExamined","rowsExaminedPct","serverMs","serverMsPct"))
+            assertTrue(m.required("changeAfterMinusBefore").required(k).isNull());
+        for(String k:List.of("before","after")){
+            var side=m.required(k);
+            assertFalse(side.required("accessPlan").isEmpty());
+            assertTrue(side.required("rowsExaminedMedian").isNull() && side.required("serverMsMedian").isNull());
+            assertEquals("UNAVAILABLE",side.at("/counters/status").asText());
+            assertEquals(0,side.at("/counters/rowsExaminedSamples").asInt(-1));
+            assertEquals(0,side.at("/counters/serverMsSamples").asInt(-1));
+            assertEquals("COUNTERS_PERMISSION_DENIED",side.at("/counters/reasons/0").asText());
+            assertEquals(8,side.required("rounds").size());
+            for(var round:side.get("rounds")){
+                assertTrue(round.required("rowsExamined").isNull() && round.required("serverMs").isNull());
+                assertEquals("COUNTERS_PERMISSION_DENIED",round.required("reasonCode").asText());
+            }
+        }
+    }
+    private static void collationFailure(Path run,ObjectNode profile,Statement admin)throws Exception{
+        admin.execute("CREATE TABLE domain_pair(a VARCHAR(20) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci,"+
+                "b VARCHAR(20) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci)");
+        String sql="SELECT a FROM domain_pair WHERE a=b";
+        assertEquals(1267,assertThrows(SQLException.class,()->admin.executeQuery("EXPLAIN FORMAT=JSON "+sql)).getErrorCode());
+        var d=M.createObjectNode();add(d.putArray("classes"),"CD","select a from domain_pair where a=b","1",1,sql);
+        profile.withObjectProperty("samples").putObject("CD").put("schema","fixture").put("sha256",HexFormat.of().formatHex(
+                MessageDigest.getInstance("SHA-256").digest(sql.getBytes(StandardCharsets.UTF_8))));
+        var pf=run.resolve("collation-target.json");var digest=run.resolve("collation-input.json");var pub=run.resolve("collation-report.json");
+        M.writeValue(pf.toFile(),profile);M.writeValue(digest.toFile(),d);
+        var process=new ProcessBuilder(Path.of(System.getProperty("java.home"),"bin","java").toString(),"-jar",
+                "target/mysql-plan-advisor-0.1-SNAPSHOT.jar","workload","--mode","analyze","--soar-rule-policy",
+                "--isolated-readonly","--password-stdin","--target-profile",pf.toString(),"--digest",digest.toString(),"--format","json")
+                .redirectOutput(pub.toFile()).redirectError(run.resolve("collation-stderr.log").toFile()).start();
+        try{
+            try(var w=process.getOutputStream()){w.write("fixture-pass\n".getBytes(StandardCharsets.UTF_8));}
+            assertTrue(process.waitFor(45,TimeUnit.SECONDS));assertEquals(1,process.exitValue());
+        }finally{if(process.isAlive())process.destroyForcibly();}
+        var row=M.readTree(pub.toFile()).at("/items/0");
+        assertEquals(1267,row.at("/diagnosis/mysqlErrno").asInt());
+        var finding=java.util.stream.StreamSupport.stream(row.path("findings").spliterator(),false)
+                .filter(f->"ARG.003".equals(f.path("code").asText())).findFirst().orElseThrow();
+        assertTrue(finding.path("locations").findValuesAsText("value").containsAll(List.of("utf8mb4_general_ci","utf8mb4_unicode_ci")));
+        assertFalse(row.has("originalPlan"));assertFalse(row.has("measurement"));
+    }
+
+    private static void directGroupControl(Path run,Statement admin)throws Exception{
+        String sql="SELECT count(*) FROM probe_rows WHERE 0=1 GROUP BY 'constant'";
+        var input=M.createObjectNode();add(input.putArray("classes"),"AC","select count(*) from probe_rows where ?=? group by ?","1",1,sql);
+        var digest=run.resolve("direct-input.json");M.writeValue(digest.toFile(),input);
+        var priv=run.resolve("direct-private.json");var pub=run.resolve("direct-public.json");
+        var process=new ProcessBuilder(Path.of(System.getProperty("java.home"),"bin","java").toString(),"-jar","target/mysql-plan-advisor-0.1-SNAPSHOT.jar",
+                "workload","--direct-groupbyconst","--digest",digest.toString(),"--include-sql","--private-report",priv.toString(),"--format","json")
+                .redirectOutput(pub.toFile()).redirectError(run.resolve("direct-stderr.log").toFile()).start();
+        try{assertTrue(process.waitFor(45,TimeUnit.SECONDS));assertEquals(0,process.exitValue());}finally{if(process.isAlive())process.destroyForcibly();}
+        var item=M.readTree(pub.toFile()).at("/items/0");assertEquals("SEMANTICS_CHANGE_PREVIEW",item.at("/directGroupByConst/reasonCode").asText());
+        assertEquals("OFFLINE_MODE",item.at("/verification/reasonCode").asText());assertFalse(item.at("/directGroupByConst/executable").asBoolean(true));
+        String preview=M.readTree(priv.toFile()).at("/items/0/_private/directGroupByConstSql").asText();
+        assertEquals("SELECT count(*) FROM probe_rows WHERE 0=1",preview);
+        // Independent test admin only: the compatibility function changes cardinality on empty input.
+        try(var rows=admin.executeQuery(sql)){assertFalse(rows.next());}
+        try(var rows=admin.executeQuery(preview)){assertTrue(rows.next());assertEquals(0,rows.getLong(1));assertFalse(rows.next());}
+    }
+
+    private static void explicitCompare(Path run,ObjectNode profile,Statement admin,boolean old)throws Exception{
+        admin.execute("CREATE TABLE probe_rows(bucket INT,label VARCHAR(10),score INT,INDEX idx_bucket(bucket)) ENGINE=InnoDB");
+        admin.execute("INSERT INTO probe_rows VALUES(4711,NULL,3),(4712,NULL,3),(4711,'',3),(4713,'other',4)");
+        String sql="SELECT label,score FROM probe_rows WHERE bucket=4711 OR bucket=4712";
+        var d=M.createObjectNode();add(d.putArray("classes"),"EF","select label,score from probe_rows where bucket=? or bucket=?","1",1,sql);
+        profile.withObjectProperty("samples").putObject("EF").put("schema","fixture").put("sha256",HexFormat.of().formatHex(
+                MessageDigest.getInstance("SHA-256").digest(sql.getBytes(StandardCharsets.UTF_8))));
+        var pf=run.resolve("explicit-target.json");var digest=run.resolve("explicit-input.json");M.writeValue(pf.toFile(),profile);M.writeValue(digest.toFile(),d);
+        var pub=run.resolve("explicit-public.json");var priv=run.resolve("explicit-private.json");
+        var process=new ProcessBuilder(Path.of(System.getProperty("java.home"),"bin","java").toString(),"-jar","target/mysql-plan-advisor-0.1-SNAPSHOT.jar",
+                "workload","--mode","compare","--soar-rewrite","or2in","--isolated-readonly","--password-stdin","--target-profile",pf.toString(),
+                "--digest",digest.toString(),"--include-sql","--private-report",priv.toString(),"--format","json").redirectOutput(pub.toFile())
+                .redirectError(run.resolve("explicit-stderr.log").toFile()).start();
+        try{
+            try(var w=process.getOutputStream()){w.write("fixture-pass\n".getBytes(StandardCharsets.UTF_8));}
+            assertTrue(process.waitFor(90,TimeUnit.SECONDS));assertEquals(0,process.exitValue());
+        }finally{if(process.isAlive())process.destroyForcibly();}
+        var item=M.readTree(pub.toFile()).at("/items/0");var m=item.path("measurement");
+        counterFields(m);
+        assertEquals(3,m.path("resultRows").asInt(),item::toString);assertTrue(m.path("equalResults").asBoolean());assertEquals(8,m.path("measuredPairs").asInt());
+        int idx=item.path("candidates").size()-1;assertEquals("$.items[0].candidates["+idx+"]",m.path("candidatePath").asText());
+        assertEquals("or2in",item.path("candidates").get(idx).path("ruleCode").asText());
+        assertFalse(item.toString().contains("4711"));assertFalse(m.has("resultGroups"));
+        var privateItem=M.readTree(priv.toFile()).at("/items/0/_private");String after=privateItem.path("candidateSql").get(idx).textValue();
+        assertTrue(after.toUpperCase(Locale.ROOT).contains(" IN "));
+        for(String side:List.of("before","after")){
+            assertTrue(privateItem.path(side+"FullPlan").has("query_block"));var obs=m.path(side);
+            assertTrue(obs.at("/accessPlan/0/path").isTextual());assertEquals(8,obs.path("rounds").size());
+            String tested=side.equals("before")?sql:after;var independent=new HashMap<String,Integer>();
+            try(var r=admin.executeQuery(tested)){while(r.next()){assertEquals(3,r.getInt(2));independent.merge(r.getString(1),1,Integer::sum);}}
+            assertEquals(2,independent.size());assertEquals(2,independent.get(null));assertEquals(1,independent.get(""));
+            if(obs.path("rowsExaminedMedian").isNumber()){
+                try(var r=admin.executeQuery("SELECT SQL_TEXT,ROWS_EXAMINED,TIMER_WAIT FROM performance_schema.events_statements_history WHERE THREAD_ID=(SELECT THREAD_ID FROM performance_schema.threads WHERE PROCESSLIST_ID=CONNECTION_ID()) ORDER BY EVENT_ID DESC LIMIT 1")){
+                    assertTrue(r.next());assertEquals(tested,r.getString(1));assertEquals(r.getLong(2),obs.path("rowsExaminedMedian").asLong());assertTrue(r.getLong(3)>0);
+                }
+            }else assertTrue(old);
+        }
+    }
+
 }

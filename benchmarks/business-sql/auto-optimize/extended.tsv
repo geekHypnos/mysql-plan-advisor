@@ -1,0 +1,13 @@
+id	shape	count	sql
+year	group	2	SELECT state, COUNT(*) FROM orders WHERE YEAR(created_at)=2024 GROUP BY state
+day	group	2	SELECT state, COUNT(*) AS n FROM orders WHERE DATE(created_at)='2024-02-29' GROUP BY state
+nonnull	group	3	SELECT state, COUNT(id) AS n FROM orders GROUP BY state
+having	group	1	SELECT state, COUNT(*) AS n FROM orders GROUP BY state HAVING state=1
+empty	group	0	SELECT k, COUNT(id) AS n FROM empty_set GROUP BY k
+nulls	group	1	SELECT k, COUNT(id) AS n FROM nulls_set GROUP BY k
+nullable	group	-1	SELECT k, COUNT(k) AS n FROM nulls_set GROUP BY k
+inner	join	3	SELECT a.id,b.k FROM orders a INNER JOIN tags b ON a.state=b.k WHERE DATE(a.created_at)='2024-02-29'
+semi	semi	4	SELECT a.id FROM orders a WHERE a.state IN (SELECT b.k FROM tags b)
+semi_null	semi	0	SELECT a.id FROM nulls_set a WHERE a.k IN (SELECT b.k FROM tags b)
+page	page	10	SELECT id,state FROM orders ORDER BY id DESC LIMIT 1000,10
+tied	page	-1	SELECT id,state FROM orders ORDER BY state LIMIT 1000,10

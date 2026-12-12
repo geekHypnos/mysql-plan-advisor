@@ -1,0 +1,148 @@
+{"ddl":[],"prefix":"idx_","sql":"select * from t where a=1"}
+{"ddl":["alter table `biz`.`orders` add index `idx_total` (`total`)"],"prefix":"idx_","sql":"select * from biz.orders o where o.total \u003e= 100"}
+{"ddl":[],"prefix":"idx_","sql":"update t set b=1 where a=1"}
+{"ddl":[],"prefix":"idx_","sql":"select * from t order by a"}
+{"ddl":[],"prefix":"idx_","sql":"select a from t group by a"}
+{"ddl":["alter table `t` add index `idx_a` (`a`)"],"prefix":"idx_","sql":"select * from t where t.a=1"}
+{"ddl":["alter table `x` add index `idx_a` (`a`)"],"prefix":"idx_","sql":"select * from t x where x.a=1"}
+{"ddl":["alter table `x` add index `idx_a` (`a`)","alter table `x` add index `idx_b` (`b`)"],"prefix":"idx_","sql":"select * from t x where x.a=1 and x.b=2"}
+{"ddl":["alter table `x` add index `idx_a` (`a`)","alter table `y` add index `idx_a` (`a`)"],"prefix":"idx_","sql":"select * from t x join t y on x.a=y.a where y.a=7"}
+{"ddl":["alter table `x` add index `idx_a` (`a`)","alter table `x` add index `idx_b` (`b`)","alter table `y` add index `idx_a` (`a`)","alter table `y` add index `idx_b` (`b`)"],"prefix":"idx_","sql":"select * from t x join t y on x.a=y.a where x.b=1 and y.b=2"}
+{"ddl":["alter table `T` add index `idx_a` (`a`)"],"prefix":"idx_","sql":"select * from t T where T.a=1"}
+{"ddl":["alter table `biz`.`t` add index `idx_a` (`a`)"],"prefix":"idx_","sql":"select * from biz.t where a=1"}
+{"ddl":["alter table `biz`.`t` add index `idx_a` (`a`)"],"prefix":"idx_","sql":"select * from biz.t x where x.a=1"}
+{"ddl":[],"prefix":"idx_","sql":"select * from t x where a=1"}
+{"ddl":["alter table `t` add index `idx_a` (`a`)"],"prefix":"idx_","sql":"select t.a from t group by t.a"}
+{"ddl":["alter table `biz`.`t` add index `idx_a` (`a`)","alter table `biz`.`t` add index `idx_b` (`b`)"],"prefix":"idx_","sql":"select * from biz.t where a=1 and b\u003e=2 and c\u003e3"}
+{"ddl":["alter table `biz`.`t` add index `idx_a` (`a`)","alter table `biz`.`t` add index `idx_b` (`b`)"],"prefix":"idx_","sql":"select * from biz.t where a=1 order by b"}
+{"ddl":["alter table `biz`.`t` add index `idx_a` (`a`)"],"prefix":"idx_","sql":"select a from biz.t group by a order by b"}
+{"ddl":[],"prefix":"idx_","sql":"select * from biz.t where abs(a)=1 order by b"}
+{"ddl":[],"prefix":"idx_","sql":"select * from biz.t where a=1 or b=2"}
+{"ddl":["alter table `biz`.`t` add index `idx_a` (`a`)"],"prefix":"idx_","sql":"select * from biz.t where a like 'foo%'"}
+{"ddl":[],"prefix":"idx_","sql":"select * from biz.t where a like '%foo'"}
+{"ddl":["alter table `biz`.`t` add index `idx_a` (`a`)"],"prefix":"idx_","sql":"select * from biz.t where a in (1,2)"}
+{"ddl":["alter table `biz`.`t` add index `idx_a` (`a`)"],"prefix":"idx_","sql":"update biz.t set b=3 where a=1"}
+{"ddl":["alter table `biz`.`t` add index `idx_a` (`a`)"],"prefix":"idx_","sql":"delete from biz.t where a=1"}
+{"ddl":[],"prefix":"idx_","sql":"update biz.t set b=3"}
+{"ddl":[],"prefix":"idx_","sql":"insert into biz.dest(a) values (1)"}
+{"ddl":["alter table `biz`.`src` add index `idx_b` (`b`)"],"prefix":"idx_","sql":"insert into biz.dest(a) select a from biz.src where b=1"}
+{"ddl":["alter table `biz`.`src` add index `idx_b` (`b`)"],"prefix":"idx_","sql":"replace into biz.dest(a) select a from biz.src where b=1"}
+{"ddl":["alter table `biz`.`t` add index `idx_a` (`a`)"],"prefix":"idx_","sql":"select * from biz.t where a \u003c=\u003e 1"}
+{"ddl":["alter table `biz`.`t` add index `idx_a` (`a`)"],"prefix":"idx_","sql":"select * from biz.t where a \u003c=\u003e null"}
+{"ddl":["alter table `biz`.`t` add index `idx_a` (`a`)"],"prefix":"idx_","sql":"update biz.t set b=2 where a \u003c=\u003e 1"}
+{"ddl":["alter table `biz`.`t` add index `idx_a` (`a`)"],"prefix":"idx_","sql":"select * from biz.t where a is true"}
+{"ddl":["alter table `biz`.`t` add index `idx_a` (`a`)"],"prefix":"idx_","sql":"select * from biz.t where a is false"}
+{"ddl":["alter table `biz`.`t` add index `idx_a` (`a`)"],"prefix":"idx_","sql":"select * from biz.t where a is not true"}
+{"ddl":["alter table `biz`.`t` add index `idx_a` (`a`)"],"prefix":"idx_","sql":"select * from biz.t where a is not false"}
+{"ddl":["alter table `biz`.`t` add index `idx_a` (`a`)","alter table `biz`.`t` add index `idx_b` (`b`)"],"prefix":"idx_","sql":"select * from biz.t where a is true and b is not false"}
+{"ddl":["alter table `biz`.`t` add index `idx_a` (`a`)","alter table `biz`.`t` add index `idx_b` (`b`)"],"prefix":"idx_","sql":"select * from biz.t where a \u003e 1 and b is false"}
+{"ddl":["alter table `biz`.`t` add index `idx_a` (`a`)","alter table `biz`.`t` add index `idx_b` (`b`)"],"prefix":"idx_","sql":"select * from biz.t where a is not true and b \u003e 1"}
+{"ddl":["alter table `biz`.`t` add index `idx_a` (`a`)","alter table `biz`.`t` add index `idx_b` (`b`)"],"prefix":"idx_","sql":"select * from biz.t where a is true and b \u003e 1 and c \u003e 2"}
+{"ddl":["alter table `biz`.`t` add index `idx_a` (`a`)"],"prefix":"idx_","sql":"select * from biz.t where a not like 'foo%'"}
+{"ddl":[],"prefix":"idx_","sql":"select * from biz.t where a not like '%foo'"}
+{"ddl":["alter table `biz`.`t` add index `idx_a` (`a`)"],"prefix":"idx_","sql":"select * from biz.t where a not like '_foo'"}
+{"ddl":["alter table `biz`.`t` add index `idx_a` (`a`)"],"prefix":"idx_","sql":"select * from biz.t where a not between 1 and 4"}
+{"ddl":[],"prefix":"idx_","sql":"select * from biz.t where a not in (1,2)"}
+{"ddl":["alter table `biz`.`t` add index `idx_a` (`a`)"],"prefix":"idx_","sql":"select * from biz.t where a like '_foo'"}
+{"ddl":["alter table `biz`.`t` add index `idx_a` (`a`)"],"prefix":"idx_","sql":"select * from biz.t where a like '_'"}
+{"ddl":["alter table `biz`.`t` add index `idx_a` (`a`)"],"prefix":"idx_","sql":"select * from biz.t where a like ''"}
+{"ddl":["alter table `biz`.`t` add index `idx_a` (`a`)"],"prefix":"idx_","sql":"select * from biz.t where a not like ''"}
+{"ddl":[],"prefix":"idx_","sql":"select * from biz.t where a like '%'"}
+{"ddl":[],"prefix":"idx_","sql":"select * from biz.t order by a"}
+{"ddl":["alter table `biz`.`t` add index `idx_a` (`a`)","alter table `biz`.`t` add index `idx_b` (`b`)"],"prefix":"idx_","sql":"select * from biz.t where a\u003e1 order by b"}
+{"ddl":["alter table `biz`.`t` add index `idx_a` (`a`)","alter table `biz`.`t` add index `idx_b` (`b`)"],"prefix":"idx_","sql":"select * from biz.t where a\u003e1 group by b"}
+{"ddl":["alter table `biz`.`t` add index `idx_a` (`a`)","alter table `biz`.`t` add index `idx_b` (`b`)"],"prefix":"idx_","sql":"select * from biz.t where a=1 group by b order by c"}
+{"ddl":["alter table `biz`.`t` add index `idx_a` (`a`)"],"prefix":"idx_","sql":"select * from biz.t where a=1 and abs(b)=2 order by c"}
+{"ddl":["alter table `biz`.`t` add index `idx_a` (`a`)","alter table `biz`.`t` add index `idx_b` (`b`)","alter table `biz`.`t` add index `idx_c` (`c`)"],"prefix":"idx_","sql":"select * from biz.t where a=1 and b\u003e2 order by c"}
+{"ddl":["alter table `biz`.`t` add index `idx_a` (`a`)","alter table `biz`.`t` add index `idx_c` (`c`)"],"prefix":"idx_","sql":"select * from biz.t where a\u003e1 and b\u003e2 order by c"}
+{"ddl":["alter table `biz`.`t` add index `idx_a` (`a`)","alter table `biz`.`t` add index `idx_b` (`b`)","alter table `biz`.`t` add index `idx_c` (`c`)"],"prefix":"idx_","sql":"select * from biz.t where a=1 order by b,c"}
+{"ddl":["alter table `biz`.`t` add index `idx_a` (`a`)"],"prefix":"idx_","sql":"select * from biz.t where a=1 order by b desc,c asc"}
+{"ddl":["alter table `biz`.`t` add index `idx_a` (`a`)","alter table `biz`.`t` add index `idx_b` (`b`)","alter table `biz`.`t` add index `idx_c` (`c`)"],"prefix":"idx_","sql":"select * from biz.t where a=1 group by b,c"}
+{"ddl":["alter table `biz`.`t` add index `idx_a` (`a`)","alter table `biz`.`t` add index `idx_b` (`b`)"],"prefix":"idx_","sql":"select * from biz.t where a is null order by b"}
+{"ddl":["alter table `biz`.`t` add index `idx_a` (`a`)","alter table `biz`.`t` add index `idx_b` (`b`)"],"prefix":"idx_","sql":"select * from biz.t where a in (1,2) order by b"}
+{"ddl":["alter table `biz`.`t` add index `idx_a` (`a`)"],"prefix":"idx_","sql":"select * from biz.t where a between 4 and 1"}
+{"ddl":["alter table `biz`.`t` add index `idx_a` (`a`)"],"prefix":"idx_","sql":"select * from biz.t where a not between 4 and 1"}
+{"ddl":["alter table `biz`.`t` add index `idx_a` (`a`)"],"prefix":"idx_","sql":"select * from biz.t where a between 4 and 1 and b\u003e0"}
+{"ddl":["alter table `biz`.`t` add index `idx_a` (`a`)"],"prefix":"idx_","sql":"select * from biz.t where a not between 4 and 1 and b\u003e0"}
+{"ddl":["alter table `biz`.`t` add index `idx_a` (`a`)"],"prefix":"idx_","sql":"select * from biz.t where a is not null and b\u003e1"}
+{"ddl":["alter table `biz`.`t` add index `idx_a` (`a`)"],"prefix":"idx_","sql":"select * from biz.t where a\u003e1 and b is not null"}
+{"ddl":["alter table `biz`.`t` add index `idx_a` (`a`)"],"prefix":"idx_","sql":"select * from biz.t where a in (1,null) and b\u003e2"}
+{"ddl":["alter table `biz`.`t` add index `idx_a` (`a`)","alter table `biz`.`t` add index `idx_b` (`b`)"],"prefix":"idx_","sql":"select * from biz.t where a in (null) and b\u003e2"}
+{"ddl":["alter table `biz`.`t` add index `idx_a` (`a`)"],"prefix":"idx_","sql":"select * from biz.t where a in (null,null)"}
+{"ddl":["alter table `biz`.`t` add index `idx_a` (`a`)"],"prefix":"idx_","sql":"select * from biz.t where a!=1 and b\u003e1"}
+{"ddl":["alter table `biz`.`t` add index `idx_a` (`a`)","alter table `biz`.`t` add index `idx_b` (`b`)"],"prefix":"idx_","sql":"select * from biz.t where 1=a and b\u003e1"}
+{"ddl":["alter table `biz`.`t` add index `idx_a` (`a`)"],"prefix":"idx_","sql":"select * from biz.t where 1\u003ca and b\u003e1"}
+{"ddl":[],"prefix":"qa_","sql":"select * from t where a=1"}
+{"ddl":["alter table `biz`.`orders` add index `qa_total` (`total`)"],"prefix":"qa_","sql":"select * from biz.orders o where o.total \u003e= 100"}
+{"ddl":[],"prefix":"qa_","sql":"update t set b=1 where a=1"}
+{"ddl":[],"prefix":"qa_","sql":"select * from t order by a"}
+{"ddl":[],"prefix":"qa_","sql":"select a from t group by a"}
+{"ddl":["alter table `t` add index `qa_a` (`a`)"],"prefix":"qa_","sql":"select * from t where t.a=1"}
+{"ddl":["alter table `x` add index `qa_a` (`a`)"],"prefix":"qa_","sql":"select * from t x where x.a=1"}
+{"ddl":["alter table `x` add index `qa_a` (`a`)","alter table `x` add index `qa_b` (`b`)"],"prefix":"qa_","sql":"select * from t x where x.a=1 and x.b=2"}
+{"ddl":["alter table `x` add index `qa_a` (`a`)","alter table `y` add index `qa_a` (`a`)"],"prefix":"qa_","sql":"select * from t x join t y on x.a=y.a where y.a=7"}
+{"ddl":["alter table `x` add index `qa_a` (`a`)","alter table `x` add index `qa_b` (`b`)","alter table `y` add index `qa_a` (`a`)","alter table `y` add index `qa_b` (`b`)"],"prefix":"qa_","sql":"select * from t x join t y on x.a=y.a where x.b=1 and y.b=2"}
+{"ddl":["alter table `T` add index `qa_a` (`a`)"],"prefix":"qa_","sql":"select * from t T where T.a=1"}
+{"ddl":["alter table `biz`.`t` add index `qa_a` (`a`)"],"prefix":"qa_","sql":"select * from biz.t where a=1"}
+{"ddl":["alter table `biz`.`t` add index `qa_a` (`a`)"],"prefix":"qa_","sql":"select * from biz.t x where x.a=1"}
+{"ddl":[],"prefix":"qa_","sql":"select * from t x where a=1"}
+{"ddl":["alter table `t` add index `qa_a` (`a`)"],"prefix":"qa_","sql":"select t.a from t group by t.a"}
+{"ddl":["alter table `biz`.`t` add index `qa_a` (`a`)","alter table `biz`.`t` add index `qa_b` (`b`)"],"prefix":"qa_","sql":"select * from biz.t where a=1 and b\u003e=2 and c\u003e3"}
+{"ddl":["alter table `biz`.`t` add index `qa_a` (`a`)","alter table `biz`.`t` add index `qa_b` (`b`)"],"prefix":"qa_","sql":"select * from biz.t where a=1 order by b"}
+{"ddl":["alter table `biz`.`t` add index `qa_a` (`a`)"],"prefix":"qa_","sql":"select a from biz.t group by a order by b"}
+{"ddl":[],"prefix":"qa_","sql":"select * from biz.t where abs(a)=1 order by b"}
+{"ddl":[],"prefix":"qa_","sql":"select * from biz.t where a=1 or b=2"}
+{"ddl":["alter table `biz`.`t` add index `qa_a` (`a`)"],"prefix":"qa_","sql":"select * from biz.t where a like 'foo%'"}
+{"ddl":[],"prefix":"qa_","sql":"select * from biz.t where a like '%foo'"}
+{"ddl":["alter table `biz`.`t` add index `qa_a` (`a`)"],"prefix":"qa_","sql":"select * from biz.t where a in (1,2)"}
+{"ddl":["alter table `biz`.`t` add index `qa_a` (`a`)"],"prefix":"qa_","sql":"update biz.t set b=3 where a=1"}
+{"ddl":["alter table `biz`.`t` add index `qa_a` (`a`)"],"prefix":"qa_","sql":"delete from biz.t where a=1"}
+{"ddl":[],"prefix":"qa_","sql":"update biz.t set b=3"}
+{"ddl":[],"prefix":"qa_","sql":"insert into biz.dest(a) values (1)"}
+{"ddl":["alter table `biz`.`src` add index `qa_b` (`b`)"],"prefix":"qa_","sql":"insert into biz.dest(a) select a from biz.src where b=1"}
+{"ddl":["alter table `biz`.`src` add index `qa_b` (`b`)"],"prefix":"qa_","sql":"replace into biz.dest(a) select a from biz.src where b=1"}
+{"ddl":["alter table `biz`.`t` add index `qa_a` (`a`)"],"prefix":"qa_","sql":"select * from biz.t where a \u003c=\u003e 1"}
+{"ddl":["alter table `biz`.`t` add index `qa_a` (`a`)"],"prefix":"qa_","sql":"select * from biz.t where a \u003c=\u003e null"}
+{"ddl":["alter table `biz`.`t` add index `qa_a` (`a`)"],"prefix":"qa_","sql":"update biz.t set b=2 where a \u003c=\u003e 1"}
+{"ddl":["alter table `biz`.`t` add index `qa_a` (`a`)"],"prefix":"qa_","sql":"select * from biz.t where a is true"}
+{"ddl":["alter table `biz`.`t` add index `qa_a` (`a`)"],"prefix":"qa_","sql":"select * from biz.t where a is false"}
+{"ddl":["alter table `biz`.`t` add index `qa_a` (`a`)"],"prefix":"qa_","sql":"select * from biz.t where a is not true"}
+{"ddl":["alter table `biz`.`t` add index `qa_a` (`a`)"],"prefix":"qa_","sql":"select * from biz.t where a is not false"}
+{"ddl":["alter table `biz`.`t` add index `qa_a` (`a`)","alter table `biz`.`t` add index `qa_b` (`b`)"],"prefix":"qa_","sql":"select * from biz.t where a is true and b is not false"}
+{"ddl":["alter table `biz`.`t` add index `qa_a` (`a`)","alter table `biz`.`t` add index `qa_b` (`b`)"],"prefix":"qa_","sql":"select * from biz.t where a \u003e 1 and b is false"}
+{"ddl":["alter table `biz`.`t` add index `qa_a` (`a`)","alter table `biz`.`t` add index `qa_b` (`b`)"],"prefix":"qa_","sql":"select * from biz.t where a is not true and b \u003e 1"}
+{"ddl":["alter table `biz`.`t` add index `qa_a` (`a`)","alter table `biz`.`t` add index `qa_b` (`b`)"],"prefix":"qa_","sql":"select * from biz.t where a is true and b \u003e 1 and c \u003e 2"}
+{"ddl":["alter table `biz`.`t` add index `qa_a` (`a`)"],"prefix":"qa_","sql":"select * from biz.t where a not like 'foo%'"}
+{"ddl":[],"prefix":"qa_","sql":"select * from biz.t where a not like '%foo'"}
+{"ddl":["alter table `biz`.`t` add index `qa_a` (`a`)"],"prefix":"qa_","sql":"select * from biz.t where a not like '_foo'"}
+{"ddl":["alter table `biz`.`t` add index `qa_a` (`a`)"],"prefix":"qa_","sql":"select * from biz.t where a not between 1 and 4"}
+{"ddl":[],"prefix":"qa_","sql":"select * from biz.t where a not in (1,2)"}
+{"ddl":["alter table `biz`.`t` add index `qa_a` (`a`)"],"prefix":"qa_","sql":"select * from biz.t where a like '_foo'"}
+{"ddl":["alter table `biz`.`t` add index `qa_a` (`a`)"],"prefix":"qa_","sql":"select * from biz.t where a like '_'"}
+{"ddl":["alter table `biz`.`t` add index `qa_a` (`a`)"],"prefix":"qa_","sql":"select * from biz.t where a like ''"}
+{"ddl":["alter table `biz`.`t` add index `qa_a` (`a`)"],"prefix":"qa_","sql":"select * from biz.t where a not like ''"}
+{"ddl":[],"prefix":"qa_","sql":"select * from biz.t where a like '%'"}
+{"ddl":[],"prefix":"qa_","sql":"select * from biz.t order by a"}
+{"ddl":["alter table `biz`.`t` add index `qa_a` (`a`)","alter table `biz`.`t` add index `qa_b` (`b`)"],"prefix":"qa_","sql":"select * from biz.t where a\u003e1 order by b"}
+{"ddl":["alter table `biz`.`t` add index `qa_a` (`a`)","alter table `biz`.`t` add index `qa_b` (`b`)"],"prefix":"qa_","sql":"select * from biz.t where a\u003e1 group by b"}
+{"ddl":["alter table `biz`.`t` add index `qa_a` (`a`)","alter table `biz`.`t` add index `qa_b` (`b`)"],"prefix":"qa_","sql":"select * from biz.t where a=1 group by b order by c"}
+{"ddl":["alter table `biz`.`t` add index `qa_a` (`a`)"],"prefix":"qa_","sql":"select * from biz.t where a=1 and abs(b)=2 order by c"}
+{"ddl":["alter table `biz`.`t` add index `qa_a` (`a`)","alter table `biz`.`t` add index `qa_b` (`b`)","alter table `biz`.`t` add index `qa_c` (`c`)"],"prefix":"qa_","sql":"select * from biz.t where a=1 and b\u003e2 order by c"}
+{"ddl":["alter table `biz`.`t` add index `qa_a` (`a`)","alter table `biz`.`t` add index `qa_c` (`c`)"],"prefix":"qa_","sql":"select * from biz.t where a\u003e1 and b\u003e2 order by c"}
+{"ddl":["alter table `biz`.`t` add index `qa_a` (`a`)","alter table `biz`.`t` add index `qa_b` (`b`)","alter table `biz`.`t` add index `qa_c` (`c`)"],"prefix":"qa_","sql":"select * from biz.t where a=1 order by b,c"}
+{"ddl":["alter table `biz`.`t` add index `qa_a` (`a`)"],"prefix":"qa_","sql":"select * from biz.t where a=1 order by b desc,c asc"}
+{"ddl":["alter table `biz`.`t` add index `qa_a` (`a`)","alter table `biz`.`t` add index `qa_b` (`b`)","alter table `biz`.`t` add index `qa_c` (`c`)"],"prefix":"qa_","sql":"select * from biz.t where a=1 group by b,c"}
+{"ddl":["alter table `biz`.`t` add index `qa_a` (`a`)","alter table `biz`.`t` add index `qa_b` (`b`)"],"prefix":"qa_","sql":"select * from biz.t where a is null order by b"}
+{"ddl":["alter table `biz`.`t` add index `qa_a` (`a`)","alter table `biz`.`t` add index `qa_b` (`b`)"],"prefix":"qa_","sql":"select * from biz.t where a in (1,2) order by b"}
+{"ddl":["alter table `biz`.`t` add index `qa_a` (`a`)"],"prefix":"qa_","sql":"select * from biz.t where a between 4 and 1"}
+{"ddl":["alter table `biz`.`t` add index `qa_a` (`a`)"],"prefix":"qa_","sql":"select * from biz.t where a not between 4 and 1"}
+{"ddl":["alter table `biz`.`t` add index `qa_a` (`a`)"],"prefix":"qa_","sql":"select * from biz.t where a between 4 and 1 and b\u003e0"}
+{"ddl":["alter table `biz`.`t` add index `qa_a` (`a`)"],"prefix":"qa_","sql":"select * from biz.t where a not between 4 and 1 and b\u003e0"}
+{"ddl":["alter table `biz`.`t` add index `qa_a` (`a`)"],"prefix":"qa_","sql":"select * from biz.t where a is not null and b\u003e1"}
+{"ddl":["alter table `biz`.`t` add index `qa_a` (`a`)"],"prefix":"qa_","sql":"select * from biz.t where a\u003e1 and b is not null"}
+{"ddl":["alter table `biz`.`t` add index `qa_a` (`a`)"],"prefix":"qa_","sql":"select * from biz.t where a in (1,null) and b\u003e2"}
+{"ddl":["alter table `biz`.`t` add index `qa_a` (`a`)","alter table `biz`.`t` add index `qa_b` (`b`)"],"prefix":"qa_","sql":"select * from biz.t where a in (null) and b\u003e2"}
+{"ddl":["alter table `biz`.`t` add index `qa_a` (`a`)"],"prefix":"qa_","sql":"select * from biz.t where a in (null,null)"}
+{"ddl":["alter table `biz`.`t` add index `qa_a` (`a`)"],"prefix":"qa_","sql":"select * from biz.t where a!=1 and b\u003e1"}
+{"ddl":["alter table `biz`.`t` add index `qa_a` (`a`)","alter table `biz`.`t` add index `qa_b` (`b`)"],"prefix":"qa_","sql":"select * from biz.t where 1=a and b\u003e1"}
+{"ddl":["alter table `biz`.`t` add index `qa_a` (`a`)"],"prefix":"qa_","sql":"select * from biz.t where 1\u003ca and b\u003e1"}

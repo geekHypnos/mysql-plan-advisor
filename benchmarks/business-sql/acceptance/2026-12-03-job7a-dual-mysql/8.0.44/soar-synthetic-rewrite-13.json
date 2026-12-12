@@ -1,0 +1,97 @@
+{
+  "commit" : "c12ae96ca63adac5eda38ca07b6d0fdf33a8552b",
+  "schemaSource" : "local synthetic fixture",
+  "performance" : "未实测",
+  "cases" : [ {
+    "line" : 218,
+    "input_sha256" : "7a47c7055e47014dd15ff4a7a7cc94141d8c578f36627bde52184ba7b4420907",
+    "candidateSql" : "SELECT state, COUNT(*) FROM Drivers WHERE (state IN ('GA', 'TX')) GROUP BY state ORDER BY state",
+    "rows" : 2,
+    "comparison" : "sequence",
+    "upstreamSqlCompared" : true
+  }, {
+    "line" : 222,
+    "input_sha256" : "749e8d7ea2c5bb7b4be877253f4a93208554724e91b7e2db775ceccda881b5cb",
+    "candidateSql" : "SELECT state, COUNT(*) FROM Drivers WHERE (col =1) AND (state IN ('GA', 'TX')) GROUP BY state ORDER BY state",
+    "rows" : 1,
+    "comparison" : "sequence",
+    "upstreamSqlCompared" : true
+  }, {
+    "line" : 226,
+    "input_sha256" : "db052f06b8ecbf767f0e206618fff467bf33b56855e2dde22969328e80b8b501",
+    "candidateSql" : "SELECT state, COUNT(*) FROM Drivers WHERE (col =1 or col1 =2) AND (state IN ('GA', 'TX')) GROUP BY state ORDER BY state",
+    "rows" : 2,
+    "comparison" : "sequence",
+    "upstreamSqlCompared" : true
+  }, {
+    "line" : 508,
+    "input_sha256" : "8f96135a5ab06591815f5515fd06f042709fa3cd5a66438fbfa7704ca9189ac2",
+    "candidateSql" : "SELECT t1.* FROM t1 INNER JOIN (SELECT t2.id FROM t2 GROUP BY t2.id) AS t2 ON t1.id = t2.id;",
+    "rows" : 2,
+    "comparison" : "multiset",
+    "upstreamSqlCompared" : false
+  }, {
+    "line" : 513,
+    "input_sha256" : "c0ed8367cf1222badb31b564bcd0769e50674aafb4f177b69597eabbc59ccaec",
+    "candidateSql" : "SELECT t1.* FROM t1 LEFT JOIN (SELECT t2.id, 1 AS advisor_present FROM t2 GROUP BY t2.id) AS t2 ON (t1.id = t2.id OR t1.id IS NULL OR t2.id IS NULL) WHERE t2.advisor_present IS NULL;",
+    "rows" : 0,
+    "comparison" : "multiset",
+    "upstreamSqlCompared" : false
+  }, {
+    "line" : 518,
+    "input_sha256" : "bbc6137f1327d4e3ac8fa8e2165410d9706e8cb528f7b12d48a303f05041041f",
+    "candidateSql" : "SELECT t1.* FROM t1 LEFT JOIN t2 ON t1.id = t2.id WHERE t2.id IS NULL;",
+    "rows" : 2,
+    "comparison" : "multiset",
+    "upstreamSqlCompared" : false
+  }, {
+    "line" : 594,
+    "input_sha256" : "cce7b58f8c52655221f016d86d4ff554e5dc1cefabf4952bf899f546cc14b4a9",
+    "candidateSql" : "SELECT  * FROM film;",
+    "rows" : 3,
+    "comparison" : "multiset",
+    "upstreamSqlCompared" : true
+  }, {
+    "line" : 602,
+    "input_sha256" : "5c79f8f96a629374e3d99d5a86e0894b10c88f205d0796def0da365872b21752",
+    "candidateSql" : "SELECT  film.* FROM film;",
+    "rows" : 3,
+    "comparison" : "multiset",
+    "upstreamSqlCompared" : true
+  }, {
+    "line" : 720,
+    "input_sha256" : "c960999722fa180376923c92bae96b630bc0cadd7842a4f5453272bb20840357",
+    "candidateSql" : "select country_id from city where country_id IN (1, 2, 3);",
+    "rows" : 4,
+    "comparison" : "multiset",
+    "upstreamSqlCompared" : true
+  }, {
+    "line" : 734,
+    "input_sha256" : "4629ce8156ca267b2fe7ebc33ed7e43089aef0c471132d2ab734dea9250daa23",
+    "candidateSql" : "select country_id from city where col1 = 1 OR col2 IN (1, 2);",
+    "rows" : 5,
+    "comparison" : "multiset",
+    "upstreamSqlCompared" : true
+  }, {
+    "line" : 738,
+    "input_sha256" : "84ebce6d6ad5dbc54cf29e63a45968097fe348815eb88848aea801cbae5b1a39",
+    "candidateSql" : "select country_id from city where col1 IN (1, 3) OR col2 IN (1, 2);",
+    "rows" : 6,
+    "comparison" : "multiset",
+    "upstreamSqlCompared" : true
+  }, {
+    "line" : 742,
+    "input_sha256" : "c95239aa498cb6ed7be759ac8596c3b27799c95da39f29a13f9e89ff8a60ad8d",
+    "candidateSql" : "select country_id from city where col1 IN (1, 3) OR col2 IN (1, 2);",
+    "rows" : 6,
+    "comparison" : "multiset",
+    "upstreamSqlCompared" : true
+  }, {
+    "line" : 746,
+    "input_sha256" : "98ebdde93512afbfb00eb96b8a999eb7d1750d49372f2e31a1c54da79adf3aaf",
+    "candidateSql" : "select country_id from city where col1 IN (1, 3) OR col2 IN (1, 2);",
+    "rows" : 6,
+    "comparison" : "multiset",
+    "upstreamSqlCompared" : true
+  } ]
+}

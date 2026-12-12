@@ -1,0 +1,235 @@
+{
+  "commit": "c12ae96ca63adac5eda38ca07b6d0fdf33a8552b",
+  "jarSha256": "1aeecf0a8cf0dd96cebf8a3552e9a2e0eabba5aec6aceb81dff344275c90b7bb",
+  "controls": [
+    {
+      "input": "SELECT a FROM t WHERE 0",
+      "checked": [
+        "RES.006",
+        "RES.007"
+      ],
+      "fixed": [
+        "RES.007"
+      ],
+      "local": [
+        "RES.007"
+      ]
+    },
+    {
+      "input": "SELECT a FROM t WHERE 'word'",
+      "checked": [
+        "RES.006",
+        "RES.007"
+      ],
+      "fixed": [
+        "RES.007"
+      ],
+      "local": [
+        "RES.007"
+      ]
+    },
+    {
+      "input": "SELECT a FROM t WHERE 'A' = 'a'",
+      "checked": [
+        "RES.006",
+        "RES.007"
+      ],
+      "fixed": [
+        "RES.006"
+      ],
+      "local": [
+        "RES.006"
+      ]
+    },
+    {
+      "input": "SELECT a FROM t WHERE 'a\\qb' = 'aqb'",
+      "checked": [
+        "RES.006",
+        "RES.007"
+      ],
+      "fixed": [
+        "RES.007"
+      ],
+      "local": [
+        "RES.007"
+      ]
+    },
+    {
+      "input": "SELECT a FROM t WHERE NULL",
+      "checked": [
+        "RES.006",
+        "RES.007"
+      ],
+      "fixed": [],
+      "local": []
+    },
+    {
+      "input": "SELECT a FROM t WHERE 1 = 01",
+      "checked": [
+        "RES.006",
+        "RES.007"
+      ],
+      "fixed": [
+        "RES.006"
+      ],
+      "local": [
+        "RES.006"
+      ]
+    },
+    {
+      "input": "SELECT a FROM t WHERE 1 <=> '1'",
+      "checked": [
+        "RES.006",
+        "RES.007"
+      ],
+      "fixed": [
+        "RES.007"
+      ],
+      "local": [
+        "RES.007"
+      ]
+    },
+    {
+      "input": "CREATE TABLE t(id INT PRIMARY KEY)",
+      "checked": [
+        "KEY.001",
+        "KEY.007"
+      ],
+      "fixed": [
+        "KEY.007"
+      ],
+      "local": [
+        "KEY.007"
+      ]
+    },
+    {
+      "input": "CREATE TABLE t(id INT, PRIMARY KEY(id))",
+      "checked": [
+        "KEY.001",
+        "KEY.007"
+      ],
+      "fixed": [
+        "KEY.001"
+      ],
+      "local": [
+        "KEY.001"
+      ]
+    },
+    {
+      "input": "CREATE TABLE t(id INT AUTO_INCREMENT, PRIMARY KEY(id))",
+      "checked": [
+        "KEY.001",
+        "KEY.007"
+      ],
+      "fixed": [
+        "KEY.007"
+      ],
+      "local": [
+        "KEY.007"
+      ]
+    },
+    {
+      "input": "CREATE TABLE t(id INT, PRIMARY KEY(ID))",
+      "checked": [
+        "KEY.001",
+        "KEY.007"
+      ],
+      "fixed": [],
+      "local": []
+    },
+    {
+      "input": "CREATE TABLE t(id INT UNSIGNED AUTO_INCREMENT, PRIMARY KEY(id))",
+      "checked": [
+        "KEY.001",
+        "KEY.007"
+      ],
+      "fixed": [],
+      "local": []
+    },
+    {
+      "input": "SELECT a FROM t WHERE a IN (SELECT a FROM `t`)",
+      "checked": [
+        "JOI.002"
+      ],
+      "fixed": [
+        "JOI.002"
+      ],
+      "local": [
+        "JOI.002"
+      ]
+    },
+    {
+      "input": "SELECT x.a FROM db1.t x JOIN db2.t y ON x.a=y.a",
+      "checked": [
+        "JOI.002"
+      ],
+      "fixed": [
+        "JOI.002"
+      ],
+      "local": [
+        "JOI.002"
+      ]
+    },
+    {
+      "input": "SELECT a FROM T WHERE a IN (SELECT a FROM t)",
+      "checked": [
+        "JOI.002"
+      ],
+      "fixed": [],
+      "local": []
+    },
+    {
+      "input": "SELECT a FROM t UNION SELECT a FROM t",
+      "checked": [
+        "JOI.002"
+      ],
+      "fixed": [],
+      "local": []
+    },
+    {
+      "input": "SELECT f(a) k FROM t GROUP BY k",
+      "checked": [
+        "CLA.010"
+      ],
+      "fixed": [
+        "CLA.010"
+      ],
+      "local": [
+        "CLA.010"
+      ]
+    },
+    {
+      "input": "SELECT a k FROM t GROUP BY k",
+      "checked": [
+        "CLA.010"
+      ],
+      "fixed": [],
+      "local": []
+    },
+    {
+      "input": "SELECT f(a) K FROM t GROUP BY k",
+      "checked": [
+        "CLA.010"
+      ],
+      "fixed": [],
+      "local": []
+    },
+    {
+      "input": "SELECT f(a) k FROM t GROUP BY t.k",
+      "checked": [
+        "CLA.010"
+      ],
+      "fixed": [],
+      "local": []
+    },
+    {
+      "input": "CREATE TABLE t(a INT) DEFAULT COLLATE=latin1_bin",
+      "checked": [
+        "TBL.005",
+        "TBL.008"
+      ],
+      "fixed": [],
+      "local": []
+    }
+  ]
+}

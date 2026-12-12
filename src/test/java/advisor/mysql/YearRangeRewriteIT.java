@@ -158,6 +158,9 @@ class YearRangeRewriteIT {
                 assertEquals(3,projection(c,"SELECT * FROM nullable_fixture").size());
                 assertThrows(IllegalArgumentException.class,()->sdk.removeDistinctStar(c,"SELECT DISTINCT * FROM nullable_fixture"));
                 assertEquals("CLA.016",sdk.reviewUpdateKey(c,"UPDATE dates SET id=99 WHERE id=1").getFirst().code());
+                String quotedUpdate="UPDATE `dates` AS a JOIN dates AS b ON a.id=b.id SET `b`.`id`=99 WHERE a.id=1";
+                var quoted=sdk.prepareWorkloadMetadata(quotedUpdate).inspect(c).getFirst();
+                assertEquals("CLA.016",quoted.code());assertEquals("`b`.`id`",quoted.evidence().getFirst().value());
                 assertEquals(List.of(1),values(c,"SELECT id FROM dates WHERE id=1"));
                 assertTrue(sdk.reviewUpdateKey(c,"UPDATE dates SET tag=id WHERE id=1").isEmpty());
                 // Isolated fixture only; emulate legacy data with an incomplete month.

@@ -1,5 +1,30 @@
 # MySQL Plan Advisor (MVP)
-## 一条命令拿到诊断、改写与真库对照
+## 自动生成、比较和推荐 SQL
+
+在同一个隔离副本上比较程序生成的方案，不需要手填优化 SQL。下面的查询要求 orders.created_at 为 DATETIME、state 为整数、id 为有界列。把它保存为 query.sql：
+
+    SELECT id FROM orders
+    WHERE DATE(created_at)='2024-02-29' AND (state=1 OR state=2)
+
+构建后使用独立只读账号，从标准输入提供密码。以下 compare **会执行原文和候选**：
+
+    ./mvnw package
+    java -jar target/mysql-plan-advisor-0.1-SNAPSHOT.jar compare --auto-optimize --isolated-readonly \
+      --url jdbc:mysql://localhost:3306/app --user reader --password-stdin \
+      --sql-file query.sql --save-json evidence.json
+
+从 pt-query-digest JSON 按累计耗时选 Top 5 时，可先离线看原因，再用独立确认的样本和目标映射做实测：
+
+    java -jar target/mysql-plan-advisor-0.1-SNAPSHOT.jar workload --digest digest.json --top 5 --auto-optimize --format json
+    java -jar target/mysql-plan-advisor-0.1-SNAPSHOT.jar workload --digest digest.json --top 5 --auto-optimize \
+      --mode compare --isolated-readonly --target-profile isolated.json --password-stdin \
+      --include-sql --private-report private-new.json --format json
+
+程序分别尝试 DATE 半开区间、同列 OR 转 IN、两者组合。读取 optimization.decision：RECOMMENDED 才有唯一 winner；TIE、NO_GAIN、INCONCLUSIVE、RESULT_MISMATCH、NO_ELIGIBLE_CANDIDATE 均不指定赢家。批量报告不展示 SQL 正文；按同条私有报告内 _private.candidatePaths[winner] 对 **_private 对象** 解析 JSON Pointer。单条报告直接含 SQL，按敏感文件保存。不要公开上传这些原始报告。
+
+分组、连接、子查询或分页需额外选一个 --auto-shape group、join、semi 或 page。详见[准入、指标与复现](benchmarks/business-sql/auto-optimize/README.md)、[自动优化验收](benchmarks/business-sql/acceptance/2026-12-12-auto-optimization/README.md)及[未覆盖项](docs/optimization-backlog.md)。不带 --auto-optimize 时沿用下面的原有行为。
+
+## 原有单条分组 YEAR 对照
 
 在隔离的 MySQL 8.0 InnoDB 副本上使用只读账号（采集实测指标还需可读 performance_schema.threads 和 performance_schema.events_statements_history，并启用语句 history 与计时）：
 
@@ -7,7 +32,15 @@
       --url jdbc:mysql://localhost:3306/app --user reader --password-stdin \
       --sql-file query.sql --save-json evidence.json
 
-直接输出原 SQL 的慢因与证据、工具生成的完整优化 SQL、前后索引与计划估算、实际检查行数和服务端耗时，以及本次结果是否一致。可选 --format json；--save-json 保存同一次测量的完整计划和逐轮数据，不覆盖旧文件。**compare 实际执行查询**；analyze 仍不执行输入 SELECT。本轮 compare 支持的形态是单表 SELECT 分组列, COUNT(*) ... WHERE YEAR(日期列)=年份 GROUP BY 同一分组列，不接受任意 SQL 或手填替代 SQL。在线 analyze 新支持这种分组的 COUNT(*)，verify 的执行白名单没有改变。见 [已有 Percona 样本的真库报告](benchmarks/business-sql/public-cases/percona/live-year/README.md)。
+直接输出原 SQL 的慢因与证据、工具生成的完整优化 SQL、前后索引与计划估算、实际检查行数和服务端耗时，以及本次结果是否一致。可选 --format json；--save-json 保存同一次测量的完整计划和逐轮数据，不覆盖旧文件。**compare 实际执行查询**；analyze 仍不执行输入 SELECT。不加自动开关的 compare 支持的形态是单表 SELECT 分组列, COUNT(*) ... WHERE YEAR(日期列)=年份 GROUP BY 同一分组列，不接受任意 SQL 或手填替代 SQL。在线 analyze 新支持这种分组的 COUNT(*)，verify 的执行白名单没有改变。见 [已有 Percona 样本的真库报告](benchmarks/business-sql/public-cases/percona/live-year/README.md)。
+
+### 原有实测报告怎么看
+
+单条 `compare` 的顶层和 `workload --mode compare` 的 `items[].measurement` 都包含 `counterSource`、`counterScope`、`metrics`、`warmupPairs`、`measuredPairs` 和 `pairOrder`。先预热一对，再从优化 SQL 开始，前后交错实测 8 对。指标来自同会话的 `performance_schema.events_statements_history`，按 SQL 文本和递增事件号确认归属：
+
+- `ROWS_EXAMINED`：每条语句实际检查的行数，不是返回行数、计划估算或迭代器行数之和。
+- `TIMER_WAIT`：服务端语句耗时，皮秒换算成毫秒，不含客户端网络往返。
+- 每侧 `counters` 列出有效样本数、状态和缺失原因。中位数只在该指标所有轮次完整时给出。没有计数读取权限时保留结果比对与普通计划，返回 `COUNTERS_PERMISSION_DENIED`，缺失数值、相应差值和提速比为 null，不用零代替。结果不一致时即使计数齐全也不宣称提速。
 
 ## 其他用法
 
@@ -109,7 +142,7 @@ Online analyze also returns up to three heuristic index candidates (up to
 three columns each by default), with reasons and validation steps, not DDL.
 To render a separate, named ADD INDEX preview, explicitly call
 `candidate.previewAddIndex("idx_lookup")`. It preserves key-part order and
-per-column prefix lengths, accepts simple identifiers only and performs no
+per-column prefix lengths. Pass raw names, not SQL-quoted tokens: each component is quoted separately and embedded backticks are doubled. The target is `table` or `schema.table`; dots inside components, control characters and trailing spaces are rejected. This preview performs no
 JDBC calls. The caller must verify name availability, the current target
 schema and engine limits. It does not issue DDL or propose dropping an index.
 For SOAR-style naming, `candidate.suggestedName()` uses `idx_` plus the ordered
@@ -1115,4 +1148,133 @@ unconfirmed cover does not qualify. Normal reports do not emit DROP statements.
 
 哈希对象为独立来源确认的**完整代表 SQL** 的 UTF-8 字节，须与 example.query 完全一致（不自动去空白或添加分号）；不能直接从可能已截断的报告计算然后批准自己。不在名册、来源不明、未绑定、多语句或显式跨库目标均不执行。账号须有直接 SELECT 权限，SHOW GRANTS 若包含未认可权限或活动角色则拒绝。数据库连接只取目标配置，不接受报告附带的命令。--mode analyze 不运行输入 SELECT；对允许的 UPDATE、ALTER 及 CREATE TABLE … LIKE 只读取相应持久表定义，不提交写语句。--mode compare 只运行已有的只读分组 YEAR 白名单，整批 120 秒，到期停止后续连接。需要逐次计数时还须允许读 performance_schema.threads、events_statements_history 并由管理员预先启用相应 consumer；缺失实测不填零。
 
-默认展示脱敏候选；需要完整 SQL 和完整计划时同时指定 --include-sql --private-report /path/to/new-report.json。本地文件创建权限 0600，不覆盖既有文件；stdout 仍脱敏。退出 0 可包含明确说明的未覆盖项，退出 1 表示运行故障或结果不一致，2 表示输入/参数无效。固定类型覆盖与数据范围见[逐项矩阵](benchmarks/business-sql/soar-type-matrix.csv)。双版本 workload 真库验收已通过，见[完整结果与适用范围](benchmarks/business-sql/acceptance/2026-12-05-workload-dual-mysql/README.md)。
+仅在 `analyze --soar-index-advice` 的字典审核中，样本证明的来源库、URL 库和连接实测库名完全一致时，允许该库名显式限定的读表。对于双引号值，可在对应的 `samples.AB` 中另给 `"doubleQuotes":"STRING_LITERAL"`，前提是独立确认**采集样本的来源会话**没有启用 ANSI_QUOTES；不能用目标库默认模式反推。未知时省略，确认为标识符时可记为 `IDENTIFIER`。此路径仅接受无需处理转义的简单字符串，不执行、EXPLAIN 或抽样；不影响 compare 的准入。
+
+默认展示脱敏候选；需要完整 SQL 和完整计划时同时指定 --include-sql --private-report /path/to/new-report.json。本地文件创建权限 0600，不覆盖既有文件；stdout 仍脱敏。退出 0 可包含明确说明的未覆盖项，退出 1 表示运行故障或结果不一致，2 表示输入/参数无效。固定类型覆盖与数据范围见[逐项矩阵](benchmarks/business-sql/soar-type-matrix.csv)。双版本验收范围和已知差异见[逐项验收报告](benchmarks/business-sql/acceptance/2026-12-12-registry/README.md)。
+
+**固定版 SOAR 规则过滤（可选）：** 在 workload 命令加 `--soar-rule-policy` 可按固定提交 c12ae96 的默认忽略项与冲突顺序过滤诊断；可在 `--soar-config` JSON 中用 `{"ignore-rules":["COL.011","KEY.*"]}` 替换默认忽略项；命令行 `--soar-ignore-rules` 优先。完成静态审核且无可见发现时，`fixedNoFindingDisplay` 单独标明固定版显示的 `OK` 或 `OMITTED`，两者都不计入发现数；跳过审核不显示 OK。JSON 的 `suppressedFindings` 保留每个被隐藏发现及原因，不改变耗时排名，也不等于启用全部 SOAR 功能。见[实现与兼容性清单](benchmarks/business-sql/parity/README.md)。
+
+**DDL 诊断定位：** 同一条 CREATE TABLE 或 ALTER TABLE 可能有多列命中同一规则。请按 `locations` 的原文区间区分，不要只按规则编号去重。能与 AST 对齐时指向列名或键定义；无法确认时保留表级证据。见[固定版 SOAR 对照与双版本验收](benchmarks/business-sql/acceptance/2026-12-12-ddl-locations/README.md)。
+
+**客户端终止符只审核：** `workload --digest digest.json --client-delimiter // --format json` 检查代表样本中原始 USE/SHOW DATABASES 文本的结尾。无须启用改写，不拆分脚本，不访问数据库。固定版的默认规则分派不显示这条直接诊断；使用 `--soar-rule-policy` 时可从被抑制的发现中区分。
+
+**格式化与终止符预览：** 离线使用 `--soar-rewrite standard,delimiter --client-delimiter //` 先规范格式，再添加客户端终止符。单独用 `delimiter` 会保留原有分号，例如 `SELECT 1;` 变为 `SELECT 1;//`。已存在的终止符不会重复追加，字符串内的 `//` 不算终止符。格式化保留未显式命名的投影表达式原文，避免改变外层查询依赖的列名。两者都是 `FORMAT_ONLY`，不会执行，也不计入性能收益。
+
+**指定 SOAR 改写**（默认仅预览）：例如 `workload --digest digest.json --soar-rewrite alwaystrue,rmparenthesis,delimiter --format json`。规则按固定版注册顺序处理，不按参数书写顺序。没有完整样本时不会改写指纹。`rewriteSteps` 标明每一步的输入版本和未生成原因；`--include-sql --private-report new.json` 将完整 SQL 写入仅当前用户可读的新文件。默认离线，依赖列定义的规则需要按原有准入条件使用 `--mode analyze`。对可能改变结果、顺序或 DDL 语义的规则，还要逐名提供 `--accept-soar-semantics`；即使确认也不会执行。显式使用 `--mode compare --soar-rewrite or2in` 时，程序可验证规则序列实际生成的最终候选；不会执行格式化、改变语义、仅访问路径的预览。该入口目前要求两侧都是同一普通 InnoDB 表上的有界列投影，不接受排序、截断、联接、聚合或子查询。比较列标签、JDBC 类型信息以及无序结果多重集（含重复与 NULL），每侧每轮最多 10,000 行、8 列、每格 256 字节、合计 2 MiB；越界不宣告等价。1 对预热后交替实测 8 对；只有能归属到本连接本次 SQL 的实际计数才参与收益结论。`measurement.candidatePath` 指向接受实测的报告候选，无法验证时查看 `verification.reasonCode`。
+
+**COUNT 的离线对照：**普通 `--soar-rewrite countstar` 仍要求证明非空，排除外连接补 NULL 并保留列标签。仅对照固定版文本时，可离线单选 `--soar-rewrite countstar --accept-soar-semantics countstar`。例如 `COUNT(col)` 变为 `COUNT(*)` 会把 NULL 行也计入；固定版甚至可输出无效的 `COUNT(t.*)`。它不是可执行优化，不进入 analyze 或 compare。
+
+**OR 转 IN 的两种模式：** `--soar-rewrite or2in` 的普通候选仍需要列归属和比较类型的证明。无库时可单独指定 `--soar-rewrite or2in --accept-soar-semantics or2in` 查看单表、基础表 JOIN 或 UNION 分支的兼容预览：同一括号层内的同列等值或 IN 分支可合并，原文相同的常量只保留一次。不会把不同表、不同括号层或混合类型的常量勉强合并。此模式不验证等价，不运行 SQL；要做真库比较，请使用普通模式，不加语义确认开关。
+
+**JOIN 的 OR 预览：**例如 `SELECT x.id FROM t x LEFT JOIN u y ON x.k=y.k AND (y.id=2 OR y.id=3) WHERE x.id=1 OR x.id=2`，程序将括号内条件改成 `y.id IN (2, 3)`，WHERE 改为 `x.id IN (1, 2)`，不把 ON 条件移到 WHERE。固定版不会直接替换没有括号包围的 ON 根 OR。不同别名的同名列不合并；歧义列不猜测归属。只用于显式离线对照，不放宽在线验证权限。
+
+**写语句与 UNION 的 OR 预览：**同一离线开关也适用于单表 UPDATE、DELETE 的外层 WHERE 和 INSERT/REPLACE SELECT 的受支持读取分支。例如 `UPDATE t SET k=5 WHERE id=1 OR id=2 ORDER BY id LIMIT 10` 预览为 `UPDATE t SET k=5 WHERE id IN (1, 2) ORDER BY id LIMIT 10`。不改写赋值、目标列清单、排序或行数限制。UNION 各分支独立解析表别名，证据位置相对完整原文。未绑定参数、无法绑定的限定名或不支持的分支会让整个预览失败。写语句候选只供审阅，不能进入 analyze 或 compare。[26 个固定版对照](benchmarks/business-sql/acceptance/2026-12-12-or-writes/README.md)。
+
+**分组 HAVING 的离线对照：** `--soar-rewrite having --accept-soar-semantics having` 可在没有数据库时展示把单表直接分组键条件前移到 WHERE 的完整候选；已有 WHERE 会保留括号。这个开关单独使用，不确认列类型、排序规则或返回结果，不能用于 analyze 或 compare。聚合条件或聚合别名不前移。普通 `--soar-rewrite having` 不变，对分组查询仍要求表结构证据。
+
+**单表星号去重的两种模式：**普通 `--soar-rewrite distinctstar` 要求证明可见投影包含非空唯一键。若只想对照固定版 SOAR 在无表结构时会怎样改写，可离线单独指定 `--soar-rewrite distinctstar --accept-soar-semantics distinctstar`。对 `SELECT DISTINCT f.* FROM film f`，私有报告会给出 `SELECT * FROM film f`；表中有重复行时两个结果不同。这种输出只标记为语义变化预览，不进入 analyze 或 compare，不作为性能收益。多表、非星号投影或 `COUNT(DISTINCT *)` 不生成这种预览。
+
+**固定版恒真条件对照（只供离线预览）：**通常使用 `--soar-rewrite alwaystrue`，按 SQL 三值逻辑生成候选。只有确实需要查看 SOAR c12ae96 的不同输出时，才单独选择 `--soar-rewrite alwaystrue --accept-soar-semantics alwaystrue`。后一种模式按简单整数/字符串字面量的字节比较，可能连 OR 中的真分支也删除；程序标记 `SEMANTICS_CHANGE_PREVIEW`，analyze 和 compare 都拒绝这种模式。完整 SQL 只写私有报告，不作为优化收益。例如对 `WHERE 1=1 OR 2=3`，普通模式保留全部行，固定版预览却保留 `WHERE 2=3`。当前固定版预览处理单 SELECT 查询块或受支持单表 UPDATE/DELETE 的 WHERE，不推断转义字面量或跨块表达式。
+
+**成员子查询的两种输出：**日常优化使用 `--mode analyze --soar-rewrite sub2join` 并提供已确认的样本和隔离只读连接。仅为对照固定版回调，可离线单选 `--soar-rewrite sub2join --accept-soar-semantics sub2join`。后者假设列字典完整，只处理不同单表间的单列 IN 或 NOT IN，输出标记 `comparisonOnly: true`。它可能改变重复行、丢失 OR 分组，甚至引用未加入 FROM 的表。文本与 JSON 都说明风险，完整 SQL 仅写入显式私有报告；不进入 analyze 或 compare。[28 条双版本对照](benchmarks/business-sql/acceptance/2026-12-12-subquery-reference/README.md)。
+
+**只查元数据的显式改写：**如果普通 EXPLAIN 入口不接受该 SQL，单独指定 `--mode analyze --soar-rewrite having`、`distinctstar` 或 `countstar` 仍可为已确认的本库单表样本检查结构。单独指定 `sub2join` 还可处理内外层各引用一张本库基础表的成员子查询（可为同表不同别名），例如 `SELECT DISTINCT o.id FROM orders o WHERE o.id IN (SELECT k.id FROM keys_t k)`。程序先校验完整结构，再读取两侧表定义；同一张表只读一次。不能确认类型、NULL 或重复行语义时不生成候选。单独指定 `star2columns` 时也可展开本库 JOIN、UNION 中的投影星号；先确认每个分支的所有来源都是持久基础表，再用程序生成的 `LIMIT 0` 查询读取可见列顺序，不读取结果行。此路径不向数据库提交原 SQL 或候选，报告为 `REWRITE_METADATA_ONLY`，没有实际扫描或耗时字段。例：`SELECT COUNT(k) AS n FROM t` 只有确认基础列非空才生成候选；`SELECT DISTINCT * FROM t` 不能证明可见投影含非空唯一键时保留去重；`SELECT COUNT(k) FROM t GROUP BY 1` 的分组序号指向聚合项，返回 `AGGREGATE_GROUP_ORDINAL` 而不连库。这些 SELECT 入口要求样本确认和受支持的语法；除下面列出的组合外，元数据回退只接受单条改写规则。
+
+**组合展开和去重或计数：**使用 `--mode analyze --soar-rewrite distinctstar,star2columns` 时，程序先展开星号，再检查能否去掉 DISTINCT。也可将 distinctstar 换成 countstar 或同时选用两者。例如 `SELECT x.*, COUNT(y.id) AS n FROM x LEFT JOIN y ON x.id=y.id GROUP BY x.id`，若 x.id 是主键，可展开 x 的可见列，但右表可能补 NULL，不能把计数改为 COUNT(*)。跳过的步骤不增加版本号；后续证据指向最近一次成功改写的 SQL。该元数据回退不支持 compare。[双版本对照及反例](benchmarks/business-sql/acceptance/2026-12-12-select-projections/README.md)。
+
+**外连接和 UNION 的计数：**单独指定 `--mode analyze --soar-rewrite countstar` 也可审核支持范围内的本库 JOIN 和 UNION。多表计数需要限定列来源。例如 `SELECT COUNT(l.id), COUNT(r.id) FROM l LEFT JOIN r ON l.id=r.id`，即使两个 id 都声明为 NOT NULL，也只把左侧改为按行计数，并保留原输出标签。右侧只有在同一查询块的 WHERE 明确排除对应列的 NULL 时才可改写；ON 中的非空条件不够。UNION 分支不共享非空证明。此路径只读元数据，不执行样本或候选。[双版本实测与反例](benchmarks/business-sql/acceptance/2026-12-12-count-blocks/README.md)。
+
+对 `INSERT INTO`、`REPLACE INTO`，单独指定 `--mode analyze --soar-rewrite insertcolumns` 可预览目标列名。例如，若表的可见列依次是 `sku`、`qty`，输入 `INSERT INTO stock VALUES ('A',2)` 会得到候选 ``INSERT INTO stock (`sku`, `qty`) VALUES ('A',2)``。支持等宽的多行 VALUES 和受支持的本库 SELECT/UNION 来源。只查表定义和零行结果的列信息；列数不符时不补默认值、不改写成部分列写入。可同时请求 `--soar-index-advice` 检查来源索引，两项分别校验；不执行样本或任一建议，也不进入 compare。
+
+对本库的 `INSERT/REPLACE INTO … SELECT *`，可单独指定 `star2columns` 或使用 `--mode analyze --soar-rewrite star2columns,insertcolumns`。例如来源和目标都有两列时：
+
+~~~sql
+-- 原 SQL
+INSERT INTO stock SELECT s.* FROM staging s;
+-- 先展开来源，再补目标列。完整版本只在显式私有报告中提供。
+INSERT INTO stock SELECT `s`.`sku`, `s`.`qty` FROM staging s;
+INSERT INTO stock (`sku`, `qty`) SELECT `s`.`sku`, `s`.`qty` FROM staging s;
+~~~
+
+两个规则即使反序指定也按上面的顺序处理。已有显式目标列时不重复添加；列数不符、同名临时表遮蔽或来源跨库时，不输出部分改写。公开报告中每一步的位置相对于该步的 `inputSource`。这只是预览，不能据此推断写入效果或耗时。
+
+**采样阈值与行数保护：**在 `workload --mode analyze --soar-index-sample-rows 8 --soar-config policy.json` 下，配置 `{"min-cardinality":50,"max-total-rows":4}` 表示只排除低于 50% 的已评分列，等于 50% 保留。只影响 `indexSample.rankedAdvice`，不覆盖原始结构建议。仍需隔离只读目标和样本确认，配置不能代替显式行数许可；`min-cardinality` 与 `--soar-index-min-percent` 不可同时指定。
+
+指定 `max-total-rows` 时，实际使用两个上限的较小值。0 禁用采样事务；正数时，在同一快照内先用只返回常量的查询探测是否存在上限外的第一行，单独记录 `rowGuardRequests`。超限不做 COUNT(DISTINCT)，不推算散粒度。仅为复现固定版，可加 `--soar-index-fixed-over-budget`（配置上限须为 1 至命令行上限）。确认超限才使用 50% 排名假设，写入 `fixedPolicyAssumptions` 并标记 `measured:false`，不会混入 `counts`。权限不足、空表、超时均不是超限证据。见[双版本对照](benchmarks/business-sql/acceptance/2026-12-12-sampling-budget/README.md)。
+
+**唯一键的索引采样口径：**`--mode analyze --soar-index-sample-rows 8` 在隔离只读目标上按快照测量；单列非空唯一键可用结构证明跳过计数，可空唯一键默认不能。只有要复现固定版 SOAR 的排名时才添加 `--soar-index-fixed-unique`：这会让可空单列唯一键也按 100% 排名，不读取其数据。报告将这种假设放入 `indexSample.fixedPolicyAssumptions` 并标明 `measured:false`，不会混入实测的 `counts` 或非空唯一性证明 `uniqueColumns`。`aggregateRequests` 是提交的聚合采样 SQL 次数，不包括字典读取；一条聚合可同时测多列。
+
+**有序 DDL 与索引建议：** `--ordered-ddl script.json` 单独接收有序的 DDL 字符串数组（每项一条，最多 128 项），输出 ALT.002。用 `--soar-rewrite mergealter --accept-soar-semantics mergealter` 请求合并预览；默认不跨表重排，不用 digest 的时间排名代替迁移顺序。若已确认表之间没有外键或迁移顺序依赖，离线时可额外指定 `--independent-ddl-targets`。结果按表首次出现的顺序分组，保留组内子句顺序；任一组不支持就不输出部分候选。公开报告只给脱敏预览，完整 SQL 数组仅写入显式指定的私有报告。这些候选不会执行。
+
+`--soar-index-advice` 为查询和写语句读侧输出带原文位置的单列假设（SCHEMA_UNVERIFIED）。离线 DDL 使用本次配置的 `index-prefix`（默认 `idx_`），`NAME_NOT_CATALOG_CHECKED` 表示未检查名称占用；不能表示首选名时保留匿名预览。复合候选默认最多 3 列；启用 `--soar-rule-policy` 时默认最多 5 列。空配置文件或只改索引名前缀不会改变列数；显式设置 `max-index-cols-count` 在两种模式下均优先，设为 0 也会关闭单列提示。在显式 analyze 模式，对准入并证明来源的查询/写语句还给出按持久表分组、避开现有名字的 ADD INDEX 文本；纯元数据审查不 EXPLAIN 或执行 DELETE/UPDATE。无库结果不证明索引不存在、也不计为改写或实测收益。
+
+无库兼容模式中，读取物理建议请看 `indexAdvice.suggestions`。如需对照固定版 SOAR 展示的 DDL，合并每条建议的 `fixedReferenceTargets` 与阶段级的 `indexAdvice.unattachedFixedReferences`（没有时视为空）。后者可能包含外连接保留侧或 SQL 别名；两种参考记录都标记为 `comparisonOnly: true`，不应作为要创建的物理索引。
+
+在线 `--mode analyze --soar-rule-policy --soar-index-advice` 下，物理候选只在 `catalogIndexAdvice.tables`。固定版在外连接保留侧额外展示的等值键单列于 `catalogIndexAdvice.additionalFixedReferences`，标为 `comparisonOnly: true`。同表外连接同时满足两种条件时，按连接边和原始操作数次序合并展示，不再额外追加保留侧的单列。比如 `t x LEFT JOIN t y ON x.a=y.b` 的物理查找侧为 y(b)，固定版对照为 (a,b)；已有 (a,b) 时对照可以为空，不能据此删除 y(b) 的建议。同一物理表自连接或顶层 UNION 的固定版合并展示在 `catalogIndexAdvice.fixedReferenceView`，它是独立对照视图，不要再与物理候选拼接。实际建议不会把不同物理表的列拼成一个键。对于不同表的顶层 UNION，固定版可能把未限定的同名列绑定到字典最后一行。仅在兼容展示中复现这一行为：`basis=FIXED_UNQUALIFIED_UNION_DISPLAY`，`displayBindings` 同时记录实际归属和显示归属；`orderGuaranteed=false` 表示数据库未保证字典行序，不能依此建索引。这些参考不参与实际索引候选、采样或替换计划，不表示优化器会使用该键。
+
+**审核配置与计划解读。** `--soar-config policy.json` 使用固定 SOAR 的选项名（JSON 对象，不是整个 SOAR YAML）。例如：
+
+```json
+{"max-in-count":10,"max-index-cols-count":5,"allow-engines":["innodb"],"blacklist":["^show "],"explain-max-rows":10000,"show-warnings":true,"show-last-query-cost":true}
+```
+
+计数选项、DDL 允许名单/前缀和索引字节预算按请求生效；配置拼写、类型、范围错误直接报错。`blacklist` 针对导入的归一化指纹，`blacklist-sql` 是可选的原文过滤扩展；被跳过的模板仍参与排名与占比，不做诊断、改写、索引分析或 JDBC 请求。阈值选项 `spaghetti-query-length` 与 `--max-fingerprint-bytes` 不要重复指定。
+
+在已准入的 `--mode analyze` 上，加 `--soar-explain` 同时输出两份筛查结果，不执行样本 SELECT：
+
+- `jsonPlanScreen` 复用普通 JSON EXPLAIN，不增加请求。按 `locations[].path` 关联 `originalPlan[].path`；支持访问方式、缺少 ref、每次扫描的预计行数和过滤比例。JSON 没有传统 select_type，返回 `SELECT_TYPE_UNAVAILABLE`，不会推测查询块类型。
+- `traditionalPlan` 另发一次 TRADITIONAL EXPLAIN，保留行路径、select_type 筛查及独立词条。只有显式打开 `show-warnings`、`show-last-query-cost` 才追加对应的会话查询。告警正文仅写入私有报告。
+- 两种格式使用同一份 `--soar-config`，但按各自的节点或行定位，不能按数组下标把不同计划强制配对。预计行数和成本均非实际扫描行数或实测耗时。
+
+加 `--soar-trace` 可在隔离会话上采集**普通 EXPLAIN** 的优化器 trace，不执行样本 SELECT。trace 仅在与本次语句对应时使用；截断、权限不足和不可采集分别报告。私有报告可包含完整 trace 和服务端告警文字；公共报告不含这些内容。
+
+**可选的实际观察。** 在 `workload --mode compare` 上加 `--soar-profile`，对已准入的分组 YEAR 比较复用一次预热查询，报告该语句的阶段与秒数；不额外执行样本，不把 profiling 开销纳入交替计时。无法唯一定位本次查询时不返回旧阶段。此入口不是任意 SELECT 或写语句的 profiler。
+
+在 `workload --mode analyze` 上加 `--soar-index-sample-rows 128` 可启用有界索引采样；可配 `--soar-index-min-percent 10`。报告区分唯一键元数据证明与快照样本中的非 NULL 去重数、采样行数和百分比。样本比例不是全表基数或收益估算；命令不应用建议的 DDL。
+
+**索引建议来源**：离线建议和已核对目录的 ADD 候选包含 `sources`。每个来源给出语句内从 0 开始的查询块编号 `queryBlock` 和该块可见的表名或别名 `alias`；物理表见候选的 `table` 或所在表分组。自连接和 UNION 各分支分别构造候选，不会把两个来源的列拼成复合索引。只有物理表、列序、前缀长度完全相同时才共用一条 ADD 预览，此时保留所有来源。编号不能跨 SQL 用来识别同一张表。
+
+**已有索引审核**（显式 analyze）：`--soar-schema-index-page 8` 单独列出当前隔离库最多 8 张可见持久基础表的索引重叠（1–32）。下一次用 `--soar-schema-index-after <nextAfter>` 继续。不跨库、不读取业务行，不计入慢 SQL 排名。没有准入的样本不会另开 JDBC。表级证据保留列顺序、升降序、前缀长度和唯一约束；权限或元数据不足不能视为无重复。
+报告用 `schema`、`after`、`pageSize` 标明本次请求的范围。成功列出一页后，`inspectedTableCount` 是本页实际检查数，等于完整、部分、未确认持久表、读失败四类计数之和；不是全库表数。若连本页清单都未取得，不返回这些计数；只有成功读到空页才报告 0。DROP 复核失败单独记录，不增加表读取失败数。
+
+只有已人工复核外键、索引提示、其他业务负载和 DDL 风险，才传 `--reviewed-index-drop orders:idx_a:idx_ab`。它只在本页找到指定的普通旧索引并再次证实保留索引已存在且严格覆盖时输出 DROP 文本，不执行、不处理主键、不把尚未建好的 ADD 建议当作覆盖证据。分页不是跨请求的一致性快照；扫描期间若有 DDL，请重做审核。
+同时加 `--soar-index-advice` 时，本页已有普通索引若是某条待建候选的严格左前缀，`schemaIndexReview.proposedReplacements` 会定位原 ADD 的 `addEvidencePath`。该项依次提示复核 ADD、确认新索引已安装、核查依赖和负载、再单独请求 DROP 预览。它不产生 DROP SQL；不同列顺序、方向、前缀长度、其他 schema 或约束键都不算替代。
+
+**索引重名诊断**。显式 `workload --mode analyze --soar-index-advice` 对已准入的单条 `CREATE [UNIQUE] INDEX`、`ALTER TABLE … ADD [UNIQUE] KEY/INDEX` 检查隔离库内的同名索引。判断依据是目标持久表的真实索引名，不是索引列相同；临时表遮蔽、字典不完整或不可见都不作确认。`EXISTING_INDEX_NAME` 会定位输入中的索引标识符，关联固定版 `IDX.001` 和 MySQL 1061；不会执行输入 DDL，也不代表 MySQL 已实际返回错误。
+
+`--ordered-ddl` 的 `indexNameHistory` 则只根据显式声明顺序，在内存中推演同一张表的简单建索引、删索引和改名。源码中同名的两个键或推演出的占名冲突会定位到第二次声明。历史不是执行记录：结果以之前的 DDL 成功为前提；缺起始定义、未建模的变更或已知失败后的步骤各有原因码。不从耗时排名推断执行顺序，也不把这项功能当作完整虚拟数据库。
+
+**在某一步 DDL 后审核查询。** 给 `workload` 同时传入 `--ordered-ddl changes.json --ordered-index-probe probe.json`。例如，若 changes 依次为建表、增加 state 列、给 state 加索引，下面的输入选择“列已增加、索引尚未增加”的时点（下标从 0 开始）：
+
+```json
+{"afterStatement":1,"query":"SELECT id FROM tasks WHERE state=7"}
+```
+
+结果在 `orderedDdl.indexProbe`。它按声明顺序投影表、列和有序键，复用查询块列绑定和普通索引建议规则；不执行查询或 DDL，不回显查询原文。将检查点移到建索引之后，已覆盖的候选不再建议。只有可从输入证明的结构才参与审核；历史未声明、列绑定失败、不支持的 DDL 或失败的前提会分别报告。此输出以隔离 InnoDB 环境和先前 DDL 成功为前提，不含实际执行计划、扫描量或性能结论。
+
+**未注册的分组函数（P19）：** `workload --digest digest.json --direct-groupbyconst --format json` 仅在离线模式复现 SOAR 直接函数移除纯字面量分组的行为。该选项不属于 `--soar-rewrite`，不会自动应用、实测或计为已优化。原 SQL 的证据区间位于 `directGroupByConst.locations`，完整预览仅写显式私有报告。删除按常量或投影序号分组可能改变返回行数。
+
+**在一次性库中验证有序 DDL 错误（可选）：**
+`workload --digest digest.json --ordered-ddl ddl.json --ordered-scratch-mysql 8.0.44 --format json`。必须有可用的 Docker CLI 和已下载的对应 MySQL 镜像（也支持 8.0.20）。仅此开关允许在新建、无网络的临时容器里执行单独提供的有序 DDL；不接受业务 DSN，不执行 digest 代表 SQL，不从业务库复制表。表结构和外键依赖必须按顺序包含在数组中。默认仍只推演，不运行 Docker。
+
+每批最多 32 条；只接收简单的 CREATE TABLE 和 ALTER TABLE ADD（有界列定义、主键、索引或外键），全批预检通过后才启动。容器禁止发布端口，数据在限额 tmpfs；审核账号只具有临时 schema 内的必要权限。首个服务端错误停止该批。报告 `orderedDdl.scratchBuild.steps` 区分真实语句错误、临时环境不可用和未准入；记录顺序、错误号与 SQLSTATE，不原样输出服务端错误文本。退出 0 可含诊断，环境失败或清理未确认退出 1，参数错误退出 2；清理异常时保留本次随机容器名供核对。与采用来源快照的上游结果对比时必须先确认相同的初始表结构。
+
+**固定 SOAR 诊断与原生诊断如何区分：** `workload --soar-rule-policy` 兼容固定版本的规则分派。比如它会在 `WHERE 'word'` 报 RES.007；这不是 MySQL 将该表达式求值为真的证明。分组名与计算投影别名文本相同可报 CLA.010，即使没有字典能确定列归属；重复表名也可能来自不同库或不同查询块。这些兼容性发现不参与改写准入，不会触发 JDBC。问题是“如何模仿上游审核”还是“实际绑定到哪一列”时，应分别看固定策略的文本证据和原生的查询块/字典证据。
+
+在固定策略下，`ERR.000` 表示固定 SOAR 内置方言不接受某种语法，不是 MySQL 返回了错误。程序标出原文区间和 `grammarFeature`，`observedServerError` 为 false，没有伪造的 MySQL 错误号。例如 MySQL 合法的 `CREATE TEMPORARY TABLE`、`SELECT ... INTO @v` 也可能收到这个诊断；不能据此拦截迁移。当前覆盖的是已核对的语法分支，不是完整 TiDB 语法验证器；无命中不代表 SQL 合法。未加 `--soar-rule-policy` 的原生审核和执行准入不变。
+
+
+单独指定 `workload --mode analyze --soar-index-advice` 时，已确认的本库 SELECT 如果超出普通 EXPLAIN 白名单，但在索引分析支持的语法内（例如 `WHERE flag <=> 314`），仍可根据持久表定义、列类型和现有索引生成建议。报告标为 `INDEX_METADATA_ONLY`：没有执行样本或建议，也没有实测耗时或扫描行数。除非另行启用有界采样，不读取业务行。元数据不完整时返回 `PARTIAL_METADATA`，不把它解释为缺少索引。
+
+**为什么没把排序列加到索引？** 核对表结构后，SDK 和 workload 报告中的
+`indexSuffixOmissions` 按查询块列出结构性原因。例如，对
+`WHERE a=1 ORDER BY b DESC,c ASC`，程序可保留过滤键 `a`，
+并以 `MIXED_SORT_DIRECTIONS` 说明为何未追加这组排序键。显式启用
+`--soar-rule-policy` 时，当前块只有排序而无 WHERE 会报告
+`ORDER_WITHOUT_WHERE`；默认目录分析保留原有策略。返回候选不代表 MySQL 一定免排序。
+
+**逐步复核改写**：`rewriteSteps` 按注册顺序输出。第一步的 `inputSource=example.query`
+指向输入摘要里的原始样本；后续若有成功改写，该字段是相对该条目私有对象的 JSON Pointer，
+例如 `/rewriteVersions/0` 指向第一次生成的完整 SQL。跳过或拒绝一步不会推进
+版本。位置使用 UTF-16 的左闭右开区间，不能拿原 SQL 或脱敏后的 SQL 去切后续版本的位置。
+完整中间文本只在显式指定的私有报告中提供，公开报告中的指针不含 SQL 文本。

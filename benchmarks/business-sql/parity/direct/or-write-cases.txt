@@ -1,0 +1,26 @@
+update t set k = 5 where id = 1 or id = 2
+update t as a set k = 5 where a.id = 1 or a.id = 2
+update t set k = 5 where id = 1 or id = 2 or id = 3
+update t set k = 5 where active = 1 and (id = 1 or id = 2)
+update t set k = 5 where id in (1, 2) or id = 3
+update t set k = 5 where id = 1 or id = 1
+update t set k = 5 where id = 1 or id = 2 order by id asc limit 10
+update t set k = 5 where id = 1 or k = 2
+update t set k = 5 where (id = 1 or id = 2) or id = 3
+delete from t where id = 1 or id = 2
+delete from t where id = 1 or id = 2 order by id desc limit 1
+delete from t where id = 1 or id in (2, 3)
+delete from t where k = 1 and (id = 1 or id = 2)
+delete from t where id = 1 or id is null
+delete from t where id = 1 or k = 2
+insert into dest select id from t where id = 1 or id = 2
+insert into dest (id) select id from t where id = 1 or id = 2
+replace into dest select id from t where id = 1 or id = 2
+replace into dest (id) select id from t where id = 1 or id = 2
+select id from t where id = 1 or id = 2 union all select id from u where id = 3 or id = 4
+select id from t where id = 1 or id = 2 union select id from u where id = 3
+select id from t union all select id from u where id = 1 or id = 2
+insert into dest select id from t where id = 1 or id = 2 union all select id from u where id = 3 or id = 4
+replace into dest select id from t where id = 1 or id = 2 union all select id from u where id = 3 or id = 4
+select a.id from t as a where a.id = 1 or a.id = 2 union all select a.id from u as a where a.id = 1 or a.id = 2
+select id from t where id = 1 union all select id from u where id = 2

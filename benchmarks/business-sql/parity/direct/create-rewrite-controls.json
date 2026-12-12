@@ -1,0 +1,151 @@
+{
+  "commit": "c12ae96ca63adac5eda38ca07b6d0fdf33a8552b",
+  "jarSha256": "cc06aa93bbd520f29f1ead6cfb46550b4f25a73ae4e97a97f326d559729824c2",
+  "probeSha256": "6c38cd637493102665b4817ea650b3819621b1e61383180667fd3136e6d6df1f",
+  "cases": [
+    {
+      "line": 350,
+      "rule": "innodb",
+      "cli": "NO_OUTPUT",
+      "callbackEqualsGolden": true,
+      "definitionChanged": true,
+      "localReason": "CANDIDATE_GENERATED",
+      "result": {
+        "table": "t1",
+        "column": "id",
+        "type": "bigint",
+        "width": "20",
+        "notNull": true,
+        "columnAutoIncrement": true,
+        "engine": "innodb",
+        "tableAutoIncrement": null
+      }
+    },
+    {
+      "line": 354,
+      "rule": "innodb",
+      "cli": "NO_OUTPUT",
+      "callbackEqualsGolden": true,
+      "definitionChanged": true,
+      "localReason": "CANDIDATE_GENERATED",
+      "result": {
+        "table": "t1",
+        "column": "id",
+        "type": "bigint",
+        "width": "20",
+        "notNull": true,
+        "columnAutoIncrement": true,
+        "engine": "innodb",
+        "tableAutoIncrement": null
+      }
+    },
+    {
+      "line": 371,
+      "rule": "autoincrement",
+      "cli": "NO_OUTPUT",
+      "callbackEqualsGolden": true,
+      "definitionChanged": true,
+      "localReason": "CANDIDATE_GENERATED",
+      "result": {
+        "table": "t1",
+        "column": "id",
+        "type": "bigint",
+        "width": "20",
+        "notNull": true,
+        "columnAutoIncrement": true,
+        "engine": "innodb",
+        "tableAutoIncrement": "1"
+      }
+    },
+    {
+      "line": 375,
+      "rule": "autoincrement",
+      "cli": "NO_OUTPUT",
+      "callbackEqualsGolden": true,
+      "definitionChanged": false,
+      "localReason": "NO_APPLICABLE_REWRITE",
+      "result": {
+        "table": "t1",
+        "column": "id",
+        "type": "bigint",
+        "width": "20",
+        "notNull": true,
+        "columnAutoIncrement": true,
+        "engine": "innodb",
+        "tableAutoIncrement": null
+      }
+    },
+    {
+      "line": 392,
+      "rule": "intwidth",
+      "cli": "NO_OUTPUT",
+      "callbackEqualsGolden": true,
+      "definitionChanged": true,
+      "localReason": "CANDIDATE_GENERATED",
+      "result": {
+        "table": "t1",
+        "column": "id",
+        "type": "bigint",
+        "width": "20",
+        "notNull": true,
+        "columnAutoIncrement": true,
+        "engine": "innodb",
+        "tableAutoIncrement": "123802"
+      }
+    },
+    {
+      "line": 396,
+      "rule": "intwidth",
+      "cli": "NO_OUTPUT",
+      "callbackEqualsGolden": true,
+      "definitionChanged": true,
+      "localReason": "CANDIDATE_GENERATED",
+      "result": {
+        "table": "t1",
+        "column": "id",
+        "type": "bigint",
+        "width": "20",
+        "notNull": true,
+        "columnAutoIncrement": true,
+        "engine": "innodb",
+        "tableAutoIncrement": "123802"
+      }
+    },
+    {
+      "line": 400,
+      "rule": "intwidth",
+      "cli": "NO_OUTPUT",
+      "callbackEqualsGolden": true,
+      "definitionChanged": true,
+      "localReason": "CANDIDATE_GENERATED",
+      "result": {
+        "table": "t1",
+        "column": "id",
+        "type": "int",
+        "width": "10",
+        "notNull": true,
+        "columnAutoIncrement": true,
+        "engine": "innodb",
+        "tableAutoIncrement": null
+      }
+    },
+    {
+      "line": 404,
+      "rule": "intwidth",
+      "cli": "NO_OUTPUT",
+      "callbackEqualsGolden": true,
+      "definitionChanged": false,
+      "localReason": "NO_APPLICABLE_REWRITE",
+      "result": {
+        "table": "t1",
+        "column": "id",
+        "type": "int",
+        "width": null,
+        "notNull": true,
+        "columnAutoIncrement": true,
+        "engine": "innodb",
+        "tableAutoIncrement": null
+      }
+    }
+  ]
+}

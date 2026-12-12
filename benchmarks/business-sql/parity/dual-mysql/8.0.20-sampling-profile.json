@@ -1,0 +1,14 @@
+{
+  "fixtureMysql": "8.0.20",
+  "profiling": {
+    "source": "originalWarmup",
+    "stagesCaptured": 18,
+    "measuredPairs": 8,
+    "equalResults": true
+  },
+  "indexSample": {
+    "rows": 2,
+    "distinctNonNull": 2,
+    "percent": 100.0
+  }
+}

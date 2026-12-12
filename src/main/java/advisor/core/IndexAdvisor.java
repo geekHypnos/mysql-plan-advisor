@@ -17,13 +17,29 @@ final class IndexAdvisor {
     private enum Role { EQUALITY, RANGE, GROUP_OR_ORDER }
     private record Bound(QueryFacts.Owner owner,String name,String type,MetadataReader.TextDomain text,boolean nullable){}
     private final IdentityHashMap<Column,Bound> bound=new IdentityHashMap<>();
-    private final Map<QueryFacts.Owner,EnumMap<Role,List<String>>> buckets=new LinkedHashMap<>();
+    // The fixed advisor builds a separate composite key per join edge, then filters.
+    // Preserve physical binding, query block and alias even for a self join.
+    private record Access(QueryFacts.Owner owner,int joinId){}
+    private final Map<Access,EnumMap<Role,List<String>>> buckets=new LinkedHashMap<>();
+    private final Map<Column,Bound> derivedPeers=new IdentityHashMap<>();
+    private final Set<Bound> derivedLookups=new LinkedHashSet<>();
     private final Set<Bound> fixed=new HashSet<>();
     private final Map<QueryFacts.Owner,Set<String>> sortKeys=new HashMap<>();
+    private final Set<AnalysisReport.IndexSuffixOmission> omissions=new LinkedHashSet<>();
+    List<AnalysisReport.IndexSuffixOmission> omissions(){return List.copyOf(omissions);}
     private final MetadataReader metadata;
 
+    // Display-only keys must never enter sampling, physical candidate limits or replacement plans.
+    // Preserve the AST encounter order across aliases; per-owner buckets lose
+    // interleaving, e.g. x.a=y.b AND x.c=y.a must display (a,b,c), not (a,c,b).
+    private record Operand(Access access,Role role,String name,boolean preserved){}
+    private List<Operand> displayOperands;
+    private Set<Integer> rootBlocks=Set.of();
+    private final Map<Access,List<QueryFacts.Owner>> displayOwners=new HashMap<>();
+    private IndexAdvisor(MetadataReader metadata){this.metadata=metadata;}
     private IndexAdvisor(QueryFacts facts,MetadataReader metadata){
-        this.metadata=metadata;
+        this(metadata);
+        rootBlocks=facts.rootBlocks();
         for(var r:facts.refs()){
             var col=resolve(r);
             if(col!=null)bound.put(r.node(),col);
@@ -39,53 +55,80 @@ final class IndexAdvisor {
         return suggest(facts,metadata,AnalyzeOptions.DEFAULT);
     }
     static List<IndexCandidate> suggest(QueryFacts facts,MetadataReader metadata,AnalyzeOptions options){
-        return prepare(facts,metadata).candidates(options,Map.of(),0);
+        return prepare(facts,metadata,options).candidates(options,Map.of(),0);
     }
-    static IndexAdvisor prepare(QueryFacts facts,MetadataReader metadata){
+    static IndexAdvisor prepare(QueryFacts facts,MetadataReader metadata,AnalyzeOptions options){
         var advisor=new IndexAdvisor(facts,metadata);
+        if(options.fixedSortPolicy())advisor.displayOperands=new ArrayList<>();
+        if(options.fixedSortPolicy())facts.derivedPeers().forEach((node,ref)->advisor.derivedPeers.put(node,advisor.resolve(ref)));
         for(var k:facts.usingKeys()){
             var l=advisor.resolve(k.left());var r=advisor.resolve(k.right());
             if(l==null || r==null)continue;
-            if(k.lookupSide()==null || k.lookupSide().contains(l.owner))advisor.peer(l,r,Role.EQUALITY);
-            if(k.lookupSide()==null || k.lookupSide().contains(r.owner))advisor.peer(r,l,Role.EQUALITY);
+            int edge=options.fixedSortPolicy()?k.joinId():0;
+            if(k.lookupSide()==null || k.lookupSide().contains(l.owner))advisor.peer(l,r,Role.EQUALITY,edge);
+            else if(options.fixedSortPolicy())advisor.referencePeer(l,r,edge);
+            if(k.lookupSide()==null || k.lookupSide().contains(r.owner))advisor.peer(r,l,Role.EQUALITY,edge);
+            else if(options.fixedSortPolicy())advisor.referencePeer(r,l,edge);
         }
-        var ignored=new HashSet<Integer>();
+        var ignored=new HashSet<Integer>();var filtered=new HashSet<Integer>();
         for(var p:facts.predicates()){
-            boolean usable=p.conjunctive() && advisor.predicate(p);
-            if(!usable && p.origin()==QueryFacts.Origin.WHERE)ignored.add(p.block());
+            boolean usable=p.conjunctive() && advisor.predicate(p,options.fixedSortPolicy());
+            if(p.origin()==QueryFacts.Origin.WHERE){filtered.add(p.block());if(!usable)ignored.add(p.block());}
         }
-        for(var key:facts.indexSuffixes(facts.bindings(),r->advisor.eligible(advisor.bound.get(r.node()),Role.GROUP_OR_ORDER))){
+        for(var key:facts.indexSuffixes(facts.bindings(),r->advisor.eligible(advisor.bound.get(r.node()),Role.GROUP_OR_ORDER),advisor.omissions::add)){
             var col=advisor.bound.get(key.column());
-            if(ignored.contains(col.owner.block()))continue;
-            advisor.add(col,Role.GROUP_OR_ORDER);
+            int block=col.owner.block();
+            String reason=ignored.contains(block)?"UNUSABLE_WHERE_PREDICATE":
+                    options.fixedSortPolicy() && key.clause()==QueryFacts.Clause.ORDER && !filtered.contains(block)?"ORDER_WITHOUT_WHERE":null;
+            if(reason!=null){advisor.omissions.add(new AnalysisReport.IndexSuffixOmission(block,key.clause().name(),reason));continue;}
+            advisor.add(col,Role.GROUP_OR_ORDER,0);
             if(key.clause()==QueryFacts.Clause.ORDER && !advisor.fixed.contains(col))
                 advisor.sortKeys.computeIfAbsent(col.owner,k->new LinkedHashSet<>()).add(col.name);
+        }
+        if(options.fixedSortPolicy()){
+            var grouped=new LinkedHashMap<QueryFacts.Owner,List<Bound>>();
+            for(var ref:facts.derivedGroups())grouped.computeIfAbsent(ref.owner(),k->new ArrayList<>()).add(advisor.resolve(ref));
+            grouped.forEach((owner,cols)->{
+                if(!ignored.contains(owner.block()) && cols.stream().allMatch(c->advisor.eligible(c,Role.GROUP_OR_ORDER)))
+                    cols.forEach(c->advisor.add(c,Role.GROUP_OR_ORDER,0));
+            });
         }
         return advisor;
     }
     Map<String,Set<String>> filterColumns(){
         var needed=new TreeMap<String,Set<String>>();
-        buckets.forEach((owner,parts)->parts.forEach((role,cols)->{
-            if(role!=Role.GROUP_OR_ORDER)needed.computeIfAbsent(owner.table(),k->new TreeSet<>()).addAll(cols);
+        buckets.forEach((access,parts)->parts.forEach((role,cols)->{
+            if(role!=Role.GROUP_OR_ORDER)needed.computeIfAbsent(access.owner.table(),k->new TreeSet<>()).addAll(cols);
         }));
+        for(var col:derivedLookups)needed.computeIfAbsent(col.owner.table(),k->new TreeSet<>()).add(col.name);
         return needed;
     }
-    private boolean predicate(QueryFacts.Predicate p){
+    private boolean predicate(QueryFacts.Predicate p,boolean fixedPolicy){
+        int edge=fixedPolicy?p.joinId():0;
         var e=p.expression();var lookup=p.lookupSide();boolean usable=false;
         var pair=IndexPredicate.membership(p);
-        if(pair!=null){
+        if(pair!=null && !fixedPolicy){
             var outer=bound.get(pair.outer());var inner=bound.get(pair.inner());
             if(outer!=null && inner!=null && outer.owner.block()!=inner.owner.block()){
-                usable|=peer(outer,inner,Role.EQUALITY);
-                usable|=peer(inner,outer,Role.EQUALITY);
+                usable|=peer(outer,inner,Role.EQUALITY,0);
+                usable|=peer(inner,outer,Role.EQUALITY,0);
             }
         }
         for(var part:IndexPredicate.parts(e)){
-            var col=bound.get(part.column());if(col==null || lookup!=null && !lookup.contains(col.owner))continue;
+            var col=bound.get(part.column());if(col==null)continue;
+            if(lookup!=null && !lookup.contains(col.owner)){
+                if(fixedPolicy && part.equality() && part.peer()!=null)
+                    referencePeer(col,bound.get(part.peer()),edge);
+                continue;
+            }
             var role=part.equality()?Role.EQUALITY:Role.RANGE;
-            if(e instanceof IsNullExpression){
+            if(e instanceof IsBooleanExpression){
+                if(NUMERIC.contains(col.type) || "bit".equals(col.type))usable|=add(col,Role.RANGE,edge);
+                continue; // Never treat the truth test as a fixed key for ordering.
+            }
+            if(e instanceof IsNullExpression || e instanceof CosineSimilarity && part.values().isEmpty() && part.peer()==null){
                 if(col.nullable){
-                    usable|=add(col,role);
+                    usable|=add(col,role,edge);
                     if(role==Role.EQUALITY && p.origin()==QueryFacts.Origin.WHERE)fixed.add(col);
                 }
                 continue;
@@ -93,9 +136,14 @@ final class IndexAdvisor {
             if(IndexWidth.packedLabel(col.type) && !(e instanceof InExpression) && role==Role.RANGE)continue;
             if(e instanceof LikeExpression && !stringType(col.type))continue;
             if(part.peer()!=null){
-                usable|=peer(col,bound.get(part.peer()),role);
+                var projected=derivedPeers.get(part.peer());
+                if(projected!=null && p.origin()==QueryFacts.Origin.JOIN_ON && role==Role.EQUALITY
+                        && compatible(col,projected) && eligible(col,role)){
+                    // Independent lookup on the real operand. Do not push a key through LIMIT.
+                    derivedLookups.add(col);usable=true;
+                }else usable|=peer(col,bound.get(part.peer()),role,edge);
             }else if(part.values().stream().allMatch(v->literal(col,v))){
-                usable|=add(col,role);
+                usable|=add(col,role,edge);
                 if(role==Role.EQUALITY && p.origin()==QueryFacts.Origin.WHERE && part.values().size()==1 &&
                         part.values().getFirst() instanceof Expression v &&
                         SqlRules.fixesKey(new MetadataReader.BoundColumn(col.name,col.type,col.text),v))fixed.add(col);
@@ -103,11 +151,86 @@ final class IndexAdvisor {
         }
         return usable;
     }
-    private boolean peer(Bound col,Bound right,Role role){
+    private void referencePeer(Bound col,Bound other,int edge){
+        if(other==null || !compatible(col,other))return;
+        if(eligible(col,Role.EQUALITY))
+            displayOperands.add(new Operand(new Access(col.owner,edge),Role.EQUALITY,col.name,true));
+    }
+    AnalysisReport.FixedIndexView fixedReferences(AnalyzeOptions options,List<IndexCandidate> physical){
+        if(displayOperands==null || !options.fixedSortPolicy())return null;
+        record Display(String table,int edge){}
+        var targets=new LinkedHashMap<Display,Access>();
+        boolean grouped=false;
+        for(var part:displayOperands){
+            var access=part.access;
+            var first=targets.putIfAbsent(new Display(access.owner.table(),access.joinId),access);
+            if(first!=null && !first.equals(access))grouped=true;
+        }
+        // A grouped reference replaces the whole comparison view, including
+        // preserved sides. Never append separate preserved keys in that case.
+        grouped &= derivedLookups.isEmpty() && displayOperands.stream()
+                .allMatch(p->rootBlocks.contains(p.access.owner.block()));
+        var view=new IndexAdvisor(metadata);
+        for(var part:displayOperands){
+            if(!grouped && !part.preserved)continue;
+            var owner=part.access.owner;
+            var target=grouped?targets.get(new Display(owner.table(),part.access.joinId)):part.access;
+            var origins=view.displayOwners.computeIfAbsent(target,k->new ArrayList<>());
+            if(!origins.contains(owner))origins.add(owner);
+            view.buckets.computeIfAbsent(target,k->new EnumMap<>(Role.class))
+                    .computeIfAbsent(part.role,k->new ArrayList<>()).add(part.name);
+        }
+        if(view.buckets.isEmpty())return null;
+        var display=view.candidates(options,Map.of(),0);
+        if(grouped)return display.equals(physical)?null:new AnalysisReport.FixedIndexView(false,display);
+        var additional=display.stream().filter(k->physical.stream().noneMatch(p->p.table().equals(k.table())
+                && p.columns().equals(k.columns()) && p.prefixLengths().equals(k.prefixLengths()))).toList();
+        return additional.isEmpty()?null:new AnalysisReport.FixedIndexView(true,additional);
+    }
+    /** Fixed c12ae96 FindColumn reuses one result object. Observe its last-row
+     * display convention, without changing any Bound or physical candidate. */
+    AnalysisReport.FixedIndexView unionDisplay(java.sql.Connection db,QueryFacts facts,AnalyzeOptions options)
+            throws java.sql.SQLException{
+        if(!options.fixedSortPolicy() || rootBlocks.size()<2 || rootBlocks.size()!=facts.blockCount()
+                || buckets.size()!=rootBlocks.size() || metadata.types().size()<2 || !metadata.warnings().isEmpty()
+                || buckets.keySet().stream().anyMatch(k->k.joinId!=0)
+                || buckets.values().stream().anyMatch(parts->parts.containsKey(Role.GROUP_OR_ORDER)))return null;
+        // Explicit qualifiers (including aliases) take precedence. Do not reinterpret
+        // joins, nested scopes, unknown columns, or incomplete dictionaries.
+        for(var predicate:facts.predicates())for(var part:IndexPredicate.parts(predicate.expression())){
+            if(part.column().getTable()!=null || !bound.containsKey(part.column()))return null;
+        }
+        var tables=new TreeSet<>(metadata.types().keySet());
+        var names=new TreeSet<String>();
+        buckets.values().forEach(parts->parts.values().forEach(names::addAll));
+        var last=UnionDisplayOrder.read(db,tables,names,metadata.types());
+        if(last.isEmpty())return null;
+        var display=new IndexAdvisor(metadata);
+        var targets=new LinkedHashMap<String,Access>();
+        var bindings=new LinkedHashSet<AnalysisReport.DisplayBinding>();
+        for(var entry:buckets.entrySet()){
+            var owner=entry.getKey().owner;
+            for(var part:entry.getValue().entrySet())for(var column:part.getValue()){
+                var table=last.get(column);
+                if(table==null || !metadata.indexes().containsKey(table))return null;
+                var target=targets.computeIfAbsent(table,t->new Access(new QueryFacts.Owner(owner.block(),owner.alias(),t),0));
+                display.buckets.computeIfAbsent(target,k->new EnumMap<>(Role.class))
+                        .computeIfAbsent(part.getKey(),k->new ArrayList<>()).add(column);
+                display.displayOwners.computeIfAbsent(target,k->new ArrayList<>()).add(owner);
+                bindings.add(new AnalysisReport.DisplayBinding(owner.block(),owner.alias(),column,owner.table(),table));
+            }
+        }
+        if(bindings.stream().allMatch(b->b.physicalTable().equals(b.displayTable())))return null;
+        return new AnalysisReport.FixedIndexView(false,display.candidates(options,Map.of(),0),List.copyOf(bindings));
+    }
+    private boolean peer(Bound col,Bound right,Role role,int edge){
+        return compatible(col,right) && add(col,role,edge);
+    }
+    private static boolean compatible(Bound col,Bound right){
         if(right==null || col.owner.equals(right.owner) || col.text.conflicts(right.text))return false;
         if((IndexWidth.packed(col.type) || IndexWidth.packed(right.type)) &&
                 !(col.owner.table().equals(right.owner.table()) && col.name.equals(right.name)))return false;
-        return !(stringType(col.type) && NUMERIC.contains(right.type)) && add(col,role);
+        return !(stringType(col.type) && NUMERIC.contains(right.type));
     }
     private static boolean literal(Bound col,Object value){
         // A string column compared numerically cannot use its string ordering for lookup.
@@ -124,17 +247,67 @@ final class IndexAdvisor {
                 .getOrDefault(col.name,IndexWidth.UNKNOWN).bytes()>0;
         return TYPES.contains(col.type);
     }
-    private boolean add(Bound col,Role role){
+    private boolean add(Bound col,Role role,int edge){
         if(!eligible(col,role))return false;
-        buckets.computeIfAbsent(col.owner,k->new EnumMap<>(Role.class)).computeIfAbsent(role,k->new ArrayList<>()).add(col.name);
+        var access=new Access(col.owner,edge);
+        if(displayOperands!=null)displayOperands.add(new Operand(access,role,col.name,false));
+        buckets.computeIfAbsent(access,k->new EnumMap<>(Role.class)).computeIfAbsent(role,k->new ArrayList<>()).add(col.name);
         return true;
+    }
+    // In a filtered inner self-join either alias can drive the lookup. Preserve
+    // its constant prefix, then append only that alias's own edge columns.
+    // Keep the original buckets intact for display and later sampling passes.
+    private Map<Access,List<String>> selfJoinKeys(AnalyzeOptions options,Map<String,Map<String,Double>> scores,double minPercent){
+        if(!options.fixedSortPolicy() || fixed.isEmpty() || options.maxIndexColumns()<2)return Map.of();
+        record Edge(int block,int id){}
+        var edges=new LinkedHashMap<Edge,List<Access>>();
+        var uses=new HashMap<QueryFacts.Owner,Integer>();
+        for(var a:buckets.keySet())if(a.joinId!=0){
+            edges.computeIfAbsent(new Edge(a.owner.block(),a.joinId),k->new ArrayList<>()).add(a);
+            uses.merge(a.owner,1,Integer::sum);
+        }
+        var constants=new HashMap<QueryFacts.Owner,Set<String>>();
+        for(var col:fixed)constants.computeIfAbsent(col.owner,k->new HashSet<>()).add(col.name);
+        var result=new HashMap<Access,List<String>>();
+        for(var pair:edges.values()){
+            if(pair.size()!=2 || !pair.getFirst().owner.table().equals(pair.getLast().owner.table()))continue;
+            var table=pair.getFirst().owner.table();
+            var measured=scores.getOrDefault(table,Map.of());
+            var combined=new HashMap<Access,List<String>>();
+            for(var access:pair){
+                var filter=buckets.get(new Access(access.owner,0));
+                var join=buckets.get(access);
+                if(uses.get(access.owner)!=1 || filter==null || filter.size()!=1 || join.size()!=1
+                        || !filter.containsKey(Role.EQUALITY) || !join.containsKey(Role.EQUALITY))break;
+                var prefix=filter.get(Role.EQUALITY);
+                if(!constants.getOrDefault(access.owner,Set.of()).containsAll(prefix))break;
+                var ordered=new LinkedHashMap<String,Role>();
+                for(var part:List.of(prefix,join.get(Role.EQUALITY)))
+                    for(var name:ranked(part,Role.EQUALITY,measured))ordered.put(name,Role.EQUALITY);
+                if(ordered.size()>options.maxIndexColumns() || ordered.keySet().stream()
+                        .anyMatch(name->measured.containsKey(name) && measured.get(name)<minPercent))break;
+                var key=fit(table,ordered,options);
+                if(key==null || key.columns().size()!=ordered.size() || !key.prefixLengths().isEmpty())break;
+                combined.put(access,key.columns());
+            }
+            if(combined.size()==2)result.putAll(combined);
+        }
+        return result;
     }
     List<IndexCandidate> candidates(AnalyzeOptions options,Map<String,Map<String,Double>> scores,double minPercent){
         if(options.maxIndexColumns()==0)return List.of();
-        var out=new ArrayList<IndexCandidate>();
-        buckets.forEach((owner,parts)->{
+        record Definition(String table,List<String> columns,Map<String,Integer> prefixLengths){}
+        var definitions=new LinkedHashMap<Definition,IndexCandidate>();
+        var sources=new HashMap<Definition,List<IndexCandidate.Source>>();
+        var selfKeys=selfJoinKeys(options,scores,minPercent);
+        var mergedFilters=new HashSet<Access>();
+        for(var access:selfKeys.keySet())mergedFilters.add(new Access(access.owner,0));
+        buckets.forEach((access,parts)->{
+            if(mergedFilters.contains(access))return;
+            var owner=access.owner;
             var ordered=new LinkedHashMap<String,Role>();
-            parts.forEach((role,cols)->{
+            if(selfKeys.containsKey(access))selfKeys.get(access).forEach(name->ordered.put(name,Role.EQUALITY));
+            else parts.forEach((role,cols)->{
                 var measured=scores.getOrDefault(owner.table(),Map.of());
                 for(var col:ranked(cols,role,measured)){
                     var count=measured.get(col);
@@ -148,13 +321,34 @@ final class IndexAdvisor {
             });
             var candidate=fit(owner.table(),ordered,options);
             if(candidate==null)return;
-            var ordering=coveredOrder(owner,candidate);
+            var ordering=access.joinId==0?coveredOrder(owner,candidate):Set.<String>of();
             if(metadata.indexes().get(owner.table()).stream().anyMatch(k->covers(k,candidate,ordering)))return;
-            if(out.stream().noneMatch(c->c.table().equals(candidate.table()) && c.columns().equals(candidate.columns()) &&
-                    c.prefixLengths().equals(candidate.prefixLengths())))out.add(candidate);
+            var key=new Definition(candidate.table(),candidate.columns(),candidate.prefixLengths());
+            definitions.putIfAbsent(key,candidate);
+            var refs=sources.computeIfAbsent(key,k->new ArrayList<>());
+            for(var origin:displayOwners.getOrDefault(access,List.of(owner))){
+                var source=new IndexCandidate.Source(origin.block(),origin.alias());
+                if(!refs.contains(source))refs.add(source);
+            }
         });
-        return out.stream().sorted(Comparator.comparing(IndexCandidate::table).thenComparing(c->String.join(",",c.columns())))
-            .limit(MAX_CANDIDATES).toList();
+        for(var col:derivedLookups){
+            var owner=col.owner;
+            var score=scores.getOrDefault(owner.table(),Map.of()).get(col.name);
+            if(score!=null && score<minPercent)continue;
+            var candidate=fit(owner.table(),Map.of(col.name,Role.EQUALITY),options);
+            if(candidate==null || metadata.indexes().get(owner.table()).stream().anyMatch(k->covers(k,candidate,Set.of())))continue;
+            var key=new Definition(candidate.table(),candidate.columns(),candidate.prefixLengths());
+            definitions.putIfAbsent(key,candidate);
+            var source=new IndexCandidate.Source(owner.block(),owner.alias());
+            var refs=sources.computeIfAbsent(key,k->new ArrayList<>());
+            if(!refs.contains(source))refs.add(source);
+        }
+        long independent=derivedLookups.size()+buckets.keySet().stream().filter(a->a.joinId!=0).count();
+        return definitions.entrySet().stream().map(e->{
+            var c=e.getValue();
+            return new IndexCandidate(c.table(),c.columns(),c.reason(),c.validation(),c.prefixLengths(),sources.get(e.getKey()));
+        }).sorted(Comparator.comparing(IndexCandidate::table).thenComparing(c->String.join(",",c.columns())))
+            .limit(MAX_CANDIDATES+Math.min(MAX_CANDIDATES,independent)).toList();
     }
     // Stable ties; an unmeasured column keeps its original slot, never a made-up score.
     private static List<String> ranked(List<String> cols,Role role,Map<String,Double> counts){
@@ -199,11 +393,12 @@ final class IndexAdvisor {
         var prefixes=new LinkedHashMap<String,Integer>();
         var unknown=new ArrayList<String>();
         var widths=metadata.widths().getOrDefault(table,Map.of());
-        long remaining=options.maxIndexBytes();
+        var budget=metadata.keyBudgets().getOrDefault(table,MetadataReader.KeyBudget.UNKNOWN);
+        long remaining=Math.min(options.maxIndexBytes(),budget.total());
         for(var entry:ordered.entrySet()){
             String col=entry.getKey();var role=entry.getValue();
             var width=widths.getOrDefault(col,IndexWidth.UNKNOWN);
-            long limit=Math.min(remaining,options.maxIndexColumnBytes());
+            long limit=Math.min(remaining,Math.min(options.maxIndexColumnBytes(),budget.part()));
             if(limit<=0)break;
             if(width.bytes()==0)unknown.add(col);
             else if(width.bytes()<=limit && !LOBS.contains(metadata.types().get(table).get(col)))remaining-=width.bytes();
@@ -221,6 +416,7 @@ final class IndexAdvisor {
         }
         if(columns.isEmpty())return null;
         String validation="在隔离库验证候选，比较变更前后的 EXPLAIN、实测耗时与写入开销；不保证免排序。";
+        if(!budget.confirmed())validation+="行格式或页大小未确认，按保守预算预览，需复核实际引擎限制。";
         if(!unknown.isEmpty())validation+="键宽未评估："+String.join(", ",unknown)+"；不能确认整键符合预算。";
         if(!prefixes.isEmpty())validation+="前缀按列类型计字符或字节；验证前缀选择性、实际引擎限制，不能代替完整列覆盖。";
         return new IndexCandidate(table,columns,String.join("；",reasons),validation,prefixes);

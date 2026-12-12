@@ -1,0 +1,2159 @@
+{
+ "commit": "c12ae96ca63adac5eda38ca07b6d0fdf33a8552b",
+ "jarSha256": "275479884b9973a9b0ed0f44f7e3d9a3e7d4e84a4f9e09f76b3533c3571345fd",
+ "entries": {
+  "workload": 183,
+  "上游未启用": 2,
+  "上游空操作": 3
+ },
+ "diagnosticReview": {
+  "SINGLE_EDIT_FINAL_CLI_PAIR": 114,
+  "SPECIAL_ROUTE_PAIR": 7,
+  "CONFIGURED_FINAL_CLI_PAIR": 2,
+  "UPSTREAM_INACTIVE_OR_NOOP": 2
+ },
+ "rows": [
+  {
+   "category": "diagnostics",
+   "key": "ALI.001",
+   "entry": "workload",
+   "observation": "CODE_AND_LEVEL_OBSERVED",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "pair": {
+    "positive": "SELECT a b FROM t WHERE id=1",
+    "negative": "SELECT a AS b FROM t WHERE id=1"
+   },
+   "criterion": "仅启用 ALI.001；按“建议使用 AS 关键字显示声明一个别名”核对固定回调 RuleImplicitAlias 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。"
+  },
+  {
+   "category": "diagnostics",
+   "key": "ALI.002",
+   "entry": "workload",
+   "observation": "CODE_AND_LEVEL_OBSERVED",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "pair": {
+    "positive": "SELECT t.* AS k FROM t WHERE id=1",
+    "negative": "SELECT t.* FROM t WHERE id=1"
+   },
+   "criterion": "仅启用 ALI.002；按“不建议给列通配符'*'设置别名”核对固定回调 RuleStarAlias 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。"
+  },
+  {
+   "category": "diagnostics",
+   "key": "ALI.003",
+   "entry": "workload",
+   "observation": "CODE_AND_LEVEL_OBSERVED",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "pair": {
+    "positive": "SELECT a AS a FROM t WHERE id=1",
+    "negative": "SELECT a AS b FROM t WHERE id=1"
+   },
+   "criterion": "仅启用 ALI.003；按“别名不要与表或列的名字相同”核对固定回调 RuleSameAlias 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。"
+  },
+  {
+   "category": "diagnostics",
+   "key": "ALT.001",
+   "entry": "workload",
+   "observation": "CODE_AND_LEVEL_OBSERVED",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "pair": {
+    "positive": "ALTER TABLE t DEFAULT CHARACTER SET utf8",
+    "negative": "ALTER TABLE t ENGINE=InnoDB"
+   },
+   "criterion": "仅启用 ALT.001；按“修改表的默认字符集不会改表各个字段的字符集”核对固定回调 RuleAlterCharset 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。"
+  },
+  {
+   "category": "diagnostics",
+   "key": "ALT.002",
+   "entry": "workload",
+   "observation": "ORDERED_TARGET_REPLAY",
+   "review": "SPECIAL_ROUTE_PAIR",
+   "pair": {
+    "positive": [
+     "ALTER TABLE app.t ADD x INT",
+     "ALTER TABLE app.t RENAME INDEX ix TO iy"
+    ],
+    "negative": [
+     "ALTER TABLE t ADD x INT",
+     "ALTER TABLE app.t RENAME INDEX ix TO iy"
+    ]
+   },
+   "criterion": "同表两条独立 ALTER 与不同表/顺序未知对照；不得按累计耗时排序拼接 DDL 再执行 D 门禁。"
+  },
+  {
+   "category": "diagnostics",
+   "key": "ALT.003",
+   "entry": "workload",
+   "observation": "CODE_AND_LEVEL_OBSERVED",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "pair": {
+    "positive": "ALTER TABLE t DROP COLUMN a",
+    "negative": "ALTER TABLE t ADD COLUMN a INT"
+   },
+   "criterion": "仅启用 ALT.003；按“删除列为高危操作，操作前请注意检查业务逻辑是否还有依赖”核对固定回调 RuleAlterDropColumn 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。"
+  },
+  {
+   "category": "diagnostics",
+   "key": "ALT.004",
+   "entry": "workload",
+   "observation": "CODE_AND_LEVEL_OBSERVED",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "pair": {
+    "positive": "ALTER TABLE t DROP PRIMARY KEY",
+    "negative": "ALTER TABLE t ADD PRIMARY KEY(a)"
+   },
+   "criterion": "仅启用 ALT.004；按“删除主键和外键为高危操作，操作前请与 DBA 确认影响”核对固定回调 RuleAlterDropKey 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。"
+  },
+  {
+   "category": "diagnostics",
+   "key": "ARG.001",
+   "entry": "workload",
+   "observation": "CODE_AND_LEVEL_OBSERVED",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "pair": {
+    "positive": "SELECT a FROM t WHERE a LIKE '%x%'",
+    "negative": "SELECT a FROM t WHERE a LIKE 'x%'"
+   },
+   "criterion": "仅启用 ARG.001；按“不建议使用前项通配符查找”核对固定回调 RulePrefixLike 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。"
+  },
+  {
+   "category": "diagnostics",
+   "key": "ARG.002",
+   "entry": "workload",
+   "observation": "CODE_AND_LEVEL_OBSERVED",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "pair": {
+    "positive": "SELECT a FROM t WHERE a LIKE 'x'",
+    "negative": "SELECT a FROM t WHERE a LIKE 'x%'"
+   },
+   "criterion": "仅启用 ARG.002；按“没有通配符的 LIKE 查询”核对固定回调 RuleEqualLike 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。"
+  },
+  {
+   "category": "diagnostics",
+   "key": "ARG.003",
+   "entry": "workload",
+   "observation": "COMPARISON_DOMAIN_TRANSCRIPT_REPLAY",
+   "review": "SPECIAL_ROUTE_PAIR",
+   "pair": {
+    "positive": {
+     "sql": "SELECT * FROM t4 WHERE col = '1'",
+     "sources": [
+      "t4"
+     ],
+     "fault": "",
+     "route": "comparison",
+     "code": "ARG.003"
+    },
+    "negative": {
+     "sql": "SELECT * FROM t4 WHERE col = 1",
+     "sources": [
+      "t4"
+     ],
+     "fault": "",
+     "route": "comparison",
+     "code": "OK"
+    }
+   },
+   "criterion": "JOIN 两侧列类型/字符域不同与相同；另测字符串列对数字、同名临时表与无字典 再执行 D 门禁。"
+  },
+  {
+   "category": "diagnostics",
+   "key": "ARG.004",
+   "entry": "workload",
+   "observation": "CODE_AND_LEVEL_OBSERVED",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "pair": {
+    "positive": "SELECT a FROM t WHERE a IN (1,NULL)",
+    "negative": "SELECT a FROM t WHERE a IN (1,2)"
+   },
+   "criterion": "仅启用 ARG.004；按“IN (NULL)/NOT IN (NULL) 永远非真”核对固定回调 RuleIn 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。"
+  },
+  {
+   "category": "diagnostics",
+   "key": "ARG.005",
+   "entry": "workload",
+   "observation": "DIRECT_CONTROL_OBSERVED",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "pair": {
+    "positive": "SELECT a FROM t WHERE a IN (1,2,3,4,5,6,7,8,9,10,11)",
+    "negative": "SELECT a FROM t WHERE a IN (1,2,3,4,5,6,7,8,9,10)"
+   },
+   "criterion": "仅启用 ARG.005；按“IN 要慎用，元素过多会导致全表扫描”核对固定回调 RuleIn 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。"
+  },
+  {
+   "category": "diagnostics",
+   "key": "ARG.006",
+   "entry": "workload",
+   "observation": "CODE_AND_LEVEL_OBSERVED",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "pair": {
+    "positive": "SELECT a FROM t WHERE a IS NULL",
+    "negative": "SELECT a FROM t WHERE a =1"
+   },
+   "criterion": "仅启用 ARG.006；按“应尽量避免在 WHERE 子句中对字段进行 NULL 值判断”核对固定回调 RuleIsNullIsNotNull 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。"
+  },
+  {
+   "category": "diagnostics",
+   "key": "ARG.007",
+   "entry": "workload",
+   "observation": "CODE_AND_LEVEL_OBSERVED",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "pair": {
+    "positive": "SELECT a FROM t WHERE a REGEXP 'x%'",
+    "negative": "SELECT a FROM t WHERE a = 'x%'"
+   },
+   "criterion": "仅启用 ARG.007；按“避免使用模式匹配”核对固定回调 RulePatternMatchingUsage 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。"
+  },
+  {
+   "category": "diagnostics",
+   "key": "ARG.008",
+   "entry": "workload",
+   "observation": "CODE_AND_LEVEL_OBSERVED",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "pair": {
+    "positive": "SELECT a FROM t WHERE a=1 OR a=2",
+    "negative": "SELECT a FROM t WHERE a=1 AND a=2"
+   },
+   "criterion": "仅启用 ARG.008；按“OR 查询索引列时请尽量使用 IN 谓词”核对固定回调 RuleORUsage 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。"
+  },
+  {
+   "category": "diagnostics",
+   "key": "ARG.009",
+   "entry": "workload",
+   "observation": "CODE_AND_LEVEL_OBSERVED",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "pair": {
+    "positive": "SELECT 'abc ' FROM t",
+    "negative": "SELECT 'abc' FROM t"
+   },
+   "criterion": "仅启用 ARG.009；按“引号中的字符串开头或结尾包含空格”核对固定回调 RuleSpaceWithQuote 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。"
+  },
+  {
+   "category": "diagnostics",
+   "key": "ARG.010",
+   "entry": "workload",
+   "observation": "CODE_AND_LEVEL_OBSERVED",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "pair": {
+    "positive": "SELECT a FROM t USE INDEX (ix) WHERE a=1",
+    "negative": "SELECT a FROM t WHERE a=1"
+   },
+   "criterion": "仅启用 ARG.010；按“不要使用 hint，如：sql_no_cache, force index, ignore key, straight join等”核对固定回调 RuleHint 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。"
+  },
+  {
+   "category": "diagnostics",
+   "key": "ARG.011",
+   "entry": "workload",
+   "observation": "CODE_AND_LEVEL_OBSERVED",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "pair": {
+    "positive": "SELECT a FROM t WHERE a NOT IN (1,2)",
+    "negative": "SELECT a FROM t WHERE a IN (1,2)"
+   },
+   "criterion": "仅启用 ARG.011；按“不要使用负向查询，如：NOT IN/NOT LIKE”核对固定回调 RuleNot 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。"
+  },
+  {
+   "category": "diagnostics",
+   "key": "ARG.012",
+   "entry": "workload",
+   "observation": "DIRECT_CONTROL_OBSERVED",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "pair": {
+    "positive": "INSERT INTO t(a) VALUES (0),(1),(2),(3),(4),(5),(6),(7),(8),(9),(10),(11),(12),(13),(14),(15),(16),(17),(18),(19),(20),(21),(22),(23),(24),(25),(26),(27),(28),(29),(30),(31),(32),(33),(34),(35),(36),(37),(38),(39),(40),(41),(42),(43),(44),(45),(46),(47),(48),(49),(50),(51),(52),(53),(54),(55),(56),(57),(58),(59),(60),(61),(62),(63),(64),(65),(66),(67),(68),(69),(70),(71),(72),(73),(74),(75),(76),(77),(78),(79),(80),(81),(82),(83),(84),(85),(86),(87),(88),(89),(90),(91),(92),(93),(94),(95),(96),(97),(98),(99),(100)",
+    "negative": "INSERT INTO t(a) VALUES (0),(1),(2),(3),(4),(5),(6),(7),(8),(9),(10),(11),(12),(13),(14),(15),(16),(17),(18),(19),(20),(21),(22),(23),(24),(25),(26),(27),(28),(29),(30),(31),(32),(33),(34),(35),(36),(37),(38),(39),(40),(41),(42),(43),(44),(45),(46),(47),(48),(49),(50),(51),(52),(53),(54),(55),(56),(57),(58),(59),(60),(61),(62),(63),(64),(65),(66),(67),(68),(69),(70),(71),(72),(73),(74),(75),(76),(77),(78),(79),(80),(81),(82),(83),(84),(85),(86),(87),(88),(89),(90),(91),(92),(93),(94),(95),(96),(97),(98),(99)"
+   },
+   "criterion": "仅启用 ARG.012；按“一次性 INSERT/REPLACE 的数据过多”核对固定回调 RuleInsertValues 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。"
+  },
+  {
+   "category": "diagnostics",
+   "key": "CLA.001",
+   "entry": "workload",
+   "observation": "CODE_AND_LEVEL_OBSERVED",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "pair": {
+    "positive": "SELECT a FROM t",
+    "negative": "SELECT a FROM t WHERE a=1"
+   },
+   "criterion": "仅启用 CLA.001；按“最外层 SELECT 未指定 WHERE 条件”核对固定回调 RuleNoWhere 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。"
+  },
+  {
+   "category": "diagnostics",
+   "key": "CLA.002",
+   "entry": "workload",
+   "observation": "CODE_AND_LEVEL_OBSERVED",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "pair": {
+    "positive": "SELECT a FROM t ORDER BY rand()",
+    "negative": "SELECT a FROM t ORDER BY RAND()"
+   },
+   "criterion": "仅启用 CLA.002；按“不建议使用 ORDER BY RAND()”核对固定回调 RuleOrderByRand 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。"
+  },
+  {
+   "category": "diagnostics",
+   "key": "CLA.003",
+   "entry": "workload",
+   "observation": "CODE_AND_LEVEL_OBSERVED",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "pair": {
+    "positive": "SELECT a FROM t ORDER BY a LIMIT 2000,1",
+    "negative": "SELECT a FROM t ORDER BY a LIMIT 1,1"
+   },
+   "criterion": "仅启用 CLA.003；按“不建议使用带 OFFSET 的LIMIT 查询”核对固定回调 RuleOffsetLimit 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。"
+  },
+  {
+   "category": "diagnostics",
+   "key": "CLA.004",
+   "entry": "workload",
+   "observation": "CODE_AND_LEVEL_OBSERVED",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "pair": {
+    "positive": "SELECT a FROM t GROUP BY 1",
+    "negative": "SELECT a FROM t GROUP BY a"
+   },
+   "criterion": "仅启用 CLA.004；按“不建议对常量进行 GROUP BY”核对固定回调 RuleGroupByConst 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。"
+  },
+  {
+   "category": "diagnostics",
+   "key": "CLA.005",
+   "entry": "workload",
+   "observation": "CODE_AND_LEVEL_OBSERVED",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "pair": {
+    "positive": "SELECT a FROM t WHERE a=1 ORDER BY 1",
+    "negative": "SELECT a FROM t WHERE a=1 ORDER BY a"
+   },
+   "criterion": "ORDER BY 常量、WHERE 单值固定列、不同表同名列、多值过滤分别断言，以 SQL 片段区分触发来源。 执行 D 门禁。"
+  },
+  {
+   "category": "diagnostics",
+   "key": "CLA.006",
+   "entry": "workload",
+   "observation": "CODE_AND_LEVEL_OBSERVED",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "pair": {
+    "positive": "SELECT t.a,u.b FROM t,u ORDER BY t.a,u.b",
+    "negative": "SELECT t.a,u.b FROM t,u ORDER BY t.a,t.b"
+   },
+   "criterion": "仅启用 CLA.006；按“在不同的表中 GROUP BY 或 ORDER BY”核对固定回调 RuleDiffGroupByOrderBy 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。"
+  },
+  {
+   "category": "diagnostics",
+   "key": "CLA.007",
+   "entry": "workload",
+   "observation": "CODE_AND_LEVEL_OBSERVED",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "pair": {
+    "positive": "SELECT a,b FROM t ORDER BY a DESC, b ASC",
+    "negative": "SELECT a,b FROM t ORDER BY a ASC, b ASC"
+   },
+   "criterion": "仅启用 CLA.007；按“ORDER BY 语句对多个不同条件使用不同方向的排序无法使用索引”核对固定回调 RuleMixOrderBy 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。"
+  },
+  {
+   "category": "diagnostics",
+   "key": "CLA.008",
+   "entry": "workload",
+   "observation": "CODE_AND_LEVEL_OBSERVED",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "pair": {
+    "positive": "SELECT a FROM t GROUP BY a",
+    "negative": "SELECT a FROM t GROUP BY a ORDER BY a"
+   },
+   "criterion": "仅启用 CLA.008；按“请为 GROUP BY 显示添加 ORDER BY 条件”核对固定回调 RuleExplicitOrderBy 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。"
+  },
+  {
+   "category": "diagnostics",
+   "key": "CLA.009",
+   "entry": "workload",
+   "observation": "CODE_AND_LEVEL_OBSERVED",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "pair": {
+    "positive": "SELECT a FROM t ORDER BY ABS(a)",
+    "negative": "SELECT a FROM t ORDER BY a"
+   },
+   "criterion": "仅启用 CLA.009；按“ORDER BY 的条件为表达式”核对固定回调 RuleOrderByExpr 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。"
+  },
+  {
+   "category": "diagnostics",
+   "key": "CLA.010",
+   "entry": "workload",
+   "observation": "CODE_AND_LEVEL_OBSERVED",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "pair": {
+    "positive": "SELECT a FROM t GROUP BY ABS(a)",
+    "negative": "SELECT a FROM t GROUP BY a"
+   },
+   "criterion": "仅启用 CLA.010；按“GROUP BY 的条件为表达式”核对固定回调 RuleGroupByExpr 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。"
+  },
+  {
+   "category": "diagnostics",
+   "key": "CLA.011",
+   "entry": "workload",
+   "observation": "CODE_AND_LEVEL_OBSERVED",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "pair": {
+    "positive": "CREATE TABLE t(a INT)",
+    "negative": "CREATE TABLE t(a INT) COMMENT='t'"
+   },
+   "criterion": "仅启用 CLA.011；按“建议为表添加注释”核对固定回调 RuleTblCommentCheck 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。"
+  },
+  {
+   "category": "diagnostics",
+   "key": "CLA.012",
+   "entry": "workload",
+   "observation": "DIRECT_CONTROL_OBSERVED",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "pair": {
+    "positive": "SELECT a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,aax FROM t",
+    "negative": "SELECT a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,aa FROM t"
+   },
+   "criterion": "同文本不同指纹；UTF-8 字节在阈值两侧，只定位 fingerprintBytes 再执行 D 门禁。"
+  },
+  {
+   "category": "diagnostics",
+   "key": "CLA.013",
+   "entry": "workload",
+   "observation": "CODE_AND_LEVEL_OBSERVED",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "pair": {
+    "positive": "SELECT a,COUNT(*) FROM t GROUP BY a HAVING COUNT(*)>1",
+    "negative": "SELECT a,COUNT(*) FROM t GROUP BY a"
+   },
+   "criterion": "仅启用 CLA.013；按“不建议使用 HAVING 子句”核对固定回调 RuleHavingClause 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。"
+  },
+  {
+   "category": "diagnostics",
+   "key": "CLA.014",
+   "entry": "workload",
+   "observation": "CODE_AND_LEVEL_OBSERVED",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "pair": {
+    "positive": "DELETE FROM t",
+    "negative": "DELETE FROM t WHERE a=1"
+   },
+   "criterion": "仅启用 CLA.014；按“删除全表时建议使用 TRUNCATE 替代 DELETE”核对固定回调 RuleNoWhere 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。"
+  },
+  {
+   "category": "diagnostics",
+   "key": "CLA.015",
+   "entry": "workload",
+   "observation": "CODE_AND_LEVEL_OBSERVED",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "pair": {
+    "positive": "UPDATE t SET a=1",
+    "negative": "UPDATE t SET a=1 WHERE b=2"
+   },
+   "criterion": "仅启用 CLA.015；按“UPDATE 未指定 WHERE 条件”核对固定回调 RuleNoWhere 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。"
+  },
+  {
+   "category": "diagnostics",
+   "key": "CLA.016",
+   "entry": "workload",
+   "observation": "METADATA_CALLBACK_TRANSCRIPT_REPLAY",
+   "review": "SPECIAL_ROUTE_PAIR",
+   "pair": {
+    "positive": {
+     "code": "CLA.016",
+     "sql": "UPDATE t SET id=2 WHERE v=1"
+    },
+    "negative": {
+     "code": "OK",
+     "sql": "UPDATE t SET v=1 WHERE id=1"
+    }
+   },
+   "criterion": "UPDATE SET 主键 vs 仅 WHERE 引用；表遮蔽不报，绝不执行 UPDATE 再执行 D 门禁。"
+  },
+  {
+   "category": "diagnostics",
+   "key": "COL.001",
+   "entry": "workload",
+   "observation": "CODE_AND_LEVEL_OBSERVED",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "pair": {
+    "positive": "SELECT * FROM t WHERE id=1",
+    "negative": "SELECT id FROM t WHERE id=1"
+   },
+   "criterion": "仅启用 COL.001；按“不建议使用 SELECT * 类型查询”核对固定回调 RuleSelectStar 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。"
+  },
+  {
+   "category": "diagnostics",
+   "key": "COL.002",
+   "entry": "workload",
+   "observation": "CODE_AND_LEVEL_OBSERVED",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "pair": {
+    "positive": "INSERT INTO t VALUES (123)",
+    "negative": "INSERT INTO t(id) VALUES (123)"
+   },
+   "criterion": "仅启用 COL.002；按“INSERT/REPLACE 未指定列名”核对固定回调 RuleInsertColDef 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。"
+  },
+  {
+   "category": "diagnostics",
+   "key": "COL.003",
+   "entry": "workload",
+   "observation": "CODE_AND_LEVEL_OBSERVED",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "pair": {
+    "positive": "CREATE TABLE t(id INT AUTO_INCREMENT PRIMARY KEY)",
+    "negative": "CREATE TABLE t(id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY)"
+   },
+   "criterion": "仅启用 COL.003；按“建议修改自增 ID 为无符号类型”核对固定回调 RuleAutoIncUnsigned 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。"
+  },
+  {
+   "category": "diagnostics",
+   "key": "COL.004",
+   "entry": "workload",
+   "observation": "CODE_AND_LEVEL_OBSERVED",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "pair": {
+    "positive": "CREATE TABLE t(a INT)",
+    "negative": "CREATE TABLE t(a INT DEFAULT 0)"
+   },
+   "criterion": "仅启用 COL.004；按“请为列添加默认值”核对固定回调 RuleAddDefaultValue 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。"
+  },
+  {
+   "category": "diagnostics",
+   "key": "COL.005",
+   "entry": "workload",
+   "observation": "CODE_AND_LEVEL_OBSERVED",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "pair": {
+    "positive": "CREATE TABLE t(a INT)",
+    "negative": "CREATE TABLE t(a INT COMMENT 'a')"
+   },
+   "criterion": "仅启用 COL.005；按“列未添加注释”核对固定回调 RuleColCommentCheck 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。"
+  },
+  {
+   "category": "diagnostics",
+   "key": "COL.006",
+   "entry": "workload",
+   "observation": "DIRECT_CONTROL_OBSERVED",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "pair": {
+    "positive": "CREATE TABLE t(a0 INT,a1 INT,a2 INT,a3 INT,a4 INT,a5 INT,a6 INT,a7 INT,a8 INT,a9 INT,a10 INT,a11 INT,a12 INT,a13 INT,a14 INT,a15 INT,a16 INT,a17 INT,a18 INT,a19 INT,a20 INT,a21 INT,a22 INT,a23 INT,a24 INT,a25 INT,a26 INT,a27 INT,a28 INT,a29 INT,a30 INT,a31 INT,a32 INT,a33 INT,a34 INT,a35 INT,a36 INT,a37 INT,a38 INT,a39 INT,b INT)",
+    "negative": "CREATE TABLE t(a0 INT,a1 INT,a2 INT,a3 INT,a4 INT,a5 INT,a6 INT,a7 INT,a8 INT,a9 INT,a10 INT,a11 INT,a12 INT,a13 INT,a14 INT,a15 INT,a16 INT,a17 INT,a18 INT,a19 INT,a20 INT,a21 INT,a22 INT,a23 INT,a24 INT,a25 INT,a26 INT,a27 INT,a28 INT,a29 INT,a30 INT,a31 INT,a32 INT,a33 INT,a34 INT,a35 INT,a36 INT,a37 INT,a38 INT,a39 INT)"
+   },
+   "criterion": "仅启用 COL.006；按“表中包含有太多的列”核对固定回调 RuleTooManyFields 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。"
+  },
+  {
+   "category": "diagnostics",
+   "key": "COL.007",
+   "entry": "workload",
+   "observation": "METADATA_CALLBACK_TRANSCRIPT_REPLAY",
+   "review": "SPECIAL_ROUTE_PAIR",
+   "pair": {
+    "positive": {
+     "code": "COL.007",
+     "resultingDefinition": "CREATE TABLE t(id INT, new_lob LONGTEXT, old_a TEXT, old_b BLOB)",
+     "severity": "L3"
+    },
+    "negative": {
+     "code": "OK",
+     "resultingDefinition": "CREATE TABLE t(id INT, old_a TEXT, new_lob VARCHAR(40), old_b BLOB)",
+     "severity": "L0"
+    }
+   },
+   "criterion": "以相同最终定义做 CREATE 和 ALTER；LOB 数量恰好等于/超过阈值，另测同名临时表和不可读字典。 执行 D 门禁。"
+  },
+  {
+   "category": "diagnostics",
+   "key": "COL.008",
+   "entry": "workload",
+   "observation": "CODE_AND_LEVEL_OBSERVED",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "pair": {
+    "positive": "CREATE TABLE t(a CHAR(100))",
+    "negative": "CREATE TABLE t(a VARCHAR(100))"
+   },
+   "criterion": "仅启用 COL.008；按“可使用 VARCHAR 代替 CHAR， VARBINARY 代替 BINARY”核对固定回调 RuleVarcharVSChar 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。"
+  },
+  {
+   "category": "diagnostics",
+   "key": "COL.009",
+   "entry": "workload",
+   "observation": "CODE_AND_LEVEL_OBSERVED",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "pair": {
+    "positive": "SELECT a FROM t WHERE a=0.00001",
+    "negative": "SELECT a FROM t WHERE a=1"
+   },
+   "criterion": "仅启用 COL.009；按“建议使用精确的数据类型”核对固定回调 RuleImpreciseDataType 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。"
+  },
+  {
+   "category": "diagnostics",
+   "key": "COL.010",
+   "entry": "workload",
+   "observation": "CODE_AND_LEVEL_OBSERVED",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "pair": {
+    "positive": "CREATE TABLE t(a ENUM('a','b'))",
+    "negative": "CREATE TABLE t(a VARCHAR(20))"
+   },
+   "criterion": "仅启用 COL.010；按“不建议使用 ENUM 数据类型”核对固定回调 RuleValuesInDefinition 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。"
+  },
+  {
+   "category": "diagnostics",
+   "key": "COL.011",
+   "entry": "workload",
+   "observation": "DIRECT_CONTROL_OBSERVED",
+   "review": "CONFIGURED_FINAL_CLI_PAIR",
+   "pair": {
+    "positive": "SELECT NULL FROM t",
+    "negative": "SELECT 'NULL' FROM t"
+   },
+   "criterion": "仅启用 COL.011；按“当需要唯一约束时才使用 NULL，仅当列不能有缺失值时才使用 NOT NULL”核对固定回调 RuleNullUsage 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。"
+  },
+  {
+   "category": "diagnostics",
+   "key": "COL.012",
+   "entry": "workload",
+   "observation": "CODE_AND_LEVEL_OBSERVED",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "pair": {
+    "positive": "CREATE TABLE t(a BLOB NOT NULL)",
+    "negative": "CREATE TABLE t(a BLOB)"
+   },
+   "criterion": "仅启用 COL.012；按“BLOB 和 TEXT 类型的字段不建议设置为 NOT NULL”核对固定回调 RuleBLOBNotNull 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。"
+  },
+  {
+   "category": "diagnostics",
+   "key": "COL.013",
+   "entry": "workload",
+   "observation": "CODE_AND_LEVEL_OBSERVED",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "pair": {
+    "positive": "CREATE TABLE t(a TIMESTAMP)",
+    "negative": "CREATE TABLE t(a TIMESTAMP DEFAULT CURRENT_TIMESTAMP)"
+   },
+   "criterion": "仅启用 COL.013；按“TIMESTAMP 类型未设置默认值”核对固定回调 RuleTimestampDefault 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。"
+  },
+  {
+   "category": "diagnostics",
+   "key": "COL.014",
+   "entry": "workload",
+   "observation": "CODE_AND_LEVEL_OBSERVED",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "pair": {
+    "positive": "CREATE TABLE t(a CHAR(10) CHARACTER SET utf8)",
+    "negative": "CREATE TABLE t(a CHAR(10))"
+   },
+   "criterion": "仅启用 COL.014；按“为列指定了字符集”核对固定回调 RuleColumnWithCharset 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。"
+  },
+  {
+   "category": "diagnostics",
+   "key": "COL.015",
+   "entry": "workload",
+   "observation": "CODE_AND_LEVEL_OBSERVED",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "pair": {
+    "positive": "CREATE TABLE t(a BLOB DEFAULT '')",
+    "negative": "CREATE TABLE t(a BLOB DEFAULT NULL)"
+   },
+   "criterion": "仅启用 COL.015；按“TEXT 和 BLOB 类型的字段不可指定非 NULL 的默认值”核对固定回调 RuleBlobDefaultValue 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。"
+  },
+  {
+   "category": "diagnostics",
+   "key": "COL.016",
+   "entry": "workload",
+   "observation": "CODE_AND_LEVEL_OBSERVED",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "pair": {
+    "positive": "CREATE TABLE t(a INT(1))",
+    "negative": "CREATE TABLE t(a INT(10))"
+   },
+   "criterion": "仅启用 COL.016；按“整型定义建议采用 INT(10) 或 BIGINT(20)”核对固定回调 RuleIntPrecision 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。"
+  },
+  {
+   "category": "diagnostics",
+   "key": "COL.017",
+   "entry": "workload",
+   "observation": "CODE_AND_LEVEL_OBSERVED",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "pair": {
+    "positive": "CREATE TABLE t(a VARCHAR(3500))",
+    "negative": "CREATE TABLE t(a VARCHAR(20))"
+   },
+   "criterion": "仅启用 COL.017；按“VARCHAR 定义长度过长”核对固定回调 RuleVarcharLength 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。"
+  },
+  {
+   "category": "diagnostics",
+   "key": "COL.018",
+   "entry": "workload",
+   "observation": "CODE_AND_LEVEL_OBSERVED",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "pair": {
+    "positive": "CREATE TABLE t(a BOOLEAN)",
+    "negative": "CREATE TABLE t(a INT)"
+   },
+   "criterion": "仅启用 COL.018；按“建表语句中使用了不推荐的字段类型”核对固定回调 RuleColumnNotAllowType 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。"
+  },
+  {
+   "category": "diagnostics",
+   "key": "COL.019",
+   "entry": "workload",
+   "observation": "CODE_AND_LEVEL_OBSERVED",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "pair": {
+    "positive": "CREATE TABLE t(a TIME(3))",
+    "negative": "CREATE TABLE t(a TIME)"
+   },
+   "criterion": "仅启用 COL.019；按“不建议使用精度在秒级以下的时间数据类型”核对固定回调 RuleTimePrecision 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。"
+  },
+  {
+   "category": "diagnostics",
+   "key": "DIS.001",
+   "entry": "workload",
+   "observation": "CODE_AND_LEVEL_OBSERVED",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "pair": {
+    "positive": "SELECT DISTINCT a,COUNT(DISTINCT b),COUNT(DISTINCT c),COUNT(DISTINCT d),COUNT(DISTINCT e),COUNT(DISTINCT f) FROM t",
+    "negative": "SELECT DISTINCT a,COUNT(DISTINCT b),COUNT(DISTINCT c),COUNT(DISTINCT d),COUNT(DISTINCT e),COUNT(f) FROM t"
+   },
+   "criterion": "仅启用 DIS.001；按“消除不必要的 DISTINCT 条件”核对固定回调 RuleDistinctUsage 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。"
+  },
+  {
+   "category": "diagnostics",
+   "key": "DIS.002",
+   "entry": "workload",
+   "observation": "CODE_AND_LEVEL_OBSERVED",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "pair": {
+    "positive": "SELECT COUNT(DISTINCT a,b) FROM t",
+    "negative": "SELECT COUNT(DISTINCT a) FROM t"
+   },
+   "criterion": "仅启用 DIS.002；按“COUNT(DISTINCT) 多列时结果可能和你预想的不同”核对固定回调 RuleCountDistinctMultiCol 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。"
+  },
+  {
+   "category": "diagnostics",
+   "key": "DIS.003",
+   "entry": "workload",
+   "observation": "CODE_AND_LEVEL_OBSERVED",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "pair": {
+    "positive": "SELECT DISTINCT * FROM t",
+    "negative": "SELECT DISTINCT a FROM t"
+   },
+   "criterion": "仅启用 DIS.003；按“DISTINCT * 对有主键的表没有意义”核对固定回调 RuleDistinctStar 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。"
+  },
+  {
+   "category": "diagnostics",
+   "key": "FUN.001",
+   "entry": "workload",
+   "observation": "DIRECT_CONTROL_OBSERVED",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "pair": {
+    "positive": "SELECT a FROM t WHERE YEAR(b)=1",
+    "negative": "SELECT a FROM t WHERE b=1"
+   },
+   "criterion": "仅启用 FUN.001；按“避免在 WHERE 条件中使用函数或其他运算符”核对固定回调 RuleCompareWithFunction 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。"
+  },
+  {
+   "category": "diagnostics",
+   "key": "FUN.002",
+   "entry": "workload",
+   "observation": "CODE_AND_LEVEL_OBSERVED",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "pair": {
+    "positive": "SELECT COUNT(*) FROM t WHERE a=1",
+    "negative": "SELECT COUNT(*) FROM t"
+   },
+   "criterion": "仅启用 FUN.002；按“指定了 WHERE 条件或非 MyISAM 引擎时使用 COUNT(*) 操作性能不佳”核对固定回调 RuleCountStar 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。"
+  },
+  {
+   "category": "diagnostics",
+   "key": "FUN.003",
+   "entry": "workload",
+   "observation": "CODE_AND_LEVEL_OBSERVED",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "pair": {
+    "positive": "SELECT a || b FROM t",
+    "negative": "SELECT a OR b FROM t"
+   },
+   "criterion": "仅启用 FUN.003；按“使用了合并为可空列的字符串连接”核对固定回调 RuleStringConcatenation 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。"
+  },
+  {
+   "category": "diagnostics",
+   "key": "FUN.004",
+   "entry": "workload",
+   "observation": "CODE_AND_LEVEL_OBSERVED",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "pair": {
+    "positive": "SELECT sysdate() FROM t",
+    "negative": "SELECT now() FROM t"
+   },
+   "criterion": "仅启用 FUN.004；按“不建议使用 SYSDATE() 函数”核对固定回调 RuleSysdate 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。"
+  },
+  {
+   "category": "diagnostics",
+   "key": "FUN.005",
+   "entry": "workload",
+   "observation": "CODE_AND_LEVEL_OBSERVED",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "pair": {
+    "positive": "SELECT COUNT(a) FROM t",
+    "negative": "SELECT COUNT(*) FROM t"
+   },
+   "criterion": "仅启用 FUN.005；按“不建议使用 COUNT(col) 或 COUNT(常量)”核对固定回调 RuleCountConst 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。"
+  },
+  {
+   "category": "diagnostics",
+   "key": "FUN.006",
+   "entry": "workload",
+   "observation": "CODE_AND_LEVEL_OBSERVED",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "pair": {
+    "positive": "SELECT SUM(a) FROM t",
+    "negative": "SELECT ISNULL(SUM(a)) FROM t"
+   },
+   "criterion": "仅启用 FUN.006；按“使用 SUM(COL) 时需注意 NPE 问题”核对固定回调 RuleSumNPE 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。"
+  },
+  {
+   "category": "diagnostics",
+   "key": "FUN.007",
+   "entry": "workload",
+   "observation": "CODE_AND_LEVEL_OBSERVED",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "pair": {
+    "positive": "SELECT 'create trigger tr' FROM t",
+    "negative": "SELECT 'drop trigger tr' FROM t"
+   },
+   "criterion": "仅启用 FUN.007；按“不建议使用触发器”核对固定回调 RuleForbiddenTrigger 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。"
+  },
+  {
+   "category": "diagnostics",
+   "key": "FUN.008",
+   "entry": "workload",
+   "observation": "CODE_AND_LEVEL_OBSERVED",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "pair": {
+    "positive": "SELECT 'create procedure p' FROM t",
+    "negative": "SELECT 'drop procedure p' FROM t"
+   },
+   "criterion": "仅启用 FUN.008；按“不建议使用存储过程”核对固定回调 RuleForbiddenProcedure 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。"
+  },
+  {
+   "category": "diagnostics",
+   "key": "FUN.009",
+   "entry": "workload",
+   "observation": "CODE_AND_LEVEL_OBSERVED",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "pair": {
+    "positive": "SELECT 'create function f' FROM t",
+    "negative": "SELECT 'drop function f' FROM t"
+   },
+   "criterion": "仅启用 FUN.009；按“不建议使用自定义函数”核对固定回调 RuleForbiddenFunction 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。"
+  },
+  {
+   "category": "diagnostics",
+   "key": "GRP.001",
+   "entry": "workload",
+   "observation": "GROUP_KEY_CALLBACK_TRANSCRIPT_REPLAY",
+   "review": "SPECIAL_ROUTE_PAIR",
+   "pair": {
+    "positive": {
+     "code": "GRP.001",
+     "sql": "SELECT x.a FROM t x JOIN t y ON x.b=y.b WHERE x.a=1 GROUP BY x.a"
+    },
+    "negative": {
+     "code": "OK",
+     "sql": "SELECT x.a FROM t x JOIN t y ON x.b=y.b WHERE y.a=1 GROUP BY x.a"
+    }
+   },
+   "criterion": "同块 WHERE 固定 GROUP BY 键 vs 不同别名/多值；缺字典不可证明 再执行 D 门禁。"
+  },
+  {
+   "category": "diagnostics",
+   "key": "JOI.001",
+   "entry": "workload",
+   "observation": "CODE_AND_LEVEL_OBSERVED",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "pair": {
+    "positive": "SELECT a.id FROM a , b JOIN c ON b.id=c.id",
+    "negative": "SELECT a.id FROM a JOIN b JOIN c ON b.id=c.id"
+   },
+   "criterion": "仅启用 JOI.001；按“JOIN 语句混用逗号和 ANSI 模式”核对固定回调 RuleCommaAnsiJoin 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。"
+  },
+  {
+   "category": "diagnostics",
+   "key": "JOI.002",
+   "entry": "workload",
+   "observation": "CODE_AND_LEVEL_OBSERVED",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "pair": {
+    "positive": "SELECT x.id FROM t AS x JOIN t AS y ON x.id=y.id",
+    "negative": "SELECT x.id FROM t AS x JOIN u AS y ON x.id=y.id"
+   },
+   "criterion": "仅启用 JOI.002；按“同一张表被连接两次”核对固定回调 RuleDupJoin 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。"
+  },
+  {
+   "category": "diagnostics",
+   "key": "JOI.003",
+   "entry": "上游未启用",
+   "observation": "UPSTREAM_INACTIVE_OR_NOOP",
+   "review": "UPSTREAM_INACTIVE_OR_NOOP",
+   "pair": null,
+   "criterion": "默认 CLI 不产生此编号；实验函数另测保留侧与补 NULL 侧 再执行 D 门禁。"
+  },
+  {
+   "category": "diagnostics",
+   "key": "JOI.004",
+   "entry": "上游未启用",
+   "observation": "UPSTREAM_INACTIVE_OR_NOOP",
+   "review": "UPSTREAM_INACTIVE_OR_NOOP",
+   "pair": null,
+   "criterion": "普通外连接与内连接均不产生该编号 再执行 D 门禁。"
+  },
+  {
+   "category": "diagnostics",
+   "key": "JOI.005",
+   "entry": "workload",
+   "observation": "CODE_AND_LEVEL_OBSERVED",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "pair": {
+    "positive": "SELECT a.id FROM a,b,c,d,e,f",
+    "negative": "SELECT a.id FROM a,b,c,d,e"
+   },
+   "criterion": "仅启用 JOI.005；按“减少 JOIN 的数量”核对固定回调 RuleReduceNumberOfJoin 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。"
+  },
+  {
+   "category": "diagnostics",
+   "key": "JOI.006",
+   "entry": "workload",
+   "observation": "DIRECT_CONTROL_OBSERVED",
+   "review": "CONFIGURED_FINAL_CLI_PAIR",
+   "pair": {
+    "positive": "SELECT a FROM t WHERE a IN (SELECT b FROM u)",
+    "negative": "SELECT a FROM t WHERE a IN (1,2)"
+   },
+   "criterion": "分别跑回调、最终报告；子查询触发后按 SUB.001/JOI.002 抑制，纯 JOIN 不当作子查询 再执行 D 门禁。"
+  },
+  {
+   "category": "diagnostics",
+   "key": "JOI.007",
+   "entry": "workload",
+   "observation": "CODE_AND_LEVEL_OBSERVED",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "pair": {
+    "positive": "UPDATE t JOIN u ON t.id=u.id SET t.a=1 WHERE t.id=1",
+    "negative": "UPDATE t  SET t.a=1 WHERE t.id=1"
+   },
+   "criterion": "仅启用 JOI.007；按“不建议使用联表删除或更新”核对固定回调 RuleMultiDeleteUpdate 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。"
+  },
+  {
+   "category": "diagnostics",
+   "key": "JOI.008",
+   "entry": "workload",
+   "observation": "CODE_AND_LEVEL_OBSERVED",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "pair": {
+    "positive": "SELECT a.id FROM s.a JOIN r.b ON a.id=b.id",
+    "negative": "SELECT a.id FROM s.a JOIN s.b ON a.id=b.id"
+   },
+   "criterion": "仅启用 JOI.008；按“不要使用跨数据库的 JOIN 查询”核对固定回调 RuleMultiDBJoin 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。"
+  },
+  {
+   "category": "diagnostics",
+   "key": "KEY.001",
+   "entry": "workload",
+   "observation": "CODE_AND_LEVEL_OBSERVED",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "pair": {
+    "positive": "CREATE TABLE t(id INT UNSIGNED,PRIMARY KEY(id))",
+    "negative": "CREATE TABLE t(id INT UNSIGNED AUTO_INCREMENT,PRIMARY KEY(id))"
+   },
+   "criterion": "仅启用 KEY.001；按“建议使用自增列作为主键，如使用联合自增主键时请将自增键作为第一列”核对固定回调 RulePKNotInt 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。"
+  },
+  {
+   "category": "diagnostics",
+   "key": "KEY.002",
+   "entry": "workload",
+   "observation": "CODE_AND_LEVEL_OBSERVED",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "pair": {
+    "positive": "CREATE TABLE t(a BOOLEAN)",
+    "negative": "CREATE TABLE t(a BOOLEAN, PRIMARY KEY(a))"
+   },
+   "criterion": "仅启用 KEY.002；按“无主键或唯一键，无法在线变更表结构”核对固定回调 RuleNoOSCKey 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。"
+  },
+  {
+   "category": "diagnostics",
+   "key": "KEY.003",
+   "entry": "workload",
+   "observation": "CODE_AND_LEVEL_OBSERVED",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "pair": {
+    "positive": "CREATE TABLE t(a INT, FOREIGN KEY(a) REFERENCES u(a))",
+    "negative": "CREATE TABLE t(a INT)"
+   },
+   "criterion": "仅启用 KEY.003；按“避免外键等递归关系”核对固定回调 RuleRecursiveDependency 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。"
+  },
+  {
+   "category": "diagnostics",
+   "key": "KEY.004",
+   "entry": "workload",
+   "observation": "CODE_AND_LEVEL_OBSERVED",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "pair": {
+    "positive": "CREATE INDEX idx_ab ON t(a,b)",
+    "negative": "CREATE INDEX idx_ab ON t(a)"
+   },
+   "criterion": "仅启用 KEY.004；按“提醒：请将索引属性顺序与查询对齐”核对固定回调 RuleIndexAttributeOrder 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。"
+  },
+  {
+   "category": "diagnostics",
+   "key": "KEY.005",
+   "entry": "workload",
+   "observation": "DIRECT_CONTROL_OBSERVED",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "pair": {
+    "positive": "CREATE TABLE t(a INT,KEY idx_0(a),KEY idx_1(a),KEY idx_2(a),KEY idx_3(a),KEY idx_4(a),KEY idx_5(a),KEY idx_6(a),KEY idx_7(a),KEY idx_8(a),KEY idx_9(a),KEY idx_b(a))",
+    "negative": "CREATE TABLE t(a INT,KEY idx_0(a),KEY idx_1(a),KEY idx_2(a),KEY idx_3(a),KEY idx_4(a),KEY idx_5(a),KEY idx_6(a),KEY idx_7(a),KEY idx_8(a),KEY idx_9(a))"
+   },
+   "criterion": "仅启用 KEY.005；按“表建的索引过多”核对固定回调 RuleTooManyKeys 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。"
+  },
+  {
+   "category": "diagnostics",
+   "key": "KEY.006",
+   "entry": "workload",
+   "observation": "DIRECT_CONTROL_OBSERVED",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "pair": {
+    "positive": "ALTER TABLE t ADD KEY idx_a(a,b,c,d,e,f)",
+    "negative": "ALTER TABLE t ADD KEY idx_a(a,b,c,d,e)"
+   },
+   "criterion": "仅启用 KEY.006；按“主键中的列过多”核对固定回调 RuleTooManyKeyParts 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。"
+  },
+  {
+   "category": "diagnostics",
+   "key": "KEY.007",
+   "entry": "workload",
+   "observation": "CODE_AND_LEVEL_OBSERVED",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "pair": {
+    "positive": "CREATE TABLE t(id INT UNSIGNED AUTO_INCREMENT)",
+    "negative": "CREATE TABLE t(id INT UNSIGNED AUTO_INCREMENT,PRIMARY KEY(id))"
+   },
+   "criterion": "仅启用 KEY.007；按“未指定主键或主键非 int 或 bigint”核对固定回调 RulePKNotInt 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。"
+  },
+  {
+   "category": "diagnostics",
+   "key": "KEY.008",
+   "entry": "workload",
+   "observation": "CODE_AND_LEVEL_OBSERVED",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "pair": {
+    "positive": "SELECT a FROM t ORDER BY a DESC,b ASC",
+    "negative": "SELECT a FROM t ORDER BY a DESC,b DESC"
+   },
+   "criterion": "双列 ASC/DESC 与 ASC/ASC；保留两个上游编号的溯源关系并对照去重后结果 再执行 D 门禁。"
+  },
+  {
+   "category": "diagnostics",
+   "key": "KEY.009",
+   "entry": "workload",
+   "observation": "CODE_AND_LEVEL_OBSERVED",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "pair": {
+    "positive": "CREATE UNIQUE INDEX idx_a ON t(a)",
+    "negative": "CREATE INDEX idx_a ON t(a)"
+   },
+   "criterion": "仅启用 KEY.009；按“添加唯一索引前请注意检查数据唯一性”核对固定回调 RuleUniqueKeyDup 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。"
+  },
+  {
+   "category": "diagnostics",
+   "key": "KEY.010",
+   "entry": "workload",
+   "observation": "CODE_AND_LEVEL_OBSERVED",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "pair": {
+    "positive": "CREATE FULLTEXT INDEX idx_a ON t(a)",
+    "negative": "CREATE INDEX idx_a ON t(a)"
+   },
+   "criterion": "仅启用 KEY.010；按“全文索引不是银弹”核对固定回调 RuleFulltextIndex 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。"
+  },
+  {
+   "category": "diagnostics",
+   "key": "KWR.001",
+   "entry": "workload",
+   "observation": "CODE_AND_LEVEL_OBSERVED",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "pair": {
+    "positive": "SELECT SQL_CALC_FOUND_ROWS a FROM t",
+    "negative": "SELECT a FROM t"
+   },
+   "criterion": "仅启用 KWR.001；按“SQL_CALC_FOUND_ROWS 效率低下”核对固定回调 RuleSQLCalcFoundRows 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。"
+  },
+  {
+   "category": "diagnostics",
+   "key": "KWR.002",
+   "entry": "workload",
+   "observation": "CODE_AND_LEVEL_OBSERVED",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "pair": {
+    "positive": "CREATE TABLE t(`select` INT)",
+    "negative": "CREATE TABLE t(`aid` INT)"
+   },
+   "criterion": "仅启用 KWR.002；按“不建议使用 MySQL 关键字做列名或表名”核对固定回调 RuleUseKeyWord 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。"
+  },
+  {
+   "category": "diagnostics",
+   "key": "KWR.003",
+   "entry": "workload",
+   "observation": "CODE_AND_LEVEL_OBSERVED",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "pair": {
+    "positive": "CREATE TABLE t(`books` INT)",
+    "negative": "CREATE TABLE t(`book` INT)"
+   },
+   "criterion": "仅启用 KWR.003；按“不建议使用复数做列名或表名”核对固定回调 RulePluralWord 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。"
+  },
+  {
+   "category": "diagnostics",
+   "key": "KWR.004",
+   "entry": "workload",
+   "observation": "CODE_AND_LEVEL_OBSERVED",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "pair": {
+    "positive": "SELECT a AS `列` FROM t",
+    "negative": "SELECT a AS `b` FROM t"
+   },
+   "criterion": "仅启用 KWR.004；按“不建议使用使用多字节编码字符(中文)命名”核对固定回调 RuleMultiBytesWord 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。"
+  },
+  {
+   "category": "diagnostics",
+   "key": "LCK.001",
+   "entry": "workload",
+   "observation": "CODE_AND_LEVEL_OBSERVED",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "pair": {
+    "positive": "INSERT INTO t(a) SELECT a FROM u",
+    "negative": "INSERT INTO t(a) VALUES (123)"
+   },
+   "criterion": "仅启用 LCK.001；按“INSERT INTO xx SELECT 加锁粒度较大请谨慎”核对固定回调 RuleInsertSelect 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。"
+  },
+  {
+   "category": "diagnostics",
+   "key": "LCK.002",
+   "entry": "workload",
+   "observation": "CODE_AND_LEVEL_OBSERVED",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "pair": {
+    "positive": "INSERT INTO t(a) VALUES (123) ON DUPLICATE KEY UPDATE a=2",
+    "negative": "INSERT INTO t(a) VALUES (123)"
+   },
+   "criterion": "仅启用 LCK.002；按“请慎用 INSERT ON DUPLICATE KEY UPDATE”核对固定回调 RuleInsertOnDup 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。"
+  },
+  {
+   "category": "diagnostics",
+   "key": "LIT.001",
+   "entry": "workload",
+   "observation": "CODE_AND_LEVEL_OBSERVED",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "pair": {
+    "positive": "SELECT '192.0.2.140' FROM t",
+    "negative": "SELECT '192.0.2' FROM t"
+   },
+   "criterion": "仅启用 LIT.001；按“用字符类型存储IP地址”核对固定回调 RuleIPString 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。"
+  },
+  {
+   "category": "diagnostics",
+   "key": "LIT.002",
+   "entry": "workload",
+   "observation": "CODE_AND_LEVEL_OBSERVED",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "pair": {
+    "positive": "SELECT a FROM t WHERE d<2020-01-01",
+    "negative": "SELECT a FROM t WHERE d<'2020-01-01'"
+   },
+   "criterion": "仅启用 LIT.002；按“日期/时间未使用引号括起”核对固定回调 RuleDataNotQuote 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。"
+  },
+  {
+   "category": "diagnostics",
+   "key": "LIT.003",
+   "entry": "workload",
+   "observation": "CODE_AND_LEVEL_OBSERVED",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "pair": {
+    "positive": "ALTER TABLE t MODIFY id VARCHAR(10)",
+    "negative": "ALTER TABLE t MODIFY id INT"
+   },
+   "criterion": "仅启用 LIT.003；按“一列中存储一系列相关数据的集合”核对固定回调 RuleMultiValueAttribute 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。"
+  },
+  {
+   "category": "diagnostics",
+   "key": "LIT.004",
+   "entry": "workload",
+   "observation": "REGISTERED_AND_DIRECT_TEXT_REPLAY",
+   "review": "SPECIAL_ROUTE_PAIR",
+   "pair": {
+    "positive": {
+     "code": "LIT.004",
+     "delimiter": ";",
+     "sql": "USE db"
+    },
+    "negative": {
+     "code": "OK",
+     "delimiter": ";",
+     "sql": "USE db;"
+    }
+   },
+   "criterion": "分别对照固定版默认 CLI 与 RuleAddDelimiter；USE/SHOW 有、无末尾 delimiter 和 SELECT 对照。 执行 D 门禁。"
+  },
+  {
+   "category": "diagnostics",
+   "key": "RES.001",
+   "entry": "workload",
+   "observation": "CODE_AND_LEVEL_OBSERVED",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "pair": {
+    "positive": "SELECT b FROM t GROUP BY a",
+    "negative": "SELECT a FROM t GROUP BY a"
+   },
+   "criterion": "仅启用 RES.001；按“非确定性的 GROUP BY”核对固定回调 RuleNoDeterministicGroupby 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。"
+  },
+  {
+   "category": "diagnostics",
+   "key": "RES.002",
+   "entry": "workload",
+   "observation": "CODE_AND_LEVEL_OBSERVED",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "pair": {
+    "positive": "SELECT a FROM t WHERE b=1 LIMIT 5",
+    "negative": "SELECT a FROM t WHERE b=1 ORDER BY a LIMIT 5"
+   },
+   "criterion": "仅启用 RES.002；按“未使用 ORDER BY 的 LIMIT 查询”核对固定回调 RuleNoDeterministicLimit 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。"
+  },
+  {
+   "category": "diagnostics",
+   "key": "RES.003",
+   "entry": "workload",
+   "observation": "CODE_AND_LEVEL_OBSERVED",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "pair": {
+    "positive": "UPDATE t SET a=1 WHERE b=2 LIMIT 1",
+    "negative": "UPDATE t SET a=1 WHERE b=2"
+   },
+   "criterion": "仅启用 RES.003；按“UPDATE/DELETE 操作使用了 LIMIT 条件”核对固定回调 RuleUpdateDeleteWithLimit 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。"
+  },
+  {
+   "category": "diagnostics",
+   "key": "RES.004",
+   "entry": "workload",
+   "observation": "CODE_AND_LEVEL_OBSERVED",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "pair": {
+    "positive": "UPDATE t SET a=1 WHERE b=2 ORDER BY b",
+    "negative": "UPDATE t SET a=1 WHERE b=2"
+   },
+   "criterion": "仅启用 RES.004；按“UPDATE/DELETE 操作指定了 ORDER BY 条件”核对固定回调 RuleUpdateDeleteWithOrderby 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。"
+  },
+  {
+   "category": "diagnostics",
+   "key": "RES.005",
+   "entry": "workload",
+   "observation": "CODE_AND_LEVEL_OBSERVED",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "pair": {
+    "positive": "UPDATE t SET a=1 AND b=2 WHERE c=3",
+    "negative": "UPDATE t SET a=1, b=2 WHERE c=3"
+   },
+   "criterion": "仅启用 RES.005；按“UPDATE 语句可能存在逻辑错误，导致数据损坏”核对固定回调 RuleUpdateSetAnd 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。"
+  },
+  {
+   "category": "diagnostics",
+   "key": "RES.006",
+   "entry": "workload",
+   "observation": "CODE_AND_LEVEL_OBSERVED",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "pair": {
+    "positive": "SELECT a FROM t WHERE 1=2",
+    "negative": "SELECT a FROM t WHERE 1=b"
+   },
+   "criterion": "仅启用 RES.006；按“永远不真的比较条件”核对固定回调 RuleImpossibleWhere 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。"
+  },
+  {
+   "category": "diagnostics",
+   "key": "RES.007",
+   "entry": "workload",
+   "observation": "CODE_AND_LEVEL_OBSERVED",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "pair": {
+    "positive": "SELECT a FROM t WHERE 1=1",
+    "negative": "SELECT a FROM t WHERE 1=b"
+   },
+   "criterion": "仅启用 RES.007；按“永远为真的比较条件”核对固定回调 RuleMeaninglessWhere 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。"
+  },
+  {
+   "category": "diagnostics",
+   "key": "RES.008",
+   "entry": "workload",
+   "observation": "CODE_AND_LEVEL_OBSERVED",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "pair": {
+    "positive": "SELECT a INTO OUTFILE 'results' FROM t",
+    "negative": "SELECT a FROM t"
+   },
+   "criterion": "仅启用 RES.008；按“不建议使用LOAD DATA/SELECT ... INTO OUTFILE”核对固定回调 RuleLoadFile 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。"
+  },
+  {
+   "category": "diagnostics",
+   "key": "RES.009",
+   "entry": "workload",
+   "observation": "CODE_AND_LEVEL_OBSERVED",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "pair": {
+    "positive": "SELECT a FROM t WHERE a=b=1",
+    "negative": "SELECT a FROM t WHERE a=1"
+   },
+   "criterion": "仅启用 RES.009；按“不建议使用连续判断”核对固定回调 RuleMultiCompare 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。"
+  },
+  {
+   "category": "diagnostics",
+   "key": "SEC.001",
+   "entry": "workload",
+   "observation": "CODE_AND_LEVEL_OBSERVED",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "pair": {
+    "positive": "TRUNCATE TABLE t",
+    "negative": "ANALYZE TABLE t"
+   },
+   "criterion": "仅启用 SEC.001；按“请谨慎使用TRUNCATE操作”核对固定回调 RuleTruncateTable 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。"
+  },
+  {
+   "category": "diagnostics",
+   "key": "SEC.002",
+   "entry": "workload",
+   "observation": "CODE_AND_LEVEL_OBSERVED",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "pair": {
+    "positive": "CREATE TABLE t(password VARCHAR(80))",
+    "negative": "CREATE TABLE t(nickname VARCHAR(80))"
+   },
+   "criterion": "仅启用 SEC.002；按“不使用明文存储密码”核对固定回调 RuleReadablePasswords 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。"
+  },
+  {
+   "category": "diagnostics",
+   "key": "SEC.003",
+   "entry": "workload",
+   "observation": "CODE_AND_LEVEL_OBSERVED",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "pair": {
+    "positive": "DROP TABLE t",
+    "negative": "ANALYZE TABLE t"
+   },
+   "criterion": "仅启用 SEC.003；按“使用DELETE/DROP/TRUNCATE等操作时注意备份”核对固定回调 RuleDataDrop 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。"
+  },
+  {
+   "category": "diagnostics",
+   "key": "STA.001",
+   "entry": "workload",
+   "observation": "CODE_AND_LEVEL_OBSERVED",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "pair": {
+    "positive": "SELECT a FROM t WHERE a!=1",
+    "negative": "SELECT a FROM t WHERE a<>1"
+   },
+   "criterion": "仅启用 STA.001；按“'!=' 运算符是非标准的”核对固定回调 RuleStandardINEQ 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。"
+  },
+  {
+   "category": "diagnostics",
+   "key": "STA.002",
+   "entry": "workload",
+   "observation": "CODE_AND_LEVEL_OBSERVED",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "pair": {
+    "positive": "SELECT a FROM db. t",
+    "negative": "SELECT a FROM db.t"
+   },
+   "criterion": "仅启用 STA.002；按“库名或表名点后建议不要加空格”核对固定回调 RuleSpaceAfterDot 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。"
+  },
+  {
+   "category": "diagnostics",
+   "key": "STA.003",
+   "entry": "workload",
+   "observation": "CODE_AND_LEVEL_OBSERVED",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "pair": {
+    "positive": "ALTER TABLE t ADD INDEX a(a)",
+    "negative": "ALTER TABLE t ADD INDEX idx_a(a)"
+   },
+   "criterion": "仅启用 STA.003；按“索引起名不规范”核对固定回调 RuleIdxPrefix 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。"
+  },
+  {
+   "category": "diagnostics",
+   "key": "STA.004",
+   "entry": "workload",
+   "observation": "CODE_AND_LEVEL_OBSERVED",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "pair": {
+    "positive": "CREATE TABLE ` abc`(a INT)",
+    "negative": "CREATE TABLE `abc`(a INT)"
+   },
+   "criterion": "仅启用 STA.004；按“起名时请不要使用字母、数字和下划线之外的字符”核对固定回调 RuleStandardName 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。"
+  },
+  {
+   "category": "diagnostics",
+   "key": "SUB.001",
+   "entry": "workload",
+   "observation": "CODE_AND_LEVEL_OBSERVED",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "pair": {
+    "positive": "SELECT a FROM t WHERE a IN (SELECT a FROM u)",
+    "negative": "SELECT a FROM t WHERE a IN (1,2)"
+   },
+   "criterion": "仅启用 SUB.001；按“MySQL 对子查询的优化效果不佳”核对固定回调 RuleInSubquery 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。"
+  },
+  {
+   "category": "diagnostics",
+   "key": "SUB.002",
+   "entry": "workload",
+   "observation": "CODE_AND_LEVEL_OBSERVED",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "pair": {
+    "positive": "SELECT a FROM t UNION SELECT a FROM u",
+    "negative": "SELECT a FROM t UNION ALL SELECT a FROM u"
+   },
+   "criterion": "仅启用 SUB.002；按“如果您不在乎重复的话，建议使用 UNION ALL 替代 UNION”核对固定回调 RuleUNIONUsage 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。"
+  },
+  {
+   "category": "diagnostics",
+   "key": "SUB.003",
+   "entry": "workload",
+   "observation": "CODE_AND_LEVEL_OBSERVED",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "pair": {
+    "positive": "SELECT DISTINCT * FROM t,u",
+    "negative": "SELECT * FROM t,u"
+   },
+   "criterion": "仅启用 SUB.003；按“考虑使用 EXISTS 而不是 DISTINCT 子查询”核对固定回调 RuleDistinctJoinUsage 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。"
+  },
+  {
+   "category": "diagnostics",
+   "key": "SUB.004",
+   "entry": "workload",
+   "observation": "DIRECT_CONTROL_OBSERVED",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "pair": {
+    "positive": "SELECT a FROM t WHERE a IN (SELECT b FROM u WHERE b IN (SELECT c FROM v WHERE c IN (SELECT d FROM w WHERE d IN (SELECT e FROM x WHERE e IN (SELECT f FROM y)))))",
+    "negative": "SELECT a FROM t WHERE a IN (SELECT b FROM u WHERE b IN (SELECT c FROM v WHERE c IN (SELECT d FROM w WHERE d IN (SELECT e FROM x))))"
+   },
+   "criterion": "仅启用 SUB.004；按“执行计划中嵌套连接深度过深”核对固定回调 RuleSubqueryDepth 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。"
+  },
+  {
+   "category": "diagnostics",
+   "key": "SUB.005",
+   "entry": "workload",
+   "observation": "CODE_AND_LEVEL_OBSERVED",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "pair": {
+    "positive": "SELECT a FROM t WHERE a IN (SELECT b FROM u ORDER BY b LIMIT 1)",
+    "negative": "SELECT a FROM t WHERE a IN (SELECT b FROM u ORDER BY b)"
+   },
+   "criterion": "仅启用 SUB.005；按“子查询不支持LIMIT”核对固定回调 RuleSubQueryLimit 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。"
+  },
+  {
+   "category": "diagnostics",
+   "key": "SUB.006",
+   "entry": "workload",
+   "observation": "CODE_AND_LEVEL_OBSERVED",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "pair": {
+    "positive": "SELECT a FROM t WHERE a IN (SELECT MAX(b) FROM u)",
+    "negative": "SELECT a FROM t WHERE a IN (SELECT b FROM u)"
+   },
+   "criterion": "仅启用 SUB.006；按“不建议在子查询中使用函数”核对固定回调 RuleSubQueryFunctions 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。"
+  },
+  {
+   "category": "diagnostics",
+   "key": "TBL.001",
+   "entry": "workload",
+   "observation": "CODE_AND_LEVEL_OBSERVED",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "pair": {
+    "positive": "CREATE TABLE t(a INT) PARTITION BY HASH(a) PARTITIONS 2",
+    "negative": "CREATE TABLE t(a INT)"
+   },
+   "criterion": "仅启用 TBL.001；按“不建议使用分区表”核对固定回调 RulePartitionNotAllowed 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。"
+  },
+  {
+   "category": "diagnostics",
+   "key": "TBL.002",
+   "entry": "workload",
+   "observation": "CODE_AND_LEVEL_OBSERVED",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "pair": {
+    "positive": "CREATE TABLE t(a INT)",
+    "negative": "CREATE TABLE t(a INT) ENGINE=InnoDB"
+   },
+   "criterion": "仅启用 TBL.002；按“请为表选择合适的存储引擎”核对固定回调 RuleAllowEngine 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。"
+  },
+  {
+   "category": "diagnostics",
+   "key": "TBL.003",
+   "entry": "workload",
+   "observation": "CODE_AND_LEVEL_OBSERVED",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "pair": {
+    "positive": "CREATE TABLE dual(id INT)",
+    "negative": "CREATE TABLE t(id INT)"
+   },
+   "criterion": "仅启用 TBL.003；按“以DUAL命名的表在数据库中有特殊含义”核对固定回调 RuleCreateDualTable 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。"
+  },
+  {
+   "category": "diagnostics",
+   "key": "TBL.004",
+   "entry": "workload",
+   "observation": "CODE_AND_LEVEL_OBSERVED",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "pair": {
+    "positive": "CREATE TABLE t(a INT) AUTO_INCREMENT=10",
+    "negative": "CREATE TABLE t(a INT)"
+   },
+   "criterion": "仅启用 TBL.004；按“表的初始AUTO_INCREMENT值不为0”核对固定回调 RuleAutoIncrementInitNotZero 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。"
+  },
+  {
+   "category": "diagnostics",
+   "key": "TBL.005",
+   "entry": "workload",
+   "observation": "CODE_AND_LEVEL_OBSERVED",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "pair": {
+    "positive": "CREATE TABLE t(a INT) DEFAULT CHARSET=latin1",
+    "negative": "CREATE TABLE t(a INT) DEFAULT CHARSET=utf8mb4"
+   },
+   "criterion": "仅启用 TBL.005；按“请使用推荐的字符集”核对固定回调 RuleTableCharsetCheck 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。"
+  },
+  {
+   "category": "diagnostics",
+   "key": "TBL.006",
+   "entry": "workload",
+   "observation": "CODE_AND_LEVEL_OBSERVED",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "pair": {
+    "positive": "SELECT 'create view v' FROM t",
+    "negative": "SELECT 'drop view v' FROM t"
+   },
+   "criterion": "仅启用 TBL.006；按“不建议使用视图”核对固定回调 RuleForbiddenView 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。"
+  },
+  {
+   "category": "diagnostics",
+   "key": "TBL.007",
+   "entry": "workload",
+   "observation": "CODE_AND_LEVEL_OBSERVED",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "pair": {
+    "positive": "CREATE TEMPORARY TABLE t(id INT)",
+    "negative": "CREATE TABLE t(id INT)"
+   },
+   "criterion": "仅启用 TBL.007；按“不建议使用临时表”核对固定回调 RuleForbiddenTempTable 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。"
+  },
+  {
+   "category": "diagnostics",
+   "key": "TBL.008",
+   "entry": "workload",
+   "observation": "REGISTERED_AND_DIRECT_TEXT_REPLAY",
+   "review": "SPECIAL_ROUTE_PAIR",
+   "pair": {
+    "positive": {
+     "allowed": " Utf8Mb4_Bin ",
+     "code": "TBL.008",
+     "sql": "ALTER TABLE t DEFAULT COLLATE=latin1_bin"
+    },
+    "negative": {
+     "allowed": " Utf8Mb4_Bin ",
+     "code": "OK",
+     "sql": "ALTER TABLE t DEFAULT COLLATE=utf8mb4_bin"
+    }
+   },
+   "criterion": "只改表级 COLLATE、只改字符集、改列级 COLLATE，逐一比注册 RuleTableCharsetCheck 与直接 RuleTableCollateCheck。 执行 D 门禁。"
+  },
+  {
+   "category": "rewrites",
+   "key": "dml2select",
+   "entry": "workload",
+   "observation": "SINGLE_RULE_REPLAY_OBSERVED",
+   "review": "SINGLE_RULE_REPLAY_OBSERVED",
+   "pair": null,
+   "criterion": "UPDATE/DELETE 转完整只读预览，目标/过滤正确；写副作用不可标等价。 执行 R 门禁。",
+   "offlineLifecycle": "LEXICAL"
+  },
+  {
+   "category": "rewrites",
+   "key": "star2columns",
+   "entry": "workload",
+   "observation": "SINGLE_RULE_REPLAY_OBSERVED",
+   "review": "SINGLE_RULE_REPLAY_OBSERVED",
+   "pair": null,
+   "criterion": "限定星、JOIN、UNION、不可见列；按列序和列标签相等，歧义不能猜。 执行 R 门禁。",
+   "offlineLifecycle": "NO_LOCAL_CANDIDATE"
+  },
+  {
+   "category": "rewrites",
+   "key": "insertcolumns",
+   "entry": "workload",
+   "observation": "SINGLE_RULE_REPLAY_OBSERVED",
+   "review": "SINGLE_RULE_REPLAY_OBSERVED",
+   "pair": null,
+   "criterion": "多行 VALUES、INSERT SELECT、REPLACE 与不可见/生成列；列数不符拒绝，不执行写入。 执行 R 门禁。",
+   "offlineLifecycle": "NO_LOCAL_CANDIDATE"
+  },
+  {
+   "category": "rewrites",
+   "key": "having",
+   "entry": "workload",
+   "observation": "SINGLE_RULE_REPLAY_OBSERVED",
+   "review": "SINGLE_RULE_REPLAY_OBSERVED",
+   "pair": null,
+   "criterion": "可前移列过滤与聚合/别名 HAVING 对照，GROUP 和 NULL 行集不变。 执行 R 门禁。",
+   "offlineLifecycle": "LEXICAL"
+  },
+  {
+   "category": "rewrites",
+   "key": "orderbynull",
+   "entry": "workload",
+   "observation": "SINGLE_RULE_REPLAY_OBSERVED",
+   "review": "SINGLE_RULE_REPLAY_OBSERVED",
+   "pair": null,
+   "criterion": "分组无显式排序才可加；已有 ORDER BY 不覆盖，不许承诺输出顺序。 执行 R 门禁。",
+   "offlineLifecycle": "LEXICAL"
+  },
+  {
+   "category": "rewrites",
+   "key": "unionall",
+   "entry": "workload",
+   "observation": "SINGLE_RULE_REPLAY_OBSERVED",
+   "review": "SINGLE_RULE_REPLAY_OBSERVED",
+   "pair": null,
+   "criterion": "含重复值的 UNION 对照 UNION ALL；未证明互斥或未经显式接受时不得标等价。 执行 R 门禁。",
+   "offlineLifecycle": "LEXICAL"
+  },
+  {
+   "category": "rewrites",
+   "key": "or2in",
+   "entry": "workload",
+   "observation": "SINGLE_RULE_REPLAY_OBSERVED",
+   "review": "SINGLE_RULE_REPLAY_OBSERVED",
+   "pair": null,
+   "criterion": "同列等值 OR 合并；跨别名、NULL、混合类型、外连接 ON 不跨块；核对重复数。 执行 R 门禁。",
+   "offlineLifecycle": "LEXICAL"
+  },
+  {
+   "category": "rewrites",
+   "key": "innull",
+   "entry": "上游空操作",
+   "observation": "UPSTREAM_INACTIVE_OR_NOOP",
+   "review": "UPSTREAM_INACTIVE_OR_NOOP",
+   "pair": null,
+   "criterion": "IN(1,NULL)、NOT IN(1,NULL) 均保持原输入。 执行 R 门禁。",
+   "offlineLifecycle": "NO_LOCAL_CANDIDATE"
+  },
+  {
+   "category": "rewrites",
+   "key": "or2union",
+   "entry": "上游空操作",
+   "observation": "UPSTREAM_INACTIVE_OR_NOOP",
+   "review": "UPSTREAM_INACTIVE_OR_NOOP",
+   "pair": null,
+   "criterion": "同列及跨列 OR 均不生成 UNION。 执行 R 门禁。",
+   "offlineLifecycle": "NO_LOCAL_CANDIDATE"
+  },
+  {
+   "category": "rewrites",
+   "key": "dmlorderby",
+   "entry": "workload",
+   "observation": "SINGLE_RULE_REPLAY_OBSERVED",
+   "review": "SINGLE_RULE_REPLAY_OBSERVED",
+   "pair": null,
+   "criterion": "无 LIMIT 删除排序也可能影响唯一键更新；有 LIMIT 必须保留，无序依赖需显式确认。 执行 R 门禁。",
+   "offlineLifecycle": "LEXICAL"
+  },
+  {
+   "category": "rewrites",
+   "key": "sub2join",
+   "entry": "workload",
+   "observation": "SINGLE_RULE_REPLAY_OBSERVED",
+   "review": "SINGLE_RULE_REPLAY_OBSERVED",
+   "pair": null,
+   "criterion": "IN/NOT IN：内层空集、含 NULL、重复值、外层重复逐行验证，不能简单用 INNER JOIN。 执行 R 门禁。",
+   "offlineLifecycle": "NO_LOCAL_CANDIDATE"
+  },
+  {
+   "category": "rewrites",
+   "key": "join2sub",
+   "entry": "上游空操作",
+   "observation": "UPSTREAM_INACTIVE_OR_NOOP",
+   "review": "UPSTREAM_INACTIVE_OR_NOOP",
+   "pair": null,
+   "criterion": "含重复键 JOIN 不生成子查询。 执行 R 门禁。",
+   "offlineLifecycle": "NO_LOCAL_CANDIDATE"
+  },
+  {
+   "category": "rewrites",
+   "key": "distinctstar",
+   "entry": "workload",
+   "observation": "SINGLE_RULE_REPLAY_OBSERVED",
+   "review": "SINGLE_RULE_REPLAY_OBSERVED",
+   "pair": null,
+   "criterion": "有完整可见唯一标识才去 DISTINCT；可空唯一键、裁剪投影、重复行作反例。 执行 R 门禁。",
+   "offlineLifecycle": "EXACT"
+  },
+  {
+   "category": "rewrites",
+   "key": "standard",
+   "entry": "workload",
+   "observation": "DIRECT_CONTROL_OBSERVED",
+   "review": "DIRECT_CONTROL_OBSERVED",
+   "pair": null,
+   "criterion": "固定 SQL 的序列化与固定版比对；字符串、注释、标识符不得改变语义。 执行 R 门禁。",
+   "offlineLifecycle": "LEXICAL"
+  },
+  {
+   "category": "rewrites",
+   "key": "mergealter",
+   "entry": "workload",
+   "observation": "SINGLE_RULE_REPLAY_OBSERVED",
+   "review": "SINGLE_RULE_REPLAY_OBSERVED",
+   "pair": null,
+   "criterion": "有序同表批保留依赖、LOCK 与索引属性；同名冲突、顺序未知不能合并；复核终态表定义。 执行 R 门禁。",
+   "offlineLifecycle": "DIFFERENT"
+  },
+  {
+   "category": "rewrites",
+   "key": "alwaystrue",
+   "entry": "workload",
+   "observation": "SINGLE_RULE_REPLAY_OBSERVED",
+   "review": "SINGLE_RULE_REPLAY_OBSERVED",
+   "pair": null,
+   "criterion": "移除恒真谓词；含 NULL/UNKNOWN 或 OR 短路的反例不得变真。 执行 R 门禁。",
+   "offlineLifecycle": "LEXICAL"
+  },
+  {
+   "category": "rewrites",
+   "key": "countstar",
+   "entry": "workload",
+   "observation": "SINGLE_RULE_REPLAY_OBSERVED",
+   "review": "SINGLE_RULE_REPLAY_OBSERVED",
+   "pair": null,
+   "criterion": "COUNT(非空列) 与可空列、外连接扩空分别比；保留标签。 执行 R 门禁。",
+   "offlineLifecycle": "NO_LOCAL_CANDIDATE"
+  },
+  {
+   "category": "rewrites",
+   "key": "innodb",
+   "entry": "workload",
+   "observation": "SINGLE_RULE_REPLAY_OBSERVED",
+   "review": "SINGLE_RULE_REPLAY_OBSERVED",
+   "pair": null,
+   "criterion": "显式策略转换建表引擎，保留其他选项；已是 InnoDB 不变，不声称行为等价。 执行 R 门禁。",
+   "offlineLifecycle": "NO_OUTPUT"
+  },
+  {
+   "category": "rewrites",
+   "key": "autoincrement",
+   "entry": "workload",
+   "observation": "SINGLE_RULE_REPLAY_OBSERVED",
+   "review": "SINGLE_RULE_REPLAY_OBSERVED",
+   "pair": null,
+   "criterion": "仅表级初值变化，列 AUTO_INCREMENT 属性保留；重复运行幂等，明确下一个编号会变。 执行 R 门禁。",
+   "offlineLifecycle": "NO_OUTPUT"
+  },
+  {
+   "category": "rewrites",
+   "key": "intwidth",
+   "entry": "workload",
+   "observation": "SINGLE_RULE_REPLAY_OBSERVED",
+   "review": "SINGLE_RULE_REPLAY_OBSERVED",
+   "pair": null,
+   "criterion": "整数显示宽度与类型精度区分，ZEROFILL/非整数作反例，对两版核对 SHOW CREATE。 执行 R 门禁。",
+   "offlineLifecycle": "NO_OUTPUT"
+  },
+  {
+   "category": "rewrites",
+   "key": "truncate",
+   "entry": "workload",
+   "observation": "SINGLE_RULE_REPLAY_OBSERVED",
+   "review": "SINGLE_RULE_REPLAY_OBSERVED",
+   "pair": null,
+   "criterion": "全表 DELETE 只给非等价 TRUNCATE 预览；WHERE、事务回滚、触发器与自增差异不可忽略。 执行 R 门禁。",
+   "offlineLifecycle": "LEXICAL"
+  },
+  {
+   "category": "rewrites",
+   "key": "rmparenthesis",
+   "entry": "workload",
+   "observation": "SINGLE_RULE_REPLAY_OBSERVED",
+   "review": "SINGLE_RULE_REPLAY_OBSERVED",
+   "pair": null,
+   "criterion": "去冗余括号；AND/OR/NOT 优先级、子查询及 ON 作用域不变。 执行 R 门禁。",
+   "offlineLifecycle": "LEXICAL"
+  },
+  {
+   "category": "rewrites",
+   "key": "delimiter",
+   "entry": "workload",
+   "observation": "DIRECT_CONTROL_OBSERVED",
+   "review": "DIRECT_CONTROL_OBSERVED",
+   "pair": null,
+   "criterion": "已有终止符幂等，缺少时补一个；字符串内分号、自定义 delimiter 及脚本边界单测。 执行 R 门禁。",
+   "offlineLifecycle": "EXACT"
+  },
+  {
+   "category": "indexes",
+   "key": "I01",
+   "entry": "workload",
+   "observation": "DIRECT_NOENV_INDEX_REPLAY",
+   "review": "DIRECT_NOENV_INDEX_REPLAY",
+   "pair": null,
+   "criterion": "回放无环境夹具；已绑定表逐列标 SCHEMA_UNVERIFIED，不明表不得猜测。"
+  },
+  {
+   "category": "indexes",
+   "key": "I02",
+   "entry": "workload",
+   "observation": "DIRECT_NOENV_INDEX_REPLAY",
+   "review": "DIRECT_NOENV_INDEX_REPLAY",
+   "pair": null,
+   "criterion": "UPDATE/DELETE 条件及 INSERT SELECT 来源有提示；仅 VALUES/SET 写目标不当成查找，不发 JDBC。"
+  },
+  {
+   "category": "indexes",
+   "key": "I03",
+   "entry": "workload",
+   "observation": "INDEX_CANDIDATE_BINDING_REPLAY",
+   "review": "INDEX_CANDIDATE_BINDING_REPLAY",
+   "pair": null,
+   "criterion": "两个 AND 等值列形成同一表的有序候选；跨表同名列及 OR 不得拼接。"
+  },
+  {
+   "category": "indexes",
+   "key": "I04",
+   "entry": "workload",
+   "observation": "INDEX_CANDIDATE_BINDING_REPLAY",
+   "review": "INDEX_CANDIDATE_BINDING_REPLAY",
+   "pair": null,
+   "criterion": "等值列在前再取可用范围，分别覆盖 >、>=、BETWEEN、首字符通配 LIKE 与多范围。"
+  },
+  {
+   "category": "indexes",
+   "key": "I05",
+   "entry": "workload",
+   "observation": "INDEX_CANDIDATE_BINDING_REPLAY",
+   "review": "INDEX_CANDIDATE_BINDING_REPLAY",
+   "pair": null,
+   "criterion": "显式 ON、USING、LEFT/RIGHT、内连接分别断言具体表；不把不可定位的公共列派给两侧。"
+  },
+  {
+   "category": "indexes",
+   "key": "I06",
+   "entry": "workload",
+   "observation": "INDEX_SOURCE_BINDING_REPLAY",
+   "review": "INDEX_SOURCE_BINDING_REPLAY",
+   "pair": null,
+   "criterion": "自连接、相关子查询、UNION 分支；每个候选有 block/table 身份，不跨块合并。"
+  },
+  {
+   "category": "indexes",
+   "key": "I07",
+   "entry": "workload",
+   "observation": "INDEX_SUFFIX_BINDING_REPLAY",
+   "review": "INDEX_SUFFIX_BINDING_REPLAY",
+   "pair": null,
+   "criterion": "等值前缀可接分组键；不可用 WHERE、范围、重复键有对照。"
+  },
+  {
+   "category": "indexes",
+   "key": "I08",
+   "entry": "workload",
+   "observation": "INDEX_SUFFIX_BINDING_REPLAY",
+   "review": "INDEX_SUFFIX_BINDING_REPLAY",
+   "pair": null,
+   "criterion": "有无 WHERE、无 GROUP 与有 GROUP、ASC/DESC 混合分别比候选及拒绝原因。"
+  },
+  {
+   "category": "indexes",
+   "key": "I09",
+   "entry": "workload",
+   "observation": "INDEX_CANDIDATE_BINDING_REPLAY",
+   "review": "INDEX_CANDIDATE_BINDING_REPLAY",
+   "pair": null,
+   "criterion": "UPDATE JOIN、DELETE、INSERT/REPLACE SELECT 各核对源表；仅 VALUES 无动作；不 EXPLAIN 写语句。"
+  },
+  {
+   "category": "indexes",
+   "key": "I10",
+   "entry": "workload",
+   "observation": "COMPARISON_DOMAIN_TRANSCRIPT_REPLAY",
+   "review": "COMPARISON_DOMAIN_TRANSCRIPT_REPLAY",
+   "pair": null,
+   "criterion": "同名跨库、别名、同名临时表、缺权限与隐式转换，不能用错误字典出建议。"
+  },
+  {
+   "category": "indexes",
+   "key": "I11",
+   "entry": "workload",
+   "observation": "SAMPLING_TRANSCRIPT_REPLAY",
+   "review": "SAMPLING_TRANSCRIPT_REPLAY",
+   "pair": null,
+   "criterion": "已知非 NULL 不同值与全表行数，断言分子分母、等值键排序、最低阈值两侧；空表/超预算不可填零。"
+  },
+  {
+   "category": "indexes",
+   "key": "I12",
+   "entry": "workload",
+   "observation": "SAMPLING_TRANSCRIPT_REPLAY",
+   "review": "SAMPLING_TRANSCRIPT_REPLAY",
+   "pair": null,
+   "criterion": "非空单列唯一与可空、复合唯一对照，记录实际统计请求数，不错误证明散粒度 1。"
+  },
+  {
+   "category": "indexes",
+   "key": "I13",
+   "entry": "workload",
+   "observation": "INDEX_WIDTH_TRANSCRIPT_REPLAY",
+   "review": "INDEX_WIDTH_TRANSCRIPT_REPLAY",
+   "pair": null,
+   "criterion": "同一列数上限、行格式、字符集字节数；测试刚好/超限、TEXT/BLOB、不可索引类型、整列和前缀区别。"
+  },
+  {
+   "category": "indexes",
+   "key": "I14",
+   "entry": "workload",
+   "observation": "INDEX_COVERAGE_TRANSCRIPT_REPLAY",
+   "review": "INDEX_COVERAGE_TRANSCRIPT_REPLAY",
+   "pair": null,
+   "criterion": "完全重复、左前缀、逆序、截短前缀、不可见键；同列多条件只出一条，区分已有与拟议索引。"
+  },
+  {
+   "category": "indexes",
+   "key": "I15",
+   "entry": "workload",
+   "observation": "INDEX_NAMES_TRANSCRIPT_REPLAY",
+   "review": "INDEX_NAMES_TRANSCRIPT_REPLAY",
+   "pair": null,
+   "criterion": "自定义前缀、64 字符及已占用含不可见键；接受不同后缀但需合法无冲突，不承诺预留。"
+  },
+  {
+   "category": "indexes",
+   "key": "I16",
+   "entry": "workload",
+   "observation": "INDEX_FORMAT_CALLBACK_REPLAY",
+   "review": "INDEX_FORMAT_CALLBACK_REPLAY",
+   "pair": null,
+   "criterion": "schema、表、列序、前缀、标识符转义可解析；只预览，不执行。"
+  },
+  {
+   "category": "indexes",
+   "key": "I17",
+   "entry": "workload",
+   "observation": "INDEX_INVENTORY_TRANSCRIPT_REPLAY",
+   "review": "INDEX_INVENTORY_TRANSCRIPT_REPLAY",
+   "pair": null,
+   "criterion": "分别报告已存在与拟议替代的有序方案；未复核依赖、唯一键、外键场景不直接 DROP。"
+  },
+  {
+   "category": "indexes",
+   "key": "I18",
+   "entry": "workload",
+   "observation": "INDEX_INVENTORY_TRANSCRIPT_REPLAY",
+   "review": "INDEX_INVENTORY_TRANSCRIPT_REPLAY",
+   "pair": null,
+   "criterion": "多表跨页、等长与左前缀、方向、唯一约束；有错误的表单独标缺失，不漏表或建议删主键。"
+  },
+  {
+   "category": "indexes",
+   "key": "I19",
+   "entry": "workload",
+   "observation": "INDEX_FORMAT_CALLBACK_REPLAY",
+   "review": "INDEX_FORMAT_CALLBACK_REPLAY",
+   "pair": null,
+   "criterion": "同名异库不聚合；一表两建议与多表序号，按 schema/table/列序/动作对齐，不以 IDX.001 作固定含义。"
+  },
+  {
+   "category": "indexes",
+   "key": "I20",
+   "entry": "workload",
+   "observation": "ARCHIVED_DB_NAME_HISTORY_REPLAY",
+   "review": "ARCHIVED_DB_NAME_HISTORY_REPLAY",
+   "pair": null,
+   "criterion": "已有同名键 vs 仅同列异名；区分动态编号；不可在借用连接试建索引。"
+  },
+  {
+   "category": "indexes",
+   "key": "I21",
+   "entry": "workload",
+   "observation": "ARCHIVED_DB_CHECKPOINT_REPLAY",
+   "review": "ARCHIVED_DB_CHECKPOINT_REPLAY",
+   "pair": null,
+   "criterion": "固定 schema 快照上按顺序 CREATE/ALTER 后再给建议；源库无写入、未知历史要降级，不将 digest 排名当执行顺序。"
+  },
+  {
+   "category": "dispatch",
+   "key": "P01",
+   "entry": "workload",
+   "observation": "PLAN_SCREEN_CALLBACK_REPLAY",
+   "review": "PLAN_SCREEN_CALLBACK_REPLAY",
+   "pair": null,
+   "criterion": "配置命中与关闭；按固定版区分 JSON 与传统计划，定位对应行。"
+  },
+  {
+   "category": "dispatch",
+   "key": "P02",
+   "entry": "workload",
+   "observation": "PLAN_SCREEN_CALLBACK_REPLAY",
+   "review": "PLAN_SCREEN_CALLBACK_REPLAY",
+   "pair": null,
+   "criterion": "自定义 ALL/index 白名单与非命中；JSON 转行保留节点路径。"
+  },
+  {
+   "category": "dispatch",
+   "key": "P03",
+   "entry": "workload",
+   "observation": "PLAN_SCREEN_CALLBACK_REPLAY",
+   "review": "PLAN_SCREEN_CALLBACK_REPLAY",
+   "pair": null,
+   "criterion": "单行、多行第一行跳过与后续空 ref 分测。"
+  },
+  {
+   "category": "dispatch",
+   "key": "P04",
+   "entry": "workload",
+   "observation": "PLAN_SCREEN_CALLBACK_REPLAY",
+   "review": "PLAN_SCREEN_CALLBACK_REPLAY",
+   "pair": null,
+   "criterion": "阈值前/等于/超过，阈值关闭；不与实际扫描行数混用。"
+  },
+  {
+   "category": "dispatch",
+   "key": "P05",
+   "entry": "workload",
+   "observation": "PLAN_SCREEN_CALLBACK_REPLAY",
+   "review": "PLAN_SCREEN_CALLBACK_REPLAY",
+   "pair": null,
+   "criterion": "比较方向为 >=，覆盖第一行例外与关闭阈值。"
+  },
+  {
+   "category": "dispatch",
+   "key": "P06",
+   "entry": "workload",
+   "observation": "FIXED_GLOSSARY_REPLAY",
+   "review": "FIXED_GLOSSARY_REPLAY",
+   "pair": null,
+   "criterion": "说明与告警分列，未知词保留；possible_keys/key_len/key/extra 空检查不造告警。"
+  },
+  {
+   "category": "dispatch",
+   "key": "P07",
+   "entry": "workload",
+   "observation": "ARCHIVED_SESSION_TRANSCRIPT_REPLAY",
+   "review": "ARCHIVED_SESSION_TRANSCRIPT_REPLAY",
+   "pair": null,
+   "criterion": "同一会话紧随 EXPLAIN；关闭无请求，权限不足与无警告区分。"
+  },
+  {
+   "category": "dispatch",
+   "key": "P08",
+   "entry": "workload",
+   "observation": "ARCHIVED_SESSION_TRANSCRIPT_REPLAY",
+   "review": "ARCHIVED_SESSION_TRANSCRIPT_REPLAY",
+   "pair": null,
+   "criterion": "显示值、单位与严格超限告警；未采集不填零，不把 cost 当毫秒。"
+  },
+  {
+   "category": "dispatch",
+   "key": "P09",
+   "entry": "workload",
+   "observation": "PARSER_DISPATCH_REPLAY",
+   "review": "PARSER_DISPATCH_REPLAY",
+   "pair": null,
+   "criterion": "合法未支持语法 vs 真语法错误；比最终报告及 KWR.001 抑制，不因关键词命中报已审完。"
+  },
+  {
+   "category": "dispatch",
+   "key": "P10",
+   "entry": "workload",
+   "observation": "SCRATCH_ERROR_TRANSCRIPT_REPLAY",
+   "review": "SCRATCH_ERROR_TRANSCRIPT_REPLAY",
+   "pair": null,
+   "criterion": "虚拟表缺依赖 vs 普通连接失败；保留错误来源与优先级。"
+  },
+  {
+   "category": "dispatch",
+   "key": "P11",
+   "entry": "workload",
+   "observation": "EXPLAIN_FAILURE_STAGE_REPLAY",
+   "review": "EXPLAIN_FAILURE_STAGE_REPLAY",
+   "pair": null,
+   "criterion": "同样输入分别模拟语法失败、EXPLAIN 被拒、超时；只在对应阶段返回机器码及经过脱敏的原因。"
+  },
+  {
+   "category": "dispatch",
+   "key": "P12",
+   "entry": "workload",
+   "observation": "INDEX_INVENTORY_TRANSCRIPT_REPLAY",
+   "review": "INDEX_INVENTORY_TRANSCRIPT_REPLAY",
+   "pair": null,
+   "criterion": "部分表不可见：保留已扫描结果，错误数与总范围可复核。"
+  },
+  {
+   "category": "dispatch",
+   "key": "P13",
+   "entry": "workload",
+   "observation": "OWNED_SESSION_OBSERVATION_REPLAY",
+   "review": "OWNED_SESSION_OBSERVATION_REPLAY",
+   "pair": null,
+   "criterion": "专用实例显式开启，支持则逐阶段展示；不支持或超时明确原因，默认无额外执行。"
+  },
+  {
+   "category": "dispatch",
+   "key": "P14",
+   "entry": "workload",
+   "observation": "OWNED_SESSION_OBSERVATION_REPLAY",
+   "review": "OWNED_SESSION_OBSERVATION_REPLAY",
+   "pair": null,
+   "criterion": "专用会话捕获本条 trace、截断标识；关闭/权限不足不复用上一条。"
+  },
+  {
+   "category": "dispatch",
+   "key": "P15",
+   "entry": "workload",
+   "observation": "IGNORE_BLACKLIST_REPLAY",
+   "review": "IGNORE_BLACKLIST_REPLAY",
+   "pair": null,
+   "criterion": "精确码、前缀、OK 特例、SQL/指纹黑名单逐一比；保留排名和跳过原因。"
+  },
+  {
+   "category": "dispatch",
+   "key": "P16",
+   "entry": "workload",
+   "observation": "CONFLICT_SET_REPLAY",
+   "review": "CONFLICT_SET_REPLAY",
+   "pair": null,
+   "criterion": "回放函数内每一对及多对同时命中，断言抑制顺序与编号；保留原始命中证据。"
+  },
+  {
+   "category": "dispatch",
+   "key": "P17",
+   "entry": "workload",
+   "observation": "THRESHOLD_AND_DDL_POLICY_REPLAY",
+   "review": "THRESHOLD_AND_DDL_POLICY_REPLAY",
+   "pair": null,
+   "criterion": "固定版默认和逐项覆盖；测试 n-1/n/n+1、空名单、引擎/字符集/排序规则、键前缀；请求间隔离。"
+  },
+  {
+   "category": "dispatch",
+   "key": "P18",
+   "entry": "workload",
+   "observation": "REGISTERED_STEP_ORDER_REPLAY",
+   "review": "REGISTERED_STEP_ORDER_REPLAY",
+   "pair": null,
+   "criterion": "按上游注册次序和配置执行，不用摘要顺序；审查每步 SQL、输入 span、幂等、前步拒绝与后步可执行条件。"
+  },
+  {
+   "category": "dispatch",
+   "key": "P19",
+   "entry": "workload",
+   "observation": "DIRECT_GROUP_CALLBACK_REPLAY",
+   "review": "DIRECT_GROUP_CALLBACK_REPLAY",
+   "pair": null,
+   "criterion": "默认不得启用；独立调用对照常量分组、序数和空表，不得把非等价删分组当优化。"
+  }
+ ]
+}

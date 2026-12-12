@@ -1,0 +1,174 @@
+{
+  "pilot": {
+    "order_seed": 1563,
+    "paired_block_bootstrap_p99_delta_ms_95pct": [
+      -249.179,
+      10.877
+    ],
+    "count_negative_controls": {
+      "missing": {
+        "request_selected": null,
+        "issues": {
+          "selected_file_invalid_or_missing": 1,
+          "expected_selected_unknown": 1
+        },
+        "S": 90,
+        "estimated_saved_queries": null
+      },
+      "undercount": {
+        "request_selected": 44,
+        "issues": {
+          "selected_count_mismatch": 1
+        },
+        "S": 90,
+        "estimated_saved_queries": null
+      },
+      "overcount": {
+        "request_selected": 46,
+        "issues": {
+          "selected_count_mismatch": 1
+        },
+        "S": 90,
+        "estimated_saved_queries": null
+      }
+    },
+    "environment": "local CLI WordPress/MySQL, not production HTTP",
+    "one_in": 20,
+    "concurrent_workers": 4,
+    "off_ms": {
+      "n": 1000,
+      "p50": 720.738,
+      "p95": 1229.434,
+      "p99": 1623.374
+    },
+    "on_ms": {
+      "n": 1000,
+      "p50": 721.603,
+      "p95": 1193.151,
+      "p99": 1436.017
+    },
+    "actual_selected": 45,
+    "response_crosscheck": 45,
+    "successful_data_append_us": {
+      "n": 45,
+      "p50": 422,
+      "p95": 5282,
+      "p99": 13269
+    },
+    "summary": {
+      "sample_requests": 45,
+      "N": 135,
+      "Z": 135,
+      "S": 90,
+      "C": 0,
+      "window_complete": true,
+      "conflict_observed": false,
+      "sample_saved_fraction_of_queries": 0.6666666666666666,
+      "sample_saved_fraction_of_zeros": 0.6666666666666666,
+      "estimated_saved_queries": 1800,
+      "estimated_saved_fraction_of_queries": 0.6666666666666666,
+      "request_selected": 45,
+      "issues": {}
+    }
+  },
+  "environment": "controlled-real-db-not-production",
+  "wp": "3.5.2",
+  "php": "5.6.40",
+  "mysql": "8.0.44",
+  "cases": {
+    "repeat": {
+      "reader_query_count_off_on": [
+        11,
+        11
+      ],
+      "writer_query_count_off_on": [
+        0,
+        0
+      ],
+      "workload_queries": 3,
+      "q1560_queries": 3,
+      "N_Z_S_C": [
+        3,
+        3,
+        2,
+        0
+      ],
+      "returns": [
+        "absent",
+        "absent",
+        "absent"
+      ],
+      "same_ordered_sql_and_results": true,
+      "workload_sql_sha256": "b4201fc4fbf84a3995452fe5e366860d58684b9751737875a761765c68e36241",
+      "result_sha256": "1b2008461df8f2170b3ceeeaf888c58a3c9bdcdd803c96b42cbfa16ee61801c6"
+    },
+    "write": {
+      "reader_query_count_off_on": [
+        12,
+        12
+      ],
+      "writer_query_count_off_on": [
+        0,
+        0
+      ],
+      "workload_queries": 4,
+      "q1560_queries": 2,
+      "N_Z_S_C": [
+        2,
+        1,
+        0,
+        0
+      ],
+      "returns": [
+        "absent",
+        "qa_fixture",
+        "qa_fixture"
+      ],
+      "same_ordered_sql_and_results": true,
+      "workload_sql_sha256": "2ab791c0169a0e0c5ae385f15c99a427fedf233847589dd11dac503bfc4fe9c3",
+      "result_sha256": "c297cf91ab4be3176595971d5b23445b18c5391d2d07f91986c09d41d7989ff4"
+    },
+    "concurrent": {
+      "reader_query_count_off_on": [
+        11,
+        11
+      ],
+      "writer_query_count_off_on": [
+        5,
+        5
+      ],
+      "workload_queries": 3,
+      "q1560_queries": 2,
+      "N_Z_S_C": [
+        2,
+        1,
+        0,
+        1
+      ],
+      "returns": [
+        "absent",
+        "qa_fixture",
+        "qa_fixture"
+      ],
+      "same_ordered_sql_and_results": true,
+      "workload_sql_sha256": "60515a992fcb9d4538492c153ef172cc32f8c37274c48410a34687ce07ac4e94",
+      "result_sha256": "c297cf91ab4be3176595971d5b23445b18c5391d2d07f91986c09d41d7989ff4"
+    }
+  },
+  "summary": {
+    "source": "observed",
+    "sample_requests": 3,
+    "N": 7,
+    "Z": 5,
+    "S": 2,
+    "C": 1,
+    "window_complete": true,
+    "conflict_observed": true,
+    "sample_saved_fraction_of_queries": 0.2857142857142857,
+    "sample_saved_fraction_of_zeros": 0.4,
+    "estimated_saved_queries": 2,
+    "estimated_saved_fraction_of_queries": 0.2857142857142857,
+    "request_selected": 3,
+    "issues": {}
+  }
+}

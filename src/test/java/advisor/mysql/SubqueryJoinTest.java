@@ -15,6 +15,41 @@ class SubqueryJoinTest {
         assertEquals(java.util.List.of("SHOW CREATE TABLE `orders`","SHOW CREATE TABLE `keys_t`"),f.calls);
         assertEquals("o.id IN (SELECT k.id FROM keys_t k)",r.evidence().getFirst().value());
     }
+    @Test void keepsOuterDistinctAfterMembershipDeduplication(){
+        metadata("CREATE TABLE regions(code INT)");
+        String query="SELECT DISTINCT o.active AS a FROM orders o WHERE o.region IN (SELECT code FROM regions r) ORDER BY a";
+        assertEquals("SELECT DISTINCT o.active AS a FROM orders o INNER JOIN (SELECT r.code FROM regions r GROUP BY r.code) AS r"+
+                " ON o.region = r.code ORDER BY o.active",f.sdk.joinMembership(f.connection(),query).candidateSql());
+    }
+    @Test void distinctWithNonProjectedOrderKeyIsNotRepaired(){
+        String query="SELECT DISTINCT o.active FROM orders o WHERE o.region IN (SELECT code FROM regions r) ORDER BY o.priority";
+        assertThrows(IllegalArgumentException.class,()->f.sdk.joinMembership(f.connection(),query));
+        assertTrue(f.calls.isEmpty());
+    }
+    @ParameterizedTest @ValueSource(strings={"BINARY(16)","VARBINARY(32)"})
+    void identicalBinaryKeysCanGroupDuplicates(String type){
+        f.ddl="CREATE TABLE t (id "+type+") ENGINE=InnoDB";
+        assertEquals("SELECT o.id FROM orders o INNER JOIN (SELECT k.id FROM keys_t k GROUP BY k.id) AS k ON o.id = k.id ORDER BY o.id",
+                f.sdk.joinMembership(f.connection(),sql).candidateSql());
+    }
+    @ParameterizedTest @ValueSource(strings={"BINARY(16)","VARBINARY(8)","VARCHAR(16) BINARY","BLOB","FLOAT"})
+    void doNotConvertBinaryKeysAcrossDomains(String type){
+        f.definitions=java.util.Map.of("SHOW CREATE TABLE `orders`","CREATE TABLE orders (id VARBINARY(16)) ENGINE=InnoDB",
+                "SHOW CREATE TABLE `keys_t`","CREATE TABLE keys_t (id "+type+") ENGINE=InnoDB");
+        assertThrows(IllegalArgumentException.class,()->f.sdk.joinMembership(f.connection(),sql));
+    }
+    @Test void pinnedSubqueryExamplesWithDuplicateNullableKeys(){
+        f.ddl="CREATE TABLE t (id int, title text) ENGINE=InnoDB";
+        for(var entry:java.util.Map.of(
+                "SELECT * FROM t1 WHERE id IN (SELECT id FROM t2);",
+                "SELECT t1.* FROM t1 INNER JOIN (SELECT t2.id FROM t2 GROUP BY t2.id) AS t2 ON t1.id = t2.id;",
+                "SELECT * FROM t1 WHERE id NOT IN (SELECT id FROM t2);",
+                "SELECT t1.* FROM t1 LEFT JOIN (SELECT t2.id, 1 AS advisor_present FROM t2 GROUP BY t2.id) AS t2 ON (t1.id = t2.id OR t1.id IS NULL OR t2.id IS NULL) WHERE t2.advisor_present IS NULL;",
+                "SELECT * FROM t1 WHERE NOT EXISTS (SELECT id FROM t2 WHERE t1.id=t2.id);",
+                "SELECT t1.* FROM t1 LEFT JOIN t2 ON t1.id = t2.id WHERE t2.id IS NULL;").entrySet()){
+            assertEquals(entry.getValue(),f.sdk.joinMembership(f.connection(),entry.getKey()).candidateSql());
+        }
+    }
     private void metadata(String inner) {
         f.definitions=java.util.Map.of("SHOW CREATE TABLE `orders`","CREATE TABLE orders (id BIGINT, region INT, active INT, priority INT)",
                 "SHOW CREATE TABLE `regions`",inner.contains("ENGINE=")?inner:inner+" ENGINE=InnoDB");

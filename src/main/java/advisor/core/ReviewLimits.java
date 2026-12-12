@@ -10,6 +10,7 @@ public record ReviewLimits(Map<Limit,Integer> overrides) {
         DISTINCT_USES(5), ROOT_AND_SUBQUERIES(5), VARCHAR_CHARACTERS(1024);
         private final int fallback;
         Limit(int fallback){this.fallback=fallback;}
+        public int defaultValue(){return fallback;}
     }
     public static final ReviewLimits DEFAULT=new ReviewLimits(Map.of());
     public ReviewLimits {

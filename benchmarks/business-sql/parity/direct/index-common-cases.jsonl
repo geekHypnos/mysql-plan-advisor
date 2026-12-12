@@ -1,0 +1,85 @@
+{"ddl":[],"ordinal":0,"sql":"SELECT * FROM film WHERE length = 86;","status":"OBSERVED"}
+{"ddl":[],"ordinal":1,"sql":"SELECT * FROM film WHERE length IS NULL;","status":"OBSERVED"}
+{"ddl":[],"ordinal":2,"sql":"SELECT * FROM film HAVING title = 'abc';","status":"OBSERVED"}
+{"ddl":["alter table `sakila`.`film` add index `idx_length` (`length`)"],"ordinal":3,"sql":"SELECT * FROM sakila.film WHERE length \u003e= 60;","status":"OBSERVED"}
+{"ddl":["alter table `sakila`.`film` add index `idx_length` (`length`)"],"ordinal":4,"sql":"SELECT * FROM sakila.film WHERE length \u003e= '60';","status":"OBSERVED"}
+{"ddl":[],"ordinal":5,"sql":"SELECT * FROM film WHERE length BETWEEN 60 AND 84;","status":"OBSERVED"}
+{"ddl":[],"ordinal":6,"sql":"SELECT * FROM film WHERE title LIKE 'AIR%';","status":"OBSERVED"}
+{"ddl":[],"ordinal":7,"sql":"SELECT * FROM film WHERE title IS NOT NULL;","status":"OBSERVED"}
+{"ddl":[],"ordinal":8,"sql":"SELECT * FROM film WHERE length = 114 and title = 'ALABAMA DEVIL';","status":"OBSERVED"}
+{"ddl":[],"ordinal":9,"sql":"SELECT * FROM film WHERE length \u003e 100 and title = 'ALABAMA DEVIL';","status":"OBSERVED"}
+{"ddl":[],"ordinal":10,"sql":"SELECT * FROM film WHERE length \u003e 100 and language_id \u003c 10 and title = 'xyz';","status":"OBSERVED"}
+{"ddl":[],"ordinal":11,"sql":"SELECT * FROM film WHERE length \u003e 100 and language_id \u003c 10;","status":"OBSERVED"}
+{"ddl":[],"ordinal":12,"sql":"SELECT release_year, sum(length) FROM film WHERE length = 123 AND language_id = 1 GROUP BY release_year;","status":"OBSERVED"}
+{"ddl":[],"ordinal":13,"sql":"SELECT release_year, sum(length) FROM film WHERE length \u003e= 123 GROUP BY release_year;","status":"OBSERVED"}
+{"ddl":[],"ordinal":14,"sql":"SELECT release_year, language_id, sum(length) FROM film GROUP BY release_year, language_id;","status":"OBSERVED"}
+{"ddl":[],"ordinal":15,"sql":"SELECT release_year, sum(length) FROM film WHERE length = 123 GROUP BY release_year,(length+language_id);","status":"OBSERVED"}
+{"ddl":[],"ordinal":16,"sql":"SELECT release_year, sum(film_id) FROM film GROUP BY release_year;","status":"OBSERVED"}
+{"ddl":[],"ordinal":17,"sql":"SELECT * FROM address GROUP BY address,district;","status":"OBSERVED"}
+{"ddl":[],"ordinal":18,"sql":"SELECT title FROM film WHERE ABS(language_id) = 3 GROUP BY title;","status":"OBSERVED"}
+{"ddl":[],"ordinal":19,"sql":"SELECT language_id FROM film WHERE length = 123 GROUP BY release_year ORDER BY language_id;","status":"OBSERVED"}
+{"ddl":[],"ordinal":20,"sql":"SELECT release_year FROM film WHERE length = 123 GROUP BY release_year ORDER BY release_year;","status":"OBSERVED"}
+{"ddl":[],"ordinal":21,"sql":"SELECT * FROM film WHERE length = 123 ORDER BY release_year ASC, language_id DESC;","status":"OBSERVED"}
+{"ddl":[],"ordinal":22,"sql":"SELECT release_year FROM film WHERE length = 123 GROUP BY release_year ORDER BY release_year LIMIT 10;","status":"OBSERVED"}
+{"ddl":[],"ordinal":23,"sql":"SELECT * FROM film WHERE length = 123 ORDER BY release_year LIMIT 10;","status":"OBSERVED"}
+{"ddl":[],"ordinal":24,"sql":"SELECT * FROM film ORDER BY release_year LIMIT 10;","status":"OBSERVED"}
+{"ddl":[],"ordinal":25,"sql":"SELECT film_id FROM film ORDER BY release_year LIMIT 10;","status":"OBSERVED"}
+{"ddl":[],"ordinal":26,"sql":"SELECT * FROM film WHERE length \u003e 100 ORDER BY length LIMIT 10;","status":"OBSERVED"}
+{"ddl":[],"ordinal":27,"sql":"SELECT * FROM film WHERE length \u003c 100 ORDER BY length LIMIT 10;","status":"OBSERVED"}
+{"ddl":[],"ordinal":28,"sql":"SELECT * FROM customer WHERE address_id in (224,510) ORDER BY last_name;","status":"OBSERVED"}
+{"ddl":[],"ordinal":29,"sql":"SELECT * FROM film WHERE release_year = 2016 AND length != 1 ORDER BY title;","status":"OBSERVED"}
+{"ddl":[],"ordinal":30,"sql":"SELECT title FROM film WHERE release_year = 1995;","status":"OBSERVED"}
+{"ddl":[],"ordinal":31,"sql":"SELECT title, replacement_cost FROM film WHERE language_id = 5 AND length = 70;","status":"OBSERVED"}
+{"ddl":[],"ordinal":32,"sql":"SELECT title FROM film WHERE language_id \u003e 5 AND length \u003e 70;","status":"OBSERVED"}
+{"ddl":[],"ordinal":33,"sql":"SELECT * FROM film WHERE length = 100 and title = 'xyz' ORDER BY release_year;","status":"OBSERVED"}
+{"ddl":[],"ordinal":34,"sql":"SELECT * FROM film WHERE length \u003e 100 and title = 'xyz' ORDER BY release_year;","status":"OBSERVED"}
+{"ddl":[],"ordinal":35,"sql":"SELECT * FROM film WHERE length \u003e 100 ORDER BY release_year;","status":"OBSERVED"}
+{"ddl":["alter table `a` add index `idx_country_id` (`country_id`)","alter table `b` add index `idx_country_id` (`country_id`)"],"ordinal":36,"sql":"SELECT * FROM city a INNER JOIN country b ON a.country_id=b.country_id;","status":"OBSERVED"}
+{"ddl":["alter table `a` add index `idx_country_id` (`country_id`)","alter table `b` add index `idx_country_id` (`country_id`)"],"ordinal":37,"sql":"SELECT * FROM city a LEFT JOIN country b ON a.country_id=b.country_id;","status":"OBSERVED"}
+{"ddl":["alter table `a` add index `idx_country_id` (`country_id`)","alter table `b` add index `idx_country_id` (`country_id`)"],"ordinal":38,"sql":"SELECT * FROM city a RIGHT JOIN country b ON a.country_id=b.country_id;","status":"OBSERVED"}
+{"ddl":["alter table `a` add index `idx_country_id` (`country_id`)","alter table `b` add index `idx_country_id` (`country_id`)","alter table `b` add index `idx_last_update` (`last_update`)"],"ordinal":39,"sql":"SELECT * FROM city a LEFT JOIN country b ON a.country_id=b.country_id WHERE b.last_update IS NULL;","status":"OBSERVED"}
+{"ddl":["alter table `a` add index `idx_country_id` (`country_id`)","alter table `a` add index `idx_last_update` (`last_update`)","alter table `b` add index `idx_country_id` (`country_id`)"],"ordinal":40,"sql":"SELECT * FROM city a RIGHT JOIN country b ON a.country_id=b.country_id WHERE a.last_update IS NULL;","status":"OBSERVED"}
+{"ddl":["alter table `a` add index `idx_country_id` (`country_id`)","alter table `b` add index `idx_country_id` (`country_id`)"],"ordinal":41,"sql":"SELECT * FROM city a LEFT JOIN country b ON a.country_id=b.country_id UNION SELECT * FROM city a RIGHT JOIN country b ON a.country_id=b.country_id;","status":"OBSERVED"}
+{"ddl":["alter table `a` add index `idx_country_id` (`country_id`)","alter table `a` add index `idx_last_update` (`last_update`)","alter table `b` add index `idx_country_id` (`country_id`)","alter table `b` add index `idx_last_update` (`last_update`)"],"ordinal":42,"sql":"SELECT * FROM city a RIGHT JOIN country b ON a.country_id=b.country_id WHERE a.last_update IS NULL UNION SELECT * FROM city a LEFT JOIN country b ON a.country_id=b.country_id WHERE b.last_update IS NULL;","status":"OBSERVED"}
+{"ddl":[],"ordinal":43,"sql":"SELECT country_id, last_update FROM city NATURAL JOIN country;","status":"OBSERVED"}
+{"ddl":[],"ordinal":44,"sql":"SELECT country_id, last_update FROM city NATURAL LEFT JOIN country;","status":"OBSERVED"}
+{"ddl":[],"ordinal":45,"sql":"SELECT country_id, last_update FROM city NATURAL RIGHT JOIN country;","status":"OBSERVED"}
+{"ddl":["alter table `a` add index `idx_country_id` (`country_id`)","alter table `b` add index `idx_country_id` (`country_id`)"],"ordinal":46,"sql":"SELECT a.country_id, a.last_update FROM city a STRAIGHT_JOIN country b ON a.country_id=b.country_id;","status":"OBSERVED"}
+{"ordinal":47,"sql":"SELECT a.address, a.postal_code FROM sakila.address a WHERE a.city_id IN  (SELECT c.city_id FROM sakila.city c);","status":"RECURSIVE_ADVISOR_REQUIRES_ENV"}
+{"ordinal":48,"sql":"SELECT city FROM( SELECT city_id FROM city WHERE city = \"A Corua (La Corua)\" ORDER BY last_update DESC LIMIT 50, 10) I JOIN city ON (I.city_id = city.city_id) JOIN country ON (country.country_id = city.country_id) ORDER BY city DESC;","status":"RECURSIVE_ADVISOR_REQUIRES_ENV"}
+{"ddl":["alter table `city` add index `idx_city_id` (`city_id`)","alter table `city` add index `idx_country_id` (`country_id`)","alter table `country` add index `idx_country_id` (`country_id`)"],"ordinal":49,"sql":"DELETE city, country FROM city INNER JOIN country using (country_id) WHERE city.city_id = 1;","status":"OBSERVED"}
+{"ddl":["alter table `city` add index `idx_country_id` (`country_id`)","alter table `country` add index `idx_country_id` (`country_id`)","alter table `country` add index `idx_country` (`country`)"],"ordinal":50,"sql":"DELETE city FROM city LEFT JOIN country ON city.country_id = country.country_id WHERE country.country IS NULL;","status":"OBSERVED"}
+{"ddl":[],"ordinal":51,"sql":"DELETE a1, a2 FROM city AS a1 INNER JOIN country AS a2 WHERE a1.country_id=a2.country_id;","status":"OBSERVED"}
+{"ddl":[],"ordinal":52,"sql":"DELETE FROM a1, a2 USING city AS a1 INNER JOIN country AS a2 WHERE a1.country_id=a2.country_id;","status":"OBSERVED"}
+{"ddl":[],"ordinal":53,"sql":"DELETE FROM film WHERE length \u003e 100;","status":"OBSERVED"}
+{"ddl":["alter table `city` add index `idx_city_id` (`city_id`)","alter table `city` add index `idx_country_id` (`country_id`)","alter table `country` add index `idx_country_id` (`country_id`)"],"ordinal":54,"sql":"UPDATE city INNER JOIN country USING(country_id) SET city.city = 'Abha', city.last_update = '2006-02-15 04:45:25', country.country = 'Afghanistan' WHERE city.city_id=10;","status":"OBSERVED"}
+{"ddl":["alter table `address` add index `idx_city_id` (`city_id`)","alter table `city` add index `idx_city_id` (`city_id`)","alter table `city` add index `idx_country_id` (`country_id`)","alter table `country` add index `idx_country_id` (`country_id`)"],"ordinal":55,"sql":"UPDATE city INNER JOIN country ON city.country_id = country.country_id INNER JOIN address ON city.city_id = address.city_id SET city.city = 'Abha', city.last_update = '2006-02-15 04:45:25', country.country = 'Afghanistan' WHERE city.city_id=10;","status":"OBSERVED"}
+{"ddl":["alter table `city` add index `idx_city_id` (`city_id`)"],"ordinal":56,"sql":"UPDATE city, country SET city.city = 'Abha', city.last_update = '2006-02-15 04:45:25', country.country = 'Afghanistan' WHERE city.country_id = country.country_id AND city.city_id=10;","status":"OBSERVED"}
+{"ddl":[],"ordinal":57,"sql":"UPDATE film SET length = 10 WHERE language_id = 20;","status":"OBSERVED"}
+{"ddl":[],"ordinal":58,"sql":"INSERT INTO city (country_id) SELECT country_id FROM country;","status":"OBSERVED"}
+{"ddl":[],"ordinal":59,"sql":"INSERT INTO city (country_id) VALUES (1),(2),(3);","status":"OBSERVED"}
+{"ddl":[],"ordinal":60,"sql":"INSERT INTO city (country_id) VALUES (10);","status":"OBSERVED"}
+{"ddl":[],"ordinal":61,"sql":"INSERT INTO city (country_id) SELECT 10 FROM DUAL;","status":"OBSERVED"}
+{"ddl":[],"ordinal":62,"sql":"REPLACE INTO city (country_id) SELECT country_id FROM country;","status":"OBSERVED"}
+{"ddl":[],"ordinal":63,"sql":"REPLACE INTO city (country_id) VALUES (1),(2),(3);","status":"OBSERVED"}
+{"ddl":[],"ordinal":64,"sql":"REPLACE INTO city (country_id) VALUES (10);","status":"OBSERVED"}
+{"ddl":[],"ordinal":65,"sql":"REPLACE INTO city (country_id) SELECT 10 FROM DUAL;","status":"OBSERVED"}
+{"ordinal":66,"sql":"SELECT film_id FROM ( SELECT film_id FROM ( SELECT film_id FROM ( SELECT film_id FROM ( SELECT film_id FROM ( SELECT film_id FROM ( SELECT film_id FROM ( SELECT film_id FROM ( SELECT film_id FROM ( SELECT film_id FROM ( SELECT film_id FROM ( SELECT film_id FROM ( SELECT film_id FROM ( SELECT film_id FROM ( SELECT film_id FROM ( SELECT film_id FROM ( SELECT film_id FROM  film ) film ) film ) film ) film ) film ) film ) film ) film ) film ) film ) film ) film ) film ) film ) film ) film;","status":"RECURSIVE_ADVISOR_REQUIRES_ENV"}
+{"ordinal":67,"sql":"SELECT * FROM film WHERE language_id = (SELECT language_id FROM language LIMIT 1);","status":"RECURSIVE_ADVISOR_REQUIRES_ENV"}
+{"ddl":["alter table `i` add index `idx_city_id` (`city_id`)","alter table `o` add index `idx_country_id` (`country_id`)"],"ordinal":68,"sql":"SELECT * FROM city i left JOIN country o ON i.city_id=o.country_id union SELECT * FROM city i right JOIN country o ON i.city_id=o.country_id;","status":"OBSERVED"}
+{"ordinal":69,"sql":"SELECT * FROM (SELECT * FROM actor WHERE last_update='2006-02-15 04:34:33' and last_name='CHASE') t WHERE last_update='2006-02-15 04:34:33' and last_name='CHASE' GROUP BY first_name;","status":"RECURSIVE_ADVISOR_REQUIRES_ENV"}
+{"ddl":["alter table `i` add index `idx_city_id` (`city_id`)","alter table `o` add index `idx_country_id` (`country_id`)"],"ordinal":70,"sql":"SELECT * FROM city i left JOIN country o ON i.city_id=o.country_id union SELECT * FROM city i right JOIN country o ON i.city_id=o.country_id;","status":"OBSERVED"}
+{"ddl":["alter table `i` add index `idx_city_id` (`city_id`)","alter table `o` add index `idx_country_id` (`country_id`)"],"ordinal":71,"sql":"SELECT * FROM city i left JOIN country o ON i.city_id=o.country_id WHERE o.country_id is null union SELECT * FROM city i right JOIN country o ON i.city_id=o.country_id WHERE i.city_id is null;","status":"OBSERVED"}
+{"ddl":["alter table `address` add index `idx_address_id` (`address_id`)","alter table `customer` add index `idx_address_id` (`address_id`)"],"ordinal":72,"sql":"SELECT first_name,last_name,email FROM customer STRAIGHT_JOIN address ON customer.address_id=address.address_id;","status":"OBSERVED"}
+{"ordinal":73,"sql":"SELECT ID,name FROM (SELECT address FROM customer_list WHERE SID=1 order by phone limit 50,10) a JOIN customer_list l ON (a.address=l.address) JOIN city c ON (c.city=l.city) order by phone desc;","status":"RECURSIVE_ADVISOR_REQUIRES_ENV"}
+{"ddl":[],"ordinal":74,"sql":"SELECT * FROM film WHERE date(last_update)='2006-02-15';","status":"OBSERVED"}
+{"ddl":[],"ordinal":75,"sql":"SELECT last_update FROM film GROUP BY date(last_update);","status":"OBSERVED"}
+{"ddl":[],"ordinal":76,"sql":"SELECT last_update FROM film order by date(last_update);","status":"OBSERVED"}
+{"ddl":[],"ordinal":77,"sql":"SELECT description FROM film WHERE description IN('NEWS','asd') GROUP BY description;","status":"OBSERVED"}
+{"ddl":[],"ordinal":78,"sql":"alter table address add index idx_city_id(city_id);","status":"OBSERVED"}
+{"ddl":[],"ordinal":79,"sql":"alter table inventory add index `idx_store_film` (`store_id`,`film_id`);","status":"OBSERVED"}
+{"ddl":[],"ordinal":80,"sql":"alter table inventory add index `idx_store_film` (`store_id`,`film_id`),add index `idx_store_film` (`store_id`,`film_id`),add index `idx_store_film` (`store_id`,`film_id`);","status":"OBSERVED"}
+{"ddl":["alter table `t` add index `idx_city` (`city`)","alter table `t` add index `idx_last_update` (`last_update`)"],"ordinal":81,"sql":"SELECT\tDATE_FORMAT(t.last_update, '%Y-%m-%d'),\tCOUNT(DISTINCT (t.city))\tFROM city t WHERE t.last_update \u003e '2018-10-22 00:00:00'\tAND t.city LIKE '%Chrome%'\tAND t.city = 'eip' GROUP BY DATE_FORMAT(t.last_update, '%Y-%m-%d') ORDER BY DATE_FORMAT(t.last_update, '%Y-%m-%d');","status":"OBSERVED"}
+{"ddl":[],"ordinal":82,"sql":"create table hello.t (id int unsigned);","status":"OBSERVED"}
+{"ddl":[],"ordinal":83,"sql":"select * from tb where data \u003e= '';","status":"OBSERVED"}
+{"ddl":[],"ordinal":84,"sql":"alter table tb alter column id drop default;","status":"OBSERVED"}

@@ -23,8 +23,18 @@ class IndexAdvisorTest {
                 candidate.previewAddIndex("idx_lookup"));
         var ordinary=candidates("SELECT * FROM t WHERE a=1 AND c>3",List.of()).getFirst();
         assertEquals("ALTER TABLE `t` ADD INDEX `select` (`a`, `c`)",ordinary.previewAddIndex("select"));
-        for(String name:List.of("","PRIMARY","db.idx","idx x","x`", "z".repeat(65)))
+        for(String name:List.of("","PRIMARY","db.idx","idx ","x\0", "z".repeat(65)))
             assertThrows(IllegalArgumentException.class,()->candidate.previewAddIndex(name));
+    }
+    @Test void previewQuotesIdentifierPartsWithoutChangingTheirMeaning(){
+        var candidate=new IndexCandidate("租户.orders`old",List.of("select","短`名"),"","",Map.of("短`名",12));
+        assertEquals("ALTER TABLE `租户`.`orders``old` ADD INDEX `ix select``短` (`select`, `短``名`(12))",
+                candidate.previewAddIndex("ix select`短"));
+        assertEquals("idx_select_短`名",candidate.suggestedName());
+        for(String bad:List.of("t.","db.t.x","db.t ","db.bad/part"))
+            assertThrows(IllegalArgumentException.class,()->new IndexCandidate(bad,List.of("c"),"","").previewAddIndex("ix"));
+        for(String bad:List.of("a\nb","a\0b","a ","x".repeat(65)))
+            assertThrows(IllegalArgumentException.class,()->new IndexCandidate("t",List.of(bad),"","").previewAddIndex("ix"));
     }
     @Test void detachedPreviewDoesNotRepairMalformedCallerBuiltCandidates(){
         for(var bad:List.of(new IndexCandidate("db.t.",List.of("a"),"",""),
@@ -34,9 +44,12 @@ class IndexAdvisorTest {
             assertThrows(IllegalArgumentException.class,()->bad.previewAddIndex("idx"));
     }
     static List<IndexCandidate> candidates(String sql,List<List<String>> keys){
+        return candidates(sql,keys,AnalyzeOptions.DEFAULT);
+    }
+    static List<IndexCandidate> candidates(String sql,List<List<String>> keys,AnalyzeOptions options){
         var types=Map.of("id","int","a","int","b","date","c","bigint","d","int","body","text");
         var meta=new MetadataReader(Map.of("t",types,"u",types),Map.of("t",keys,"u",List.of()),List.of());
-        return IndexAdvisor.suggest(ColumnResolver.resolve(SelectGuard.parse(sql),meta.columns()),meta);
+        return IndexAdvisor.suggest(ColumnResolver.resolve(SelectGuard.parse(sql),meta.columns()),meta,options);
     }
     @Test void orderedPrefixAndColumnDedup(){
         String sql="select * from t where a=1 and a=2 and b>3 order by c";
@@ -65,6 +78,16 @@ class IndexAdvisorTest {
         assertTrue(candidates("select * from t where body='x'",List.of()).isEmpty());
         assertTrue(candidates("select * from t where a=1 or b=2",List.of()).isEmpty());
     }
+    @Test void orderOnlyDoesNotBorrowAFilterFromAnotherQueryBlockOrJoinOn(){
+        var fixed=AnalyzeOptions.DEFAULT.withFixedSortPolicy();
+        assertTrue(candidates("select id from t order by a",List.of(),fixed).isEmpty());
+        var nested=candidates("select id from t where exists(select id from u order by u.a)",List.of(),fixed);
+        assertTrue(nested.isEmpty());
+        var join=candidates("select t.id from t join u on t.a=u.a order by t.b",List.of(),fixed);
+        assertEquals(List.of(List.of("a"),List.of("a")),join.stream().map(IndexCandidate::columns).toList());
+        assertEquals(List.of("a","c"),candidates("select id from t where a=1 order by c",List.of(),fixed).getFirst().columns());
+        assertEquals(List.of("a"),candidates("select a from t group by a",List.of(),fixed).getFirst().columns());
+    }
     @Test void groupWinsOverUnrelatedOrder(){
         assertEquals(List.of("a","b"),candidates("select b from t where a=1 group by b order by c",List.of()).getFirst().columns());
     }
@@ -83,6 +106,14 @@ class IndexAdvisorTest {
     @Test void unindexableExistsBlocksOnlyTheOuterSuffix(){
         var cs=candidates("select * from t where t.a=2 and exists(select id from u where u.a=1 order by u.b) order by t.c",List.of());
         assertEquals(List.of(List.of("a"),List.of("a","b")),cs.stream().map(IndexCandidate::columns).toList());
+    }
+    @Test void equalPhysicalDefinitionsRetainEveryBoundQueryInstance(){
+        var rows=candidates("select * from t x,t y where x.a=1 and y.a=2 and exists(select id from t x where x.a=3)",List.of());
+        assertEquals(1,rows.size());
+        assertEquals(Set.of(new IndexCandidate.Source(0,"x"),new IndexCandidate.Source(0,"y"),new IndexCandidate.Source(1,"x")),
+                new HashSet<>(rows.getFirst().sources()));
+        var hints=new MysqlAdvisor().inspectIndexHints("select x.id from t x where x.a=1 union all select x.id from t x where x.a=2");
+        assertEquals(List.of(new IndexCandidate.Source(0,"x"),new IndexCandidate.Source(1,"x")),hints.getFirst().sources());
     }
     @Test void limitsApplyToColumnsAndWholeReport(){
         var cs=candidates("select * from t w,t x,t y,t z where w.id=1 and x.a=2 and y.b=3 and z.c=4 and z.b=1 and z.a=1 and z.id=1",List.of());

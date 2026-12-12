@@ -1,0 +1,1114 @@
+{
+ "combined": [
+  {
+   "Field": "select_type",
+   "Name": "DEPENDENT SUBQUERY",
+   "Highlight": false
+  },
+  {
+   "Field": "select_type",
+   "Name": "DEPENDENT",
+   "Highlight": false
+  },
+  {
+   "Field": "select_type",
+   "Name": "DERIVED",
+   "Highlight": false
+  },
+  {
+   "Field": "select_type",
+   "Name": "MATERIALIZED",
+   "Highlight": false
+  },
+  {
+   "Field": "select_type",
+   "Name": "PRIMARY",
+   "Highlight": false
+  },
+  {
+   "Field": "select_type",
+   "Name": "SIMPLE",
+   "Highlight": false
+  },
+  {
+   "Field": "select_type",
+   "Name": "SUBQUERY",
+   "Highlight": false
+  },
+  {
+   "Field": "select_type",
+   "Name": "UNCACHEABLE SUBQUERY",
+   "Highlight": false
+  },
+  {
+   "Field": "select_type",
+   "Name": "UNCACHEABLE UNION",
+   "Highlight": false
+  },
+  {
+   "Field": "select_type",
+   "Name": "UNION RESULT",
+   "Highlight": false
+  },
+  {
+   "Field": "select_type",
+   "Name": "UNION",
+   "Highlight": false
+  },
+  {
+   "Field": "type",
+   "Name": "const",
+   "Highlight": false
+  },
+  {
+   "Field": "type",
+   "Name": "eq_ref",
+   "Highlight": false
+  },
+  {
+   "Field": "type",
+   "Name": "fulltext",
+   "Highlight": false
+  },
+  {
+   "Field": "type",
+   "Name": "index",
+   "Highlight": false
+  },
+  {
+   "Field": "type",
+   "Name": "index_merge",
+   "Highlight": false
+  },
+  {
+   "Field": "type",
+   "Name": "index_subquery",
+   "Highlight": false
+  },
+  {
+   "Field": "type",
+   "Name": "range",
+   "Highlight": false
+  },
+  {
+   "Field": "type",
+   "Name": "ref_or_null",
+   "Highlight": false
+  },
+  {
+   "Field": "type",
+   "Name": "system",
+   "Highlight": false
+  },
+  {
+   "Field": "type",
+   "Name": "unique_subquery",
+   "Highlight": false
+  },
+  {
+   "Field": "type",
+   "Name": "ALL",
+   "Highlight": true
+  },
+  {
+   "Field": "type",
+   "Name": "ref",
+   "Highlight": true
+  },
+  {
+   "Field": "extra",
+   "Name": "Distinct",
+   "Highlight": false
+  },
+  {
+   "Field": "extra",
+   "Name": "End materialize",
+   "Highlight": false
+  },
+  {
+   "Field": "extra",
+   "Name": "End temporary",
+   "Highlight": false
+  },
+  {
+   "Field": "extra",
+   "Name": "FirstMatch",
+   "Highlight": false
+  },
+  {
+   "Field": "extra",
+   "Name": "Full scan on NULL key",
+   "Highlight": false
+  },
+  {
+   "Field": "extra",
+   "Name": "Impossible HAVING",
+   "Highlight": false
+  },
+  {
+   "Field": "extra",
+   "Name": "Impossible WHERE noticed after reading const tables",
+   "Highlight": false
+  },
+  {
+   "Field": "extra",
+   "Name": "Impossible WHERE",
+   "Highlight": false
+  },
+  {
+   "Field": "extra",
+   "Name": "Index dive skipped due to FORCE",
+   "Highlight": false
+  },
+  {
+   "Field": "extra",
+   "Name": "LooseScan",
+   "Highlight": false
+  },
+  {
+   "Field": "extra",
+   "Name": "Materialize",
+   "Highlight": false
+  },
+  {
+   "Field": "extra",
+   "Name": "No matching min/max row",
+   "Highlight": false
+  },
+  {
+   "Field": "extra",
+   "Name": "No matching rows after partition pruning",
+   "Highlight": false
+  },
+  {
+   "Field": "extra",
+   "Name": "No tables used",
+   "Highlight": false
+  },
+  {
+   "Field": "extra",
+   "Name": "Not exists",
+   "Highlight": false
+  },
+  {
+   "Field": "extra",
+   "Name": "Open_frm_only",
+   "Highlight": false
+  },
+  {
+   "Field": "extra",
+   "Name": "Open_full_table",
+   "Highlight": false
+  },
+  {
+   "Field": "extra",
+   "Name": "Plan isn't ready yet",
+   "Highlight": false
+  },
+  {
+   "Field": "extra",
+   "Name": "Range checked for each record",
+   "Highlight": false
+  },
+  {
+   "Field": "extra",
+   "Name": "Scanned",
+   "Highlight": false
+  },
+  {
+   "Field": "extra",
+   "Name": "Skip_open_table",
+   "Highlight": false
+  },
+  {
+   "Field": "extra",
+   "Name": "Start materialize",
+   "Highlight": false
+  },
+  {
+   "Field": "extra",
+   "Name": "Start temporary",
+   "Highlight": false
+  },
+  {
+   "Field": "extra",
+   "Name": "Using MRR",
+   "Highlight": false
+  },
+  {
+   "Field": "extra",
+   "Name": "Using index condition",
+   "Highlight": false
+  },
+  {
+   "Field": "extra",
+   "Name": "Using index for group-by",
+   "Highlight": false
+  },
+  {
+   "Field": "extra",
+   "Name": "Using intersect",
+   "Highlight": false
+  },
+  {
+   "Field": "extra",
+   "Name": "Using join buffer",
+   "Highlight": false
+  },
+  {
+   "Field": "extra",
+   "Name": "Using sort_union",
+   "Highlight": false
+  },
+  {
+   "Field": "extra",
+   "Name": "Using temporary",
+   "Highlight": false
+  },
+  {
+   "Field": "extra",
+   "Name": "Using union",
+   "Highlight": false
+  },
+  {
+   "Field": "extra",
+   "Name": "Using where with pushed condition",
+   "Highlight": false
+  },
+  {
+   "Field": "extra",
+   "Name": "Using where",
+   "Highlight": false
+  },
+  {
+   "Field": "extra",
+   "Name": "const row not found",
+   "Highlight": false
+  },
+  {
+   "Field": "extra",
+   "Name": "no matching row in const table",
+   "Highlight": false
+  },
+  {
+   "Field": "extra",
+   "Name": "unique row not found",
+   "Highlight": false
+  },
+  {
+   "Field": "extra",
+   "Name": "Using filesort",
+   "Highlight": true
+  },
+  {
+   "Field": "extra",
+   "Name": "Using index",
+   "Highlight": true
+  }
+ ],
+ "perRow": [
+  [
+   {
+    "Field": "select_type",
+    "Name": "DEPENDENT",
+    "Highlight": false
+   }
+  ],
+  [
+   {
+    "Field": "select_type",
+    "Name": "DEPENDENT SUBQUERY",
+    "Highlight": false
+   }
+  ],
+  [
+   {
+    "Field": "select_type",
+    "Name": "DERIVED",
+    "Highlight": false
+   }
+  ],
+  [
+   {
+    "Field": "select_type",
+    "Name": "MATERIALIZED",
+    "Highlight": false
+   }
+  ],
+  [
+   {
+    "Field": "select_type",
+    "Name": "PRIMARY",
+    "Highlight": false
+   }
+  ],
+  [
+   {
+    "Field": "select_type",
+    "Name": "SIMPLE",
+    "Highlight": false
+   }
+  ],
+  [
+   {
+    "Field": "select_type",
+    "Name": "SUBQUERY",
+    "Highlight": false
+   }
+  ],
+  [
+   {
+    "Field": "select_type",
+    "Name": "UNCACHEABLE SUBQUERY",
+    "Highlight": false
+   }
+  ],
+  [
+   {
+    "Field": "select_type",
+    "Name": "UNCACHEABLE UNION",
+    "Highlight": false
+   }
+  ],
+  [
+   {
+    "Field": "select_type",
+    "Name": "UNION",
+    "Highlight": false
+   }
+  ],
+  [
+   {
+    "Field": "select_type",
+    "Name": "UNION RESULT",
+    "Highlight": false
+   }
+  ],
+  [
+   {
+    "Field": "type",
+    "Name": "ALL",
+    "Highlight": true
+   }
+  ],
+  [
+   {
+    "Field": "type",
+    "Name": "const",
+    "Highlight": false
+   }
+  ],
+  [
+   {
+    "Field": "type",
+    "Name": "eq_ref",
+    "Highlight": false
+   }
+  ],
+  [
+   {
+    "Field": "type",
+    "Name": "fulltext",
+    "Highlight": false
+   }
+  ],
+  [
+   {
+    "Field": "type",
+    "Name": "index",
+    "Highlight": false
+   }
+  ],
+  [
+   {
+    "Field": "type",
+    "Name": "index_merge",
+    "Highlight": false
+   }
+  ],
+  [
+   {
+    "Field": "type",
+    "Name": "index_subquery",
+    "Highlight": false
+   }
+  ],
+  [
+   {
+    "Field": "type",
+    "Name": "range",
+    "Highlight": false
+   }
+  ],
+  [
+   {
+    "Field": "type",
+    "Name": "ref",
+    "Highlight": true
+   }
+  ],
+  [
+   {
+    "Field": "type",
+    "Name": "ref_or_null",
+    "Highlight": false
+   }
+  ],
+  [
+   {
+    "Field": "type",
+    "Name": "system",
+    "Highlight": false
+   }
+  ],
+  [
+   {
+    "Field": "type",
+    "Name": "unique_subquery",
+    "Highlight": false
+   }
+  ],
+  [
+   {
+    "Field": "extra",
+    "Name": "Distinct",
+    "Highlight": false
+   }
+  ],
+  [
+   {
+    "Field": "extra",
+    "Name": "End materialize",
+    "Highlight": false
+   }
+  ],
+  [
+   {
+    "Field": "extra",
+    "Name": "End temporary",
+    "Highlight": false
+   }
+  ],
+  [
+   {
+    "Field": "extra",
+    "Name": "FirstMatch",
+    "Highlight": false
+   }
+  ],
+  [
+   {
+    "Field": "extra",
+    "Name": "Full scan on NULL key",
+    "Highlight": false
+   }
+  ],
+  [
+   {
+    "Field": "extra",
+    "Name": "Impossible HAVING",
+    "Highlight": false
+   }
+  ],
+  [
+   {
+    "Field": "extra",
+    "Name": "Impossible WHERE",
+    "Highlight": false
+   }
+  ],
+  [
+   {
+    "Field": "extra",
+    "Name": "Impossible WHERE noticed after reading const tables",
+    "Highlight": false
+   }
+  ],
+  [
+   {
+    "Field": "extra",
+    "Name": "Index dive skipped due to FORCE",
+    "Highlight": false
+   }
+  ],
+  [
+   {
+    "Field": "extra",
+    "Name": "LooseScan",
+    "Highlight": false
+   }
+  ],
+  [
+   {
+    "Field": "extra",
+    "Name": "Materialize",
+    "Highlight": false
+   }
+  ],
+  [
+   {
+    "Field": "extra",
+    "Name": "No matching min/max row",
+    "Highlight": false
+   }
+  ],
+  [
+   {
+    "Field": "extra",
+    "Name": "No matching rows after partition pruning",
+    "Highlight": false
+   }
+  ],
+  [
+   {
+    "Field": "extra",
+    "Name": "No tables used",
+    "Highlight": false
+   }
+  ],
+  [
+   {
+    "Field": "extra",
+    "Name": "Not exists",
+    "Highlight": false
+   }
+  ],
+  [
+   {
+    "Field": "extra",
+    "Name": "Open_frm_only",
+    "Highlight": false
+   }
+  ],
+  [
+   {
+    "Field": "extra",
+    "Name": "Open_full_table",
+    "Highlight": false
+   }
+  ],
+  [
+   {
+    "Field": "extra",
+    "Name": "Plan isn't ready yet",
+    "Highlight": false
+   }
+  ],
+  [
+   {
+    "Field": "extra",
+    "Name": "Range checked for each record",
+    "Highlight": false
+   }
+  ],
+  [
+   {
+    "Field": "extra",
+    "Name": "Scanned",
+    "Highlight": false
+   }
+  ],
+  [
+   {
+    "Field": "extra",
+    "Name": "Skip_open_table",
+    "Highlight": false
+   }
+  ],
+  [
+   {
+    "Field": "extra",
+    "Name": "Start materialize",
+    "Highlight": false
+   }
+  ],
+  [
+   {
+    "Field": "extra",
+    "Name": "Start temporary",
+    "Highlight": false
+   }
+  ],
+  [
+   {
+    "Field": "extra",
+    "Name": "Using MRR",
+    "Highlight": false
+   }
+  ],
+  [
+   {
+    "Field": "extra",
+    "Name": "Using filesort",
+    "Highlight": true
+   }
+  ],
+  [
+   {
+    "Field": "extra",
+    "Name": "Using index",
+    "Highlight": true
+   }
+  ],
+  [
+   {
+    "Field": "extra",
+    "Name": "Using index condition",
+    "Highlight": false
+   }
+  ],
+  [
+   {
+    "Field": "extra",
+    "Name": "Using index for group-by",
+    "Highlight": false
+   },
+   {
+    "Field": "extra",
+    "Name": "Using index",
+    "Highlight": true
+   }
+  ],
+  [
+   {
+    "Field": "extra",
+    "Name": "Using intersect",
+    "Highlight": false
+   }
+  ],
+  [
+   {
+    "Field": "extra",
+    "Name": "Using join buffer",
+    "Highlight": false
+   }
+  ],
+  [
+   {
+    "Field": "extra",
+    "Name": "Using sort_union",
+    "Highlight": false
+   }
+  ],
+  [
+   {
+    "Field": "extra",
+    "Name": "Using temporary",
+    "Highlight": false
+   }
+  ],
+  [
+   {
+    "Field": "extra",
+    "Name": "Using union",
+    "Highlight": false
+   }
+  ],
+  [
+   {
+    "Field": "extra",
+    "Name": "Using where",
+    "Highlight": false
+   }
+  ],
+  [
+   {
+    "Field": "extra",
+    "Name": "Using where with pushed condition",
+    "Highlight": false
+   },
+   {
+    "Field": "extra",
+    "Name": "Using where",
+    "Highlight": false
+   }
+  ],
+  [
+   {
+    "Field": "extra",
+    "Name": "const row not found",
+    "Highlight": false
+   }
+  ],
+  [
+   {
+    "Field": "extra",
+    "Name": "no matching row in const table",
+    "Highlight": false
+   }
+  ],
+  [
+   {
+    "Field": "extra",
+    "Name": "unique row not found",
+    "Highlight": false
+   }
+  ],
+  [
+   {
+    "Field": "select_type",
+    "Name": "SIMPLE",
+    "Highlight": false
+   },
+   {
+    "Field": "type",
+    "Name": "ALL",
+    "Highlight": true
+   },
+   {
+    "Field": "extra",
+    "Name": "FirstMatch",
+    "Highlight": false
+   },
+   {
+    "Field": "extra",
+    "Name": "Impossible WHERE noticed after reading const tables",
+    "Highlight": false
+   },
+   {
+    "Field": "extra",
+    "Name": "Using index condition",
+    "Highlight": false
+   },
+   {
+    "Field": "extra",
+    "Name": "Using filesort",
+    "Highlight": true
+   }
+  ],
+  [
+   {
+    "Field": "type",
+    "Name": "ref",
+    "Highlight": true
+   },
+   {
+    "Field": "extra",
+    "Name": "Using index for group-by",
+    "Highlight": false
+   },
+   {
+    "Field": "extra",
+    "Name": "Using index",
+    "Highlight": true
+   }
+  ]
+ ],
+ "rows": [
+  {
+   "Select": "DEPENDENT",
+   "Access": "unrecognized",
+   "Extra": ""
+  },
+  {
+   "Select": "DEPENDENT SUBQUERY",
+   "Access": "unrecognized",
+   "Extra": ""
+  },
+  {
+   "Select": "DERIVED",
+   "Access": "unrecognized",
+   "Extra": ""
+  },
+  {
+   "Select": "MATERIALIZED",
+   "Access": "unrecognized",
+   "Extra": ""
+  },
+  {
+   "Select": "PRIMARY",
+   "Access": "unrecognized",
+   "Extra": ""
+  },
+  {
+   "Select": "SIMPLE",
+   "Access": "unrecognized",
+   "Extra": ""
+  },
+  {
+   "Select": "SUBQUERY",
+   "Access": "unrecognized",
+   "Extra": ""
+  },
+  {
+   "Select": "UNCACHEABLE SUBQUERY",
+   "Access": "unrecognized",
+   "Extra": ""
+  },
+  {
+   "Select": "UNCACHEABLE UNION",
+   "Access": "unrecognized",
+   "Extra": ""
+  },
+  {
+   "Select": "UNION",
+   "Access": "unrecognized",
+   "Extra": ""
+  },
+  {
+   "Select": "UNION RESULT",
+   "Access": "unrecognized",
+   "Extra": ""
+  },
+  {
+   "Select": "UNKNOWN",
+   "Access": "ALL",
+   "Extra": ""
+  },
+  {
+   "Select": "UNKNOWN",
+   "Access": "const",
+   "Extra": ""
+  },
+  {
+   "Select": "UNKNOWN",
+   "Access": "eq_ref",
+   "Extra": ""
+  },
+  {
+   "Select": "UNKNOWN",
+   "Access": "fulltext",
+   "Extra": ""
+  },
+  {
+   "Select": "UNKNOWN",
+   "Access": "index",
+   "Extra": ""
+  },
+  {
+   "Select": "UNKNOWN",
+   "Access": "index_merge",
+   "Extra": ""
+  },
+  {
+   "Select": "UNKNOWN",
+   "Access": "index_subquery",
+   "Extra": ""
+  },
+  {
+   "Select": "UNKNOWN",
+   "Access": "range",
+   "Extra": ""
+  },
+  {
+   "Select": "UNKNOWN",
+   "Access": "ref",
+   "Extra": ""
+  },
+  {
+   "Select": "UNKNOWN",
+   "Access": "ref_or_null",
+   "Extra": ""
+  },
+  {
+   "Select": "UNKNOWN",
+   "Access": "system",
+   "Extra": ""
+  },
+  {
+   "Select": "UNKNOWN",
+   "Access": "unique_subquery",
+   "Extra": ""
+  },
+  {
+   "Select": "UNKNOWN",
+   "Access": "unrecognized",
+   "Extra": "Distinct"
+  },
+  {
+   "Select": "UNKNOWN",
+   "Access": "unrecognized",
+   "Extra": "End materialize"
+  },
+  {
+   "Select": "UNKNOWN",
+   "Access": "unrecognized",
+   "Extra": "End temporary"
+  },
+  {
+   "Select": "UNKNOWN",
+   "Access": "unrecognized",
+   "Extra": "FirstMatch"
+  },
+  {
+   "Select": "UNKNOWN",
+   "Access": "unrecognized",
+   "Extra": "Full scan on NULL key"
+  },
+  {
+   "Select": "UNKNOWN",
+   "Access": "unrecognized",
+   "Extra": "Impossible HAVING"
+  },
+  {
+   "Select": "UNKNOWN",
+   "Access": "unrecognized",
+   "Extra": "Impossible WHERE"
+  },
+  {
+   "Select": "UNKNOWN",
+   "Access": "unrecognized",
+   "Extra": "Impossible WHERE noticed after reading const tables"
+  },
+  {
+   "Select": "UNKNOWN",
+   "Access": "unrecognized",
+   "Extra": "Index dive skipped due to FORCE"
+  },
+  {
+   "Select": "UNKNOWN",
+   "Access": "unrecognized",
+   "Extra": "LooseScan"
+  },
+  {
+   "Select": "UNKNOWN",
+   "Access": "unrecognized",
+   "Extra": "Materialize"
+  },
+  {
+   "Select": "UNKNOWN",
+   "Access": "unrecognized",
+   "Extra": "No matching min/max row"
+  },
+  {
+   "Select": "UNKNOWN",
+   "Access": "unrecognized",
+   "Extra": "No matching rows after partition pruning"
+  },
+  {
+   "Select": "UNKNOWN",
+   "Access": "unrecognized",
+   "Extra": "No tables used"
+  },
+  {
+   "Select": "UNKNOWN",
+   "Access": "unrecognized",
+   "Extra": "Not exists"
+  },
+  {
+   "Select": "UNKNOWN",
+   "Access": "unrecognized",
+   "Extra": "Open_frm_only"
+  },
+  {
+   "Select": "UNKNOWN",
+   "Access": "unrecognized",
+   "Extra": "Open_full_table"
+  },
+  {
+   "Select": "UNKNOWN",
+   "Access": "unrecognized",
+   "Extra": "Plan isn't ready yet"
+  },
+  {
+   "Select": "UNKNOWN",
+   "Access": "unrecognized",
+   "Extra": "Range checked for each record"
+  },
+  {
+   "Select": "UNKNOWN",
+   "Access": "unrecognized",
+   "Extra": "Scanned"
+  },
+  {
+   "Select": "UNKNOWN",
+   "Access": "unrecognized",
+   "Extra": "Skip_open_table"
+  },
+  {
+   "Select": "UNKNOWN",
+   "Access": "unrecognized",
+   "Extra": "Start materialize"
+  },
+  {
+   "Select": "UNKNOWN",
+   "Access": "unrecognized",
+   "Extra": "Start temporary"
+  },
+  {
+   "Select": "UNKNOWN",
+   "Access": "unrecognized",
+   "Extra": "Using MRR"
+  },
+  {
+   "Select": "UNKNOWN",
+   "Access": "unrecognized",
+   "Extra": "Using filesort"
+  },
+  {
+   "Select": "UNKNOWN",
+   "Access": "unrecognized",
+   "Extra": "Using index"
+  },
+  {
+   "Select": "UNKNOWN",
+   "Access": "unrecognized",
+   "Extra": "Using index condition"
+  },
+  {
+   "Select": "UNKNOWN",
+   "Access": "unrecognized",
+   "Extra": "Using index for group-by"
+  },
+  {
+   "Select": "UNKNOWN",
+   "Access": "unrecognized",
+   "Extra": "Using intersect"
+  },
+  {
+   "Select": "UNKNOWN",
+   "Access": "unrecognized",
+   "Extra": "Using join buffer"
+  },
+  {
+   "Select": "UNKNOWN",
+   "Access": "unrecognized",
+   "Extra": "Using sort_union"
+  },
+  {
+   "Select": "UNKNOWN",
+   "Access": "unrecognized",
+   "Extra": "Using temporary"
+  },
+  {
+   "Select": "UNKNOWN",
+   "Access": "unrecognized",
+   "Extra": "Using union"
+  },
+  {
+   "Select": "UNKNOWN",
+   "Access": "unrecognized",
+   "Extra": "Using where"
+  },
+  {
+   "Select": "UNKNOWN",
+   "Access": "unrecognized",
+   "Extra": "Using where with pushed condition"
+  },
+  {
+   "Select": "UNKNOWN",
+   "Access": "unrecognized",
+   "Extra": "const row not found"
+  },
+  {
+   "Select": "UNKNOWN",
+   "Access": "unrecognized",
+   "Extra": "no matching row in const table"
+  },
+  {
+   "Select": "UNKNOWN",
+   "Access": "unrecognized",
+   "Extra": "unique row not found"
+  },
+  {
+   "Select": "SIMPLE",
+   "Access": "ALL",
+   "Extra": "FirstMatch(Using filesort); Impossible WHERE noticed after reading const tables; Using index condition"
+  },
+  {
+   "Select": "DEPENDENT UNION",
+   "Access": "ref",
+   "Extra": "Backward index scan; Unknown flag; Using index for group-by"
+  }
+ ]
+}

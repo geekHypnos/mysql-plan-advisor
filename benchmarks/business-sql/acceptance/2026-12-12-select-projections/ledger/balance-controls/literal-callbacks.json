@@ -1,0 +1,465 @@
+{
+  "soarSha256": "a07b4750e2b5f9a650b8876f98eaa4787ebd4bfabdc60e520124ec157bc1469c",
+  "jarSha256": "ebf233dacb98beaf832500d3a12e36b67e1dad9bf019c6aece2ac068d30bf491",
+  "cases": [
+    {
+      "rule": "CLA.010",
+      "sql": "SELECT a FROM t GROUP BY a,(a+b)",
+      "level": "L2"
+    },
+    {
+      "rule": "CLA.010",
+      "sql": "SELECT a FROM t GROUP BY ((t.a))",
+      "level": null
+    },
+    {
+      "rule": "CLA.010",
+      "sql": "SELECT a FROM t GROUP BY -1",
+      "level": "L2"
+    },
+    {
+      "rule": "CLA.010",
+      "sql": "SELECT a FROM t GROUP BY 'x'",
+      "level": "L2"
+    },
+    {
+      "rule": "CLA.010",
+      "sql": "SELECT a FROM t GROUP BY a IS NULL",
+      "level": null
+    },
+    {
+      "rule": "CLA.010",
+      "sql": "SELECT a FROM t GROUP BY a BETWEEN 1 AND 2",
+      "level": null
+    },
+    {
+      "rule": "CLA.010",
+      "sql": "SELECT a FROM t GROUP BY a IN (1,2)",
+      "level": null
+    },
+    {
+      "rule": "CLA.010",
+      "sql": "INSERT INTO dst SELECT a FROM t GROUP BY (a+1)",
+      "level": "L2"
+    },
+    {
+      "rule": "CLA.010",
+      "sql": "CREATE VIEW v AS SELECT a FROM t GROUP BY (a+1)",
+      "level": null
+    },
+    {
+      "rule": "CLA.010",
+      "sql": "UPDATE t SET a=(SELECT b FROM u GROUP BY (b+1))",
+      "level": "L2"
+    },
+    {
+      "rule": "CLA.010",
+      "sql": "DELETE FROM t WHERE id IN (SELECT x FROM u GROUP BY (x+1))",
+      "level": "L2"
+    },
+    {
+      "rule": "FUN.005",
+      "sql": "INSERT INTO t SELECT count(a) FROM u",
+      "level": "L1"
+    },
+    {
+      "rule": "FUN.005",
+      "sql": "DELETE FROM t WHERE a<(SELECT count(1) FROM u)",
+      "level": "L1"
+    },
+    {
+      "rule": "FUN.005",
+      "sql": "SELECT discount(a) FROM t",
+      "level": "L1"
+    },
+    {
+      "rule": "FUN.005",
+      "sql": "SELECT 'count(a)',count('ab') FROM t",
+      "level": "L1"
+    },
+    {
+      "rule": "FUN.005",
+      "sql": "SELECT a FROM t WHERE a IN (SELECT count(x) FROM u)",
+      "level": null
+    },
+    {
+      "rule": "FUN.005",
+      "sql": "INSERT INTO t(a) VALUES (count(a)),(count(b))",
+      "level": null
+    },
+    {
+      "rule": "FUN.005",
+      "sql": "CALL p(count(1))",
+      "level": null
+    },
+    {
+      "rule": "FUN.005",
+      "sql": "SELECT count( - 1 ) FROM t",
+      "level": null
+    },
+    {
+      "rule": "FUN.005",
+      "sql": "SELECT COUNT(DISTINCT a) FROM t",
+      "level": null
+    },
+    {
+      "rule": "FUN.006",
+      "sql": "UPDATE t SET a=(SELECT sum(x) FROM u)",
+      "level": "L1"
+    },
+    {
+      "rule": "FUN.006",
+      "sql": "CREATE VIEW v AS SELECT sum(a) FROM t",
+      "level": "L1"
+    },
+    {
+      "rule": "FUN.006",
+      "sql": "SELECT consum(x) FROM t",
+      "level": "L1"
+    },
+    {
+      "rule": "FUN.006",
+      "sql": "SELECT sum(a),isnull(sum(b)) FROM t",
+      "level": null
+    },
+    {
+      "rule": "FUN.006",
+      "sql": "SELECT a IN (sum(1),sum(2)) FROM t",
+      "level": null
+    },
+    {
+      "rule": "FUN.006",
+      "sql": "INSERT INTO t VALUES (sum(1)),(count(2)) ON DUPLICATE KEY UPDATE x=sum(y)",
+      "level": "L1"
+    },
+    {
+      "rule": "FUN.006",
+      "sql": "SELECT sum(a) FROM t WHERE x IN (SELECT isnull(sum(x)) FROM u)",
+      "level": "L1"
+    },
+    {
+      "rule": "FUN.006",
+      "sql": "SELECT 'sum(a)'",
+      "level": null
+    },
+    {
+      "rule": "FUN.007",
+      "sql": "SELECT 'create trigger demo'",
+      "level": "L1"
+    },
+    {
+      "rule": "FUN.007",
+      "sql": "CREATE TRIGGER tr BEFORE UPDATE ON t FOR EACH ROW SET @n=1",
+      "level": "L1"
+    },
+    {
+      "rule": "FUN.007",
+      "sql": "SELECT 1 /* create trigger tr */",
+      "level": null
+    },
+    {
+      "rule": "FUN.007",
+      "sql": "SELECT 'create triggers demo'",
+      "level": null
+    },
+    {
+      "rule": "FUN.008",
+      "sql": "SELECT 'recreate procedure p'",
+      "level": "L1"
+    },
+    {
+      "rule": "FUN.008",
+      "sql": "CREATE PROCEDURE p() SELECT 1",
+      "level": "L1"
+    },
+    {
+      "rule": "FUN.008",
+      "sql": "CREATE DEFINER=CURRENT_USER PROCEDURE p() SELECT 1",
+      "level": null
+    },
+    {
+      "rule": "FUN.008",
+      "sql": "SELECT 'create procedure'",
+      "level": null
+    },
+    {
+      "rule": "FUN.009",
+      "sql": "SELECT 'CREATE FUNCTION f'",
+      "level": "L1"
+    },
+    {
+      "rule": "FUN.009",
+      "sql": "CREATE FUNCTION f(x INT) RETURNS INT RETURN x",
+      "level": "L1"
+    },
+    {
+      "rule": "FUN.009",
+      "sql": "SELECT 1 /* create function f */",
+      "level": null
+    },
+    {
+      "rule": "FUN.009",
+      "sql": "SELECT 'create functions f'",
+      "level": null
+    },
+    {
+      "rule": "TBL.006",
+      "sql": "SELECT 'replace view old', 'create view new'",
+      "level": "L1"
+    },
+    {
+      "rule": "TBL.006",
+      "sql": "SELECT 'rePlace VIEW v'",
+      "level": "L1"
+    },
+    {
+      "rule": "TBL.006",
+      "sql": "CREATE OR REPLACE VIEW v AS SELECT 1",
+      "level": "L1"
+    },
+    {
+      "rule": "TBL.006",
+      "sql": "CREATE ALGORITHM=MERGE VIEW v AS SELECT 1",
+      "level": null
+    },
+    {
+      "rule": "TBL.006",
+      "sql": "SELECT 1 /* create view v */",
+      "level": null
+    },
+    {
+      "rule": "TBL.007",
+      "sql": "SELECT 'create temporary table example'",
+      "level": "L1"
+    },
+    {
+      "rule": "TBL.007",
+      "sql": "CREATE TEMPORARY TABLE t(a INT)",
+      "level": "L1"
+    },
+    {
+      "rule": "TBL.007",
+      "sql": "SELECT 'create temporary tables example'",
+      "level": null
+    },
+    {
+      "rule": "TBL.007",
+      "sql": "SELECT 1 /* create temporary table t */",
+      "level": null
+    },
+    {
+      "rule": "ARG.006",
+      "sql": "SELECT 'this not Null'",
+      "level": "L1"
+    },
+    {
+      "rule": "ARG.006",
+      "sql": "SELECT `is null` FROM t",
+      "level": "L1"
+    },
+    {
+      "rule": "ARG.006",
+      "sql": "SELECT a FROM t WHERE a IS NULL",
+      "level": "L1"
+    },
+    {
+      "rule": "ARG.006",
+      "sql": "SELECT 'is nullish'",
+      "level": null
+    },
+    {
+      "rule": "ARG.006",
+      "sql": "SELECT 1 /* is null */",
+      "level": null
+    },
+    {
+      "rule": "ARG.006",
+      "sql": "SELECT a FROM t UNION SELECT a FROM u WHERE a IS NULL",
+      "level": null
+    },
+    {
+      "rule": "ARG.006",
+      "sql": "UPDATE t SET a=2 WHERE a IS NULL",
+      "level": null
+    },
+    {
+      "rule": "ARG.006",
+      "sql": "SELECT (SELECT a FROM t WHERE a IS NULL)",
+      "level": "L1"
+    },
+    {
+      "rule": "FUN.003",
+      "sql": "SELECT 'a||b'",
+      "level": "L3"
+    },
+    {
+      "rule": "FUN.003",
+      "sql": "SELECT `a||b` FROM t",
+      "level": "L3"
+    },
+    {
+      "rule": "FUN.003",
+      "sql": "SELECT a || b FROM t",
+      "level": "L3"
+    },
+    {
+      "rule": "FUN.003",
+      "sql": "SELECT 1 /* || */",
+      "level": null
+    },
+    {
+      "rule": "FUN.003",
+      "sql": "SELECT 'a| |b'",
+      "level": null
+    },
+    {
+      "rule": "ALI.002",
+      "sql": "SELECT '* As not_an_alias'",
+      "level": "L8"
+    },
+    {
+      "rule": "ALI.002",
+      "sql": "SELECT `* as x` FROM t",
+      "level": "L8"
+    },
+    {
+      "rule": "ALI.002",
+      "sql": "SELECT t.* AS nope FROM t",
+      "level": "L8"
+    },
+    {
+      "rule": "ALI.002",
+      "sql": "SELECT '* assets'",
+      "level": null
+    },
+    {
+      "rule": "ALI.002",
+      "sql": "SELECT 1 /* * as ignored */",
+      "level": null
+    },
+    {
+      "rule": "COL.011",
+      "sql": "SELECT NULL FROM t",
+      "level": "L0"
+    },
+    {
+      "rule": "COL.011",
+      "sql": "SELECT NULL",
+      "level": null
+    },
+    {
+      "rule": "COL.011",
+      "sql": "SELECT (NULL)",
+      "level": null
+    },
+    {
+      "rule": "COL.011",
+      "sql": "SELECT ' null '",
+      "level": "L0"
+    },
+    {
+      "rule": "COL.011",
+      "sql": "SELECT 'is null'",
+      "level": null
+    },
+    {
+      "rule": "COL.011",
+      "sql": "SELECT 1 /* null */",
+      "level": null
+    },
+    {
+      "rule": "STA.001",
+      "sql": "SELECT 'a!=b'",
+      "level": "L0"
+    },
+    {
+      "rule": "STA.001",
+      "sql": "SELECT `a!=b` FROM t",
+      "level": "L0"
+    },
+    {
+      "rule": "STA.001",
+      "sql": "SELECT a != b FROM t",
+      "level": "L0"
+    },
+    {
+      "rule": "STA.001",
+      "sql": "CREATE TABLE t(c TEXT COMMENT '!=')",
+      "level": "L0"
+    },
+    {
+      "rule": "STA.001",
+      "sql": "SELECT 1 /* != */",
+      "level": null
+    },
+    {
+      "rule": "STA.001",
+      "sql": "SELECT a <> b FROM t",
+      "level": null
+    },
+    {
+      "rule": "LIT.001",
+      "sql": "SELECT '999.012.0.12345'",
+      "level": "L2"
+    },
+    {
+      "rule": "LIT.001",
+      "sql": "SELECT 'label ''1.2.3.4'''",
+      "level": "L2"
+    },
+    {
+      "rule": "LIT.001",
+      "sql": "CREATE TABLE t(c INT COMMENT '1.2.3.4')",
+      "level": "L2"
+    },
+    {
+      "rule": "LIT.001",
+      "sql": "SELECT /* '1.2.3.4' */ 1",
+      "level": null
+    },
+    {
+      "rule": "LIT.001",
+      "sql": "SELECT 'x1.2.3.4'",
+      "level": null
+    },
+    {
+      "rule": "LIT.002",
+      "sql": "SELECT 'log:2024-1-2'",
+      "level": "L4"
+    },
+    {
+      "rule": "LIT.002",
+      "sql": "SELECT 'id=24 - 1 - 2'",
+      "level": "L4"
+    },
+    {
+      "rule": "LIT.002",
+      "sql": "SELECT 2024-1-2",
+      "level": "L4"
+    },
+    {
+      "rule": "LIT.002",
+      "sql": "SELECT '2024-1-2'",
+      "level": null
+    },
+    {
+      "rule": "LIT.002",
+      "sql": "SELECT -2024-1-2",
+      "level": null
+    },
+    {
+      "rule": "LIT.002",
+      "sql": "SELECT\n2024-1-2",
+      "level": null
+    },
+    {
+      "rule": "LIT.002",
+      "sql": "SELECT 'x24-1-2'",
+      "level": null
+    }
+  ],
+  "ignoreRules": [
+    "SUB.001"
+  ],
+  "liveMysql": false
+}

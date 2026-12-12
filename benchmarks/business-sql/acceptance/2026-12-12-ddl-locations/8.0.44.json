@@ -1,0 +1,316 @@
+{
+  "server": "8.0.44",
+  "platform": "linux/arm64",
+  "fixtureRows": 300004,
+  "sql": "SELECT route_code, COUNT(*) FROM trips WHERE YEAR(trip_day)=2021 GROUP BY route_code",
+  "candidate": "SELECT route_code, COUNT(*) FROM trips WHERE (trip_day >= '2021-01-01' AND trip_day < '2022-01-01') GROUP BY route_code",
+  "measurement": {
+    "equalResults": true,
+    "resultGroups": 74,
+    "measuredPairs": 8,
+    "warmupPairs": 1,
+    "pairOrder": "ALTERNATING_OPTIMIZED_FIRST",
+    "counterSource": "performance_schema.events_statements_history",
+    "counterScope": "STATEMENT",
+    "metrics": {
+      "serverMs": {
+        "column": "TIMER_WAIT",
+        "sourceUnit": "ps",
+        "unit": "ms/statement"
+      },
+      "rowsExamined": {
+        "column": "ROWS_EXAMINED",
+        "sourceUnit": "rows",
+        "unit": "rows/statement"
+      }
+    },
+    "measuredSpeedup": 9.873245401782661,
+    "changeAfterMinusBefore": {
+      "rowsExamined": -294527.0,
+      "rowsExaminedPct": -98.174357675231,
+      "serverMs": -26.733296,
+      "serverMsPct": -89.8716181021952
+    },
+    "before": {
+      "accessPlan": [
+        {
+          "estimatedRows": "366666",
+          "key": "无",
+          "access": "ALL",
+          "table": "trips",
+          "path": "root/grouping_operation/table"
+        }
+      ],
+      "rowsExaminedMedian": 300004.0,
+      "serverMsMedian": 29.746094,
+      "rounds": [
+        {
+          "rowsExamined": 300004,
+          "serverMs": 43.113857,
+          "reasonCode": null
+        },
+        {
+          "rowsExamined": 300004,
+          "serverMs": 32.477753,
+          "reasonCode": null
+        },
+        {
+          "rowsExamined": 300004,
+          "serverMs": 29.655617,
+          "reasonCode": null
+        },
+        {
+          "rowsExamined": 300004,
+          "serverMs": 29.836571,
+          "reasonCode": null
+        },
+        {
+          "rowsExamined": 300004,
+          "serverMs": 29.985567,
+          "reasonCode": null
+        },
+        {
+          "rowsExamined": 300004,
+          "serverMs": 29.498705,
+          "reasonCode": null
+        },
+        {
+          "rowsExamined": 300004,
+          "serverMs": 29.617868,
+          "reasonCode": null
+        },
+        {
+          "rowsExamined": 300004,
+          "serverMs": 29.456373,
+          "reasonCode": null
+        }
+      ],
+      "counters": {
+        "status": "COMPLETE",
+        "rowsExaminedSamples": 8,
+        "serverMsSamples": 8,
+        "reasons": []
+      }
+    },
+    "after": {
+      "accessPlan": [
+        {
+          "estimatedRows": "5477",
+          "key": "ix_trip_day",
+          "access": "range",
+          "table": "trips",
+          "path": "root/grouping_operation/table"
+        }
+      ],
+      "rowsExaminedMedian": 5477.0,
+      "serverMsMedian": 3.012798,
+      "rounds": [
+        {
+          "rowsExamined": 5477,
+          "serverMs": 2.976549,
+          "reasonCode": null
+        },
+        {
+          "rowsExamined": 5477,
+          "serverMs": 3.613158,
+          "reasonCode": null
+        },
+        {
+          "rowsExamined": 5477,
+          "serverMs": 2.9368,
+          "reasonCode": null
+        },
+        {
+          "rowsExamined": 5477,
+          "serverMs": 3.12192,
+          "reasonCode": null
+        },
+        {
+          "rowsExamined": 5477,
+          "serverMs": 2.912842,
+          "reasonCode": null
+        },
+        {
+          "rowsExamined": 5477,
+          "serverMs": 3.029839,
+          "reasonCode": null
+        },
+        {
+          "rowsExamined": 5477,
+          "serverMs": 3.039297,
+          "reasonCode": null
+        },
+        {
+          "rowsExamined": 5477,
+          "serverMs": 2.995757,
+          "reasonCode": null
+        }
+      ],
+      "counters": {
+        "status": "COMPLETE",
+        "rowsExaminedSamples": 8,
+        "serverMsSamples": 8,
+        "reasons": []
+      }
+    }
+  },
+  "plans": {
+    "before": {
+      "query_block": {
+        "select_id": 1,
+        "cost_info": {
+          "query_cost": "40356.53"
+        },
+        "grouping_operation": {
+          "using_temporary_table": true,
+          "using_filesort": false,
+          "table": {
+            "table_name": "trips",
+            "access_type": "ALL",
+            "rows_examined_per_scan": 366666,
+            "rows_produced_per_join": 366666,
+            "filtered": "100.00",
+            "cost_info": {
+              "read_cost": "3689.93",
+              "eval_cost": "36666.60",
+              "prefix_cost": "40356.53",
+              "data_read_per_join": "131M"
+            },
+            "used_columns": [
+              "id",
+              "route_code",
+              "trip_day"
+            ],
+            "attached_condition": "(year(`main_year`.`trips`.`trip_day`) = 2021)"
+          }
+        }
+      }
+    },
+    "after": {
+      "query_block": {
+        "select_id": 1,
+        "cost_info": {
+          "query_cost": "3308.15"
+        },
+        "grouping_operation": {
+          "using_temporary_table": true,
+          "using_filesort": false,
+          "table": {
+            "table_name": "trips",
+            "access_type": "range",
+            "possible_keys": [
+              "ix_trip_day"
+            ],
+            "key": "ix_trip_day",
+            "used_key_parts": [
+              "trip_day"
+            ],
+            "key_length": "4",
+            "rows_examined_per_scan": 5477,
+            "rows_produced_per_join": 5477,
+            "filtered": "100.00",
+            "index_condition": "((`main_year`.`trips`.`trip_day` >= DATE'2021-01-01') and (`main_year`.`trips`.`trip_day` < DATE'2022-01-01'))",
+            "cost_info": {
+              "read_cost": "2760.46",
+              "eval_cost": "547.70",
+              "prefix_cost": "3308.16",
+              "data_read_per_join": "1M"
+            },
+            "used_columns": [
+              "id",
+              "route_code",
+              "trip_day"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "independent": {
+    "before": {
+      "rowsExamined": 300004,
+      "serverMs": 35.439217
+    },
+    "after": {
+      "rowsExamined": 5477,
+      "serverMs": 3.071963
+    }
+  },
+  "groups": [
+    "NULL\t1",
+    "R0\t76",
+    "R1\t75",
+    "R10\t75",
+    "R11\t75",
+    "R12\t75",
+    "R13\t75",
+    "R14\t75",
+    "R15\t75",
+    "R16\t75",
+    "R17\t75",
+    "R18\t75",
+    "R19\t75",
+    "R2\t75",
+    "R20\t75",
+    "R21\t75",
+    "R22\t75",
+    "R23\t75",
+    "R24\t75",
+    "R25\t75",
+    "R26\t75",
+    "R27\t75",
+    "R28\t75",
+    "R29\t75",
+    "R3\t75",
+    "R30\t75",
+    "R31\t75",
+    "R32\t75",
+    "R33\t75",
+    "R34\t75",
+    "R35\t75",
+    "R36\t75",
+    "R37\t75",
+    "R38\t75",
+    "R39\t75",
+    "R4\t75",
+    "R40\t75",
+    "R41\t75",
+    "R42\t75",
+    "R43\t75",
+    "R44\t75",
+    "R45\t75",
+    "R46\t75",
+    "R47\t75",
+    "R48\t75",
+    "R49\t75",
+    "R5\t75",
+    "R50\t75",
+    "R51\t75",
+    "R52\t75",
+    "R53\t75",
+    "R54\t75",
+    "R55\t75",
+    "R56\t75",
+    "R57\t75",
+    "R58\t75",
+    "R59\t75",
+    "R6\t75",
+    "R60\t75",
+    "R61\t75",
+    "R62\t75",
+    "R63\t75",
+    "R64\t75",
+    "R65\t75",
+    "R66\t75",
+    "R67\t75",
+    "R68\t75",
+    "R69\t75",
+    "R7\t75",
+    "R70\t75",
+    "R71\t75",
+    "R72\t75",
+    "R8\t75",
+    "R9\t75"
+  ],
+  "jarSha256": "2c67a0f468a53f1a81dd57fb536558cc269854cab07cb0bb15a78dd105889cd2"
+}

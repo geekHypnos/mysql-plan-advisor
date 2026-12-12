@@ -1,0 +1,90 @@
+{
+  "commit": "c12ae96ca63adac5eda38ca07b6d0fdf33a8552b",
+  "jarSha256": "33db63ca03369b90ce0023dc5a4150b9a25d1a5bc9a3217b7f4466ba5b2efb9c",
+  "controls": [
+    {
+      "input": "SELECT a.id FROM a LEFT JOIN b ON a.id=b.id WHERE b.id>0",
+      "checked": [
+        "JOI.003",
+        "JOI.004"
+      ],
+      "fixed": [],
+      "local": []
+    },
+    {
+      "input": "SELECT a.id FROM a LEFT JOIN b ON a.id=b.id WHERE b.id IS NULL",
+      "checked": [
+        "JOI.003",
+        "JOI.004"
+      ],
+      "fixed": [],
+      "local": []
+    },
+    {
+      "input": "SELECT a.id FROM a JOIN b ON a.id=b.id",
+      "checked": [
+        "JOI.003",
+        "JOI.004"
+      ],
+      "fixed": [],
+      "local": []
+    },
+    {
+      "input": "USE db",
+      "checked": [
+        "LIT.004"
+      ],
+      "fixed": [],
+      "local": []
+    },
+    {
+      "input": "USE db;",
+      "checked": [
+        "LIT.004"
+      ],
+      "fixed": [],
+      "local": []
+    },
+    {
+      "input": "SHOW TABLES",
+      "checked": [
+        "LIT.004"
+      ],
+      "fixed": [],
+      "local": []
+    },
+    {
+      "input": "CREATE TABLE t(c VARCHAR(12)) COLLATE=latin1_bin",
+      "checked": [
+        "TBL.008"
+      ],
+      "fixed": [],
+      "local": []
+    },
+    {
+      "input": "CREATE TABLE t(c VARCHAR(12) COLLATE latin1_bin)",
+      "checked": [
+        "TBL.008"
+      ],
+      "fixed": [],
+      "local": []
+    },
+    {
+      "input": "CREATE TABLE t(c INT)",
+      "checked": [
+        "COL.007",
+        "TBL.008"
+      ],
+      "fixed": [],
+      "local": []
+    },
+    {
+      "input": "CREATE TABLE t(a BLOB,b TEXT,c TEXT)",
+      "checked": [
+        "COL.007"
+      ],
+      "fixed": [],
+      "local": []
+    }
+  ]
+}

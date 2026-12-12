@@ -1,0 +1,185 @@
+{
+  "files": {
+    "benchmarks/business-sql/acceptance/2026-12-12-auto-optimization/callbacks.json": {
+      "originalSha256": "7b35cfa63f9334a9ff56dda081d9d2342dfaf1f0277a54182d809ab4bc8cd622",
+      "publicSha256": "1aeed5bb4ef06b788f5963efad29dfec8f8eaa373e67bb8e3b3834575ddd0de6"
+    },
+    "benchmarks/business-sql/acceptance/2026-12-12-auto-optimization/isolated.json": {
+      "originalSha256": "fb601428ab20311dc7fe24622340c3e49e5515220d3c0c95c59306486dc90d4e",
+      "publicSha256": "7954a899107eb0b98fc2cd0a81a1d9a010487d0bbcd2d100a2f79229fa29193f"
+    },
+    "benchmarks/business-sql/acceptance/2026-12-12-auto-optimization/ledger/balance-controls/diagnostic-pairs.json": {
+      "originalSha256": "f33f5120fade6f4cf722816e51cf54ac06fab212d87a91e52ee4f2cc49c71112",
+      "publicSha256": "bffeadebba91a1a9d3de5cb44f906b4f692951d42394b6ed88e5e5cdfb14c973"
+    },
+    "benchmarks/business-sql/acceptance/2026-12-12-auto-optimization/ledger/release-rows.json": {
+      "originalSha256": "15b6bd9d9114955ba58ccde2d48d67e28866586acdd39d1365fc87ed9cf081ed",
+      "publicSha256": "76343679775435909a9a60d06942e6964bb00a3a9dfd98ccb755c804b6861d36"
+    },
+    "benchmarks/business-sql/acceptance/2026-12-12-auto-optimization/offline-repeat.json": {
+      "originalSha256": "654a991ae8d212349e7fb83cff0a03ca2c4251ec806db33a4a4ac30e2e6ba23e",
+      "publicSha256": "b6bcca20a88ccefab3707701f01cef28b7bf108a5c94bcd2f98d3c50847a4fe5"
+    },
+    "benchmarks/business-sql/acceptance/2026-12-12-auto-optimization/regression.json": {
+      "originalSha256": "1ad22e47080110bbef54bf70bcb248dbb31c2b80de22a32e7cad77aa5a4cfc89",
+      "publicSha256": "8fe4d6d20275172e5a579cab541ae01678937a57de134928b0ac9d1c9175cbda"
+    },
+    "benchmarks/business-sql/acceptance/2026-12-12-ddl-locations/callbacks.json": {
+      "originalSha256": "aef1cbdafae4872523aafbb28f6a8a3e073af9053a606cb9f5048cebb2b65835",
+      "publicSha256": "35eee7f5892cefaa713bcdaaa626f9bb565b42e7c7e2724374b23622c25bb128"
+    },
+    "benchmarks/business-sql/acceptance/2026-12-12-ddl-locations/isolated.json": {
+      "originalSha256": "082d690d30e4338e37d2b79a985d59b2339998adf5c2c6989f2280fcf153c575",
+      "publicSha256": "c816b490e8e427888f6cfbea12f96308ca32fc1bf8952b4b1eaf5cc39ca462fa"
+    },
+    "benchmarks/business-sql/acceptance/2026-12-12-ddl-locations/ledger/balance-controls/diagnostic-pairs.json": {
+      "originalSha256": "638dd7b1531862ed33fe9abaaa1a94f283d4832dd7e56c33a620a2b17adf4b90",
+      "publicSha256": "3e2e944d22cb31ea6bab09dedcf70f226a2afef3fade3d1f80698be6af63b1fd"
+    },
+    "benchmarks/business-sql/acceptance/2026-12-12-ddl-locations/ledger/release-rows.json": {
+      "originalSha256": "72e809480248ae2955ebd2d8adba9067c8656c6db2dea5d1d242df5afbaf95f8",
+      "publicSha256": "b8433e02b69de40e41951fedc494d8810e930a1851ffd4e926b44bfacab18459"
+    },
+    "benchmarks/business-sql/acceptance/2026-12-12-ddl-locations/offline-repeat.json": {
+      "originalSha256": "f70be7e025127ce547659aeb1703be1df394447d0583b9adc63113d7007741a4",
+      "publicSha256": "0c5d20399bb863350a4f4d5394180143370d6b8e8df83ee869041c498ce5b796"
+    },
+    "benchmarks/business-sql/acceptance/2026-12-12-ddl-locations/regression.json": {
+      "originalSha256": "6cf3d8ccc74650fa9917c5f7327c67006c58b5ac5a2776820ece79e566f970db",
+      "publicSha256": "ec5bc5a546dd6dccaa0e2537a948696c5409d0b1f1074335497954364f0c25c4"
+    },
+    "benchmarks/business-sql/acceptance/2026-12-12-index-effects/isolated.json": {
+      "originalSha256": "b5d80ce8eb2922af0c11231c2436f9358b59275c86ade8abd878e1359c31be3a",
+      "publicSha256": "756488d110c1a6802e8a982f2cc154ba6909bdea00784c719c8fa83445c62360"
+    },
+    "benchmarks/business-sql/acceptance/2026-12-12-index-effects/ledger/balance-controls/diagnostic-pairs.json": {
+      "originalSha256": "68474980efc2c3256022263f894856a686ff6cfce488c4409eb59128b6e9fdf3",
+      "publicSha256": "be8d719d44ddcdfcf23cf50838d6cffd2e9faa807c03b72c8fc8ef5972f7a318"
+    },
+    "benchmarks/business-sql/acceptance/2026-12-12-index-effects/ledger/release-rows.json": {
+      "originalSha256": "d35adb696f201ad36861cc2e7dc73ef7cbe12d5fcf79f5e8745da9b1323e548b",
+      "publicSha256": "1b3c68f21dd4efde5bdaf4f8ad10fdef697c3f0bac1c8a909962666d5e292b38"
+    },
+    "benchmarks/business-sql/acceptance/2026-12-12-index-effects/offline-repeat.json": {
+      "originalSha256": "854441822f7e6dae94da128cd439e4e087afb4fe951fb043405a8c3c34891319",
+      "publicSha256": "96318876712b6398e0ba58b0321d4dcf2ed2074383a0bc9dfa2b24b1dcae8a47"
+    },
+    "benchmarks/business-sql/acceptance/2026-12-12-index-effects/regression.json": {
+      "originalSha256": "bc8e305f952c9afe04295d9a18d0b2c0f74f1e6e0d92fdb4bca9f58a76a08f2c",
+      "publicSha256": "dd714eab0e1dc3fa66195a30019e7c4dd0e23e8eae662c9ced2221ba9ff6cebf"
+    },
+    "benchmarks/business-sql/acceptance/2026-12-12-join-edges/isolated.json": {
+      "originalSha256": "652aa00bfaf278dfaac6aca04a862b805b30db46cdbdd9763eee2becca857e0f",
+      "publicSha256": "b12c4ed0800901a3744036ffe88cf58e85de3803d82d6f7247ede3f0f927c21a"
+    },
+    "benchmarks/business-sql/acceptance/2026-12-12-join-edges/ledger/balance-controls/diagnostic-pairs.json": {
+      "originalSha256": "afe69c437fea00f61b7255e568058d017a17eccca3734437cfbc776bc31bb7e3",
+      "publicSha256": "dda369c9ac44e919dbcc3ba668d7ecaf2d222e49136a5680f93c643f0df5eb5b"
+    },
+    "benchmarks/business-sql/acceptance/2026-12-12-join-edges/ledger/release-rows.json": {
+      "originalSha256": "05d8ef3ab44b35f54952610c86677e267cc3a134a0201e4415319708b3fc533b",
+      "publicSha256": "6737bcc93d918aacd6482ff7070fd24ce2d5218d36736ffecfb795791dce46a8"
+    },
+    "benchmarks/business-sql/acceptance/2026-12-12-join-edges/offline-repeat.json": {
+      "originalSha256": "4efe0f20e3274ef56fff5abc5ac81e3aa51e14a3acfe8bc59a245bd8beaa43e9",
+      "publicSha256": "bae12d962bf866687df77876f4bca89ce572829c93951044a536433e59c72cfa"
+    },
+    "benchmarks/business-sql/acceptance/2026-12-12-join-edges/regression.json": {
+      "originalSha256": "76b6fabf20f304c04d9b30afa32d11f96c410d173390b82800a41642c51d4ef1",
+      "publicSha256": "16c04fb6546908db70822253e53fac85a80550add37db0f2fa5d6813ba89e3fb"
+    },
+    "benchmarks/business-sql/acceptance/2026-12-12-registry/isolated.json": {
+      "originalSha256": "8e4b6cb9012f3440c47572b53e7e5a250ed4d41e80cbcff73c20d0eb9e7f4fe4",
+      "publicSha256": "afa989a6db336a984edf4b26798a5acd2f0711b5aab94a1d7e0f840852b4aa39"
+    },
+    "benchmarks/business-sql/acceptance/2026-12-12-registry/ledger/balance-controls/diagnostic-pairs.json": {
+      "originalSha256": "57d2caaa323ab6db25c41c4218a4c0451bac4839f1b3daf29fca20be5500f910",
+      "publicSha256": "394ecef02b541ddf56d485aa6f8caf12e579fc519b6bdfcce64f355a76ef9e8c"
+    },
+    "benchmarks/business-sql/acceptance/2026-12-12-registry/ledger/release-rows.json": {
+      "originalSha256": "ded8894f3c448459de9c9905d501be9874ad527ec283a3a1e34f55e0e9b2dea3",
+      "publicSha256": "863423a9f889643981cb870a317164e0c32d1c46fb561761e7a4bf5d6293c950"
+    },
+    "benchmarks/business-sql/acceptance/2026-12-12-registry/offline-repeat.json": {
+      "originalSha256": "3a13a5b8bea7ad1338a3546ed1ae877c5cb85e19b493c62542be952052e20d9d",
+      "publicSha256": "74778a0c80c68655ea056aa813c40760c59a0fe61b11db32aa804de356049a0d"
+    },
+    "benchmarks/business-sql/acceptance/2026-12-12-release-audit/offline-repeat.json": {
+      "originalSha256": "364edd6187d39558019e4b8228f8c8e05472889e023662f7258bdc9d2600f42f",
+      "publicSha256": "fede1dbaacb31416d081c6464ad99215ffc29d103026bb9217787757f2fe2593"
+    },
+    "benchmarks/business-sql/acceptance/2026-12-12-select-projections/isolated.json": {
+      "originalSha256": "b480d24774fa02bfe5931d6548543326dde22080f38aa991231b78cac01ab4e9",
+      "publicSha256": "983f3c10b7ee1c967ba4372611c69f4aac43b8b96d5d1dca0e8516d6209424d7"
+    },
+    "benchmarks/business-sql/acceptance/2026-12-12-select-projections/ledger/balance-controls/diagnostic-pairs.json": {
+      "originalSha256": "cc4fcc507e06f8ac5433a3beaf4761faf4eda9fe34c978fb5c2778b2aa60902f",
+      "publicSha256": "452af6d6ae8cb0173bbd070aad40a300c838adbee26942b3d502cfff6d04a24c"
+    },
+    "benchmarks/business-sql/acceptance/2026-12-12-select-projections/ledger/release-rows.json": {
+      "originalSha256": "7e55a01a7845c85c4b1c6e6eb1b14ebe035ca4503d3b0b83ac5eb7383a9a8dbb",
+      "publicSha256": "1d2f5737393707f17629bf971e699bef11af16eb61eab6599ebd1d4511dcb745"
+    },
+    "benchmarks/business-sql/acceptance/2026-12-12-select-projections/offline-repeat.json": {
+      "originalSha256": "94e5daf456ce77b8ca22dce62ff36362b1a14e36253d011ef459af5662b807e9",
+      "publicSha256": "31eef7a3ee744147a96a5e88af6ec6d9cbcd7b86c49a29dd55df98a6875aef4e"
+    },
+    "benchmarks/business-sql/acceptance/2026-12-12-workload/isolated.json": {
+      "originalSha256": "693cd69847c96d975520057d25eb56a6844b0a9495d649306de94901c7c30974",
+      "publicSha256": "dd2143153c5c766eb960982e3ea71b492165194ad4b2595f420a246bac00efc4"
+    },
+    "benchmarks/business-sql/acceptance/2026-12-12-workload/ledger/balance-controls/diagnostic-pairs.json": {
+      "originalSha256": "4df42417ca90febbe573eccca9d2bc2d0593c25cb57a67791714351712d978de",
+      "publicSha256": "b10490d8c744cafd3469398b648ec4102dc833f12ba5030688a65f68cabbda6a"
+    },
+    "benchmarks/business-sql/acceptance/2026-12-12-workload/ledger/release-rows.json": {
+      "originalSha256": "9c9fbc2abf1009631a1d8edf63f4cac47518906b97c69bb1c0ca9f13fa4dd90a",
+      "publicSha256": "0d868472cd3ef57caddc6f4331c2699d468f47e325775a8799d21bdd384ee9fe"
+    },
+    "benchmarks/business-sql/acceptance/2026-12-12-workload/offline-repeat.json": {
+      "originalSha256": "33ac343c89098cfa03940dfc9b962d8901a31b06d9ccd9b32a634407606369f9",
+      "publicSha256": "461754f7b2489855f25ba66e6a8e8f27a6d01888e25aa258574d5af3766125d8"
+    },
+    "benchmarks/business-sql/acceptance/2026-12-12-workload/regression.json": {
+      "originalSha256": "ca9a35ff0f7b71397b79d44f8c802f77e62ffc884f4742708205f1e5617a503e",
+      "publicSha256": "564b82fae8626dda54f98ac705e6021084fb5708149776e6375cbf5bf6c7fe41"
+    },
+    "benchmarks/business-sql/acceptance/2026-12-12-write-projection/isolated.json": {
+      "originalSha256": "80ae8523b222651aa5638d60821c6467d7bea32db5e4befdb79e7ec6523f4f06",
+      "publicSha256": "7137d36cbc881cd3326e7b15e728c409c7fa7e475ac40a2ee85d131e6a98d723"
+    },
+    "benchmarks/business-sql/acceptance/2026-12-12-write-projection/ledger/balance-controls/diagnostic-pairs.json": {
+      "originalSha256": "b36dc886a632b1bf1750d9b7eb3c7c6ded5eece2fb04ec6f7bd01831ea20957f",
+      "publicSha256": "e6917ea9980e9304639863881a7cd83db07cf9ccd41d8a203fa61cea83fa5ef0"
+    },
+    "benchmarks/business-sql/acceptance/2026-12-12-write-projection/ledger/release-rows.json": {
+      "originalSha256": "6c68419a2b02058f440641841bd7c31198d8d606e89d0db3235d2c07b4dbbed6",
+      "publicSha256": "85d267bf9de05108eaae26db28c1bced655d0246970a7b63bde83c9e4dab76ae"
+    },
+    "benchmarks/business-sql/acceptance/2026-12-12-write-projection/offline-repeat.json": {
+      "originalSha256": "11d29b7ceee4d25f62bd78b1e0a6a1983e7ac22e23f276c40815797648811e33",
+      "publicSha256": "82f0d6e24efc7736e0557e387cff7e8f4510ea1ef899bdd91fc1ec5c5f0db4d3"
+    },
+    "benchmarks/business-sql/parity/balance-controls/diagnostic-pairs.json": {
+      "originalSha256": "7771db9e114953837cd4fd5643f56ddbc6d951e10c9583caec875a182ef352b1",
+      "publicSha256": "8ed4b7e0c34db141f53b78dd4d4fa58dc42775b044d799e3c0240649a250877e"
+    },
+    "benchmarks/business-sql/parity/check_diagnostic_pairs.py": {
+      "originalSha256": "d784b4d8f81fdc7eca29f6e411d440330a3165cec208ae809578517d0a2c5022",
+      "publicSha256": "dfad718c5dd5f86435bbc51882294413c1355c1b96eb6c4d69d598563d91db0b"
+    },
+    "benchmarks/business-sql/parity/release-rows.json": {
+      "originalSha256": "0bf54e2982f6c1830ddf857d1668eb76742d2c4a1c8dbb3d88d422f8afb7a291",
+      "publicSha256": "b628eb90961487654426dadca9c73e2b0924dfb20334614a41a226a226714b46"
+    },
+    "src/test/java/advisor/cli/FixedPositionTest.java": {
+      "originalSha256": "7e9bba8f6affd376f385a86e1ca7b73e643931736fb95418f30268e1433423b1",
+      "publicSha256": "4cf15aa44c104c7a093f9206ba1676507e359fdf2fc18b95409b444af1fa3f9d"
+    },
+    "src/test/java/advisor/core/LiteralAndCountReviewTest.java": {
+      "originalSha256": "efff1c13419aaadff2640d5e6e18cee599f0344225cc6b936e3897a507835420",
+      "publicSha256": "cbdbba10c2d94380c41495390f9499c0f08c9a6ad8d03f29de261e0ddbbbf79c"
+    }
+  },
+  "scope": "LIT.001 documentation-only synthetic inputs and derived digest references. Public copies are not original archive bytes."
+}

@@ -7,13 +7,13 @@ import net.sf.jsqlparser.schema.*;
 import net.sf.jsqlparser.statement.create.table.CreateTable;
 import net.sf.jsqlparser.statement.update.Update;
 
-/** Inspect SET targets, not columns read on its RHS or in a filter. Never run the UPDATE. */
+/** Native checks SET targets; the fixed callback also inspects SET reads. Neither executes the UPDATE. */
 final class UpdateKeyReview {
-    private record Target(Column column,Table qualifiedOwner){}
+    private record Target(Column column,Table qualifiedOwner,boolean read){}
     private record Definition(Set<String> columns,Set<String> primary){}
 
-    static List<Finding> inspect(Connection c,String sql){return prepare(sql,false).inspect(c);}
-    static MysqlAdvisor.PreparedMetadataAudit prepare(String sql,boolean localOnly){
+    static List<Finding> inspect(Connection c,String sql){return prepare(sql,false,false).inspect(c);}
+    static MysqlAdvisor.PreparedMetadataAudit prepare(String sql,boolean localOnly,boolean fixedOperands){
         if(sql==null || sql.contains("/*!") || sql.contains("/*+") || !(OfflineInput.single(sql) instanceof Update u)
                 || u.getTable()==null || u.getFromItem()!=null || !SelectGuard.list(u.getJoins()).isEmpty()
                 || !SelectGuard.list(u.getWithItemsList()).isEmpty() || u.getReturningClause()!=null)
@@ -22,23 +22,25 @@ final class UpdateKeyReview {
         for(var t=parser.getNextToken();t.kind!=0;t=parser.getNextToken())
             if("?".equals(t.image))throw new UnboundParameterException();
         var tables=new ArrayList<Table>();
-        tables.add(u.getTable());
+        tables.add(bindingTable(u.getTable()));
         for(var j:SelectGuard.list(u.getStartJoins())){
             if(!(j.getRightItem() instanceof Table t) || u.getLimit()!=null || !SelectGuard.list(u.getOrderByElements()).isEmpty())
                 throw unsupported();
-            tables.add(t);
-        }
-        for(var t:tables){
-            if(!t.getFullyQualifiedName().matches("[A-Za-z_][A-Za-z_0-9]*(\\.[A-Za-z_][A-Za-z_0-9]*)?"))throw unsupported();
-            SelectGuard.id(QueryScope.visibleName(t));
+            tables.add(bindingTable(t));
         }
         if(localOnly && new net.sf.jsqlparser.util.TablesNamesFinder<Void>().getTables(u).stream().anyMatch(t->t.contains(".")))throw unsupported();
         StarExpansion.checkNames(tables);
         var targets=new ArrayList<Target>();
-        for(var set:u.getUpdateSets())for(var col:set.getColumns()){
-            SelectGuard.id(col.getColumnName());
-            var owner=col.getTable()!=null?StarExpansion.bind(col.getTable(),tables):tables.size()==1?tables.getFirst():null;
-            targets.add(new Target(col,owner));
+        for(var set:u.getUpdateSets())for(var col:set.getColumns())targets.add(target(col,tables,false));
+        if(fixedOperands){
+            var reads=new net.sf.jsqlparser.expression.ExpressionVisitorAdapter<Void>(){
+                @Override public <S> Void visit(Column c,S context){targets.add(target(c,tables,true));return null;}
+                @Override public <S> Void visit(net.sf.jsqlparser.statement.select.Select sub,S context){throw unsupported();}
+                @Override public <S> Void visit(net.sf.jsqlparser.statement.select.ParenthesedSelect sub,S context){
+                    throw unsupported(); // its names do not belong to the outer SET scope
+                }
+            };
+            for(var set:u.getUpdateSets())for(var expr:set.getValues())expr.accept(reads,null);
         }
         if(targets.isEmpty())throw unsupported();
 
@@ -46,11 +48,28 @@ final class UpdateKeyReview {
         // resolve on exactly one instance; merged USING/NATURAL names are not writable proof.
         return c->boundTargets(c,sql,tables,targets);
     }
+    // Bind on decoded identifier components, never on an optionally quoted SQL
+    // fragment. Keep the original Column for exact source locations.
+    private static Target target(Column col,List<Table> tables,boolean read){
+        identifier(col.getColumnName());
+        var owner=col.getTable()!=null?StarExpansion.bind(bindingTable(col.getTable()),tables):tables.size()==1?tables.getFirst():null;
+        return new Target(col,owner,read);
+    }
+    private static String identifier(String spelling){
+        return SelectGuard.id(TableUniqueness.unquote(spelling));
+    }
+    private static Table bindingTable(Table original){
+        if(original.getNameParts().isEmpty() || original.getNameParts().size()>2)throw unsupported();
+        String name=identifier(original.getName());
+        var t=original.getSchemaName()==null?new Table(name):new Table(identifier(original.getSchemaName()),name);
+        if(original.getAlias()!=null)t.setAlias(new net.sf.jsqlparser.expression.Alias(identifier(original.getAlias().getName())));
+        return t;
+    }
     private static List<Finding> boundTargets(Connection c,String sql,List<Table> tables,List<Target> targets){
         var definitions=new HashMap<String,Definition>();
         var hits=new ArrayList<Finding>();
         for(var target:targets){
-            String name=target.column().getColumnName();
+            String name=identifier(target.column().getColumnName());
             Definition match=null;
             for(var t:target.qualifiedOwner()==null?tables:List.of(target.qualifiedOwner())){
                 var def=definitions.computeIfAbsent(t.getFullyQualifiedName(),k->definition(c,k));
@@ -59,7 +78,12 @@ final class UpdateKeyReview {
                 match=def;
             }
             if(match==null)throw unsupported();
-            if(match.primary().contains(name))hits.add(new Finding("CLA.016",Finding.Severity.WARNING,"UPDATE 给主键列赋值。",
+            if(match.primary().contains(name) && target.read()){
+                var e=OfflineInput.fragment(sql,target.column());
+                hits.add(new Finding("CLA.016",Finding.Severity.INFO,"SET 表达式读取了主键。",
+                        List.of(Evidence.sql(e.span(),"primary_key_read_in_set",e.value(),"sql")),
+                        "固定规则也检查 SET 右侧：该位置仅读取主键，不表示修改了键值。"));
+            }else if(match.primary().contains(name))hits.add(new Finding("CLA.016",Finding.Severity.WARNING,"UPDATE 给主键列赋值。",
                     List.of(OfflineInput.fragment(sql,target.column())),"确认键值变更是否必要，并检查重复键、外键与锁定影响。"));
         }
         return List.copyOf(hits);

@@ -106,6 +106,18 @@ final class GroupedHaving {
     }
     static OfflineSqlCandidate push(Connection c,String sql,PlainSelect p,Table table){
         if(c==null)throw new IllegalArgumentException("分组 HAVING 前移需要当前会话的基础表列元数据。");
+        return prepare(sql,p,table).apply(c);
+    }
+    static java.util.function.Function<Connection,OfflineSqlCandidate> prepare(String sql,PlainSelect p,Table table){
+        return prepare(sql,p,table,false);
+    }
+    static OfflineSqlCandidate preview(String sql){
+        if(sql==null || sql.length()>10000 || !(OfflineInput.single(sql) instanceof PlainSelect p) || p.getHaving()==null ||
+                p.getGroupBy()==null || p.getLimit()!=null || !(p.getFromItem() instanceof Table t) ||
+                !SelectGuard.list(p.getJoins()).isEmpty())throw unsupported();
+        return prepare(sql,p,t,true).apply(null);
+    }
+    private static java.util.function.Function<Connection,OfflineSqlCandidate> prepare(String sql,PlainSelect p,Table table,boolean preview){
         var owner=table.getAlias()==null?table.getName():table.getAlias().getName();
         var keys=new HashSet<String>();var aliases=new HashSet<String>();
         if(p.getGroupBy().getGroupByExpressionList()==null)throw unsupported();
@@ -145,6 +157,23 @@ final class GroupedHaving {
         }
         if(group<0 || having<=group || !SelectGuard.tokens(sql.substring(afterHaving,end)).equals(SelectGuard.tokens(checkedHaving)))throw unsupported();
         SelectGuard.parseForGroupedHaving(sql.substring(0,having)+sql.substring(end));
+        final int groupAt=group,havingAt=having,endAt=end;
+        if(preview){
+            var functions=new ArrayList<Aggregate>();
+            filter(p.getHaving(),owner,keys,Set.of(),functions);
+            if(!functions.isEmpty())throw unsupported();
+            var span=ParsedQuery.extent(sql,p.getHaving());var raw=sql.substring(span.start(),span.end());
+            if(!SelectGuard.tokens(raw).equals(SelectGuard.tokens(checkedHaving)))throw unsupported();
+            String term=p.getWhere()!=null && p.getHaving() instanceof OrExpression?"("+raw+")":raw;
+            String candidate=splice(sql,p,group,having,end,List.of(term),List.of());
+            return ignored->new OfflineSqlCandidate("having",candidate,"SEMANTICS_CHANGE_PREVIEW",
+                    List.of(Evidence.sql(span,"unverified_group_predicate",raw,"sql")),
+                    List.of("仅按分组键的位置前移条件；没有验证列类型、排序规则或分组代表值，结果可能改变。仅离线预览。"));
+        }
+        return c->build(c,sql,p,table,owner,keys,aliases,aggregates,groupAt,havingAt,endAt);
+    }
+    private static OfflineSqlCandidate build(Connection c,String sql,PlainSelect p,Table table,String owner,
+            Set<String> keys,Set<String> aliases,List<Aggregate> aggregates,int group,int having,int end){
         String tableName=table.getFullyQualifiedName();
         var types=new TreeMap<String,String>(String.CASE_INSENSITIVE_ORDER);
         var meta=MetadataReader.forComparisons(c,Set.of(tableName));
@@ -187,6 +216,10 @@ final class GroupedHaving {
             }else kept.add(raw);
         }
         if(moved.isEmpty())throw new IllegalArgumentException("没有可前移的分组键条件：聚合、混合 OR 或类型未证明。");
+        return new OfflineSqlCandidate("having",splice(sql,p,group,having,end,moved,kept),"PENDING_VALIDATION",evidence,
+                List.of("仅前移直接分组键的同类型比较、区间、常量列表或 NULL 检验；文本需证明逐值相同，聚合条件保留。"));
+    }
+    private static String splice(String sql,PlainSelect p,int group,int having,int end,List<String> moved,List<String> kept){
         String head=sql.substring(0,group);
         if(p.getWhere()==null)head+="WHERE ";
         else{
@@ -198,7 +231,6 @@ final class GroupedHaving {
         if(!kept.isEmpty())candidate+=" HAVING "+String.join(" AND ",kept);
         var suffix=sql.substring(end);
         if(!suffix.isEmpty() && !suffix.startsWith(";"))candidate+=" ";
-        return new OfflineSqlCandidate("having",candidate+suffix,"PENDING_VALIDATION",evidence,
-                List.of("仅前移直接分组键的同类型比较、区间、常量列表或 NULL 检验；文本需证明逐值相同，聚合条件保留。"));
+        return candidate+suffix;
     }
 }

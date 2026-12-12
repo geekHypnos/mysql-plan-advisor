@@ -1,0 +1,4 @@
+{"columnsBeforeMetadata":["id"],"sql":"UPDATE t SET id=2 WHERE v=1"}
+{"columnsBeforeMetadata":["v","id"],"sql":"UPDATE t SET v=id WHERE v=1"}
+{"columnsBeforeMetadata":["v"],"sql":"UPDATE t SET v=1 WHERE id=1"}
+{"columnsBeforeMetadata":["id"],"sql":"UPDATE `t` a JOIN t b ON a.id=b.id SET `b`.`id`=2"}

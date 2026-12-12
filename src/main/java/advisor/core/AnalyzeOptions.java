@@ -2,7 +2,16 @@ package advisor.core;
 
 /** Heuristic screening thresholds, inclusive at both boundaries. */
 public record AnalyzeOptions(long minScanRows, double maxFilteredPercent, long minOffset,int maxIndexColumnBytes,int maxIndexBytes,
-                             int maxIndexColumns) {
+                             int maxIndexColumns,boolean fixedSortPolicy) {
+    public AnalyzeOptions(long rows,double filtered,long offset,int columnBytes,int indexBytes,int columns){
+        this(rows,filtered,offset,columnBytes,indexBytes,columns,false);
+    }
+    public AnalyzeOptions withFixedSortPolicy(){
+        return withFixedSortPolicy(maxIndexColumns);
+    }
+    public AnalyzeOptions withFixedSortPolicy(int columns){
+        return new AnalyzeOptions(minScanRows,maxFilteredPercent,minOffset,maxIndexColumnBytes,maxIndexBytes,columns,true);
+    }
     public static final AnalyzeOptions DEFAULT = new AnalyzeOptions(1000, 10.0);
 
     public AnalyzeOptions(long rows,double filtered){this(rows,filtered,10_000);}

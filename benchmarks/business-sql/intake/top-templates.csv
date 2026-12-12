@@ -1,0 +1,1 @@
+template_id,schema_id,fingerprint_id,calls,total_ms,input_kind,source_basis,sanitized_sql_ref,plan_ref,online_guard,online_guard_basis,sql_hit,sql_hit_basis,plan_hit,plan_hit_basis,full_rewrite,full_rewrite_basis,repro_sql_ref,repro_basis,schema_ref,representative_basis

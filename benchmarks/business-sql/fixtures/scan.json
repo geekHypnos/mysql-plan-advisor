@@ -1,0 +1,1 @@
+{"query_block":{"table":{"table_name":"items","access_type":"ALL","rows_examined_per_scan":100000}}}

@@ -1,0 +1,1 @@
+SELECT a.id FROM items a,items b,items c,items d WHERE a.id<d.id

@@ -1,0 +1,150 @@
+{
+  "commit": "44dc676879a470120e39e39593083854e4248987",
+  "source_sha256": {
+    "003/query_class_metrics": "506d342777095b6e2d2aad402f79017ca290c879b949ae538b3b678721e81aee",
+    "003/query_global_metrics": "9c977eeb9f243c831f4948cb625c18dde96a90b35297f5afb5568af9c1f2706c",
+    "003/query_classes": "d8ea389210b4a8add600108ae7cc8934abe2f6c960ad0d58a474afc8558eb6c4",
+    "003/query_examples": "b8f5edfbaa1e83cdb340147e1222603488cbf8128ee21e75c2a9e6161fbbf6d3",
+    "july1-7/query_classes": "b41ed893992663e9ce9e9557c6ee5a87db273f9ed833cd9fdc0e5a7ce5c48c91",
+    "july1-7/query_class_metrics": "bb0a3c8af71e8534492ff47e9bf9240aea00cb12692c65b27e0e25da462b988d"
+  },
+  "global_buckets": 2016,
+  "class_buckets": 20160,
+  "global_calls": 285225591,
+  "published_class_calls": 230439235,
+  "published_classes": 119,
+  "scope_classes": 29,
+  "scope_daily": {
+    "2013-07-01": [
+      20193353,
+      "2138379.903000"
+    ],
+    "2013-07-02": [
+      34181102,
+      "3066086.498000"
+    ],
+    "2013-07-03": [
+      33784905,
+      "3325863.562000"
+    ],
+    "2013-07-04": [
+      36501394,
+      "3677412.045000"
+    ],
+    "2013-07-05": [
+      56023845,
+      "5097864.212000"
+    ],
+    "2013-07-06": [
+      19938770,
+      "2156057.891000"
+    ],
+    "2013-07-07": [
+      25724295,
+      "2194524.311000"
+    ]
+  },
+  "selected_calls": 226331714,
+  "examples": {
+    "Q1559": {
+      "example_ts": "2013-07-01 00:01:33",
+      "period": "2013-07-01 00:00:00",
+      "sql_sha256": "6eaece561f7355377befa95ec02df33fb68f58abb1c3adff397356b1673ff8b4"
+    },
+    "Q1560": {
+      "example_ts": "2013-07-01 00:06:24",
+      "period": "2013-07-01 00:00:00",
+      "sql_sha256": "e908d8074d8b2c39f5658547613d6b187befc9d6c0ca2a59202d28e4514789b1"
+    },
+    "Q1563": {
+      "example_ts": "2013-07-01 00:00:50",
+      "period": "2013-07-01 00:00:00",
+      "sql_sha256": "06a63cd55501b5cf0f24394ccce53cc5be5683f08fd77801b7fee2cda748081e"
+    },
+    "Q1569": {
+      "example_ts": "2013-07-01 00:02:45",
+      "period": "2013-07-01 00:00:00",
+      "sql_sha256": "105ca256ea404398c334a39973b6cfbb16d63458dc1ccf69dc57dfcecadd4d13"
+    },
+    "Q1571": {
+      "example_ts": "2013-07-01 00:05:27",
+      "period": "2013-07-01 00:00:00",
+      "sql_sha256": "83fdee41708f49a799900de482982933ab0f961b11655e5d4705c7f49ca1f5dc"
+    },
+    "Q1609": {
+      "example_ts": "2013-07-01 20:59:25",
+      "period": "2013-07-02 00:00:00",
+      "sql_sha256": "10ba4c97223bf20643fa78687e73a49cfb3428ff7a3b8840fb6ec659435e34af"
+    },
+    "Q1582": {
+      "example_ts": "2013-07-01 00:04:28",
+      "period": "2013-07-01 00:00:00",
+      "sql_sha256": "b0f1fc86a3d05d50f14ca43fba0c11ea4e2c116390d2ff6ffd57170ac31122c3"
+    },
+    "Q5350": {
+      "example_ts": "2013-07-01 13:13:23",
+      "period": "2013-07-01 00:00:00",
+      "sql_sha256": "61fbe4a07dbd237ea4d7a165d11993fb3cb670188dcf0f6b0cdfc2c8f0766e19"
+    },
+    "Q1570": {
+      "example_ts": "2013-07-01 00:11:58",
+      "period": "2013-07-01 00:00:00",
+      "sql_sha256": "bf5b28121b5f34208be91e82da7f39b7925cda04c489480c85cfc179f7d9c4a3"
+    },
+    "Q1612": {
+      "example_ts": "2013-07-01 00:16:28",
+      "period": "2013-07-01 00:00:00",
+      "sql_sha256": "2a2d1ef2b0437a510b894885b24886d6953caa27b5a7226e8bab4caa68a289c8"
+    },
+    "Q1623": {
+      "example_ts": "2013-07-01 00:15:18",
+      "period": "2013-07-01 00:00:00",
+      "sql_sha256": "56cfc7eb49649a56404ca76f4dc7007dd6cc73d7990e6eee787f980d6e883e07"
+    },
+    "Q1671": {
+      "example_ts": "2013-07-01 10:20:49",
+      "period": "2013-07-01 00:00:00",
+      "sql_sha256": "8571d94c7a0c90e3bb3ea5f47d4619526a3f6a93a7b6069710559c0f7b0871c5"
+    },
+    "Q5351": {
+      "example_ts": "2013-07-01 13:13:27",
+      "period": "2013-07-01 00:00:00",
+      "sql_sha256": "b2a5519ed023fce99f5b42e27edfa13f06089aef2ad9742aa6069ac78cee06a3"
+    },
+    "Q5352": {
+      "example_ts": "2013-07-01 13:13:30",
+      "period": "2013-07-01 00:00:00",
+      "sql_sha256": "0aea58a08fd985089595974be236a297afc7f9c24798aec08fcfdac15b507003"
+    },
+    "Q1639": {
+      "example_ts": "2013-07-06 10:30:40",
+      "period": "2013-07-06 00:00:00",
+      "sql_sha256": "cc9b796ba79105d208871be6ceb584e05b99be344bc62a1cf04d86a25971ba1c"
+    },
+    "Q5353": {
+      "example_ts": "2013-07-01 13:12:28",
+      "period": "2013-07-01 00:00:00",
+      "sql_sha256": "5815a5b3690539ea2ff0b91ce21c310af74fcd94c303f1614a443b7a495bae5c"
+    },
+    "Q1668": {
+      "example_ts": "2013-07-01 00:26:03",
+      "period": "2013-07-01 00:00:00",
+      "sql_sha256": "659b1664218322d4a67808c188e127ce8126ecd629022e60a59b5b9b534c0008"
+    },
+    "Q1657": {
+      "example_ts": "2013-07-02 19:35:29",
+      "period": "2013-07-02 00:00:00",
+      "sql_sha256": "88a3458a79b3eec3148a34db2731cabd4d41df4eace5a2965a31e9757bf02b6b"
+    },
+    "Q1627": {
+      "example_ts": "2013-07-01 01:21:51",
+      "period": "2013-07-01 00:00:00",
+      "sql_sha256": "b6be67efe90d0bbf233f05dcede31dfe3cfe81ff8862ce9e5074f2989c7c2083"
+    },
+    "Q1629": {
+      "example_ts": "2013-07-01 19:33:17",
+      "period": "2013-07-01 00:00:00",
+      "sql_sha256": "2ecf3c387ad4009e0fe067bd3a7feda1e89e095d90904cd02fb84502aec365d3"
+    }
+  }
+}

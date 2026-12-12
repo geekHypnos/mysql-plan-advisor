@@ -1,0 +1,22 @@
+{
+  "empty": {},
+  "single": {
+    "IDX.001": {
+      "Summary": "为b库的t表添加索引",
+      "DDL": "ALTER TABLE `b`.`t` ADD INDEX ix_k0_tail (k0, tail) ;\n"
+    }
+  },
+  "grouped": {
+    "IDX.001": {
+      "Summary": "为a库的t表添加索引",
+      "DDL": "ALTER TABLE `a`.`t` ADD INDEX ix_k1_tail (k1, tail) ;\n"
+    },
+    "IDX.002": {
+      "Summary": "为b库的t表添加索引",
+      "DDL": "ALTER TABLE `b`.`t` ADD INDEX ix_k0_tail (k0, tail), ADD INDEX ix_k2_tail (k2, tail) ;\n"
+    }
+  },
+  "concatCollision": [
+    "IDX.001"
+  ]
+}

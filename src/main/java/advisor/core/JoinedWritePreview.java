@@ -31,7 +31,7 @@ final class JoinedWritePreview {
     }
     static String update(String sql,Update u,List<Evidence> evidence){
         var owners=owners(u.getTable(),u.getStartJoins());
-        return source(sql,u.getTable(),"UPDATE",assignments(u,owners,true),u.getWhere(),evidence);
+        return source(sql,u.getTable(),u.getStartJoins(),"UPDATE",assignments(u,owners,true),u.getWhere(),evidence);
     }
     static String assignments(Update u,Set<String> owners,boolean joined){
         var assignments=new StringJoiner(", ");
@@ -50,7 +50,7 @@ final class JoinedWritePreview {
         return col.getTable()==null?!joined:owners.contains(col.getTable().getFullyQualifiedName());
     }
     static String delete(String sql,Delete d,List<Evidence> evidence){
-        return source(sql,d.getTable(),"DELETE "+targets(d,owners(d.getTable(),d.getJoins()))+" FROM",null,d.getWhere(),evidence);
+        return source(sql,d.getTable(),d.getJoins(),"DELETE "+targets(d,owners(d.getTable(),d.getJoins()))+" FROM",null,d.getWhere(),evidence);
     }
     static String targets(Delete d,Set<String> owners){
         var seen=new HashSet<String>();
@@ -71,7 +71,7 @@ final class JoinedWritePreview {
         }
         return names;
     }
-    private static String source(String sql,Table base,String prefix,String assignments,Expression where,List<Evidence> evidence){
+    private static String source(String sql,Table base,List<Join> joins,String prefix,String assignments,Expression where,List<Evidence> evidence){
         var first=base.getASTNode().jjtGetFirstToken();int start=first.absoluteBegin-1,end=sql.stripTrailing().length();
         if(!SelectGuard.tokens(sql.substring(0,start)).equals(SelectGuard.tokens(prefix)))throw unsupported();
         Token set=null,filter=null;int depth=0;
@@ -88,11 +88,20 @@ final class JoinedWritePreview {
         if(set!=null && !SelectGuard.tokens(sql.substring(set.absoluteEnd-1,boundary)).equals(SelectGuard.tokens(assignments)))throw unsupported();
         String from=sql.substring(start,set==null?boundary:set.absoluteBegin-1).stripTrailing();
         evidence.add(Evidence.sql(new Evidence.Span(start,start+from.length()),"join_source",from,"sql"));
-        if(filter==null)return "SELECT * FROM "+from;
+        // Vitess prints explicit INNER JOIN as JOIN. Keep evidence in original coordinates.
+        var rendered=new StringBuilder(from);
+        for(var join:joins.reversed()){
+            if(!join.isInner() || join.getASTNode()==null)continue;
+            Token inner=join.getASTNode().jjtGetFirstToken(), keyword=inner.next;
+            if("INNER".equalsIgnoreCase(inner.image) && keyword!=null && "JOIN".equalsIgnoreCase(keyword.image)
+                    && sql.substring(inner.absoluteEnd-1,keyword.absoluteBegin-1).isBlank())
+                rendered.delete(inner.absoluteBegin-1-start,keyword.absoluteBegin-1-start);
+        }
+        if(filter==null)return "SELECT * FROM "+rendered;
         var span=ParsedQuery.extent(sql,where);
         if(!sql.substring(filter.absoluteEnd-1,span.start()).isBlank() || !sql.substring(span.end(),end).isBlank())throw unsupported();
         evidence.add(Evidence.sql(span,"where",sql.substring(span.start(),span.end()),"sql"));
-        return "SELECT * FROM "+from+" "+sql.substring(boundary,span.end());
+        return "SELECT * FROM "+rendered+" "+sql.substring(boundary,span.end());
     }
     private static IllegalArgumentException unsupported(){return new IllegalArgumentException("无法确认多表写入的目标别名、赋值或读取范围，不生成预览。");}
 }

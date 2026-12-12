@@ -1,0 +1,11 @@
+rule,missingCount,extraCount,missingFixtureIds,extraFixtureIds
+ALI.001,0,2,,heuristic_test.go:329|heuristic_test.go:371
+ARG.008,1,1,heuristic_test.go:1397,heuristic_test.go:950
+CLA.001,0,1,,heuristic_test.go:1094
+CLA.011,0,4,,heuristic_test.go:1333|heuristic_test.go:2675|heuristic_test.go:3046|heuristic_test.go:3047
+FUN.002,0,1,,heuristic_test.go:1675
+FUN.005,0,1,,heuristic_test.go:1675
+FUN.006,1,0,heuristic_test.go:657,
+KEY.002,3,0,heuristic_test.go:1333|heuristic_test.go:3046|heuristic_test.go:3047,
+KEY.007,0,3,,heuristic_test.go:1333|heuristic_test.go:3046|heuristic_test.go:3047
+RES.001,1,4,heuristic_test.go:369,heuristic_test.go:222|heuristic_test.go:223|heuristic_test.go:368|heuristic_test.go:370

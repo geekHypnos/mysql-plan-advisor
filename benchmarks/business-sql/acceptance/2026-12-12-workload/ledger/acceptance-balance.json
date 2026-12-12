@@ -1,0 +1,3697 @@
+{
+ "commit": "c12ae96ca63adac5eda38ca07b6d0fdf33a8552b",
+ "jarSha256": "d2926b075ed0ad5d5eb820767f355e48556c2a5b811ff707cbb21b521ea2b2b8",
+ "scope": "固定版默认诊断与离线改写回放；非全量验收或缺陷数",
+ "diagnostics": {
+  "fixtures": 349,
+  "upstreamRules": 872,
+  "workloadFindings": 953,
+  "upstreamNonzeroPositions": 21
+ },
+ "rewriteFixtures": {
+  "LEXICAL": 41,
+  "EXACT": 4,
+  "NO_LOCAL_CANDIDATE": 31,
+  "NO_OUTPUT": 8,
+  "DIFFERENT": 4,
+  "CLI_ERROR": 2
+ },
+ "noCandidateByUpstreamVsInput": {
+  "EXACT": 8,
+  "DIFFERENT": 12,
+  "LEXICAL": 11
+ },
+ "inventoryCounts": {
+  "CODE_AND_LEVEL_OBSERVED": 106,
+  "OUTSIDE_THESE_TWO_REPLAYS": 59,
+  "UPSTREAM_INACTIVE_OR_NOOP": 5,
+  "SINGLE_RULE_REPLAY_OBSERVED": 18
+ },
+ "items": [
+  {
+   "category": "diagnostics",
+   "key": "ALI.001",
+   "entry": "workload",
+   "offlineStatus": "CODE_AND_LEVEL_OBSERVED",
+   "diagnosticFixtures": [
+    "heuristic_test.go:36",
+    "heuristic_test.go:37",
+    "heuristic_test.go:327",
+    "heuristic_test.go:369"
+   ],
+   "singleRuleComparisons": {},
+   "releaseCriterion": "仅启用 ALI.001；按“建议使用 AS 关键字显示声明一个别名”核对固定回调 RuleImplicitAlias 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。",
+   "directControls": [],
+   "supplementedStatus": "CODE_AND_LEVEL_OBSERVED"
+  },
+  {
+   "category": "diagnostics",
+   "key": "ALI.002",
+   "entry": "workload",
+   "offlineStatus": "CODE_AND_LEVEL_OBSERVED",
+   "diagnosticFixtures": [
+    "heuristic_test.go:64"
+   ],
+   "singleRuleComparisons": {},
+   "releaseCriterion": "仅启用 ALI.002；按“不建议给列通配符'*'设置别名”核对固定回调 RuleStarAlias 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。",
+   "directControls": [],
+   "supplementedStatus": "CODE_AND_LEVEL_OBSERVED"
+  },
+  {
+   "category": "diagnostics",
+   "key": "ALI.003",
+   "entry": "workload",
+   "offlineStatus": "CODE_AND_LEVEL_OBSERVED",
+   "diagnosticFixtures": [
+    "heuristic_test.go:80",
+    "heuristic_test.go:81"
+   ],
+   "singleRuleComparisons": {},
+   "releaseCriterion": "仅启用 ALI.003；按“别名不要与表或列的名字相同”核对固定回调 RuleSameAlias 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。",
+   "directControls": [],
+   "supplementedStatus": "CODE_AND_LEVEL_OBSERVED"
+  },
+  {
+   "category": "diagnostics",
+   "key": "ALT.001",
+   "entry": "workload",
+   "offlineStatus": "CODE_AND_LEVEL_OBSERVED",
+   "diagnosticFixtures": [
+    "heuristic_test.go:2348",
+    "heuristic_test.go:2349",
+    "heuristic_test.go:2350",
+    "heuristic_test.go:2351",
+    "heuristic_test.go:2352",
+    "heuristic_test.go:2353",
+    "heuristic_test.go:2354",
+    "heuristic_test.go:2355",
+    "heuristic_test.go:2356",
+    "heuristic_test.go:2835"
+   ],
+   "singleRuleComparisons": {},
+   "releaseCriterion": "仅启用 ALT.001；按“修改表的默认字符集不会改表各个字段的字符集”核对固定回调 RuleAlterCharset 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。",
+   "directControls": [],
+   "supplementedStatus": "CODE_AND_LEVEL_OBSERVED"
+  },
+  {
+   "category": "diagnostics",
+   "key": "ALT.002",
+   "entry": "workload",
+   "offlineStatus": "OUTSIDE_THESE_TWO_REPLAYS",
+   "diagnosticFixtures": [],
+   "singleRuleComparisons": {},
+   "releaseCriterion": "同表两条独立 ALTER 与不同表/顺序未知对照；不得按累计耗时排序拼接 DDL 再执行 D 门禁。",
+   "directControls": [],
+   "supplementedStatus": "ORDERED_TARGET_REPLAY"
+  },
+  {
+   "category": "diagnostics",
+   "key": "ALT.003",
+   "entry": "workload",
+   "offlineStatus": "CODE_AND_LEVEL_OBSERVED",
+   "diagnosticFixtures": [
+    "heuristic_test.go:2394"
+   ],
+   "singleRuleComparisons": {},
+   "releaseCriterion": "仅启用 ALT.003；按“删除列为高危操作，操作前请注意检查业务逻辑是否还有依赖”核对固定回调 RuleAlterDropColumn 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。",
+   "directControls": [],
+   "supplementedStatus": "CODE_AND_LEVEL_OBSERVED"
+  },
+  {
+   "category": "diagnostics",
+   "key": "ALT.004",
+   "entry": "workload",
+   "offlineStatus": "CODE_AND_LEVEL_OBSERVED",
+   "diagnosticFixtures": [
+    "heuristic_test.go:2431",
+    "heuristic_test.go:2432"
+   ],
+   "singleRuleComparisons": {},
+   "releaseCriterion": "仅启用 ALT.004；按“删除主键和外键为高危操作，操作前请与 DBA 确认影响”核对固定回调 RuleAlterDropKey 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。",
+   "directControls": [],
+   "supplementedStatus": "CODE_AND_LEVEL_OBSERVED"
+  },
+  {
+   "category": "diagnostics",
+   "key": "ARG.001",
+   "entry": "workload",
+   "offlineStatus": "CODE_AND_LEVEL_OBSERVED",
+   "diagnosticFixtures": [
+    "heuristic_test.go:101",
+    "heuristic_test.go:102"
+   ],
+   "singleRuleComparisons": {},
+   "releaseCriterion": "仅启用 ARG.001；按“不建议使用前项通配符查找”核对固定回调 RulePrefixLike 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。",
+   "directControls": [],
+   "supplementedStatus": "CODE_AND_LEVEL_OBSERVED"
+  },
+  {
+   "category": "diagnostics",
+   "key": "ARG.002",
+   "entry": "workload",
+   "offlineStatus": "CODE_AND_LEVEL_OBSERVED",
+   "diagnosticFixtures": [
+    "heuristic_test.go:122",
+    "heuristic_test.go:123"
+   ],
+   "singleRuleComparisons": {},
+   "releaseCriterion": "仅启用 ARG.002；按“没有通配符的 LIKE 查询”核对固定回调 RuleEqualLike 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。",
+   "directControls": [],
+   "supplementedStatus": "CODE_AND_LEVEL_OBSERVED"
+  },
+  {
+   "category": "diagnostics",
+   "key": "ARG.003",
+   "entry": "workload",
+   "offlineStatus": "OUTSIDE_THESE_TWO_REPLAYS",
+   "diagnosticFixtures": [],
+   "singleRuleComparisons": {},
+   "releaseCriterion": "JOIN 两侧列类型/字符域不同与相同；另测字符串列对数字、同名临时表与无字典 再执行 D 门禁。",
+   "directControls": [],
+   "supplementedStatus": "COMPARISON_DOMAIN_TRANSCRIPT_REPLAY"
+  },
+  {
+   "category": "diagnostics",
+   "key": "ARG.004",
+   "entry": "workload",
+   "offlineStatus": "CODE_AND_LEVEL_OBSERVED",
+   "diagnosticFixtures": [
+    "heuristic_test.go:2262",
+    "heuristic_test.go:2263"
+   ],
+   "singleRuleComparisons": {},
+   "releaseCriterion": "仅启用 ARG.004；按“IN (NULL)/NOT IN (NULL) 永远非真”核对固定回调 RuleIn 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。",
+   "directControls": [
+    {
+     "suite": "thresholds",
+     "case": 25,
+     "level": "L4"
+    },
+    {
+     "suite": "thresholds",
+     "case": 27,
+     "level": "L4"
+    },
+    {
+     "suite": "thresholds",
+     "case": 29,
+     "level": "L4"
+    }
+   ],
+   "supplementedStatus": "CODE_AND_LEVEL_OBSERVED"
+  },
+  {
+   "category": "diagnostics",
+   "key": "ARG.005",
+   "entry": "workload",
+   "offlineStatus": "OUTSIDE_THESE_TWO_REPLAYS",
+   "diagnosticFixtures": [],
+   "singleRuleComparisons": {},
+   "releaseCriterion": "仅启用 ARG.005；按“IN 要慎用，元素过多会导致全表扫描”核对固定回调 RuleIn 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。",
+   "directControls": [
+    {
+     "suite": "thresholds",
+     "case": 18,
+     "level": "L1"
+    },
+    {
+     "suite": "thresholds",
+     "case": 28,
+     "level": "L1"
+    },
+    {
+     "suite": "thresholds",
+     "case": 30,
+     "level": "L1"
+    }
+   ],
+   "supplementedStatus": "DIRECT_CONTROL_OBSERVED"
+  },
+  {
+   "category": "diagnostics",
+   "key": "ARG.006",
+   "entry": "workload",
+   "offlineStatus": "CODE_AND_LEVEL_OBSERVED",
+   "diagnosticFixtures": [
+    "heuristic_test.go:1377",
+    "heuristic_test.go:2284",
+    "heuristic_test.go:2285"
+   ],
+   "singleRuleComparisons": {},
+   "releaseCriterion": "仅启用 ARG.006；按“应尽量避免在 WHERE 子句中对字段进行 NULL 值判断”核对固定回调 RuleIsNullIsNotNull 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。",
+   "directControls": [],
+   "supplementedStatus": "CODE_AND_LEVEL_OBSERVED"
+  },
+  {
+   "category": "diagnostics",
+   "key": "ARG.007",
+   "entry": "workload",
+   "offlineStatus": "CODE_AND_LEVEL_OBSERVED",
+   "diagnosticFixtures": [
+    "heuristic_test.go:1192",
+    "heuristic_test.go:1515"
+   ],
+   "singleRuleComparisons": {},
+   "releaseCriterion": "仅启用 ARG.007；按“避免使用模式匹配”核对固定回调 RulePatternMatchingUsage 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。",
+   "directControls": [],
+   "supplementedStatus": "CODE_AND_LEVEL_OBSERVED"
+  },
+  {
+   "category": "diagnostics",
+   "key": "ARG.008",
+   "entry": "workload",
+   "offlineStatus": "CODE_AND_LEVEL_OBSERVED",
+   "diagnosticFixtures": [
+    "heuristic_test.go:1377",
+    "heuristic_test.go:1397",
+    "heuristic_test.go:1844"
+   ],
+   "singleRuleComparisons": {},
+   "releaseCriterion": "仅启用 ARG.008；按“OR 查询索引列时请尽量使用 IN 谓词”核对固定回调 RuleORUsage 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。",
+   "directControls": [],
+   "supplementedStatus": "CODE_AND_LEVEL_OBSERVED"
+  },
+  {
+   "category": "diagnostics",
+   "key": "ARG.009",
+   "entry": "workload",
+   "offlineStatus": "CODE_AND_LEVEL_OBSERVED",
+   "diagnosticFixtures": [
+    "heuristic_test.go:1397",
+    "heuristic_test.go:1865",
+    "heuristic_test.go:1866",
+    "heuristic_test.go:1867",
+    "heuristic_test.go:1868"
+   ],
+   "singleRuleComparisons": {},
+   "releaseCriterion": "仅启用 ARG.009；按“引号中的字符串开头或结尾包含空格”核对固定回调 RuleSpaceWithQuote 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。",
+   "directControls": [],
+   "supplementedStatus": "CODE_AND_LEVEL_OBSERVED"
+  },
+  {
+   "category": "diagnostics",
+   "key": "ARG.010",
+   "entry": "workload",
+   "offlineStatus": "CODE_AND_LEVEL_OBSERVED",
+   "diagnosticFixtures": [
+    "heuristic_test.go:1905",
+    "heuristic_test.go:1906"
+   ],
+   "singleRuleComparisons": {},
+   "releaseCriterion": "仅启用 ARG.010；按“不要使用 hint，如：sql_no_cache, force index, ignore key, straight join等”核对固定回调 RuleHint 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。",
+   "directControls": [],
+   "supplementedStatus": "CODE_AND_LEVEL_OBSERVED"
+  },
+  {
+   "category": "diagnostics",
+   "key": "ARG.011",
+   "entry": "workload",
+   "offlineStatus": "CODE_AND_LEVEL_OBSERVED",
+   "diagnosticFixtures": [
+    "heuristic_test.go:1946",
+    "heuristic_test.go:1947",
+    "heuristic_test.go:2263"
+   ],
+   "singleRuleComparisons": {},
+   "releaseCriterion": "仅启用 ARG.011；按“不要使用负向查询，如：NOT IN/NOT LIKE”核对固定回调 RuleNot 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。",
+   "directControls": [],
+   "supplementedStatus": "CODE_AND_LEVEL_OBSERVED"
+  },
+  {
+   "category": "diagnostics",
+   "key": "ARG.012",
+   "entry": "workload",
+   "offlineStatus": "OUTSIDE_THESE_TWO_REPLAYS",
+   "diagnosticFixtures": [],
+   "singleRuleComparisons": {},
+   "releaseCriterion": "仅启用 ARG.012；按“一次性 INSERT/REPLACE 的数据过多”核对固定回调 RuleInsertValues 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。",
+   "directControls": [
+    {
+     "suite": "thresholds",
+     "case": 19,
+     "level": "L2"
+    },
+    {
+     "suite": "thresholds",
+     "case": 20,
+     "level": "L2"
+    }
+   ],
+   "supplementedStatus": "DIRECT_CONTROL_OBSERVED"
+  },
+  {
+   "category": "diagnostics",
+   "key": "CLA.001",
+   "entry": "workload",
+   "offlineStatus": "CODE_AND_LEVEL_OBSERVED",
+   "diagnosticFixtures": [
+    "heuristic_test.go:143",
+    "heuristic_test.go:146",
+    "heuristic_test.go:223",
+    "heuristic_test.go:326",
+    "heuristic_test.go:327",
+    "heuristic_test.go:328",
+    "heuristic_test.go:329",
+    "heuristic_test.go:332",
+    "heuristic_test.go:333",
+    "heuristic_test.go:335",
+    "heuristic_test.go:368",
+    "heuristic_test.go:369",
+    "heuristic_test.go:370",
+    "heuristic_test.go:371",
+    "heuristic_test.go:656",
+    "heuristic_test.go:657",
+    "heuristic_test.go:658",
+    "heuristic_test.go:663",
+    "heuristic_test.go:664",
+    "heuristic_test.go:665",
+    "heuristic_test.go:666",
+    "heuristic_test.go:667",
+    "heuristic_test.go:1095",
+    "heuristic_test.go:1098",
+    "heuristic_test.go:1131",
+    "heuristic_test.go:1171",
+    "heuristic_test.go:1172",
+    "heuristic_test.go:1397",
+    "heuristic_test.go:1438",
+    "heuristic_test.go:1439",
+    "heuristic_test.go:1442",
+    "heuristic_test.go:1443",
+    "heuristic_test.go:1478",
+    "heuristic_test.go:1479",
+    "heuristic_test.go:1482",
+    "heuristic_test.go:1576",
+    "heuristic_test.go:1597",
+    "heuristic_test.go:1600",
+    "heuristic_test.go:1601",
+    "heuristic_test.go:1636",
+    "heuristic_test.go:1637",
+    "heuristic_test.go:1640",
+    "heuristic_test.go:1641",
+    "heuristic_test.go:1642",
+    "heuristic_test.go:1905",
+    "heuristic_test.go:1906",
+    "heuristic_test.go:2064",
+    "heuristic_test.go:2067",
+    "heuristic_test.go:2068",
+    "heuristic_test.go:2101",
+    "heuristic_test.go:2104",
+    "heuristic_test.go:2105",
+    "heuristic_test.go:2595",
+    "heuristic_test.go:2598",
+    "heuristic_test.go:3450",
+    "heuristic_test.go:3451",
+    "heuristic_test.go:3454",
+    "heuristic_test.go:3455"
+   ],
+   "singleRuleComparisons": {},
+   "releaseCriterion": "仅启用 CLA.001；按“最外层 SELECT 未指定 WHERE 条件”核对固定回调 RuleNoWhere 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。",
+   "directControls": [],
+   "supplementedStatus": "CODE_AND_LEVEL_OBSERVED"
+  },
+  {
+   "category": "diagnostics",
+   "key": "CLA.002",
+   "entry": "workload",
+   "offlineStatus": "CODE_AND_LEVEL_OBSERVED",
+   "diagnosticFixtures": [
+    "heuristic_test.go:181"
+   ],
+   "singleRuleComparisons": {},
+   "releaseCriterion": "仅启用 CLA.002；按“不建议使用 ORDER BY RAND()”核对固定回调 RuleOrderByRand 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。",
+   "directControls": [],
+   "supplementedStatus": "CODE_AND_LEVEL_OBSERVED"
+  },
+  {
+   "category": "diagnostics",
+   "key": "CLA.003",
+   "entry": "workload",
+   "offlineStatus": "CODE_AND_LEVEL_OBSERVED",
+   "diagnosticFixtures": [
+    "heuristic_test.go:201",
+    "heuristic_test.go:202"
+   ],
+   "singleRuleComparisons": {},
+   "releaseCriterion": "仅启用 CLA.003；按“不建议使用带 OFFSET 的LIMIT 查询”核对固定回调 RuleOffsetLimit 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。",
+   "directControls": [],
+   "supplementedStatus": "CODE_AND_LEVEL_OBSERVED"
+  },
+  {
+   "category": "diagnostics",
+   "key": "CLA.004",
+   "entry": "workload",
+   "offlineStatus": "CODE_AND_LEVEL_OBSERVED",
+   "diagnosticFixtures": [
+    "heuristic_test.go:222",
+    "heuristic_test.go:223"
+   ],
+   "singleRuleComparisons": {},
+   "releaseCriterion": "仅启用 CLA.004；按“不建议对常量进行 GROUP BY”核对固定回调 RuleGroupByConst 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。",
+   "directControls": [],
+   "supplementedStatus": "CODE_AND_LEVEL_OBSERVED"
+  },
+  {
+   "category": "diagnostics",
+   "key": "CLA.005",
+   "entry": "workload",
+   "offlineStatus": "CODE_AND_LEVEL_OBSERVED",
+   "diagnosticFixtures": [
+    "heuristic_test.go:244"
+   ],
+   "singleRuleComparisons": {},
+   "releaseCriterion": "ORDER BY 常量、WHERE 单值固定列、不同表同名列、多值过滤分别断言，以 SQL 片段区分触发来源。 执行 D 门禁。",
+   "directControls": [],
+   "supplementedStatus": "CODE_AND_LEVEL_OBSERVED"
+  },
+  {
+   "category": "diagnostics",
+   "key": "CLA.006",
+   "entry": "workload",
+   "offlineStatus": "CODE_AND_LEVEL_OBSERVED",
+   "diagnosticFixtures": [
+    "heuristic_test.go:264",
+    "heuristic_test.go:265"
+   ],
+   "singleRuleComparisons": {},
+   "releaseCriterion": "仅启用 CLA.006；按“在不同的表中 GROUP BY 或 ORDER BY”核对固定回调 RuleDiffGroupByOrderBy 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。",
+   "directControls": [],
+   "supplementedStatus": "CODE_AND_LEVEL_OBSERVED"
+  },
+  {
+   "category": "diagnostics",
+   "key": "CLA.007",
+   "entry": "workload",
+   "offlineStatus": "CODE_AND_LEVEL_OBSERVED",
+   "diagnosticFixtures": [
+    "heuristic_test.go:285",
+    "heuristic_test.go:2595"
+   ],
+   "singleRuleComparisons": {},
+   "releaseCriterion": "仅启用 CLA.007；按“ORDER BY 语句对多个不同条件使用不同方向的排序无法使用索引”核对固定回调 RuleMixOrderBy 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。",
+   "directControls": [],
+   "supplementedStatus": "CODE_AND_LEVEL_OBSERVED"
+  },
+  {
+   "category": "diagnostics",
+   "key": "CLA.008",
+   "entry": "workload",
+   "offlineStatus": "CODE_AND_LEVEL_OBSERVED",
+   "diagnosticFixtures": [
+    "heuristic_test.go:222",
+    "heuristic_test.go:223",
+    "heuristic_test.go:264",
+    "heuristic_test.go:305",
+    "heuristic_test.go:368",
+    "heuristic_test.go:369",
+    "heuristic_test.go:370",
+    "heuristic_test.go:371",
+    "heuristic_test.go:655",
+    "heuristic_test.go:656",
+    "heuristic_test.go:657",
+    "heuristic_test.go:658",
+    "heuristic_test.go:664",
+    "heuristic_test.go:666",
+    "heuristic_test.go:667",
+    "heuristic_test.go:1601"
+   ],
+   "singleRuleComparisons": {},
+   "releaseCriterion": "仅启用 CLA.008；按“请为 GROUP BY 显示添加 ORDER BY 条件”核对固定回调 RuleExplicitOrderBy 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。",
+   "directControls": [],
+   "supplementedStatus": "CODE_AND_LEVEL_OBSERVED"
+  },
+  {
+   "category": "diagnostics",
+   "key": "CLA.009",
+   "entry": "workload",
+   "offlineStatus": "CODE_AND_LEVEL_OBSERVED",
+   "diagnosticFixtures": [
+    "heuristic_test.go:181",
+    "heuristic_test.go:326",
+    "heuristic_test.go:327",
+    "heuristic_test.go:328",
+    "heuristic_test.go:329"
+   ],
+   "singleRuleComparisons": {},
+   "releaseCriterion": "仅启用 CLA.009；按“ORDER BY 的条件为表达式”核对固定回调 RuleOrderByExpr 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。",
+   "directControls": [],
+   "supplementedStatus": "CODE_AND_LEVEL_OBSERVED"
+  },
+  {
+   "category": "diagnostics",
+   "key": "CLA.010",
+   "entry": "workload",
+   "offlineStatus": "CODE_AND_LEVEL_OBSERVED",
+   "diagnosticFixtures": [
+    "heuristic_test.go:368",
+    "heuristic_test.go:369",
+    "heuristic_test.go:370",
+    "heuristic_test.go:371",
+    "heuristic_test.go:657"
+   ],
+   "singleRuleComparisons": {},
+   "releaseCriterion": "仅启用 CLA.010；按“GROUP BY 的条件为表达式”核对固定回调 RuleGroupByExpr 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。",
+   "directControls": [],
+   "supplementedStatus": "CODE_AND_LEVEL_OBSERVED"
+  },
+  {
+   "category": "diagnostics",
+   "key": "CLA.011",
+   "entry": "workload",
+   "offlineStatus": "CODE_AND_LEVEL_OBSERVED",
+   "diagnosticFixtures": [
+    "heuristic_test.go:397",
+    "heuristic_test.go:468",
+    "heuristic_test.go:475",
+    "heuristic_test.go:476",
+    "heuristic_test.go:511",
+    "heuristic_test.go:516",
+    "heuristic_test.go:1016",
+    "heuristic_test.go:1017",
+    "heuristic_test.go:1021",
+    "heuristic_test.go:1055",
+    "heuristic_test.go:1056",
+    "heuristic_test.go:1060",
+    "heuristic_test.go:1246",
+    "heuristic_test.go:1289",
+    "heuristic_test.go:1357",
+    "heuristic_test.go:2137",
+    "heuristic_test.go:2305",
+    "heuristic_test.go:2306",
+    "heuristic_test.go:2327",
+    "heuristic_test.go:2469",
+    "heuristic_test.go:2472",
+    "heuristic_test.go:2508",
+    "heuristic_test.go:2530",
+    "heuristic_test.go:2531",
+    "heuristic_test.go:2553",
+    "heuristic_test.go:2554",
+    "heuristic_test.go:2555",
+    "heuristic_test.go:2556",
+    "heuristic_test.go:2557",
+    "heuristic_test.go:2560",
+    "heuristic_test.go:2714",
+    "heuristic_test.go:2718",
+    "heuristic_test.go:2755",
+    "heuristic_test.go:2759",
+    "heuristic_test.go:2760",
+    "heuristic_test.go:2761",
+    "heuristic_test.go:2795",
+    "heuristic_test.go:2800",
+    "heuristic_test.go:2834",
+    "heuristic_test.go:2838",
+    "heuristic_test.go:2874",
+    "heuristic_test.go:2877",
+    "heuristic_test.go:2911",
+    "heuristic_test.go:2915",
+    "heuristic_test.go:2916",
+    "heuristic_test.go:2919",
+    "heuristic_test.go:2957",
+    "heuristic_test.go:2958",
+    "heuristic_test.go:2963",
+    "heuristic_test.go:2964",
+    "heuristic_test.go:2967",
+    "heuristic_test.go:3003",
+    "heuristic_test.go:3004",
+    "heuristic_test.go:3008",
+    "heuristic_test.go:3009",
+    "heuristic_test.go:3051",
+    "heuristic_test.go:3088",
+    "heuristic_test.go:3093",
+    "heuristic_test.go:3129",
+    "heuristic_test.go:3133",
+    "heuristic_test.go:3134",
+    "heuristic_test.go:3166",
+    "heuristic_test.go:3188",
+    "heuristic_test.go:3283",
+    "heuristic_test.go:3285",
+    "heuristic_test.go:3288",
+    "heuristic_test.go:3320",
+    "heuristic_test.go:3347",
+    "heuristic_test.go:3369",
+    "heuristic_test.go:3370",
+    "heuristic_test.go:3409",
+    "heuristic_test.go:3410",
+    "heuristic_test.go:3411",
+    "heuristic_test.go:3414",
+    "heuristic_test.go:3415",
+    "heuristic_test.go:3416"
+   ],
+   "singleRuleComparisons": {},
+   "releaseCriterion": "仅启用 CLA.011；按“建议为表添加注释”核对固定回调 RuleTblCommentCheck 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。",
+   "directControls": [],
+   "supplementedStatus": "CODE_AND_LEVEL_OBSERVED"
+  },
+  {
+   "category": "diagnostics",
+   "key": "CLA.012",
+   "entry": "workload",
+   "offlineStatus": "OUTSIDE_THESE_TWO_REPLAYS",
+   "diagnosticFixtures": [],
+   "singleRuleComparisons": {},
+   "releaseCriterion": "同文本不同指纹；UTF-8 字节在阈值两侧，只定位 fingerprintBytes 再执行 D 门禁。",
+   "directControls": [
+    {
+     "suite": "thresholds",
+     "case": 3,
+     "level": "L2"
+    }
+   ],
+   "supplementedStatus": "DIRECT_CONTROL_OBSERVED"
+  },
+  {
+   "category": "diagnostics",
+   "key": "CLA.013",
+   "entry": "workload",
+   "offlineStatus": "CODE_AND_LEVEL_OBSERVED",
+   "diagnosticFixtures": [
+    "heuristic_test.go:1675"
+   ],
+   "singleRuleComparisons": {},
+   "releaseCriterion": "仅启用 CLA.013；按“不建议使用 HAVING 子句”核对固定回调 RuleHavingClause 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。",
+   "directControls": [],
+   "supplementedStatus": "CODE_AND_LEVEL_OBSERVED"
+  },
+  {
+   "category": "diagnostics",
+   "key": "CLA.014",
+   "entry": "workload",
+   "offlineStatus": "CODE_AND_LEVEL_OBSERVED",
+   "diagnosticFixtures": [
+    "heuristic_test.go:144"
+   ],
+   "singleRuleComparisons": {},
+   "releaseCriterion": "仅启用 CLA.014；按“删除全表时建议使用 TRUNCATE 替代 DELETE”核对固定回调 RuleNoWhere 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。",
+   "directControls": [],
+   "supplementedStatus": "CODE_AND_LEVEL_OBSERVED"
+  },
+  {
+   "category": "diagnostics",
+   "key": "CLA.015",
+   "entry": "workload",
+   "offlineStatus": "CODE_AND_LEVEL_OBSERVED",
+   "diagnosticFixtures": [
+    "heuristic_test.go:145"
+   ],
+   "singleRuleComparisons": {},
+   "releaseCriterion": "仅启用 CLA.015；按“UPDATE 未指定 WHERE 条件”核对固定回调 RuleNoWhere 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。",
+   "directControls": [],
+   "supplementedStatus": "CODE_AND_LEVEL_OBSERVED"
+  },
+  {
+   "category": "diagnostics",
+   "key": "CLA.016",
+   "entry": "workload",
+   "offlineStatus": "OUTSIDE_THESE_TWO_REPLAYS",
+   "diagnosticFixtures": [],
+   "singleRuleComparisons": {},
+   "releaseCriterion": "UPDATE SET 主键 vs 仅 WHERE 引用；表遮蔽不报，绝不执行 UPDATE 再执行 D 门禁。",
+   "directControls": [],
+   "supplementedStatus": "METADATA_CALLBACK_TRANSCRIPT_REPLAY"
+  },
+  {
+   "category": "diagnostics",
+   "key": "COL.001",
+   "entry": "workload",
+   "offlineStatus": "CODE_AND_LEVEL_OBSERVED",
+   "diagnosticFixtures": [
+    "heuristic_test.go:422",
+    "heuristic_test.go:423",
+    "heuristic_test.go:658",
+    "heuristic_test.go:665",
+    "heuristic_test.go:832",
+    "heuristic_test.go:833",
+    "heuristic_test.go:834",
+    "heuristic_test.go:837",
+    "heuristic_test.go:838",
+    "heuristic_test.go:872",
+    "heuristic_test.go:873",
+    "heuristic_test.go:874",
+    "heuristic_test.go:875",
+    "heuristic_test.go:876",
+    "heuristic_test.go:877",
+    "heuristic_test.go:878",
+    "heuristic_test.go:881",
+    "heuristic_test.go:882",
+    "heuristic_test.go:956",
+    "heuristic_test.go:958",
+    "heuristic_test.go:1131",
+    "heuristic_test.go:1297",
+    "heuristic_test.go:1636",
+    "heuristic_test.go:1637",
+    "heuristic_test.go:1641",
+    "heuristic_test.go:1642",
+    "heuristic_test.go:1905",
+    "heuristic_test.go:1906",
+    "heuristic_test.go:2064",
+    "heuristic_test.go:2067",
+    "heuristic_test.go:2068",
+    "heuristic_test.go:2101",
+    "heuristic_test.go:2104",
+    "heuristic_test.go:2105",
+    "heuristic_test.go:2262",
+    "heuristic_test.go:2263",
+    "heuristic_test.go:3450",
+    "heuristic_test.go:3454",
+    "heuristic_test.go:3456"
+   ],
+   "singleRuleComparisons": {},
+   "releaseCriterion": "仅启用 COL.001；按“不建议使用 SELECT * 类型查询”核对固定回调 RuleSelectStar 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。",
+   "directControls": [],
+   "supplementedStatus": "CODE_AND_LEVEL_OBSERVED"
+  },
+  {
+   "category": "diagnostics",
+   "key": "COL.002",
+   "entry": "workload",
+   "offlineStatus": "CODE_AND_LEVEL_OBSERVED",
+   "diagnosticFixtures": [
+    "heuristic_test.go:446",
+    "heuristic_test.go:447",
+    "heuristic_test.go:1131",
+    "heuristic_test.go:1984",
+    "heuristic_test.go:1985",
+    "heuristic_test.go:1988"
+   ],
+   "singleRuleComparisons": {},
+   "releaseCriterion": "仅启用 COL.002；按“INSERT/REPLACE 未指定列名”核对固定回调 RuleInsertColDef 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。",
+   "directControls": [],
+   "supplementedStatus": "CODE_AND_LEVEL_OBSERVED"
+  },
+  {
+   "category": "diagnostics",
+   "key": "COL.003",
+   "entry": "workload",
+   "offlineStatus": "CODE_AND_LEVEL_OBSERVED",
+   "diagnosticFixtures": [
+    "heuristic_test.go:397",
+    "heuristic_test.go:3347",
+    "heuristic_test.go:3348"
+   ],
+   "singleRuleComparisons": {},
+   "releaseCriterion": "仅启用 COL.003；按“建议修改自增 ID 为无符号类型”核对固定回调 RuleAutoIncUnsigned 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。",
+   "directControls": [],
+   "supplementedStatus": "CODE_AND_LEVEL_OBSERVED"
+  },
+  {
+   "category": "diagnostics",
+   "key": "COL.004",
+   "entry": "workload",
+   "offlineStatus": "CODE_AND_LEVEL_OBSERVED",
+   "diagnosticFixtures": [
+    "heuristic_test.go:397",
+    "heuristic_test.go:468",
+    "heuristic_test.go:469",
+    "heuristic_test.go:470",
+    "heuristic_test.go:512",
+    "heuristic_test.go:513",
+    "heuristic_test.go:517",
+    "heuristic_test.go:519",
+    "heuristic_test.go:1016",
+    "heuristic_test.go:1017",
+    "heuristic_test.go:1018",
+    "heuristic_test.go:1021",
+    "heuristic_test.go:1022",
+    "heuristic_test.go:1055",
+    "heuristic_test.go:1056",
+    "heuristic_test.go:1057",
+    "heuristic_test.go:1060",
+    "heuristic_test.go:1061",
+    "heuristic_test.go:1246",
+    "heuristic_test.go:1289",
+    "heuristic_test.go:1295",
+    "heuristic_test.go:1333",
+    "heuristic_test.go:1334",
+    "heuristic_test.go:1357",
+    "heuristic_test.go:2137",
+    "heuristic_test.go:2138",
+    "heuristic_test.go:2305",
+    "heuristic_test.go:2306",
+    "heuristic_test.go:2307",
+    "heuristic_test.go:2327",
+    "heuristic_test.go:2350",
+    "heuristic_test.go:2351",
+    "heuristic_test.go:2353",
+    "heuristic_test.go:2354",
+    "heuristic_test.go:2530",
+    "heuristic_test.go:2531",
+    "heuristic_test.go:2553",
+    "heuristic_test.go:2554",
+    "heuristic_test.go:2555",
+    "heuristic_test.go:2556",
+    "heuristic_test.go:2557",
+    "heuristic_test.go:2560",
+    "heuristic_test.go:2714",
+    "heuristic_test.go:2715",
+    "heuristic_test.go:2718",
+    "heuristic_test.go:2834",
+    "heuristic_test.go:2838",
+    "heuristic_test.go:2839",
+    "heuristic_test.go:2874",
+    "heuristic_test.go:2877",
+    "heuristic_test.go:2878",
+    "heuristic_test.go:2957",
+    "heuristic_test.go:2958",
+    "heuristic_test.go:2959",
+    "heuristic_test.go:2960",
+    "heuristic_test.go:2963",
+    "heuristic_test.go:2964",
+    "heuristic_test.go:2965",
+    "heuristic_test.go:2966",
+    "heuristic_test.go:2967",
+    "heuristic_test.go:2968",
+    "heuristic_test.go:3003",
+    "heuristic_test.go:3004",
+    "heuristic_test.go:3005",
+    "heuristic_test.go:3008",
+    "heuristic_test.go:3009",
+    "heuristic_test.go:3010",
+    "heuristic_test.go:3046",
+    "heuristic_test.go:3047",
+    "heuristic_test.go:3048",
+    "heuristic_test.go:3051",
+    "heuristic_test.go:3052",
+    "heuristic_test.go:3088",
+    "heuristic_test.go:3089",
+    "heuristic_test.go:3093",
+    "heuristic_test.go:3094",
+    "heuristic_test.go:3129",
+    "heuristic_test.go:3133",
+    "heuristic_test.go:3134",
+    "heuristic_test.go:3166",
+    "heuristic_test.go:3188",
+    "heuristic_test.go:3283",
+    "heuristic_test.go:3285",
+    "heuristic_test.go:3288",
+    "heuristic_test.go:3320",
+    "heuristic_test.go:3369",
+    "heuristic_test.go:3370",
+    "heuristic_test.go:3409",
+    "heuristic_test.go:3410",
+    "heuristic_test.go:3411",
+    "heuristic_test.go:3414",
+    "heuristic_test.go:3415",
+    "heuristic_test.go:3416"
+   ],
+   "singleRuleComparisons": {},
+   "releaseCriterion": "仅启用 COL.004；按“请为列添加默认值”核对固定回调 RuleAddDefaultValue 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。",
+   "directControls": [],
+   "supplementedStatus": "CODE_AND_LEVEL_OBSERVED"
+  },
+  {
+   "category": "diagnostics",
+   "key": "COL.005",
+   "entry": "workload",
+   "offlineStatus": "CODE_AND_LEVEL_OBSERVED",
+   "diagnosticFixtures": [
+    "heuristic_test.go:397",
+    "heuristic_test.go:468",
+    "heuristic_test.go:469",
+    "heuristic_test.go:470",
+    "heuristic_test.go:473",
+    "heuristic_test.go:474",
+    "heuristic_test.go:476",
+    "heuristic_test.go:477",
+    "heuristic_test.go:511",
+    "heuristic_test.go:512",
+    "heuristic_test.go:513",
+    "heuristic_test.go:1016",
+    "heuristic_test.go:1017",
+    "heuristic_test.go:1018",
+    "heuristic_test.go:1021",
+    "heuristic_test.go:1022",
+    "heuristic_test.go:1055",
+    "heuristic_test.go:1056",
+    "heuristic_test.go:1057",
+    "heuristic_test.go:1060",
+    "heuristic_test.go:1061",
+    "heuristic_test.go:1246",
+    "heuristic_test.go:1289",
+    "heuristic_test.go:1295",
+    "heuristic_test.go:1333",
+    "heuristic_test.go:1334",
+    "heuristic_test.go:1357",
+    "heuristic_test.go:2137",
+    "heuristic_test.go:2138",
+    "heuristic_test.go:2305",
+    "heuristic_test.go:2306",
+    "heuristic_test.go:2307",
+    "heuristic_test.go:2327",
+    "heuristic_test.go:2350",
+    "heuristic_test.go:2351",
+    "heuristic_test.go:2353",
+    "heuristic_test.go:2354",
+    "heuristic_test.go:2360",
+    "heuristic_test.go:2361",
+    "heuristic_test.go:2398",
+    "heuristic_test.go:2436",
+    "heuristic_test.go:2469",
+    "heuristic_test.go:2472",
+    "heuristic_test.go:2473",
+    "heuristic_test.go:2474",
+    "heuristic_test.go:2475",
+    "heuristic_test.go:2508",
+    "heuristic_test.go:2530",
+    "heuristic_test.go:2531",
+    "heuristic_test.go:2553",
+    "heuristic_test.go:2554",
+    "heuristic_test.go:2555",
+    "heuristic_test.go:2556",
+    "heuristic_test.go:2557",
+    "heuristic_test.go:2560",
+    "heuristic_test.go:2675",
+    "heuristic_test.go:2714",
+    "heuristic_test.go:2715",
+    "heuristic_test.go:2718",
+    "heuristic_test.go:2719",
+    "heuristic_test.go:2755",
+    "heuristic_test.go:2759",
+    "heuristic_test.go:2760",
+    "heuristic_test.go:2761",
+    "heuristic_test.go:2795",
+    "heuristic_test.go:2796",
+    "heuristic_test.go:2800",
+    "heuristic_test.go:2834",
+    "heuristic_test.go:2838",
+    "heuristic_test.go:2839",
+    "heuristic_test.go:2874",
+    "heuristic_test.go:2877",
+    "heuristic_test.go:2878",
+    "heuristic_test.go:2911",
+    "heuristic_test.go:2912",
+    "heuristic_test.go:2915",
+    "heuristic_test.go:2916",
+    "heuristic_test.go:2917",
+    "heuristic_test.go:2918",
+    "heuristic_test.go:2919",
+    "heuristic_test.go:2920",
+    "heuristic_test.go:2921",
+    "heuristic_test.go:2922",
+    "heuristic_test.go:2957",
+    "heuristic_test.go:2958",
+    "heuristic_test.go:2959",
+    "heuristic_test.go:2960",
+    "heuristic_test.go:2963",
+    "heuristic_test.go:2964",
+    "heuristic_test.go:2965",
+    "heuristic_test.go:2966",
+    "heuristic_test.go:2967",
+    "heuristic_test.go:2968",
+    "heuristic_test.go:3003",
+    "heuristic_test.go:3004",
+    "heuristic_test.go:3005",
+    "heuristic_test.go:3008",
+    "heuristic_test.go:3009",
+    "heuristic_test.go:3010",
+    "heuristic_test.go:3046",
+    "heuristic_test.go:3047",
+    "heuristic_test.go:3048",
+    "heuristic_test.go:3051",
+    "heuristic_test.go:3052",
+    "heuristic_test.go:3088",
+    "heuristic_test.go:3089",
+    "heuristic_test.go:3093",
+    "heuristic_test.go:3094",
+    "heuristic_test.go:3129",
+    "heuristic_test.go:3133",
+    "heuristic_test.go:3134",
+    "heuristic_test.go:3166",
+    "heuristic_test.go:3188",
+    "heuristic_test.go:3283",
+    "heuristic_test.go:3285",
+    "heuristic_test.go:3288",
+    "heuristic_test.go:3320",
+    "heuristic_test.go:3347",
+    "heuristic_test.go:3348",
+    "heuristic_test.go:3369",
+    "heuristic_test.go:3370",
+    "heuristic_test.go:3409",
+    "heuristic_test.go:3410",
+    "heuristic_test.go:3411",
+    "heuristic_test.go:3414",
+    "heuristic_test.go:3415",
+    "heuristic_test.go:3416"
+   ],
+   "singleRuleComparisons": {},
+   "releaseCriterion": "仅启用 COL.005；按“列未添加注释”核对固定回调 RuleColCommentCheck 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。",
+   "directControls": [],
+   "supplementedStatus": "CODE_AND_LEVEL_OBSERVED"
+  },
+  {
+   "category": "diagnostics",
+   "key": "COL.006",
+   "entry": "workload",
+   "offlineStatus": "OUTSIDE_THESE_TWO_REPLAYS",
+   "diagnosticFixtures": [],
+   "singleRuleComparisons": {},
+   "releaseCriterion": "仅启用 COL.006；按“表中包含有太多的列”核对固定回调 RuleTooManyFields 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。",
+   "directControls": [
+    {
+     "suite": "thresholds",
+     "case": 21,
+     "level": "L3"
+    }
+   ],
+   "supplementedStatus": "DIRECT_CONTROL_OBSERVED"
+  },
+  {
+   "category": "diagnostics",
+   "key": "COL.007",
+   "entry": "workload",
+   "offlineStatus": "OUTSIDE_THESE_TWO_REPLAYS",
+   "diagnosticFixtures": [],
+   "singleRuleComparisons": {},
+   "releaseCriterion": "以相同最终定义做 CREATE 和 ALTER；LOB 数量恰好等于/超过阈值，另测同名临时表和不可读字典。 执行 D 门禁。",
+   "directControls": [],
+   "supplementedStatus": "METADATA_CALLBACK_TRANSCRIPT_REPLAY"
+  },
+  {
+   "category": "diagnostics",
+   "key": "COL.008",
+   "entry": "workload",
+   "offlineStatus": "CODE_AND_LEVEL_OBSERVED",
+   "diagnosticFixtures": [
+    "heuristic_test.go:2305",
+    "heuristic_test.go:2306",
+    "heuristic_test.go:2307",
+    "heuristic_test.go:2530",
+    "heuristic_test.go:2553",
+    "heuristic_test.go:2755",
+    "heuristic_test.go:2759",
+    "heuristic_test.go:2760",
+    "heuristic_test.go:2761",
+    "heuristic_test.go:2795",
+    "heuristic_test.go:2796",
+    "heuristic_test.go:2800"
+   ],
+   "singleRuleComparisons": {},
+   "releaseCriterion": "仅启用 COL.008；按“可使用 VARCHAR 代替 CHAR， VARBINARY 代替 BINARY”核对固定回调 RuleVarcharVSChar 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。",
+   "directControls": [],
+   "supplementedStatus": "CODE_AND_LEVEL_OBSERVED"
+  },
+  {
+   "category": "diagnostics",
+   "key": "COL.009",
+   "entry": "workload",
+   "offlineStatus": "CODE_AND_LEVEL_OBSERVED",
+   "diagnosticFixtures": [
+    "heuristic_test.go:397",
+    "heuristic_test.go:1289",
+    "heuristic_test.go:1295",
+    "heuristic_test.go:1296",
+    "heuristic_test.go:1297"
+   ],
+   "singleRuleComparisons": {},
+   "releaseCriterion": "仅启用 COL.009；按“建议使用精确的数据类型”核对固定回调 RuleImpreciseDataType 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。",
+   "directControls": [],
+   "supplementedStatus": "CODE_AND_LEVEL_OBSERVED"
+  },
+  {
+   "category": "diagnostics",
+   "key": "COL.010",
+   "entry": "workload",
+   "offlineStatus": "CODE_AND_LEVEL_OBSERVED",
+   "diagnosticFixtures": [
+    "heuristic_test.go:1333",
+    "heuristic_test.go:1334"
+   ],
+   "singleRuleComparisons": {},
+   "releaseCriterion": "仅启用 COL.010；按“不建议使用 ENUM 数据类型”核对固定回调 RuleValuesInDefinition 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。",
+   "directControls": [],
+   "supplementedStatus": "CODE_AND_LEVEL_OBSERVED"
+  },
+  {
+   "category": "diagnostics",
+   "key": "COL.011",
+   "entry": "workload",
+   "offlineStatus": "OUTSIDE_THESE_TWO_REPLAYS",
+   "diagnosticFixtures": [],
+   "singleRuleComparisons": {},
+   "releaseCriterion": "仅启用 COL.011；按“当需要唯一约束时才使用 NULL，仅当列不能有缺失值时才使用 NOT NULL”核对固定回调 RuleNullUsage 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。",
+   "directControls": [
+    {
+     "suite": "unmasked",
+     "case": 4,
+     "level": "L0"
+    }
+   ],
+   "supplementedStatus": "DIRECT_CONTROL_OBSERVED"
+  },
+  {
+   "category": "diagnostics",
+   "key": "COL.012",
+   "entry": "workload",
+   "offlineStatus": "CODE_AND_LEVEL_OBSERVED",
+   "diagnosticFixtures": [
+    "heuristic_test.go:397",
+    "heuristic_test.go:2469",
+    "heuristic_test.go:2508",
+    "heuristic_test.go:2911",
+    "heuristic_test.go:2912",
+    "heuristic_test.go:2915",
+    "heuristic_test.go:2916",
+    "heuristic_test.go:2917"
+   ],
+   "singleRuleComparisons": {},
+   "releaseCriterion": "仅启用 COL.012；按“BLOB 和 TEXT 类型的字段不建议设置为 NOT NULL”核对固定回调 RuleBLOBNotNull 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。",
+   "directControls": [],
+   "supplementedStatus": "CODE_AND_LEVEL_OBSERVED"
+  },
+  {
+   "category": "diagnostics",
+   "key": "COL.013",
+   "entry": "workload",
+   "offlineStatus": "CODE_AND_LEVEL_OBSERVED",
+   "diagnosticFixtures": [
+    "heuristic_test.go:2714",
+    "heuristic_test.go:2715"
+   ],
+   "singleRuleComparisons": {},
+   "releaseCriterion": "仅启用 COL.013；按“TIMESTAMP 类型未设置默认值”核对固定回调 RuleTimestampDefault 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。",
+   "directControls": [],
+   "supplementedStatus": "CODE_AND_LEVEL_OBSERVED"
+  },
+  {
+   "category": "diagnostics",
+   "key": "COL.014",
+   "entry": "workload",
+   "offlineStatus": "CODE_AND_LEVEL_OBSERVED",
+   "diagnosticFixtures": [
+    "heuristic_test.go:1357",
+    "heuristic_test.go:2306",
+    "heuristic_test.go:2307",
+    "heuristic_test.go:2360",
+    "heuristic_test.go:2361",
+    "heuristic_test.go:2398",
+    "heuristic_test.go:2436",
+    "heuristic_test.go:2469",
+    "heuristic_test.go:2472",
+    "heuristic_test.go:2473",
+    "heuristic_test.go:2475",
+    "heuristic_test.go:2508",
+    "heuristic_test.go:2795",
+    "heuristic_test.go:2796",
+    "heuristic_test.go:2911",
+    "heuristic_test.go:2912",
+    "heuristic_test.go:2915",
+    "heuristic_test.go:2917",
+    "heuristic_test.go:2918",
+    "heuristic_test.go:2919",
+    "heuristic_test.go:2920",
+    "heuristic_test.go:2922",
+    "heuristic_test.go:3188",
+    "heuristic_test.go:3347"
+   ],
+   "singleRuleComparisons": {},
+   "releaseCriterion": "仅启用 COL.014；按“为列指定了字符集”核对固定回调 RuleColumnWithCharset 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。",
+   "directControls": [],
+   "supplementedStatus": "CODE_AND_LEVEL_OBSERVED"
+  },
+  {
+   "category": "diagnostics",
+   "key": "COL.015",
+   "entry": "workload",
+   "offlineStatus": "CODE_AND_LEVEL_OBSERVED",
+   "diagnosticFixtures": [
+    "heuristic_test.go:2508",
+    "heuristic_test.go:2911",
+    "heuristic_test.go:2912"
+   ],
+   "singleRuleComparisons": {},
+   "releaseCriterion": "仅启用 COL.015；按“TEXT 和 BLOB 类型的字段不可指定非 NULL 的默认值”核对固定回调 RuleBlobDefaultValue 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。",
+   "directControls": [],
+   "supplementedStatus": "CODE_AND_LEVEL_OBSERVED"
+  },
+  {
+   "category": "diagnostics",
+   "key": "COL.016",
+   "entry": "workload",
+   "offlineStatus": "CODE_AND_LEVEL_OBSERVED",
+   "diagnosticFixtures": [
+    "heuristic_test.go:2957",
+    "heuristic_test.go:2958",
+    "heuristic_test.go:2959",
+    "heuristic_test.go:2960"
+   ],
+   "singleRuleComparisons": {},
+   "releaseCriterion": "仅启用 COL.016；按“整型定义建议采用 INT(10) 或 BIGINT(20)”核对固定回调 RuleIntPrecision 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。",
+   "directControls": [],
+   "supplementedStatus": "CODE_AND_LEVEL_OBSERVED"
+  },
+  {
+   "category": "diagnostics",
+   "key": "COL.017",
+   "entry": "workload",
+   "offlineStatus": "CODE_AND_LEVEL_OBSERVED",
+   "diagnosticFixtures": [
+    "heuristic_test.go:3003",
+    "heuristic_test.go:3004",
+    "heuristic_test.go:3005"
+   ],
+   "singleRuleComparisons": {},
+   "releaseCriterion": "仅启用 COL.017；按“VARCHAR 定义长度过长”核对固定回调 RuleVarcharLength 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。",
+   "directControls": [],
+   "supplementedStatus": "CODE_AND_LEVEL_OBSERVED"
+  },
+  {
+   "category": "diagnostics",
+   "key": "COL.018",
+   "entry": "workload",
+   "offlineStatus": "CODE_AND_LEVEL_OBSERVED",
+   "diagnosticFixtures": [
+    "heuristic_test.go:3046",
+    "heuristic_test.go:3047",
+    "heuristic_test.go:3048"
+   ],
+   "singleRuleComparisons": {},
+   "releaseCriterion": "仅启用 COL.018；按“建表语句中使用了不推荐的字段类型”核对固定回调 RuleColumnNotAllowType 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。",
+   "directControls": [],
+   "supplementedStatus": "CODE_AND_LEVEL_OBSERVED"
+  },
+  {
+   "category": "diagnostics",
+   "key": "COL.019",
+   "entry": "workload",
+   "offlineStatus": "CODE_AND_LEVEL_OBSERVED",
+   "diagnosticFixtures": [
+    "heuristic_test.go:3088",
+    "heuristic_test.go:3089"
+   ],
+   "singleRuleComparisons": {},
+   "releaseCriterion": "仅启用 COL.019；按“不建议使用精度在秒级以下的时间数据类型”核对固定回调 RuleTimePrecision 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。",
+   "directControls": [],
+   "supplementedStatus": "CODE_AND_LEVEL_OBSERVED"
+  },
+  {
+   "category": "diagnostics",
+   "key": "DIS.001",
+   "entry": "workload",
+   "offlineStatus": "CODE_AND_LEVEL_OBSERVED",
+   "diagnosticFixtures": [
+    "heuristic_test.go:1576"
+   ],
+   "singleRuleComparisons": {},
+   "releaseCriterion": "仅启用 DIS.001；按“消除不必要的 DISTINCT 条件”核对固定回调 RuleDistinctUsage 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。",
+   "directControls": [],
+   "supplementedStatus": "CODE_AND_LEVEL_OBSERVED"
+  },
+  {
+   "category": "diagnostics",
+   "key": "DIS.002",
+   "entry": "workload",
+   "offlineStatus": "CODE_AND_LEVEL_OBSERVED",
+   "diagnosticFixtures": [
+    "heuristic_test.go:1597"
+   ],
+   "singleRuleComparisons": {},
+   "releaseCriterion": "仅启用 DIS.002；按“COUNT(DISTINCT) 多列时结果可能和你预想的不同”核对固定回调 RuleCountDistinctMultiCol 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。",
+   "directControls": [],
+   "supplementedStatus": "CODE_AND_LEVEL_OBSERVED"
+  },
+  {
+   "category": "diagnostics",
+   "key": "DIS.003",
+   "entry": "workload",
+   "offlineStatus": "CODE_AND_LEVEL_OBSERVED",
+   "diagnosticFixtures": [
+    "heuristic_test.go:1636",
+    "heuristic_test.go:1637"
+   ],
+   "singleRuleComparisons": {},
+   "releaseCriterion": "仅启用 DIS.003；按“DISTINCT * 对有主键的表没有意义”核对固定回调 RuleDistinctStar 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。",
+   "directControls": [],
+   "supplementedStatus": "CODE_AND_LEVEL_OBSERVED"
+  },
+  {
+   "category": "diagnostics",
+   "key": "FUN.001",
+   "entry": "workload",
+   "offlineStatus": "OUTSIDE_THESE_TWO_REPLAYS",
+   "diagnosticFixtures": [],
+   "singleRuleComparisons": {},
+   "releaseCriterion": "仅启用 FUN.001；按“避免在 WHERE 条件中使用函数或其他运算符”核对固定回调 RuleCompareWithFunction 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。",
+   "directControls": [
+    {
+     "suite": "unmasked",
+     "case": 6,
+     "level": "L2"
+    }
+   ],
+   "supplementedStatus": "DIRECT_CONTROL_OBSERVED"
+  },
+  {
+   "category": "diagnostics",
+   "key": "FUN.002",
+   "entry": "workload",
+   "offlineStatus": "CODE_AND_LEVEL_OBSERVED",
+   "diagnosticFixtures": [
+    "heuristic_test.go:2221"
+   ],
+   "singleRuleComparisons": {},
+   "releaseCriterion": "仅启用 FUN.002；按“指定了 WHERE 条件或非 MyISAM 引擎时使用 COUNT(*) 操作性能不佳”核对固定回调 RuleCountStar 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。",
+   "directControls": [],
+   "supplementedStatus": "CODE_AND_LEVEL_OBSERVED"
+  },
+  {
+   "category": "diagnostics",
+   "key": "FUN.003",
+   "entry": "workload",
+   "offlineStatus": "CODE_AND_LEVEL_OBSERVED",
+   "diagnosticFixtures": [
+    "heuristic_test.go:1397"
+   ],
+   "singleRuleComparisons": {},
+   "releaseCriterion": "仅启用 FUN.003；按“使用了合并为可空列的字符串连接”核对固定回调 RuleStringConcatenation 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。",
+   "directControls": [],
+   "supplementedStatus": "CODE_AND_LEVEL_OBSERVED"
+  },
+  {
+   "category": "diagnostics",
+   "key": "FUN.004",
+   "entry": "workload",
+   "offlineStatus": "CODE_AND_LEVEL_OBSERVED",
+   "diagnosticFixtures": [
+    "heuristic_test.go:1417"
+   ],
+   "singleRuleComparisons": {},
+   "releaseCriterion": "仅启用 FUN.004；按“不建议使用 SYSDATE() 函数”核对固定回调 RuleSysdate 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。",
+   "directControls": [],
+   "supplementedStatus": "CODE_AND_LEVEL_OBSERVED"
+  },
+  {
+   "category": "diagnostics",
+   "key": "FUN.005",
+   "entry": "workload",
+   "offlineStatus": "CODE_AND_LEVEL_OBSERVED",
+   "diagnosticFixtures": [
+    "heuristic_test.go:1438",
+    "heuristic_test.go:1439"
+   ],
+   "singleRuleComparisons": {},
+   "releaseCriterion": "仅启用 FUN.005；按“不建议使用 COUNT(col) 或 COUNT(常量)”核对固定回调 RuleCountConst 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。",
+   "directControls": [],
+   "supplementedStatus": "CODE_AND_LEVEL_OBSERVED"
+  },
+  {
+   "category": "diagnostics",
+   "key": "FUN.006",
+   "entry": "workload",
+   "offlineStatus": "CODE_AND_LEVEL_OBSERVED",
+   "diagnosticFixtures": [
+    "heuristic_test.go:333",
+    "heuristic_test.go:656",
+    "heuristic_test.go:657",
+    "heuristic_test.go:664",
+    "heuristic_test.go:1478",
+    "heuristic_test.go:1479"
+   ],
+   "singleRuleComparisons": {},
+   "releaseCriterion": "仅启用 FUN.006；按“使用 SUM(COL) 时需注意 NPE 问题”核对固定回调 RuleSumNPE 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。",
+   "directControls": [],
+   "supplementedStatus": "CODE_AND_LEVEL_OBSERVED"
+  },
+  {
+   "category": "diagnostics",
+   "key": "FUN.007",
+   "entry": "workload",
+   "offlineStatus": "CODE_AND_LEVEL_OBSERVED",
+   "diagnosticFixtures": [
+    "heuristic_test.go:1695"
+   ],
+   "singleRuleComparisons": {},
+   "releaseCriterion": "仅启用 FUN.007；按“不建议使用触发器”核对固定回调 RuleForbiddenTrigger 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。",
+   "directControls": [],
+   "supplementedStatus": "CODE_AND_LEVEL_OBSERVED"
+  },
+  {
+   "category": "diagnostics",
+   "key": "FUN.008",
+   "entry": "workload",
+   "offlineStatus": "CODE_AND_LEVEL_OBSERVED",
+   "diagnosticFixtures": [
+    "heuristic_test.go:1712"
+   ],
+   "singleRuleComparisons": {},
+   "releaseCriterion": "仅启用 FUN.008；按“不建议使用存储过程”核对固定回调 RuleForbiddenProcedure 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。",
+   "directControls": [],
+   "supplementedStatus": "CODE_AND_LEVEL_OBSERVED"
+  },
+  {
+   "category": "diagnostics",
+   "key": "FUN.009",
+   "entry": "workload",
+   "offlineStatus": "CODE_AND_LEVEL_OBSERVED",
+   "diagnosticFixtures": [
+    "heuristic_test.go:1729"
+   ],
+   "singleRuleComparisons": {},
+   "releaseCriterion": "仅启用 FUN.009；按“不建议使用自定义函数”核对固定回调 RuleForbiddenFunction 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。",
+   "directControls": [],
+   "supplementedStatus": "CODE_AND_LEVEL_OBSERVED"
+  },
+  {
+   "category": "diagnostics",
+   "key": "GRP.001",
+   "entry": "workload",
+   "offlineStatus": "OUTSIDE_THESE_TWO_REPLAYS",
+   "diagnosticFixtures": [],
+   "singleRuleComparisons": {},
+   "releaseCriterion": "同块 WHERE 固定 GROUP BY 键 vs 不同别名/多值；缺字典不可证明 再执行 D 门禁。",
+   "directControls": [],
+   "supplementedStatus": "GROUP_KEY_CALLBACK_TRANSCRIPT_REPLAY"
+  },
+  {
+   "category": "diagnostics",
+   "key": "JOI.001",
+   "entry": "workload",
+   "offlineStatus": "CODE_AND_LEVEL_OBSERVED",
+   "diagnosticFixtures": [
+    "heuristic_test.go:613"
+   ],
+   "singleRuleComparisons": {},
+   "releaseCriterion": "仅启用 JOI.001；按“JOIN 语句混用逗号和 ANSI 模式”核对固定回调 RuleCommaAnsiJoin 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。",
+   "directControls": [],
+   "supplementedStatus": "CODE_AND_LEVEL_OBSERVED"
+  },
+  {
+   "category": "diagnostics",
+   "key": "JOI.002",
+   "entry": "workload",
+   "offlineStatus": "CODE_AND_LEVEL_OBSERVED",
+   "diagnosticFixtures": [
+    "heuristic_test.go:633",
+    "heuristic_test.go:1172",
+    "heuristic_test.go:1556",
+    "heuristic_test.go:1781",
+    "heuristic_test.go:2068",
+    "heuristic_test.go:2105"
+   ],
+   "singleRuleComparisons": {},
+   "releaseCriterion": "仅启用 JOI.002；按“同一张表被连接两次”核对固定回调 RuleDupJoin 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。",
+   "directControls": [],
+   "supplementedStatus": "CODE_AND_LEVEL_OBSERVED"
+  },
+  {
+   "category": "diagnostics",
+   "key": "JOI.003",
+   "entry": "上游未启用",
+   "offlineStatus": "UPSTREAM_INACTIVE_OR_NOOP",
+   "diagnosticFixtures": [],
+   "singleRuleComparisons": {},
+   "releaseCriterion": "默认 CLI 不产生此编号；实验函数另测保留侧与补 NULL 侧 再执行 D 门禁。",
+   "directControls": [],
+   "supplementedStatus": "UPSTREAM_INACTIVE_OR_NOOP"
+  },
+  {
+   "category": "diagnostics",
+   "key": "JOI.004",
+   "entry": "上游未启用",
+   "offlineStatus": "UPSTREAM_INACTIVE_OR_NOOP",
+   "diagnosticFixtures": [],
+   "singleRuleComparisons": {},
+   "releaseCriterion": "普通外连接与内连接均不产生该编号 再执行 D 门禁。",
+   "directControls": [],
+   "supplementedStatus": "UPSTREAM_INACTIVE_OR_NOOP"
+  },
+  {
+   "category": "diagnostics",
+   "key": "JOI.005",
+   "entry": "workload",
+   "offlineStatus": "CODE_AND_LEVEL_OBSERVED",
+   "diagnosticFixtures": [
+    "heuristic_test.go:1556"
+   ],
+   "singleRuleComparisons": {},
+   "releaseCriterion": "仅启用 JOI.005；按“减少 JOIN 的数量”核对固定回调 RuleReduceNumberOfJoin 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。",
+   "directControls": [],
+   "supplementedStatus": "CODE_AND_LEVEL_OBSERVED"
+  },
+  {
+   "category": "diagnostics",
+   "key": "JOI.006",
+   "entry": "workload",
+   "offlineStatus": "OUTSIDE_THESE_TWO_REPLAYS",
+   "diagnosticFixtures": [],
+   "singleRuleComparisons": {},
+   "releaseCriterion": "分别跑回调、最终报告；子查询触发后按 SUB.001/JOI.002 抑制，纯 JOIN 不当作子查询 再执行 D 门禁。",
+   "directControls": [
+    {
+     "suite": "unmasked",
+     "case": 1,
+     "level": "L4"
+    }
+   ],
+   "supplementedStatus": "DIRECT_CONTROL_OBSERVED"
+  },
+  {
+   "category": "diagnostics",
+   "key": "JOI.007",
+   "entry": "workload",
+   "offlineStatus": "CODE_AND_LEVEL_OBSERVED",
+   "diagnosticFixtures": [
+    "heuristic_test.go:1801",
+    "heuristic_test.go:1802"
+   ],
+   "singleRuleComparisons": {},
+   "releaseCriterion": "仅启用 JOI.007；按“不建议使用联表删除或更新”核对固定回调 RuleMultiDeleteUpdate 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。",
+   "directControls": [],
+   "supplementedStatus": "CODE_AND_LEVEL_OBSERVED"
+  },
+  {
+   "category": "diagnostics",
+   "key": "JOI.008",
+   "entry": "workload",
+   "offlineStatus": "CODE_AND_LEVEL_OBSERVED",
+   "diagnosticFixtures": [
+    "heuristic_test.go:1822",
+    "heuristic_test.go:1823"
+   ],
+   "singleRuleComparisons": {},
+   "releaseCriterion": "仅启用 JOI.008；按“不要使用跨数据库的 JOIN 查询”核对固定回调 RuleMultiDBJoin 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。",
+   "directControls": [],
+   "supplementedStatus": "CODE_AND_LEVEL_OBSERVED"
+  },
+  {
+   "category": "diagnostics",
+   "key": "KEY.001",
+   "entry": "workload",
+   "offlineStatus": "CODE_AND_LEVEL_OBSERVED",
+   "diagnosticFixtures": [
+    "heuristic_test.go:2327",
+    "heuristic_test.go:2554",
+    "heuristic_test.go:2555",
+    "heuristic_test.go:2556",
+    "heuristic_test.go:2557",
+    "heuristic_test.go:3133"
+   ],
+   "singleRuleComparisons": {},
+   "releaseCriterion": "仅启用 KEY.001；按“建议使用自增列作为主键，如使用联合自增主键时请将自增键作为第一列”核对固定回调 RulePKNotInt 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。",
+   "directControls": [],
+   "supplementedStatus": "CODE_AND_LEVEL_OBSERVED"
+  },
+  {
+   "category": "diagnostics",
+   "key": "KEY.002",
+   "entry": "workload",
+   "offlineStatus": "CODE_AND_LEVEL_OBSERVED",
+   "diagnosticFixtures": [
+    "heuristic_test.go:1333",
+    "heuristic_test.go:1746",
+    "heuristic_test.go:1747",
+    "heuristic_test.go:3046",
+    "heuristic_test.go:3047"
+   ],
+   "singleRuleComparisons": {},
+   "releaseCriterion": "仅启用 KEY.002；按“无主键或唯一键，无法在线变更表结构”核对固定回调 RuleNoOSCKey 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。",
+   "directControls": [],
+   "supplementedStatus": "CODE_AND_LEVEL_OBSERVED"
+  },
+  {
+   "category": "diagnostics",
+   "key": "KEY.003",
+   "entry": "workload",
+   "offlineStatus": "CODE_AND_LEVEL_OBSERVED",
+   "diagnosticFixtures": [
+    "heuristic_test.go:1246",
+    "heuristic_test.go:1253"
+   ],
+   "singleRuleComparisons": {},
+   "releaseCriterion": "仅启用 KEY.003；按“避免外键等递归关系”核对固定回调 RuleRecursiveDependency 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。",
+   "directControls": [],
+   "supplementedStatus": "CODE_AND_LEVEL_OBSERVED"
+  },
+  {
+   "category": "diagnostics",
+   "key": "KEY.004",
+   "entry": "workload",
+   "offlineStatus": "CODE_AND_LEVEL_OBSERVED",
+   "diagnosticFixtures": [
+    "heuristic_test.go:397",
+    "heuristic_test.go:1246",
+    "heuristic_test.go:1289",
+    "heuristic_test.go:1355",
+    "heuristic_test.go:1356",
+    "heuristic_test.go:1357",
+    "heuristic_test.go:2531"
+   ],
+   "singleRuleComparisons": {},
+   "releaseCriterion": "仅启用 KEY.004；按“提醒：请将索引属性顺序与查询对齐”核对固定回调 RuleIndexAttributeOrder 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。",
+   "directControls": [],
+   "supplementedStatus": "CODE_AND_LEVEL_OBSERVED"
+  },
+  {
+   "category": "diagnostics",
+   "key": "KEY.005",
+   "entry": "workload",
+   "offlineStatus": "OUTSIDE_THESE_TWO_REPLAYS",
+   "diagnosticFixtures": [],
+   "singleRuleComparisons": {},
+   "releaseCriterion": "仅启用 KEY.005；按“表建的索引过多”核对固定回调 RuleTooManyKeys 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。",
+   "directControls": [
+    {
+     "suite": "thresholds",
+     "case": 22,
+     "level": "L2"
+    }
+   ],
+   "supplementedStatus": "DIRECT_CONTROL_OBSERVED"
+  },
+  {
+   "category": "diagnostics",
+   "key": "KEY.006",
+   "entry": "workload",
+   "offlineStatus": "OUTSIDE_THESE_TWO_REPLAYS",
+   "diagnosticFixtures": [],
+   "singleRuleComparisons": {},
+   "releaseCriterion": "仅启用 KEY.006；按“主键中的列过多”核对固定回调 RuleTooManyKeyParts 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。",
+   "directControls": [
+    {
+     "suite": "thresholds",
+     "case": 23,
+     "level": "L4"
+    },
+    {
+     "suite": "thresholds",
+     "case": 24,
+     "level": "L4"
+    }
+   ],
+   "supplementedStatus": "DIRECT_CONTROL_OBSERVED"
+  },
+  {
+   "category": "diagnostics",
+   "key": "KEY.007",
+   "entry": "workload",
+   "offlineStatus": "CODE_AND_LEVEL_OBSERVED",
+   "diagnosticFixtures": [
+    "heuristic_test.go:397",
+    "heuristic_test.go:468",
+    "heuristic_test.go:475",
+    "heuristic_test.go:476",
+    "heuristic_test.go:511",
+    "heuristic_test.go:516",
+    "heuristic_test.go:1016",
+    "heuristic_test.go:1017",
+    "heuristic_test.go:1021",
+    "heuristic_test.go:1055",
+    "heuristic_test.go:1056",
+    "heuristic_test.go:1060",
+    "heuristic_test.go:1246",
+    "heuristic_test.go:1289",
+    "heuristic_test.go:1357",
+    "heuristic_test.go:2137",
+    "heuristic_test.go:2305",
+    "heuristic_test.go:2306",
+    "heuristic_test.go:2469",
+    "heuristic_test.go:2472",
+    "heuristic_test.go:2530",
+    "heuristic_test.go:2531",
+    "heuristic_test.go:2553",
+    "heuristic_test.go:2714",
+    "heuristic_test.go:2718",
+    "heuristic_test.go:2795",
+    "heuristic_test.go:2834",
+    "heuristic_test.go:2838",
+    "heuristic_test.go:2874",
+    "heuristic_test.go:2877",
+    "heuristic_test.go:2916",
+    "heuristic_test.go:2919",
+    "heuristic_test.go:2957",
+    "heuristic_test.go:2958",
+    "heuristic_test.go:2963",
+    "heuristic_test.go:2964",
+    "heuristic_test.go:2967",
+    "heuristic_test.go:3003",
+    "heuristic_test.go:3004",
+    "heuristic_test.go:3008",
+    "heuristic_test.go:3009",
+    "heuristic_test.go:3051",
+    "heuristic_test.go:3088",
+    "heuristic_test.go:3093",
+    "heuristic_test.go:3129",
+    "heuristic_test.go:3134",
+    "heuristic_test.go:3166",
+    "heuristic_test.go:3188",
+    "heuristic_test.go:3283",
+    "heuristic_test.go:3285",
+    "heuristic_test.go:3288",
+    "heuristic_test.go:3320",
+    "heuristic_test.go:3347",
+    "heuristic_test.go:3369",
+    "heuristic_test.go:3370",
+    "heuristic_test.go:3409",
+    "heuristic_test.go:3410",
+    "heuristic_test.go:3411",
+    "heuristic_test.go:3414",
+    "heuristic_test.go:3415",
+    "heuristic_test.go:3416"
+   ],
+   "singleRuleComparisons": {},
+   "releaseCriterion": "仅启用 KEY.007；按“未指定主键或主键非 int 或 bigint”核对固定回调 RulePKNotInt 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。",
+   "directControls": [],
+   "supplementedStatus": "CODE_AND_LEVEL_OBSERVED"
+  },
+  {
+   "category": "diagnostics",
+   "key": "KEY.008",
+   "entry": "workload",
+   "offlineStatus": "CODE_AND_LEVEL_OBSERVED",
+   "diagnosticFixtures": [
+    "heuristic_test.go:285",
+    "heuristic_test.go:2595"
+   ],
+   "singleRuleComparisons": {},
+   "releaseCriterion": "双列 ASC/DESC 与 ASC/ASC；保留两个上游编号的溯源关系并对照去重后结果 再执行 D 门禁。",
+   "directControls": [],
+   "supplementedStatus": "CODE_AND_LEVEL_OBSERVED"
+  },
+  {
+   "category": "diagnostics",
+   "key": "KEY.009",
+   "entry": "workload",
+   "offlineStatus": "CODE_AND_LEVEL_OBSERVED",
+   "diagnosticFixtures": [
+    "heuristic_test.go:2633",
+    "heuristic_test.go:2634",
+    "heuristic_test.go:3372",
+    "heuristic_test.go:3376"
+   ],
+   "singleRuleComparisons": {},
+   "releaseCriterion": "仅启用 KEY.009；按“添加唯一索引前请注意检查数据唯一性”核对固定回调 RuleUniqueKeyDup 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。",
+   "directControls": [],
+   "supplementedStatus": "CODE_AND_LEVEL_OBSERVED"
+  },
+  {
+   "category": "diagnostics",
+   "key": "KEY.010",
+   "entry": "workload",
+   "offlineStatus": "CODE_AND_LEVEL_OBSERVED",
+   "diagnosticFixtures": [
+    "heuristic_test.go:2673",
+    "heuristic_test.go:2675"
+   ],
+   "singleRuleComparisons": {},
+   "releaseCriterion": "仅启用 KEY.010；按“全文索引不是银弹”核对固定回调 RuleFulltextIndex 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。",
+   "directControls": [],
+   "supplementedStatus": "CODE_AND_LEVEL_OBSERVED"
+  },
+  {
+   "category": "diagnostics",
+   "key": "KWR.001",
+   "entry": "workload",
+   "offlineStatus": "CODE_AND_LEVEL_OBSERVED",
+   "diagnosticFixtures": [
+    "heuristic_test.go:593"
+   ],
+   "singleRuleComparisons": {},
+   "releaseCriterion": "仅启用 KWR.001；按“SQL_CALC_FOUND_ROWS 效率低下”核对固定回调 RuleSQLCalcFoundRows 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。",
+   "directControls": [],
+   "supplementedStatus": "CODE_AND_LEVEL_OBSERVED"
+  },
+  {
+   "category": "diagnostics",
+   "key": "KWR.002",
+   "entry": "workload",
+   "offlineStatus": "CODE_AND_LEVEL_OBSERVED",
+   "diagnosticFixtures": [
+    "heuristic_test.go:1016",
+    "heuristic_test.go:1017",
+    "heuristic_test.go:1018",
+    "heuristic_test.go:1333",
+    "heuristic_test.go:1334"
+   ],
+   "singleRuleComparisons": {},
+   "releaseCriterion": "仅启用 KWR.002；按“不建议使用 MySQL 关键字做列名或表名”核对固定回调 RuleUseKeyWord 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。",
+   "directControls": [],
+   "supplementedStatus": "CODE_AND_LEVEL_OBSERVED"
+  },
+  {
+   "category": "diagnostics",
+   "key": "KWR.003",
+   "entry": "workload",
+   "offlineStatus": "CODE_AND_LEVEL_OBSERVED",
+   "diagnosticFixtures": [
+    "heuristic_test.go:1055",
+    "heuristic_test.go:1056",
+    "heuristic_test.go:1057",
+    "heuristic_test.go:1289"
+   ],
+   "singleRuleComparisons": {},
+   "releaseCriterion": "仅启用 KWR.003；按“不建议使用复数做列名或表名”核对固定回调 RulePluralWord 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。",
+   "directControls": [],
+   "supplementedStatus": "CODE_AND_LEVEL_OBSERVED"
+  },
+  {
+   "category": "diagnostics",
+   "key": "KWR.004",
+   "entry": "workload",
+   "offlineStatus": "CODE_AND_LEVEL_OBSERVED",
+   "diagnosticFixtures": [
+    "heuristic_test.go:1094",
+    "heuristic_test.go:1095"
+   ],
+   "singleRuleComparisons": {},
+   "releaseCriterion": "仅启用 KWR.004；按“不建议使用使用多字节编码字符(中文)命名”核对固定回调 RuleMultiBytesWord 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。",
+   "directControls": [],
+   "supplementedStatus": "CODE_AND_LEVEL_OBSERVED"
+  },
+  {
+   "category": "diagnostics",
+   "key": "LCK.001",
+   "entry": "workload",
+   "offlineStatus": "CODE_AND_LEVEL_OBSERVED",
+   "diagnosticFixtures": [
+    "heuristic_test.go:146",
+    "heuristic_test.go:1131"
+   ],
+   "singleRuleComparisons": {},
+   "releaseCriterion": "仅启用 LCK.001；按“INSERT INTO xx SELECT 加锁粒度较大请谨慎”核对固定回调 RuleInsertSelect 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。",
+   "directControls": [],
+   "supplementedStatus": "CODE_AND_LEVEL_OBSERVED"
+  },
+  {
+   "category": "diagnostics",
+   "key": "LCK.002",
+   "entry": "workload",
+   "offlineStatus": "CODE_AND_LEVEL_OBSERVED",
+   "diagnosticFixtures": [
+    "heuristic_test.go:1151"
+   ],
+   "singleRuleComparisons": {},
+   "releaseCriterion": "仅启用 LCK.002；按“请慎用 INSERT ON DUPLICATE KEY UPDATE”核对固定回调 RuleInsertOnDup 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。",
+   "directControls": [],
+   "supplementedStatus": "CODE_AND_LEVEL_OBSERVED"
+  },
+  {
+   "category": "diagnostics",
+   "key": "LIT.001",
+   "entry": "workload",
+   "offlineStatus": "CODE_AND_LEVEL_OBSERVED",
+   "diagnosticFixtures": [
+    "heuristic_test.go:552"
+   ],
+   "singleRuleComparisons": {},
+   "releaseCriterion": "仅启用 LIT.001；按“用字符类型存储IP地址”核对固定回调 RuleIPString 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。",
+   "directControls": [],
+   "supplementedStatus": "CODE_AND_LEVEL_OBSERVED"
+  },
+  {
+   "category": "diagnostics",
+   "key": "LIT.002",
+   "entry": "workload",
+   "offlineStatus": "CODE_AND_LEVEL_OBSERVED",
+   "diagnosticFixtures": [
+    "heuristic_test.go:572",
+    "heuristic_test.go:573"
+   ],
+   "singleRuleComparisons": {},
+   "releaseCriterion": "仅启用 LIT.002；按“日期/时间未使用引号括起”核对固定回调 RuleDataNotQuote 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。",
+   "directControls": [],
+   "supplementedStatus": "CODE_AND_LEVEL_OBSERVED"
+  },
+  {
+   "category": "diagnostics",
+   "key": "LIT.003",
+   "entry": "workload",
+   "offlineStatus": "CODE_AND_LEVEL_OBSERVED",
+   "diagnosticFixtures": [
+    "heuristic_test.go:469",
+    "heuristic_test.go:470",
+    "heuristic_test.go:473",
+    "heuristic_test.go:474",
+    "heuristic_test.go:1192",
+    "heuristic_test.go:1515"
+   ],
+   "singleRuleComparisons": {},
+   "releaseCriterion": "仅启用 LIT.003；按“一列中存储一系列相关数据的集合”核对固定回调 RuleMultiValueAttribute 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。",
+   "directControls": [],
+   "supplementedStatus": "CODE_AND_LEVEL_OBSERVED"
+  },
+  {
+   "category": "diagnostics",
+   "key": "LIT.004",
+   "entry": "workload",
+   "offlineStatus": "OUTSIDE_THESE_TWO_REPLAYS",
+   "diagnosticFixtures": [],
+   "singleRuleComparisons": {},
+   "releaseCriterion": "分别对照固定版默认 CLI 与 RuleAddDelimiter；USE/SHOW 有、无末尾 delimiter 和 SELECT 对照。 执行 D 门禁。",
+   "directControls": [],
+   "supplementedStatus": "REGISTERED_AND_DIRECT_TEXT_REPLAY"
+  },
+  {
+   "category": "diagnostics",
+   "key": "RES.001",
+   "entry": "workload",
+   "offlineStatus": "CODE_AND_LEVEL_OBSERVED",
+   "diagnosticFixtures": [
+    "heuristic_test.go:305",
+    "heuristic_test.go:369",
+    "heuristic_test.go:655",
+    "heuristic_test.go:656",
+    "heuristic_test.go:657",
+    "heuristic_test.go:658"
+   ],
+   "singleRuleComparisons": {},
+   "releaseCriterion": "仅启用 RES.001；按“非确定性的 GROUP BY”核对固定回调 RuleNoDeterministicGroupby 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。",
+   "directControls": [],
+   "supplementedStatus": "CODE_AND_LEVEL_OBSERVED"
+  },
+  {
+   "category": "diagnostics",
+   "key": "RES.002",
+   "entry": "workload",
+   "offlineStatus": "CODE_AND_LEVEL_OBSERVED",
+   "diagnosticFixtures": [
+    "heuristic_test.go:700",
+    "heuristic_test.go:876",
+    "heuristic_test.go:878",
+    "heuristic_test.go:1172",
+    "heuristic_test.go:2067",
+    "heuristic_test.go:2068",
+    "heuristic_test.go:2104",
+    "heuristic_test.go:2105"
+   ],
+   "singleRuleComparisons": {},
+   "releaseCriterion": "仅启用 RES.002；按“未使用 ORDER BY 的 LIMIT 查询”核对固定回调 RuleNoDeterministicLimit 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。",
+   "directControls": [],
+   "supplementedStatus": "CODE_AND_LEVEL_OBSERVED"
+  },
+  {
+   "category": "diagnostics",
+   "key": "RES.003",
+   "entry": "workload",
+   "offlineStatus": "CODE_AND_LEVEL_OBSERVED",
+   "diagnosticFixtures": [
+    "heuristic_test.go:721"
+   ],
+   "singleRuleComparisons": {},
+   "releaseCriterion": "仅启用 RES.003；按“UPDATE/DELETE 操作使用了 LIMIT 条件”核对固定回调 RuleUpdateDeleteWithLimit 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。",
+   "directControls": [],
+   "supplementedStatus": "CODE_AND_LEVEL_OBSERVED"
+  },
+  {
+   "category": "diagnostics",
+   "key": "RES.004",
+   "entry": "workload",
+   "offlineStatus": "CODE_AND_LEVEL_OBSERVED",
+   "diagnosticFixtures": [
+    "heuristic_test.go:758"
+   ],
+   "singleRuleComparisons": {},
+   "releaseCriterion": "仅启用 RES.004；按“UPDATE/DELETE 操作指定了 ORDER BY 条件”核对固定回调 RuleUpdateDeleteWithOrderby 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。",
+   "directControls": [],
+   "supplementedStatus": "CODE_AND_LEVEL_OBSERVED"
+  },
+  {
+   "category": "diagnostics",
+   "key": "RES.005",
+   "entry": "workload",
+   "offlineStatus": "CODE_AND_LEVEL_OBSERVED",
+   "diagnosticFixtures": [
+    "heuristic_test.go:795"
+   ],
+   "singleRuleComparisons": {},
+   "releaseCriterion": "仅启用 RES.005；按“UPDATE 语句可能存在逻辑错误，导致数据损坏”核对固定回调 RuleUpdateSetAnd 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。",
+   "directControls": [],
+   "supplementedStatus": "CODE_AND_LEVEL_OBSERVED"
+  },
+  {
+   "category": "diagnostics",
+   "key": "RES.006",
+   "entry": "workload",
+   "offlineStatus": "CODE_AND_LEVEL_OBSERVED",
+   "diagnosticFixtures": [
+    "heuristic_test.go:832",
+    "heuristic_test.go:833",
+    "heuristic_test.go:834",
+    "heuristic_test.go:881",
+    "heuristic_test.go:882"
+   ],
+   "singleRuleComparisons": {},
+   "releaseCriterion": "仅启用 RES.006；按“永远不真的比较条件”核对固定回调 RuleImpossibleWhere 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。",
+   "directControls": [],
+   "supplementedStatus": "CODE_AND_LEVEL_OBSERVED"
+  },
+  {
+   "category": "diagnostics",
+   "key": "RES.007",
+   "entry": "workload",
+   "offlineStatus": "CODE_AND_LEVEL_OBSERVED",
+   "diagnosticFixtures": [
+    "heuristic_test.go:837",
+    "heuristic_test.go:838",
+    "heuristic_test.go:872",
+    "heuristic_test.go:873",
+    "heuristic_test.go:874",
+    "heuristic_test.go:875",
+    "heuristic_test.go:876",
+    "heuristic_test.go:877",
+    "heuristic_test.go:878"
+   ],
+   "singleRuleComparisons": {},
+   "releaseCriterion": "仅启用 RES.007；按“永远为真的比较条件”核对固定回调 RuleMeaninglessWhere 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。",
+   "directControls": [],
+   "supplementedStatus": "CODE_AND_LEVEL_OBSERVED"
+  },
+  {
+   "category": "diagnostics",
+   "key": "RES.008",
+   "entry": "workload",
+   "offlineStatus": "CODE_AND_LEVEL_OBSERVED",
+   "diagnosticFixtures": [
+    "heuristic_test.go:916",
+    "heuristic_test.go:917",
+    "heuristic_test.go:918",
+    "heuristic_test.go:919"
+   ],
+   "singleRuleComparisons": {},
+   "releaseCriterion": "仅启用 RES.008；按“不建议使用LOAD DATA/SELECT ... INTO OUTFILE”核对固定回调 RuleLoadFile 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。",
+   "directControls": [],
+   "supplementedStatus": "CODE_AND_LEVEL_OBSERVED"
+  },
+  {
+   "category": "diagnostics",
+   "key": "RES.009",
+   "entry": "workload",
+   "offlineStatus": "CODE_AND_LEVEL_OBSERVED",
+   "diagnosticFixtures": [
+    "heuristic_test.go:948",
+    "heuristic_test.go:949",
+    "heuristic_test.go:950",
+    "heuristic_test.go:951",
+    "heuristic_test.go:952",
+    "heuristic_test.go:953"
+   ],
+   "singleRuleComparisons": {},
+   "releaseCriterion": "仅启用 RES.009；按“不建议使用连续判断”核对固定回调 RuleMultiCompare 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。",
+   "directControls": [],
+   "supplementedStatus": "CODE_AND_LEVEL_OBSERVED"
+  },
+  {
+   "category": "diagnostics",
+   "key": "SEC.001",
+   "entry": "workload",
+   "offlineStatus": "CODE_AND_LEVEL_OBSERVED",
+   "diagnosticFixtures": [
+    "heuristic_test.go:2159",
+    "heuristic_test.go:2241"
+   ],
+   "singleRuleComparisons": {},
+   "releaseCriterion": "仅启用 SEC.001；按“请谨慎使用TRUNCATE操作”核对固定回调 RuleTruncateTable 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。",
+   "directControls": [],
+   "supplementedStatus": "CODE_AND_LEVEL_OBSERVED"
+  },
+  {
+   "category": "diagnostics",
+   "key": "SEC.002",
+   "entry": "workload",
+   "offlineStatus": "CODE_AND_LEVEL_OBSERVED",
+   "diagnosticFixtures": [
+    "heuristic_test.go:2137",
+    "heuristic_test.go:2138"
+   ],
+   "singleRuleComparisons": {},
+   "releaseCriterion": "仅启用 SEC.002；按“不使用明文存储密码”核对固定回调 RuleReadablePasswords 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。",
+   "directControls": [],
+   "supplementedStatus": "CODE_AND_LEVEL_OBSERVED"
+  },
+  {
+   "category": "diagnostics",
+   "key": "SEC.003",
+   "entry": "workload",
+   "offlineStatus": "CODE_AND_LEVEL_OBSERVED",
+   "diagnosticFixtures": [
+    "heuristic_test.go:144",
+    "heuristic_test.go:960",
+    "heuristic_test.go:1801",
+    "heuristic_test.go:2158",
+    "heuristic_test.go:2159",
+    "heuristic_test.go:2160",
+    "heuristic_test.go:2161",
+    "heuristic_test.go:2241"
+   ],
+   "singleRuleComparisons": {},
+   "releaseCriterion": "仅启用 SEC.003；按“使用DELETE/DROP/TRUNCATE等操作时注意备份”核对固定回调 RuleDataDrop 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。",
+   "directControls": [],
+   "supplementedStatus": "CODE_AND_LEVEL_OBSERVED"
+  },
+  {
+   "category": "diagnostics",
+   "key": "STA.001",
+   "entry": "workload",
+   "offlineStatus": "CODE_AND_LEVEL_OBSERVED",
+   "diagnosticFixtures": [
+    "heuristic_test.go:832",
+    "heuristic_test.go:833",
+    "heuristic_test.go:838",
+    "heuristic_test.go:874",
+    "heuristic_test.go:994"
+   ],
+   "singleRuleComparisons": {},
+   "releaseCriterion": "仅启用 STA.001；按“'!=' 运算符是非标准的”核对固定回调 RuleStandardINEQ 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。",
+   "directControls": [],
+   "supplementedStatus": "CODE_AND_LEVEL_OBSERVED"
+  },
+  {
+   "category": "diagnostics",
+   "key": "STA.002",
+   "entry": "workload",
+   "offlineStatus": "CODE_AND_LEVEL_OBSERVED",
+   "diagnosticFixtures": [
+    "heuristic_test.go:3450",
+    "heuristic_test.go:3451"
+   ],
+   "singleRuleComparisons": {},
+   "releaseCriterion": "仅启用 STA.002；按“库名或表名点后建议不要加空格”核对固定回调 RuleSpaceAfterDot 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。",
+   "directControls": [],
+   "supplementedStatus": "CODE_AND_LEVEL_OBSERVED"
+  },
+  {
+   "category": "diagnostics",
+   "key": "STA.003",
+   "entry": "workload",
+   "offlineStatus": "CODE_AND_LEVEL_OBSERVED",
+   "diagnosticFixtures": [
+    "heuristic_test.go:1256",
+    "heuristic_test.go:1356",
+    "heuristic_test.go:1357",
+    "heuristic_test.go:2633",
+    "heuristic_test.go:3134",
+    "heuristic_test.go:3369",
+    "heuristic_test.go:3370",
+    "heuristic_test.go:3371",
+    "heuristic_test.go:3372"
+   ],
+   "singleRuleComparisons": {},
+   "releaseCriterion": "仅启用 STA.003；按“索引起名不规范”核对固定回调 RuleIdxPrefix 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。",
+   "directControls": [],
+   "supplementedStatus": "CODE_AND_LEVEL_OBSERVED"
+  },
+  {
+   "category": "diagnostics",
+   "key": "STA.004",
+   "entry": "workload",
+   "offlineStatus": "CODE_AND_LEVEL_OBSERVED",
+   "diagnosticFixtures": [
+    "heuristic_test.go:1095",
+    "heuristic_test.go:3409",
+    "heuristic_test.go:3410",
+    "heuristic_test.go:3411"
+   ],
+   "singleRuleComparisons": {},
+   "releaseCriterion": "仅启用 STA.004；按“起名时请不要使用字母、数字和下划线之外的字符”核对固定回调 RuleStandardName 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。",
+   "directControls": [],
+   "supplementedStatus": "CODE_AND_LEVEL_OBSERVED"
+  },
+  {
+   "category": "diagnostics",
+   "key": "SUB.001",
+   "entry": "workload",
+   "offlineStatus": "CODE_AND_LEVEL_OBSERVED",
+   "diagnosticFixtures": [
+    "heuristic_test.go:1171",
+    "heuristic_test.go:1172",
+    "heuristic_test.go:1576",
+    "heuristic_test.go:1781",
+    "heuristic_test.go:2064",
+    "heuristic_test.go:2067",
+    "heuristic_test.go:2068",
+    "heuristic_test.go:2101",
+    "heuristic_test.go:2104",
+    "heuristic_test.go:2105"
+   ],
+   "singleRuleComparisons": {},
+   "releaseCriterion": "仅启用 SUB.001；按“MySQL 对子查询的优化效果不佳”核对固定回调 RuleInSubquery 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。",
+   "directControls": [],
+   "supplementedStatus": "CODE_AND_LEVEL_OBSERVED"
+  },
+  {
+   "category": "diagnostics",
+   "key": "SUB.002",
+   "entry": "workload",
+   "offlineStatus": "CODE_AND_LEVEL_OBSERVED",
+   "diagnosticFixtures": [
+    "heuristic_test.go:2023"
+   ],
+   "singleRuleComparisons": {},
+   "releaseCriterion": "仅启用 SUB.002；按“如果您不在乎重复的话，建议使用 UNION ALL 替代 UNION”核对固定回调 RuleUNIONUsage 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。",
+   "directControls": [],
+   "supplementedStatus": "CODE_AND_LEVEL_OBSERVED"
+  },
+  {
+   "category": "diagnostics",
+   "key": "SUB.003",
+   "entry": "workload",
+   "offlineStatus": "CODE_AND_LEVEL_OBSERVED",
+   "diagnosticFixtures": [
+    "heuristic_test.go:1641",
+    "heuristic_test.go:1642",
+    "heuristic_test.go:2043"
+   ],
+   "singleRuleComparisons": {},
+   "releaseCriterion": "仅启用 SUB.003；按“考虑使用 EXISTS 而不是 DISTINCT 子查询”核对固定回调 RuleDistinctJoinUsage 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。",
+   "directControls": [],
+   "supplementedStatus": "CODE_AND_LEVEL_OBSERVED"
+  },
+  {
+   "category": "diagnostics",
+   "key": "SUB.004",
+   "entry": "workload",
+   "offlineStatus": "OUTSIDE_THESE_TWO_REPLAYS",
+   "diagnosticFixtures": [],
+   "singleRuleComparisons": {},
+   "releaseCriterion": "仅启用 SUB.004；按“执行计划中嵌套连接深度过深”核对固定回调 RuleSubqueryDepth 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。",
+   "directControls": [
+    {
+     "suite": "thresholds",
+     "case": 33,
+     "level": "L3"
+    },
+    {
+     "suite": "thresholds",
+     "case": 34,
+     "level": "L3"
+    }
+   ],
+   "supplementedStatus": "DIRECT_CONTROL_OBSERVED"
+  },
+  {
+   "category": "diagnostics",
+   "key": "SUB.005",
+   "entry": "workload",
+   "offlineStatus": "CODE_AND_LEVEL_OBSERVED",
+   "diagnosticFixtures": [
+    "heuristic_test.go:2064"
+   ],
+   "singleRuleComparisons": {},
+   "releaseCriterion": "仅启用 SUB.005；按“子查询不支持LIMIT”核对固定回调 RuleSubQueryLimit 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。",
+   "directControls": [],
+   "supplementedStatus": "CODE_AND_LEVEL_OBSERVED"
+  },
+  {
+   "category": "diagnostics",
+   "key": "SUB.006",
+   "entry": "workload",
+   "offlineStatus": "CODE_AND_LEVEL_OBSERVED",
+   "diagnosticFixtures": [
+    "heuristic_test.go:2101"
+   ],
+   "singleRuleComparisons": {},
+   "releaseCriterion": "仅启用 SUB.006；按“不建议在子查询中使用函数”核对固定回调 RuleSubQueryFunctions 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。",
+   "directControls": [],
+   "supplementedStatus": "CODE_AND_LEVEL_OBSERVED"
+  },
+  {
+   "category": "diagnostics",
+   "key": "TBL.001",
+   "entry": "workload",
+   "offlineStatus": "CODE_AND_LEVEL_OBSERVED",
+   "diagnosticFixtures": [
+    "heuristic_test.go:3320",
+    "heuristic_test.go:3327"
+   ],
+   "singleRuleComparisons": {},
+   "releaseCriterion": "仅启用 TBL.001；按“不建议使用分区表”核对固定回调 RulePartitionNotAllowed 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。",
+   "directControls": [],
+   "supplementedStatus": "CODE_AND_LEVEL_OBSERVED"
+  },
+  {
+   "category": "diagnostics",
+   "key": "TBL.002",
+   "entry": "workload",
+   "offlineStatus": "CODE_AND_LEVEL_OBSERVED",
+   "diagnosticFixtures": [
+    "heuristic_test.go:468",
+    "heuristic_test.go:475",
+    "heuristic_test.go:476",
+    "heuristic_test.go:511",
+    "heuristic_test.go:516",
+    "heuristic_test.go:1016",
+    "heuristic_test.go:1017",
+    "heuristic_test.go:1021",
+    "heuristic_test.go:1055",
+    "heuristic_test.go:1056",
+    "heuristic_test.go:1060",
+    "heuristic_test.go:1246",
+    "heuristic_test.go:1289",
+    "heuristic_test.go:1333",
+    "heuristic_test.go:1357",
+    "heuristic_test.go:2137",
+    "heuristic_test.go:2305",
+    "heuristic_test.go:2306",
+    "heuristic_test.go:2327",
+    "heuristic_test.go:2469",
+    "heuristic_test.go:2472",
+    "heuristic_test.go:2508",
+    "heuristic_test.go:2718",
+    "heuristic_test.go:2759",
+    "heuristic_test.go:2760",
+    "heuristic_test.go:2761",
+    "heuristic_test.go:2795",
+    "heuristic_test.go:2800",
+    "heuristic_test.go:2834",
+    "heuristic_test.go:2838",
+    "heuristic_test.go:2874",
+    "heuristic_test.go:2877",
+    "heuristic_test.go:2911",
+    "heuristic_test.go:2915",
+    "heuristic_test.go:2916",
+    "heuristic_test.go:2919",
+    "heuristic_test.go:2957",
+    "heuristic_test.go:2958",
+    "heuristic_test.go:2963",
+    "heuristic_test.go:2964",
+    "heuristic_test.go:2967",
+    "heuristic_test.go:3003",
+    "heuristic_test.go:3004",
+    "heuristic_test.go:3008",
+    "heuristic_test.go:3009",
+    "heuristic_test.go:3046",
+    "heuristic_test.go:3047",
+    "heuristic_test.go:3051",
+    "heuristic_test.go:3088",
+    "heuristic_test.go:3093",
+    "heuristic_test.go:3129",
+    "heuristic_test.go:3133",
+    "heuristic_test.go:3134",
+    "heuristic_test.go:3166",
+    "heuristic_test.go:3188",
+    "heuristic_test.go:3283",
+    "heuristic_test.go:3284",
+    "heuristic_test.go:3285",
+    "heuristic_test.go:3320",
+    "heuristic_test.go:3347",
+    "heuristic_test.go:3369",
+    "heuristic_test.go:3370",
+    "heuristic_test.go:3409",
+    "heuristic_test.go:3410",
+    "heuristic_test.go:3411",
+    "heuristic_test.go:3414",
+    "heuristic_test.go:3415"
+   ],
+   "singleRuleComparisons": {},
+   "releaseCriterion": "仅启用 TBL.002；按“请为表选择合适的存储引擎”核对固定回调 RuleAllowEngine 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。",
+   "directControls": [],
+   "supplementedStatus": "CODE_AND_LEVEL_OBSERVED"
+  },
+  {
+   "category": "diagnostics",
+   "key": "TBL.003",
+   "entry": "workload",
+   "offlineStatus": "CODE_AND_LEVEL_OBSERVED",
+   "diagnosticFixtures": [
+    "heuristic_test.go:2327"
+   ],
+   "singleRuleComparisons": {},
+   "releaseCriterion": "仅启用 TBL.003；按“以DUAL命名的表在数据库中有特殊含义”核对固定回调 RuleCreateDualTable 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。",
+   "directControls": [],
+   "supplementedStatus": "CODE_AND_LEVEL_OBSERVED"
+  },
+  {
+   "category": "diagnostics",
+   "key": "TBL.004",
+   "entry": "workload",
+   "offlineStatus": "CODE_AND_LEVEL_OBSERVED",
+   "diagnosticFixtures": [
+    "heuristic_test.go:2755"
+   ],
+   "singleRuleComparisons": {},
+   "releaseCriterion": "仅启用 TBL.004；按“表的初始AUTO_INCREMENT值不为0”核对固定回调 RuleAutoIncrementInitNotZero 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。",
+   "directControls": [],
+   "supplementedStatus": "CODE_AND_LEVEL_OBSERVED"
+  },
+  {
+   "category": "diagnostics",
+   "key": "TBL.005",
+   "entry": "workload",
+   "offlineStatus": "CODE_AND_LEVEL_OBSERVED",
+   "diagnosticFixtures": [
+    "heuristic_test.go:2352",
+    "heuristic_test.go:2761",
+    "heuristic_test.go:2833",
+    "heuristic_test.go:2834",
+    "heuristic_test.go:2835"
+   ],
+   "singleRuleComparisons": {},
+   "releaseCriterion": "仅启用 TBL.005；按“请使用推荐的字符集”核对固定回调 RuleTableCharsetCheck 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。",
+   "directControls": [],
+   "supplementedStatus": "CODE_AND_LEVEL_OBSERVED"
+  },
+  {
+   "category": "diagnostics",
+   "key": "TBL.006",
+   "entry": "workload",
+   "offlineStatus": "CODE_AND_LEVEL_OBSERVED",
+   "diagnosticFixtures": [
+    "heuristic_test.go:1746",
+    "heuristic_test.go:1747"
+   ],
+   "singleRuleComparisons": {},
+   "releaseCriterion": "仅启用 TBL.006；按“不建议使用视图”核对固定回调 RuleForbiddenView 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。",
+   "directControls": [],
+   "supplementedStatus": "CODE_AND_LEVEL_OBSERVED"
+  },
+  {
+   "category": "diagnostics",
+   "key": "TBL.007",
+   "entry": "workload",
+   "offlineStatus": "CODE_AND_LEVEL_OBSERVED",
+   "diagnosticFixtures": [
+    "heuristic_test.go:1764"
+   ],
+   "singleRuleComparisons": {},
+   "releaseCriterion": "仅启用 TBL.007；按“不建议使用临时表”核对固定回调 RuleForbiddenTempTable 与 workload。阳性取本行回放或控制，阴性取本行 OK 对照或移除该触发结构；断言编号、证据与 D 门禁。",
+   "directControls": [],
+   "supplementedStatus": "CODE_AND_LEVEL_OBSERVED"
+  },
+  {
+   "category": "diagnostics",
+   "key": "TBL.008",
+   "entry": "workload",
+   "offlineStatus": "OUTSIDE_THESE_TWO_REPLAYS",
+   "diagnosticFixtures": [],
+   "singleRuleComparisons": {},
+   "releaseCriterion": "只改表级 COLLATE、只改字符集、改列级 COLLATE，逐一比注册 RuleTableCharsetCheck 与直接 RuleTableCollateCheck。 执行 D 门禁。",
+   "directControls": [],
+   "supplementedStatus": "REGISTERED_AND_DIRECT_TEXT_REPLAY"
+  },
+  {
+   "category": "rewrites",
+   "key": "dml2select",
+   "entry": "workload",
+   "offlineStatus": "SINGLE_RULE_REPLAY_OBSERVED",
+   "diagnosticFixtures": [],
+   "singleRuleComparisons": {
+    "537": "LEXICAL",
+    "540": "LEXICAL",
+    "543": "LEXICAL",
+    "546": "LEXICAL",
+    "549": "LEXICAL",
+    "552": "LEXICAL",
+    "555": "LEXICAL",
+    "558": "LEXICAL",
+    "561": "LEXICAL",
+    "564": "LEXICAL",
+    "567": "LEXICAL",
+    "570": "LEXICAL",
+    "573": "LEXICAL",
+    "576": "LEXICAL"
+   },
+   "releaseCriterion": "UPDATE/DELETE 转完整只读预览，目标/过滤正确；写副作用不可标等价。 执行 R 门禁。",
+   "directControls": [],
+   "supplementedStatus": "SINGLE_RULE_REPLAY_OBSERVED"
+  },
+  {
+   "category": "rewrites",
+   "key": "star2columns",
+   "entry": "workload",
+   "offlineStatus": "SINGLE_RULE_REPLAY_OBSERVED",
+   "diagnosticFixtures": [],
+   "singleRuleComparisons": {
+    "112": "NO_LOCAL_CANDIDATE",
+    "116": "NO_LOCAL_CANDIDATE",
+    "139": "NO_LOCAL_CANDIDATE",
+    "143": "NO_LOCAL_CANDIDATE"
+   },
+   "releaseCriterion": "限定星、JOIN、UNION、不可见列；按列序和列标签相等，歧义不能猜。 执行 R 门禁。",
+   "directControls": [],
+   "supplementedStatus": "SINGLE_RULE_REPLAY_OBSERVED"
+  },
+  {
+   "category": "rewrites",
+   "key": "insertcolumns",
+   "entry": "workload",
+   "offlineStatus": "SINGLE_RULE_REPLAY_OBSERVED",
+   "diagnosticFixtures": [],
+   "singleRuleComparisons": {
+    "174": "NO_LOCAL_CANDIDATE",
+    "178": "NO_LOCAL_CANDIDATE",
+    "182": "NO_LOCAL_CANDIDATE",
+    "186": "NO_LOCAL_CANDIDATE"
+   },
+   "releaseCriterion": "多行 VALUES、INSERT SELECT、REPLACE 与不可见/生成列；列数不符拒绝，不执行写入。 执行 R 门禁。",
+   "directControls": [],
+   "supplementedStatus": "SINGLE_RULE_REPLAY_OBSERVED"
+  },
+  {
+   "category": "rewrites",
+   "key": "having",
+   "entry": "workload",
+   "offlineStatus": "SINGLE_RULE_REPLAY_OBSERVED",
+   "diagnosticFixtures": [],
+   "singleRuleComparisons": {
+    "218": "NO_LOCAL_CANDIDATE",
+    "222": "NO_LOCAL_CANDIDATE",
+    "226": "NO_LOCAL_CANDIDATE"
+   },
+   "releaseCriterion": "可前移列过滤与聚合/别名 HAVING 对照，GROUP 和 NULL 行集不变。 执行 R 门禁。",
+   "directControls": [],
+   "supplementedStatus": "SINGLE_RULE_REPLAY_OBSERVED"
+  },
+  {
+   "category": "rewrites",
+   "key": "orderbynull",
+   "entry": "workload",
+   "offlineStatus": "SINGLE_RULE_REPLAY_OBSERVED",
+   "diagnosticFixtures": [],
+   "singleRuleComparisons": {
+    "243": "LEXICAL"
+   },
+   "releaseCriterion": "分组无显式排序才可加；已有 ORDER BY 不覆盖，不许承诺输出顺序。 执行 R 门禁。",
+   "directControls": [],
+   "supplementedStatus": "SINGLE_RULE_REPLAY_OBSERVED"
+  },
+  {
+   "category": "rewrites",
+   "key": "unionall",
+   "entry": "workload",
+   "offlineStatus": "SINGLE_RULE_REPLAY_OBSERVED",
+   "diagnosticFixtures": [],
+   "singleRuleComparisons": {
+    "687": "LEXICAL"
+   },
+   "releaseCriterion": "含重复值的 UNION 对照 UNION ALL；未证明互斥或未经显式接受时不得标等价。 执行 R 门禁。",
+   "directControls": [],
+   "supplementedStatus": "SINGLE_RULE_REPLAY_OBSERVED"
+  },
+  {
+   "category": "rewrites",
+   "key": "or2in",
+   "entry": "workload",
+   "offlineStatus": "SINGLE_RULE_REPLAY_OBSERVED",
+   "diagnosticFixtures": [],
+   "singleRuleComparisons": {
+    "720": "NO_LOCAL_CANDIDATE",
+    "725": "NO_LOCAL_CANDIDATE",
+    "730": "NO_LOCAL_CANDIDATE",
+    "734": "NO_LOCAL_CANDIDATE",
+    "738": "NO_LOCAL_CANDIDATE",
+    "742": "NO_LOCAL_CANDIDATE",
+    "746": "NO_LOCAL_CANDIDATE"
+   },
+   "releaseCriterion": "同列等值 OR 合并；跨别名、NULL、混合类型、外连接 ON 不跨块；核对重复数。 执行 R 门禁。",
+   "directControls": [],
+   "supplementedStatus": "SINGLE_RULE_REPLAY_OBSERVED"
+  },
+  {
+   "category": "rewrites",
+   "key": "innull",
+   "entry": "上游空操作",
+   "offlineStatus": "UPSTREAM_INACTIVE_OR_NOOP",
+   "diagnosticFixtures": [],
+   "singleRuleComparisons": {},
+   "releaseCriterion": "IN(1,NULL)、NOT IN(1,NULL) 均保持原输入。 执行 R 门禁。",
+   "directControls": [
+    {
+     "suite": "single-rewrites",
+     "case": "innull:1",
+     "result": "UPSTREAM_IDENTITY_LOCAL_EXPLICIT_NO_OP"
+    },
+    {
+     "suite": "single-rewrites",
+     "case": "innull:2",
+     "result": "UPSTREAM_IDENTITY_LOCAL_EXPLICIT_NO_OP"
+    }
+   ],
+   "supplementedStatus": "UPSTREAM_INACTIVE_OR_NOOP"
+  },
+  {
+   "category": "rewrites",
+   "key": "or2union",
+   "entry": "上游空操作",
+   "offlineStatus": "UPSTREAM_INACTIVE_OR_NOOP",
+   "diagnosticFixtures": [],
+   "singleRuleComparisons": {},
+   "releaseCriterion": "同列及跨列 OR 均不生成 UNION。 执行 R 门禁。",
+   "directControls": [
+    {
+     "suite": "single-rewrites",
+     "case": "or2union:1",
+     "result": "UPSTREAM_IDENTITY_LOCAL_EXPLICIT_NO_OP"
+    },
+    {
+     "suite": "single-rewrites",
+     "case": "or2union:2",
+     "result": "UPSTREAM_IDENTITY_LOCAL_EXPLICIT_NO_OP"
+    }
+   ],
+   "supplementedStatus": "UPSTREAM_INACTIVE_OR_NOOP"
+  },
+  {
+   "category": "rewrites",
+   "key": "dmlorderby",
+   "entry": "workload",
+   "offlineStatus": "SINGLE_RULE_REPLAY_OBSERVED",
+   "diagnosticFixtures": [],
+   "singleRuleComparisons": {
+    "260": "LEXICAL",
+    "264": "LEXICAL"
+   },
+   "releaseCriterion": "无 LIMIT 删除排序也可能影响唯一键更新；有 LIMIT 必须保留，无序依赖需显式确认。 执行 R 门禁。",
+   "directControls": [],
+   "supplementedStatus": "SINGLE_RULE_REPLAY_OBSERVED"
+  },
+  {
+   "category": "rewrites",
+   "key": "sub2join",
+   "entry": "workload",
+   "offlineStatus": "SINGLE_RULE_REPLAY_OBSERVED",
+   "diagnosticFixtures": [],
+   "singleRuleComparisons": {
+    "508": "NO_LOCAL_CANDIDATE",
+    "513": "NO_LOCAL_CANDIDATE",
+    "518": "NO_LOCAL_CANDIDATE"
+   },
+   "releaseCriterion": "IN/NOT IN：内层空集、含 NULL、重复值、外层重复逐行验证，不能简单用 INNER JOIN。 执行 R 门禁。",
+   "directControls": [],
+   "supplementedStatus": "SINGLE_RULE_REPLAY_OBSERVED"
+  },
+  {
+   "category": "rewrites",
+   "key": "join2sub",
+   "entry": "上游空操作",
+   "offlineStatus": "UPSTREAM_INACTIVE_OR_NOOP",
+   "diagnosticFixtures": [],
+   "singleRuleComparisons": {},
+   "releaseCriterion": "含重复键 JOIN 不生成子查询。 执行 R 门禁。",
+   "directControls": [
+    {
+     "suite": "single-rewrites",
+     "case": "join2sub:1",
+     "result": "UPSTREAM_IDENTITY_LOCAL_EXPLICIT_NO_OP"
+    },
+    {
+     "suite": "single-rewrites",
+     "case": "join2sub:2",
+     "result": "UPSTREAM_IDENTITY_LOCAL_EXPLICIT_NO_OP"
+    }
+   ],
+   "supplementedStatus": "UPSTREAM_INACTIVE_OR_NOOP"
+  },
+  {
+   "category": "rewrites",
+   "key": "distinctstar",
+   "entry": "workload",
+   "offlineStatus": "SINGLE_RULE_REPLAY_OBSERVED",
+   "diagnosticFixtures": [],
+   "singleRuleComparisons": {
+    "594": "NO_LOCAL_CANDIDATE",
+    "598": "CLI_ERROR",
+    "602": "NO_LOCAL_CANDIDATE",
+    "606": "NO_LOCAL_CANDIDATE",
+    "610": "NO_LOCAL_CANDIDATE",
+    "615": "NO_LOCAL_CANDIDATE"
+   },
+   "releaseCriterion": "有完整可见唯一标识才去 DISTINCT；可空唯一键、裁剪投影、重复行作反例。 执行 R 门禁。",
+   "directControls": [],
+   "supplementedStatus": "SINGLE_RULE_REPLAY_OBSERVED"
+  },
+  {
+   "category": "rewrites",
+   "key": "standard",
+   "entry": "workload",
+   "offlineStatus": "OUTSIDE_THESE_TWO_REPLAYS",
+   "diagnosticFixtures": [],
+   "singleRuleComparisons": {},
+   "releaseCriterion": "固定 SQL 的序列化与固定版比对；字符串、注释、标识符不得改变语义。 执行 R 门禁。",
+   "directControls": [
+    {
+     "suite": "single-rewrites",
+     "case": "standard:1",
+     "result": "LEXICAL"
+    },
+    {
+     "suite": "single-rewrites",
+     "case": "standard:2",
+     "result": "LEXICAL"
+    }
+   ],
+   "supplementedStatus": "DIRECT_CONTROL_OBSERVED"
+  },
+  {
+   "category": "rewrites",
+   "key": "mergealter",
+   "entry": "workload",
+   "offlineStatus": "SINGLE_RULE_REPLAY_OBSERVED",
+   "diagnosticFixtures": [],
+   "singleRuleComparisons": {
+    "633": "CLI_ERROR"
+   },
+   "releaseCriterion": "有序同表批保留依赖、LOCK 与索引属性；同名冲突、顺序未知不能合并；复核终态表定义。 执行 R 门禁。",
+   "directControls": [],
+   "supplementedStatus": "SINGLE_RULE_REPLAY_OBSERVED"
+  },
+  {
+   "category": "rewrites",
+   "key": "alwaystrue",
+   "entry": "workload",
+   "offlineStatus": "SINGLE_RULE_REPLAY_OBSERVED",
+   "diagnosticFixtures": [],
+   "singleRuleComparisons": {
+    "421": "LEXICAL",
+    "425": "NO_LOCAL_CANDIDATE",
+    "429": "NO_LOCAL_CANDIDATE",
+    "433": "LEXICAL",
+    "437": "LEXICAL",
+    "441": "LEXICAL",
+    "445": "LEXICAL",
+    "449": "LEXICAL",
+    "453": "DIFFERENT",
+    "457": "DIFFERENT",
+    "461": "LEXICAL",
+    "465": "DIFFERENT",
+    "469": "LEXICAL",
+    "473": "NO_LOCAL_CANDIDATE",
+    "477": "LEXICAL",
+    "481": "LEXICAL",
+    "485": "DIFFERENT"
+   },
+   "releaseCriterion": "移除恒真谓词；含 NULL/UNKNOWN 或 OR 短路的反例不得变真。 执行 R 门禁。",
+   "directControls": [],
+   "supplementedStatus": "SINGLE_RULE_REPLAY_OBSERVED"
+  },
+  {
+   "category": "rewrites",
+   "key": "countstar",
+   "entry": "workload",
+   "offlineStatus": "SINGLE_RULE_REPLAY_OBSERVED",
+   "diagnosticFixtures": [],
+   "singleRuleComparisons": {
+    "329": "NO_LOCAL_CANDIDATE",
+    "333": "NO_LOCAL_CANDIDATE"
+   },
+   "releaseCriterion": "COUNT(非空列) 与可空列、外连接扩空分别比；保留标签。 执行 R 门禁。",
+   "directControls": [],
+   "supplementedStatus": "SINGLE_RULE_REPLAY_OBSERVED"
+  },
+  {
+   "category": "rewrites",
+   "key": "innodb",
+   "entry": "workload",
+   "offlineStatus": "SINGLE_RULE_REPLAY_OBSERVED",
+   "diagnosticFixtures": [],
+   "singleRuleComparisons": {
+    "350": "NO_OUTPUT",
+    "354": "NO_OUTPUT"
+   },
+   "releaseCriterion": "显式策略转换建表引擎，保留其他选项；已是 InnoDB 不变，不声称行为等价。 执行 R 门禁。",
+   "directControls": [],
+   "supplementedStatus": "SINGLE_RULE_REPLAY_OBSERVED"
+  },
+  {
+   "category": "rewrites",
+   "key": "autoincrement",
+   "entry": "workload",
+   "offlineStatus": "SINGLE_RULE_REPLAY_OBSERVED",
+   "diagnosticFixtures": [],
+   "singleRuleComparisons": {
+    "371": "NO_OUTPUT",
+    "375": "NO_OUTPUT"
+   },
+   "releaseCriterion": "仅表级初值变化，列 AUTO_INCREMENT 属性保留；重复运行幂等，明确下一个编号会变。 执行 R 门禁。",
+   "directControls": [],
+   "supplementedStatus": "SINGLE_RULE_REPLAY_OBSERVED"
+  },
+  {
+   "category": "rewrites",
+   "key": "intwidth",
+   "entry": "workload",
+   "offlineStatus": "SINGLE_RULE_REPLAY_OBSERVED",
+   "diagnosticFixtures": [],
+   "singleRuleComparisons": {
+    "392": "NO_OUTPUT",
+    "396": "NO_OUTPUT",
+    "400": "NO_OUTPUT",
+    "404": "NO_OUTPUT"
+   },
+   "releaseCriterion": "整数显示宽度与类型精度区分，ZEROFILL/非整数作反例，对两版核对 SHOW CREATE。 执行 R 门禁。",
+   "directControls": [],
+   "supplementedStatus": "SINGLE_RULE_REPLAY_OBSERVED"
+  },
+  {
+   "category": "rewrites",
+   "key": "truncate",
+   "entry": "workload",
+   "offlineStatus": "SINGLE_RULE_REPLAY_OBSERVED",
+   "diagnosticFixtures": [],
+   "singleRuleComparisons": {
+    "703": "LEXICAL"
+   },
+   "releaseCriterion": "全表 DELETE 只给非等价 TRUNCATE 预览；WHERE、事务回滚、触发器与自增差异不可忽略。 执行 R 门禁。",
+   "directControls": [],
+   "supplementedStatus": "SINGLE_RULE_REPLAY_OBSERVED"
+  },
+  {
+   "category": "rewrites",
+   "key": "rmparenthesis",
+   "entry": "workload",
+   "offlineStatus": "SINGLE_RULE_REPLAY_OBSERVED",
+   "diagnosticFixtures": [],
+   "singleRuleComparisons": {
+    "763": "LEXICAL",
+    "767": "LEXICAL",
+    "771": "LEXICAL",
+    "775": "LEXICAL"
+   },
+   "releaseCriterion": "去冗余括号；AND/OR/NOT 优先级、子查询及 ON 作用域不变。 执行 R 门禁。",
+   "directControls": [],
+   "supplementedStatus": "SINGLE_RULE_REPLAY_OBSERVED"
+  },
+  {
+   "category": "rewrites",
+   "key": "delimiter",
+   "entry": "workload",
+   "offlineStatus": "OUTSIDE_THESE_TWO_REPLAYS",
+   "diagnosticFixtures": [],
+   "singleRuleComparisons": {},
+   "releaseCriterion": "已有终止符幂等，缺少时补一个；字符串内分号、自定义 delimiter 及脚本边界单测。 执行 R 门禁。",
+   "directControls": [
+    {
+     "suite": "single-rewrites",
+     "case": "delimiter:1",
+     "result": "EXACT"
+    },
+    {
+     "suite": "single-rewrites",
+     "case": "delimiter:2",
+     "result": "NO_LOCAL_CANDIDATE"
+    }
+   ],
+   "supplementedStatus": "DIRECT_CONTROL_OBSERVED"
+  },
+  {
+   "category": "indexes",
+   "key": "I01",
+   "entry": "workload",
+   "offlineStatus": "OUTSIDE_THESE_TWO_REPLAYS",
+   "diagnosticFixtures": [],
+   "singleRuleComparisons": {},
+   "releaseCriterion": "回放无环境夹具；已绑定表逐列标 SCHEMA_UNVERIFIED，不明表不得猜测。",
+   "directControls": [],
+   "supplementedStatus": "DIRECT_NOENV_INDEX_REPLAY"
+  },
+  {
+   "category": "indexes",
+   "key": "I02",
+   "entry": "workload",
+   "offlineStatus": "OUTSIDE_THESE_TWO_REPLAYS",
+   "diagnosticFixtures": [],
+   "singleRuleComparisons": {},
+   "releaseCriterion": "UPDATE/DELETE 条件及 INSERT SELECT 来源有提示；仅 VALUES/SET 写目标不当成查找，不发 JDBC。",
+   "directControls": [],
+   "supplementedStatus": "DIRECT_NOENV_INDEX_REPLAY"
+  },
+  {
+   "category": "indexes",
+   "key": "I03",
+   "entry": "workload",
+   "offlineStatus": "OUTSIDE_THESE_TWO_REPLAYS",
+   "diagnosticFixtures": [],
+   "singleRuleComparisons": {},
+   "releaseCriterion": "两个 AND 等值列形成同一表的有序候选；跨表同名列及 OR 不得拼接。",
+   "directControls": [],
+   "supplementedStatus": "INDEX_CANDIDATE_BINDING_REPLAY"
+  },
+  {
+   "category": "indexes",
+   "key": "I04",
+   "entry": "workload",
+   "offlineStatus": "OUTSIDE_THESE_TWO_REPLAYS",
+   "diagnosticFixtures": [],
+   "singleRuleComparisons": {},
+   "releaseCriterion": "等值列在前再取可用范围，分别覆盖 >、>=、BETWEEN、首字符通配 LIKE 与多范围。",
+   "directControls": [],
+   "supplementedStatus": "INDEX_CANDIDATE_BINDING_REPLAY"
+  },
+  {
+   "category": "indexes",
+   "key": "I05",
+   "entry": "workload",
+   "offlineStatus": "OUTSIDE_THESE_TWO_REPLAYS",
+   "diagnosticFixtures": [],
+   "singleRuleComparisons": {},
+   "releaseCriterion": "显式 ON、USING、LEFT/RIGHT、内连接分别断言具体表；不把不可定位的公共列派给两侧。",
+   "directControls": [],
+   "supplementedStatus": "INDEX_CANDIDATE_BINDING_REPLAY"
+  },
+  {
+   "category": "indexes",
+   "key": "I06",
+   "entry": "workload",
+   "offlineStatus": "OUTSIDE_THESE_TWO_REPLAYS",
+   "diagnosticFixtures": [],
+   "singleRuleComparisons": {},
+   "releaseCriterion": "自连接、相关子查询、UNION 分支；每个候选有 block/table 身份，不跨块合并。",
+   "directControls": [],
+   "supplementedStatus": "INDEX_SOURCE_BINDING_REPLAY"
+  },
+  {
+   "category": "indexes",
+   "key": "I07",
+   "entry": "workload",
+   "offlineStatus": "OUTSIDE_THESE_TWO_REPLAYS",
+   "diagnosticFixtures": [],
+   "singleRuleComparisons": {},
+   "releaseCriterion": "等值前缀可接分组键；不可用 WHERE、范围、重复键有对照。",
+   "directControls": [],
+   "supplementedStatus": "INDEX_SUFFIX_BINDING_REPLAY"
+  },
+  {
+   "category": "indexes",
+   "key": "I08",
+   "entry": "workload",
+   "offlineStatus": "OUTSIDE_THESE_TWO_REPLAYS",
+   "diagnosticFixtures": [],
+   "singleRuleComparisons": {},
+   "releaseCriterion": "有无 WHERE、无 GROUP 与有 GROUP、ASC/DESC 混合分别比候选及拒绝原因。",
+   "directControls": [],
+   "supplementedStatus": "INDEX_SUFFIX_BINDING_REPLAY"
+  },
+  {
+   "category": "indexes",
+   "key": "I09",
+   "entry": "workload",
+   "offlineStatus": "OUTSIDE_THESE_TWO_REPLAYS",
+   "diagnosticFixtures": [],
+   "singleRuleComparisons": {},
+   "releaseCriterion": "UPDATE JOIN、DELETE、INSERT/REPLACE SELECT 各核对源表；仅 VALUES 无动作；不 EXPLAIN 写语句。",
+   "directControls": [],
+   "supplementedStatus": "INDEX_CANDIDATE_BINDING_REPLAY"
+  },
+  {
+   "category": "indexes",
+   "key": "I10",
+   "entry": "workload",
+   "offlineStatus": "OUTSIDE_THESE_TWO_REPLAYS",
+   "diagnosticFixtures": [],
+   "singleRuleComparisons": {},
+   "releaseCriterion": "同名跨库、别名、同名临时表、缺权限与隐式转换，不能用错误字典出建议。",
+   "directControls": [],
+   "supplementedStatus": "COMPARISON_DOMAIN_TRANSCRIPT_REPLAY"
+  },
+  {
+   "category": "indexes",
+   "key": "I11",
+   "entry": "workload",
+   "offlineStatus": "OUTSIDE_THESE_TWO_REPLAYS",
+   "diagnosticFixtures": [],
+   "singleRuleComparisons": {},
+   "releaseCriterion": "已知非 NULL 不同值与全表行数，断言分子分母、等值键排序、最低阈值两侧；空表/超预算不可填零。",
+   "directControls": [],
+   "supplementedStatus": "SAMPLING_TRANSCRIPT_REPLAY"
+  },
+  {
+   "category": "indexes",
+   "key": "I12",
+   "entry": "workload",
+   "offlineStatus": "OUTSIDE_THESE_TWO_REPLAYS",
+   "diagnosticFixtures": [],
+   "singleRuleComparisons": {},
+   "releaseCriterion": "非空单列唯一与可空、复合唯一对照，记录实际统计请求数，不错误证明散粒度 1。",
+   "directControls": [],
+   "supplementedStatus": "SAMPLING_TRANSCRIPT_REPLAY"
+  },
+  {
+   "category": "indexes",
+   "key": "I13",
+   "entry": "workload",
+   "offlineStatus": "OUTSIDE_THESE_TWO_REPLAYS",
+   "diagnosticFixtures": [],
+   "singleRuleComparisons": {},
+   "releaseCriterion": "同一列数上限、行格式、字符集字节数；测试刚好/超限、TEXT/BLOB、不可索引类型、整列和前缀区别。",
+   "directControls": [],
+   "supplementedStatus": "INDEX_WIDTH_TRANSCRIPT_REPLAY"
+  },
+  {
+   "category": "indexes",
+   "key": "I14",
+   "entry": "workload",
+   "offlineStatus": "OUTSIDE_THESE_TWO_REPLAYS",
+   "diagnosticFixtures": [],
+   "singleRuleComparisons": {},
+   "releaseCriterion": "完全重复、左前缀、逆序、截短前缀、不可见键；同列多条件只出一条，区分已有与拟议索引。",
+   "directControls": [],
+   "supplementedStatus": "INDEX_COVERAGE_TRANSCRIPT_REPLAY"
+  },
+  {
+   "category": "indexes",
+   "key": "I15",
+   "entry": "workload",
+   "offlineStatus": "OUTSIDE_THESE_TWO_REPLAYS",
+   "diagnosticFixtures": [],
+   "singleRuleComparisons": {},
+   "releaseCriterion": "自定义前缀、64 字符及已占用含不可见键；接受不同后缀但需合法无冲突，不承诺预留。",
+   "directControls": [],
+   "supplementedStatus": "INDEX_NAMES_TRANSCRIPT_REPLAY"
+  },
+  {
+   "category": "indexes",
+   "key": "I16",
+   "entry": "workload",
+   "offlineStatus": "OUTSIDE_THESE_TWO_REPLAYS",
+   "diagnosticFixtures": [],
+   "singleRuleComparisons": {},
+   "releaseCriterion": "schema、表、列序、前缀、标识符转义可解析；只预览，不执行。",
+   "directControls": [],
+   "supplementedStatus": "INDEX_FORMAT_CALLBACK_REPLAY"
+  },
+  {
+   "category": "indexes",
+   "key": "I17",
+   "entry": "workload",
+   "offlineStatus": "OUTSIDE_THESE_TWO_REPLAYS",
+   "diagnosticFixtures": [],
+   "singleRuleComparisons": {},
+   "releaseCriterion": "分别报告已存在与拟议替代的有序方案；未复核依赖、唯一键、外键场景不直接 DROP。",
+   "directControls": [],
+   "supplementedStatus": "INDEX_INVENTORY_TRANSCRIPT_REPLAY"
+  },
+  {
+   "category": "indexes",
+   "key": "I18",
+   "entry": "workload",
+   "offlineStatus": "OUTSIDE_THESE_TWO_REPLAYS",
+   "diagnosticFixtures": [],
+   "singleRuleComparisons": {},
+   "releaseCriterion": "多表跨页、等长与左前缀、方向、唯一约束；有错误的表单独标缺失，不漏表或建议删主键。",
+   "directControls": [],
+   "supplementedStatus": "INDEX_INVENTORY_TRANSCRIPT_REPLAY"
+  },
+  {
+   "category": "indexes",
+   "key": "I19",
+   "entry": "workload",
+   "offlineStatus": "OUTSIDE_THESE_TWO_REPLAYS",
+   "diagnosticFixtures": [],
+   "singleRuleComparisons": {},
+   "releaseCriterion": "同名异库不聚合；一表两建议与多表序号，按 schema/table/列序/动作对齐，不以 IDX.001 作固定含义。",
+   "directControls": [],
+   "supplementedStatus": "INDEX_FORMAT_CALLBACK_REPLAY"
+  },
+  {
+   "category": "indexes",
+   "key": "I20",
+   "entry": "workload",
+   "offlineStatus": "OUTSIDE_THESE_TWO_REPLAYS",
+   "diagnosticFixtures": [],
+   "singleRuleComparisons": {},
+   "releaseCriterion": "已有同名键 vs 仅同列异名；区分动态编号；不可在借用连接试建索引。",
+   "directControls": [],
+   "supplementedStatus": "ARCHIVED_DB_NAME_HISTORY_REPLAY",
+   "nameHistoryReport": "name-history.json"
+  },
+  {
+   "category": "indexes",
+   "key": "I21",
+   "entry": "workload",
+   "offlineStatus": "OUTSIDE_THESE_TWO_REPLAYS",
+   "diagnosticFixtures": [],
+   "singleRuleComparisons": {},
+   "releaseCriterion": "固定 schema 快照上按顺序 CREATE/ALTER 后再给建议；源库无写入、未知历史要降级，不将 digest 排名当执行顺序。",
+   "directControls": [],
+   "supplementedStatus": "ARCHIVED_DB_CHECKPOINT_REPLAY",
+   "projectionReports": [
+    "projection-8.0.20.json",
+    "projection-8.0.44.json"
+   ]
+  },
+  {
+   "category": "dispatch",
+   "key": "P01",
+   "entry": "workload",
+   "offlineStatus": "OUTSIDE_THESE_TWO_REPLAYS",
+   "diagnosticFixtures": [],
+   "singleRuleComparisons": {},
+   "releaseCriterion": "配置命中与关闭；按固定版区分 JSON 与传统计划，定位对应行。",
+   "directControls": [],
+   "supplementedStatus": "PLAN_SCREEN_CALLBACK_REPLAY"
+  },
+  {
+   "category": "dispatch",
+   "key": "P02",
+   "entry": "workload",
+   "offlineStatus": "OUTSIDE_THESE_TWO_REPLAYS",
+   "diagnosticFixtures": [],
+   "singleRuleComparisons": {},
+   "releaseCriterion": "自定义 ALL/index 白名单与非命中；JSON 转行保留节点路径。",
+   "directControls": [],
+   "supplementedStatus": "PLAN_SCREEN_CALLBACK_REPLAY"
+  },
+  {
+   "category": "dispatch",
+   "key": "P03",
+   "entry": "workload",
+   "offlineStatus": "OUTSIDE_THESE_TWO_REPLAYS",
+   "diagnosticFixtures": [],
+   "singleRuleComparisons": {},
+   "releaseCriterion": "单行、多行第一行跳过与后续空 ref 分测。",
+   "directControls": [],
+   "supplementedStatus": "PLAN_SCREEN_CALLBACK_REPLAY"
+  },
+  {
+   "category": "dispatch",
+   "key": "P04",
+   "entry": "workload",
+   "offlineStatus": "OUTSIDE_THESE_TWO_REPLAYS",
+   "diagnosticFixtures": [],
+   "singleRuleComparisons": {},
+   "releaseCriterion": "阈值前/等于/超过，阈值关闭；不与实际扫描行数混用。",
+   "directControls": [],
+   "supplementedStatus": "PLAN_SCREEN_CALLBACK_REPLAY"
+  },
+  {
+   "category": "dispatch",
+   "key": "P05",
+   "entry": "workload",
+   "offlineStatus": "OUTSIDE_THESE_TWO_REPLAYS",
+   "diagnosticFixtures": [],
+   "singleRuleComparisons": {},
+   "releaseCriterion": "比较方向为 >=，覆盖第一行例外与关闭阈值。",
+   "directControls": [],
+   "supplementedStatus": "PLAN_SCREEN_CALLBACK_REPLAY"
+  },
+  {
+   "category": "dispatch",
+   "key": "P06",
+   "entry": "workload",
+   "offlineStatus": "OUTSIDE_THESE_TWO_REPLAYS",
+   "diagnosticFixtures": [],
+   "singleRuleComparisons": {},
+   "releaseCriterion": "说明与告警分列，未知词保留；possible_keys/key_len/key/extra 空检查不造告警。",
+   "directControls": [],
+   "supplementedStatus": "FIXED_GLOSSARY_REPLAY"
+  },
+  {
+   "category": "dispatch",
+   "key": "P07",
+   "entry": "workload",
+   "offlineStatus": "OUTSIDE_THESE_TWO_REPLAYS",
+   "diagnosticFixtures": [],
+   "singleRuleComparisons": {},
+   "releaseCriterion": "同一会话紧随 EXPLAIN；关闭无请求，权限不足与无警告区分。",
+   "directControls": [],
+   "supplementedStatus": "ARCHIVED_SESSION_TRANSCRIPT_REPLAY"
+  },
+  {
+   "category": "dispatch",
+   "key": "P08",
+   "entry": "workload",
+   "offlineStatus": "OUTSIDE_THESE_TWO_REPLAYS",
+   "diagnosticFixtures": [],
+   "singleRuleComparisons": {},
+   "releaseCriterion": "显示值、单位与严格超限告警；未采集不填零，不把 cost 当毫秒。",
+   "directControls": [],
+   "supplementedStatus": "ARCHIVED_SESSION_TRANSCRIPT_REPLAY"
+  },
+  {
+   "category": "dispatch",
+   "key": "P09",
+   "entry": "workload",
+   "offlineStatus": "OUTSIDE_THESE_TWO_REPLAYS",
+   "diagnosticFixtures": [],
+   "singleRuleComparisons": {},
+   "releaseCriterion": "合法未支持语法 vs 真语法错误；比最终报告及 KWR.001 抑制，不因关键词命中报已审完。",
+   "directControls": [],
+   "supplementedStatus": "PARSER_DISPATCH_REPLAY"
+  },
+  {
+   "category": "dispatch",
+   "key": "P10",
+   "entry": "workload",
+   "offlineStatus": "OUTSIDE_THESE_TWO_REPLAYS",
+   "diagnosticFixtures": [],
+   "singleRuleComparisons": {},
+   "releaseCriterion": "虚拟表缺依赖 vs 普通连接失败；保留错误来源与优先级。",
+   "directControls": [],
+   "supplementedStatus": "SCRATCH_ERROR_TRANSCRIPT_REPLAY"
+  },
+  {
+   "category": "dispatch",
+   "key": "P11",
+   "entry": "workload",
+   "offlineStatus": "OUTSIDE_THESE_TWO_REPLAYS",
+   "diagnosticFixtures": [],
+   "singleRuleComparisons": {},
+   "releaseCriterion": "同样输入分别模拟语法失败、EXPLAIN 被拒、超时；只在对应阶段返回机器码及经过脱敏的原因。",
+   "directControls": [],
+   "supplementedStatus": "EXPLAIN_FAILURE_STAGE_REPLAY"
+  },
+  {
+   "category": "dispatch",
+   "key": "P12",
+   "entry": "workload",
+   "offlineStatus": "OUTSIDE_THESE_TWO_REPLAYS",
+   "diagnosticFixtures": [],
+   "singleRuleComparisons": {},
+   "releaseCriterion": "部分表不可见：保留已扫描结果，错误数与总范围可复核。",
+   "directControls": [],
+   "supplementedStatus": "INDEX_INVENTORY_TRANSCRIPT_REPLAY"
+  },
+  {
+   "category": "dispatch",
+   "key": "P13",
+   "entry": "workload",
+   "offlineStatus": "OUTSIDE_THESE_TWO_REPLAYS",
+   "diagnosticFixtures": [],
+   "singleRuleComparisons": {},
+   "releaseCriterion": "专用实例显式开启，支持则逐阶段展示；不支持或超时明确原因，默认无额外执行。",
+   "directControls": [],
+   "supplementedStatus": "OWNED_SESSION_OBSERVATION_REPLAY"
+  },
+  {
+   "category": "dispatch",
+   "key": "P14",
+   "entry": "workload",
+   "offlineStatus": "OUTSIDE_THESE_TWO_REPLAYS",
+   "diagnosticFixtures": [],
+   "singleRuleComparisons": {},
+   "releaseCriterion": "专用会话捕获本条 trace、截断标识；关闭/权限不足不复用上一条。",
+   "directControls": [],
+   "supplementedStatus": "OWNED_SESSION_OBSERVATION_REPLAY"
+  },
+  {
+   "category": "dispatch",
+   "key": "P15",
+   "entry": "workload",
+   "offlineStatus": "OUTSIDE_THESE_TWO_REPLAYS",
+   "diagnosticFixtures": [],
+   "singleRuleComparisons": {},
+   "releaseCriterion": "精确码、前缀、OK 特例、SQL/指纹黑名单逐一比；保留排名和跳过原因。",
+   "directControls": [],
+   "supplementedStatus": "IGNORE_BLACKLIST_REPLAY"
+  },
+  {
+   "category": "dispatch",
+   "key": "P16",
+   "entry": "workload",
+   "offlineStatus": "OUTSIDE_THESE_TWO_REPLAYS",
+   "diagnosticFixtures": [],
+   "singleRuleComparisons": {},
+   "releaseCriterion": "回放函数内每一对及多对同时命中，断言抑制顺序与编号；保留原始命中证据。",
+   "directControls": [],
+   "supplementedStatus": "CONFLICT_SET_REPLAY"
+  },
+  {
+   "category": "dispatch",
+   "key": "P17",
+   "entry": "workload",
+   "offlineStatus": "OUTSIDE_THESE_TWO_REPLAYS",
+   "diagnosticFixtures": [],
+   "singleRuleComparisons": {},
+   "releaseCriterion": "固定版默认和逐项覆盖；测试 n-1/n/n+1、空名单、引擎/字符集/排序规则、键前缀；请求间隔离。",
+   "directControls": [],
+   "supplementedStatus": "THRESHOLD_AND_DDL_POLICY_REPLAY"
+  },
+  {
+   "category": "dispatch",
+   "key": "P18",
+   "entry": "workload",
+   "offlineStatus": "OUTSIDE_THESE_TWO_REPLAYS",
+   "diagnosticFixtures": [],
+   "singleRuleComparisons": {},
+   "releaseCriterion": "按上游注册次序和配置执行，不用摘要顺序；审查每步 SQL、输入 span、幂等、前步拒绝与后步可执行条件。",
+   "directControls": [],
+   "supplementedStatus": "REGISTERED_STEP_ORDER_REPLAY"
+  },
+  {
+   "category": "dispatch",
+   "key": "P19",
+   "entry": "workload",
+   "offlineStatus": "OUTSIDE_THESE_TWO_REPLAYS",
+   "diagnosticFixtures": [],
+   "singleRuleComparisons": {},
+   "releaseCriterion": "默认不得启用；独立调用对照常量分组、序数和空表，不得把非等价删分组当优化。",
+   "directControls": [],
+   "supplementedStatus": "DIRECT_GROUP_CALLBACK_REPLAY"
+  }
+ ],
+ "diagnosticCoverage": {
+  "registered": 125,
+  "defaultPositive": 106,
+  "unionPositive": 116,
+  "notPositiveInTheseReports": [
+   "ALT.002",
+   "ARG.003",
+   "CLA.016",
+   "COL.007",
+   "GRP.001",
+   "JOI.003",
+   "JOI.004",
+   "LIT.004",
+   "TBL.008"
+  ]
+ },
+ "supplementedCounts": {
+  "CODE_AND_LEVEL_OBSERVED": 106,
+  "ORDERED_TARGET_REPLAY": 1,
+  "COMPARISON_DOMAIN_TRANSCRIPT_REPLAY": 2,
+  "DIRECT_CONTROL_OBSERVED": 12,
+  "METADATA_CALLBACK_TRANSCRIPT_REPLAY": 2,
+  "GROUP_KEY_CALLBACK_TRANSCRIPT_REPLAY": 1,
+  "UPSTREAM_INACTIVE_OR_NOOP": 5,
+  "REGISTERED_AND_DIRECT_TEXT_REPLAY": 2,
+  "SINGLE_RULE_REPLAY_OBSERVED": 18,
+  "DIRECT_NOENV_INDEX_REPLAY": 2,
+  "INDEX_CANDIDATE_BINDING_REPLAY": 4,
+  "INDEX_SOURCE_BINDING_REPLAY": 1,
+  "INDEX_SUFFIX_BINDING_REPLAY": 2,
+  "SAMPLING_TRANSCRIPT_REPLAY": 2,
+  "INDEX_WIDTH_TRANSCRIPT_REPLAY": 1,
+  "INDEX_COVERAGE_TRANSCRIPT_REPLAY": 1,
+  "INDEX_NAMES_TRANSCRIPT_REPLAY": 1,
+  "INDEX_FORMAT_CALLBACK_REPLAY": 2,
+  "INDEX_INVENTORY_TRANSCRIPT_REPLAY": 3,
+  "ARCHIVED_DB_NAME_HISTORY_REPLAY": 1,
+  "ARCHIVED_DB_CHECKPOINT_REPLAY": 1,
+  "PLAN_SCREEN_CALLBACK_REPLAY": 5,
+  "FIXED_GLOSSARY_REPLAY": 1,
+  "ARCHIVED_SESSION_TRANSCRIPT_REPLAY": 2,
+  "PARSER_DISPATCH_REPLAY": 1,
+  "SCRATCH_ERROR_TRANSCRIPT_REPLAY": 1,
+  "EXPLAIN_FAILURE_STAGE_REPLAY": 1,
+  "OWNED_SESSION_OBSERVATION_REPLAY": 2,
+  "IGNORE_BLACKLIST_REPLAY": 1,
+  "CONFLICT_SET_REPLAY": 1,
+  "THRESHOLD_AND_DDL_POLICY_REPLAY": 1,
+  "REGISTERED_STEP_ORDER_REPLAY": 1,
+  "DIRECT_GROUP_CALLBACK_REPLAY": 1
+ },
+ "supplementScope": "同一构建的阈值、忽略策略和单规则改写专项；非发布验收。",
+ "projectionScope": "I21：当前 CLI 离线重放历史双版本索引增删检查点；不是重新运行真库，也不是 I21 全场景验收。",
+ "nameHistoryScope": "I20：当前构建预测重名；真实 1061 来自历史双版本执行，不是本次执行。",
+ "noenvIndexReplay": {
+  "jarSha256": "d2926b075ed0ad5d5eb820767f355e48556c2a5b811ff707cbb21b521ea2b2b8",
+  "reference": "direct/index-noenv.jsonl",
+  "referenceSha256": "b7977cba4f79c19162cab472a102462ca70d5670c4bbe9334e33c0237c4b19cc",
+  "counts": {
+   "native: local extension": 8,
+   "native: fixed match": 116,
+   "native: physical alias target": 10,
+   "native: native predicate semantics": 14,
+   "strict reference DDL match": 148,
+   "strict: fixed match": 138,
+   "strict: physical alias target": 10
+  },
+  "scope": "I01/I02：SELECT 和写语句读侧的无字典回放；固定显示 DDL 与来源表建议分开，不证明目录检查或优化收益。"
+ },
+ "orderedTargetReplay": {
+  "statements": 21,
+  "groups": {
+   "app.t": [
+    0,
+    1,
+    2,
+    6
+   ],
+   "app.v": [
+    13,
+    14
+   ],
+   "docs": [
+    15,
+    16
+   ],
+   "app.docs": [
+    17,
+    18
+   ],
+   "clone": [
+    19,
+    20
+   ]
+  },
+  "executed": false,
+  "pair": {
+   "positive": [
+    "ALTER TABLE app.t ADD x INT",
+    "ALTER TABLE app.t RENAME INDEX ix TO iy"
+   ],
+   "negative": [
+    "ALTER TABLE t ADD x INT",
+    "ALTER TABLE app.t RENAME INDEX ix TO iy"
+   ]
+  },
+  "jarSha256": "d2926b075ed0ad5d5eb820767f355e48556c2a5b811ff707cbb21b521ea2b2b8",
+  "referenceSha256": "ffc957051da5eaf6ae1918ece0d7e419eae977423bc086aa9d19b6e7d6f205b1",
+  "scope": "独立有序输入：对照固定版改写分支按 AST 计数的目标，不是默认单条诊断回放，也不授权 DDL 合并。"
+ },
+ "directGroupReplay": {
+  "cases": 21,
+  "previews": 15,
+  "defaultEnabled": false,
+  "executable": false,
+  "jarSha256": "d2926b075ed0ad5d5eb820767f355e48556c2a5b811ff707cbb21b521ea2b2b8",
+  "referenceSha256": "1eb1f5b9d17ace387b27bee7b58712f5c5312ec6165ab6025a18a7bde4eb28b9",
+  "scope": "未注册函数：默认未启用；显式离线请求核对候选、原文位置、无候选原因；不执行或证明等价。"
+ },
+ "conflictReplay": {
+  "subsets": 2048,
+  "sqlControls": 4,
+  "jarSha256": "d2926b075ed0ad5d5eb820767f355e48556c2a5b811ff707cbb21b521ea2b2b8",
+  "referenceSha256": "a0341f5368b4d279ec432ce5d5af218c12b29c246bb9060cae0a20797027cd1c",
+  "scope": "固定冲突函数涉及的 11 个编号的所有子集，另查两个 SQL 在默认及忽略优先规则时的结果和抑制证据。"
+ },
+ "ignoreBlacklistReplay": {
+  "fixedCliControls": 17,
+  "sampleBlacklistExtensionControls": 1,
+  "jarSha256": "d2926b075ed0ad5d5eb820767f355e48556c2a5b811ff707cbb21b521ea2b2b8",
+  "referenceSha256": "29e9800d784dad67c6f36615b9c8c6039e8954eebde1b5cb43573c74690a60bf",
+  "scope": "固定版 CLI 的忽略前缀、OK 显示和指纹黑名单；原文黑名单另计为本地扩展。"
+ },
+ "planScreenReplay": {
+  "traditional": 6,
+  "json": 5,
+  "executed": false,
+  "jarSha256": "d2926b075ed0ad5d5eb820767f355e48556c2a5b811ff707cbb21b521ea2b2b8",
+  "referenceSha256": "bfaa6fa15a1d59152c1516007278941e2be1ab03d71f34c43f9a1da53f3b7c79",
+  "scope": "固定版内部计划告警回调与打包 SDK：传统行及 JSON 表节点、位置和值；合成输入，不是实际执行计划或 JDBC 验收。"
+ },
+ "glossaryReplay": {
+  "rows": 63,
+  "terms": 61,
+  "executed": false,
+  "jarSha256": "d2926b075ed0ad5d5eb820767f355e48556c2a5b811ff707cbb21b521ea2b2b8",
+  "referenceSha256": "8af04550c2747c673f6b140e0dc7691dad053d4af11e9a2f19cdb66a81c6519a",
+  "scope": "固定版解释词条、顺序和高亮，原始行位置；不是线上 EXPLAIN 采集或性能证据。"
+ },
+ "comparisonDomainReplay": {
+  "transcripts": 20,
+  "fixedTestAssertions": 7,
+  "upstreamTest": "advisor/index_test.go:TestRuleImplicitConversion",
+  "upstreamTestSourceSha256": "eed254382e976208ba143eb7c5460d197383cd1dee74b995655e93693ec52dfa",
+  "liveMysql": false,
+  "jarSha256": "d2926b075ed0ad5d5eb820767f355e48556c2a5b811ff707cbb21b521ea2b2b8",
+  "referenceSha256": "94e35f9102e429b52a98a8fe0c71208e7cd5bfbc7ba2462bb708a6ff958ff2fb",
+  "scope": "对照固定版源码测试的 7 条类型断言及合成字典边界；SDK 分库绑定、workload 不重定向，未在本轮执行 Go 真库用例。"
+ },
+ "groupKeyCallbackReplay": {
+  "callbackCases": 6,
+  "missingCatalogCases": 1,
+  "liveMysql": false,
+  "jarSha256": "d2926b075ed0ad5d5eb820767f355e48556c2a5b811ff707cbb21b521ea2b2b8",
+  "referenceSha256": "17bfce62db41e6bc5c6263be9782b3111c2dc55aacfb76c12c93414d6978cc15",
+  "scope": "固定 IndexAdvisor 分组键回调与打包 workload 的绑定证明，区分表别名、OR、多值与字典不可见；不是删掉 GROUP BY 的授权。"
+ },
+ "metadataCallbackReplay": {
+  "primaryKeyCases": 16,
+  "lobDefinitionPairs": 8,
+  "unconfirmedCases": 4,
+  "liveMysql": false,
+  "upstreamReferences": {
+   "update-key.jsonl": "f904c993150fcbea6c67a93b3595ef73fd8d25a2ef7369da1caa20185ccf3bff",
+   "lob-counter.jsonl": "e5bfde572e4ba39e1bb50d7e12ebf431de35ac53e5fb7ac54b4a3f86c90be962"
+  },
+  "jarSha256": "d2926b075ed0ad5d5eb820767f355e48556c2a5b811ff707cbb21b521ea2b2b8",
+  "referenceSha256": "213e3f3c439828599e2f83e0166bb21f901f932fe999a3762a9b8aa2af3eea35",
+  "scope": "主键 SET 读写与固定回调；CREATE 与投影 ALTER 的 LOB 数量；缺字典和临时表不是无告警证明。不执行输入语句。"
+ },
+ "textRouteReplay": {
+  "registeredCases": 17,
+  "directDelimiterCases": 14,
+  "directCollationCases": 10,
+  "callbackReferenceHashes": {
+   "client-delimiter.jsonl": "d528a2fadbbd808e03b023a5bf6a05cb93171f301ed1758a06f1b8011a7d427a",
+   "table-collate.jsonl": "1cf47043e1eff4eb6a6d9c57dae952b430a87a22745f438f1c47a2cb865850d9"
+  },
+  "jarSha256": "d2926b075ed0ad5d5eb820767f355e48556c2a5b811ff707cbb21b521ea2b2b8",
+  "referenceSha256": "5aacd018b915a1a4c4de0535f718ca396e6b14d61654b205f22effbe5fd19768",
+  "scope": "打包 workload 的原始文本/DDL 直接诊断与固定 CLI 注册规则分开核对；验证命中、缺席、定位、原生与兼容模式。"
+ },
+ "indexInventoryReplay": {
+  "archivedObservations": {
+   "8.0.20": "88a6d988a82603d3a8de838a64fd7e82ff8ff62b86cf7c47aa3c6ccdb76143ab",
+   "8.0.44": "cd44aea5ae247299cfed31612cea893cbc97fbe9587dcd742f0fe95473a4bc09"
+  },
+  "pages": 2,
+  "tables": 4,
+  "liveMysql": false,
+  "jarSha256": "d2926b075ed0ad5d5eb820767f355e48556c2a5b811ff707cbb21b521ea2b2b8",
+  "referenceSha256": "c40af1a3838430369ed5193fa2a0cfaf47e78485d33b2d16c3f4ee2aaff80ace",
+  "scope": "两版历史替代方案与打包 SDK/workload 对照；分页、约束、方向、断连/失权和预览复核用受限字典回放。没有执行 DDL。"
+ },
+ "explainFailureReplay": {
+  "cases": 4,
+  "liveMysql": false,
+  "jarSha256": "d2926b075ed0ad5d5eb820767f355e48556c2a5b811ff707cbb21b521ea2b2b8",
+  "referenceSha256": "a9905b3ce8efc876f5e7509b229bae51f5b3d295125e80c21e422a48bdc2d3e5",
+  "scope": "打包 workload 的 JDBC 准入、权限与服务端拒绝、超时优先级；无执行计划时不输出测量。"
+ },
+ "ownedObservationReplay": {
+  "cases": 8,
+  "archivedObservations": {
+   "8.0.20-observations.json": "9da0f0835f0b6f45ba98f5548964995b3e7d35bc4c64918826c942cbf008f730",
+   "8.0.20-sampling-profile.json": "75217f05349cd97a1104cba872e2873d2eacb31746db8f37b0ae88ef6b40396a",
+   "8.0.44-observations.json": "09d3a2873cb8abcf623a455a03e22a38014e620284bdc27315176cb6d530b3e2",
+   "8.0.44-sampling-profile.json": "6a3b2e74788293de95d6d475c5c15e3315d6dceea2ef426858fe45136f59da3a"
+  },
+  "liveMysql": false,
+  "jarSha256": "d2926b075ed0ad5d5eb820767f355e48556c2a5b811ff707cbb21b521ea2b2b8",
+  "referenceSha256": "16b4ccef69827ce8f981fd9042c05997e506b5a2a373c71772b07b9172ca3c47",
+  "scope": "当前打包程序的独立会话回放与两版历史成功观察；不执行实际样本、不证明任意语句支持 profiling/trace。"
+ },
+ "ddlPolicyReplay": {
+  "ddlPolicyChecks": 36,
+  "liveMysql": false,
+  "jarSha256": "d2926b075ed0ad5d5eb820767f355e48556c2a5b811ff707cbb21b521ea2b2b8",
+  "referenceSha256": "b16d19cc979e20e052c6880181eef43256c6a5ef443176e658e4f3029e083cd0",
+  "scope": "同构建固定 CLI 阈值控制与原生 workload 的默认、自定义、空清单及两种索引名前缀分开核对。"
+ },
+ "stepOrderReplay": {
+  "registrations": 22,
+  "generatedVersions": 2,
+  "liveMysql": false,
+  "jarSha256": "d2926b075ed0ad5d5eb820767f355e48556c2a5b811ff707cbb21b521ea2b2b8",
+  "referenceSha256": "54694b200605671436d7e1ac7aea2e9e33acc32bac610fd6ec978278903339f4",
+  "scope": "倒序请求 22 个单语句注册项；检查版本链、文本定位及固定点。批量 mergealter 单验，不证明任意输入幂等。"
+ },
+ "parserDispatchReplay": {
+  "archivedInputs": 17,
+  "localConflictControls": 2,
+  "liveMysql": false,
+  "jarSha256": "d2926b075ed0ad5d5eb820767f355e48556c2a5b811ff707cbb21b521ea2b2b8",
+  "referenceSha256": "9924fa0775cba9d3a177f7b4ed699db003ff9e42f62146c8a51138748abaa6f4",
+  "scope": "固定版离线解析器的 17 个对照和 KWR.001 抑制；不是 MySQL 语法认证。"
+ },
+ "scratchErrorReplay": {
+  "archivedObservations": {
+   "8.0.20": "bda4ccc73decccd187a10f7ae76b4b6da94c821850b0f75926e6c8fb0944f765",
+   "8.0.44": "e64f5efdf9264246b4b4a13b00528e0edd10c951f496ed6fdc93053ae87b0164"
+  },
+  "sessionControls": 6,
+  "liveMysql": false,
+  "jarSha256": "d2926b075ed0ad5d5eb820767f355e48556c2a5b811ff707cbb21b521ea2b2b8",
+  "referenceSha256": "02b89e1da74d239693ab2861abfd1756f4c0274c87720974170eb821c53d34f1",
+  "scope": "两版历史建表失败和固定版代码与当前错误分类对照；超时、连接与中断不冒充 DDL 诊断。"
+ },
+ "indexCandidateReplay": {
+  "scenarios": {
+   "I03": 4,
+   "I04": 7,
+   "I05": 8,
+   "I09": 6
+  },
+  "preCatalogDifferences": {
+   "ambiguous": "unbound-column",
+   "multi": "at-most-one-range",
+   "leading-underscore": "no-literal-prefix",
+   "left join on t.a=u.a": "outer-lookup-side",
+   "left join using(a)": "outer-lookup-side",
+   "right join on t.a=u.a": "outer-lookup-side",
+   "right join using(a)": "outer-lookup-side",
+   "merged-unknown": "merged-output",
+   "unknown-using": "missing-column"
+  },
+  "liveMysql": false,
+  "jarSha256": "d2926b075ed0ad5d5eb820767f355e48556c2a5b811ff707cbb21b521ea2b2b8",
+  "referenceSha256": "4c6c000c589f2135d77aed7b896333aa2a2bd9479c720b8cf26abe2c09db6285",
+  "scope": "固定版 AST 提取的列与 Java workload 字典绑定后的候选分别核对。写样本只读字典，不 EXPLAIN；不是两端真库推荐等价证明。"
+ },
+ "indexSuffixReplay": {
+  "scenarios": 14,
+  "fixedColumnSetComparisons": 10,
+  "liveMysql": false,
+  "jarSha256": "d2926b075ed0ad5d5eb820767f355e48556c2a5b811ff707cbb21b521ea2b2b8",
+  "referenceSha256": "e4888733682cc69ff80dd9d1f67d57fcaac8108d6dd3c10a81f8741451b56a7f",
+  "scope": "离线固定列集合与 Java 已绑定的有序 GROUP/ORDER 后缀分开检查；拒绝原因按查询块记录，不证明免排序。"
+ },
+ "indexSourceReplay": {
+  "scenarios": [
+   "self-aliases",
+   "self-same-key",
+   "correlated",
+   "union-alias-reuse",
+   "union-same-key",
+   "ambiguous"
+  ],
+  "liveMysql": false,
+  "jarSha256": "d2926b075ed0ad5d5eb820767f355e48556c2a5b811ff707cbb21b521ea2b2b8",
+  "referenceSha256": "da57c2c257540f90738cf3bdb477a59347349ebeb6a5337513aa75d327d5d1ba",
+  "scope": "打包 workload 查询块和别名绑定；核对自连接、相关子查询、UNION 和列歧义的目录预览，未执行 DDL。"
+ },
+ "indexCoverageReplay": {
+  "scenarios": 8,
+  "liveMysql": false,
+  "jarSha256": "d2926b075ed0ad5d5eb820767f355e48556c2a5b811ff707cbb21b521ea2b2b8",
+  "referenceSha256": "0ee666d34095a074ac509627a15ff9fa4ac4f36a7ca19088b0fba1a594b8dae3",
+  "scope": "已装键顺序、长度、可见性；同列多谓词、自连接拟议键去重；合成字典回放，不是生产可用性抽样。"
+ },
+ "indexWidthReplay": {
+  "scenarios": 12,
+  "liveMysql": false,
+  "jarSha256": "d2926b075ed0ad5d5eb820767f355e48556c2a5b811ff707cbb21b521ea2b2b8",
+  "referenceSha256": "a8ed2008fcec2d2dae9dd9d44d11b698739313d92f602a399da323540e22367e",
+  "scope": "打包 SDK 回放行格式、页大小、列数、字符/字节前缀与类型边界；是预览，不是 DDL 执行或物理键宽测量。"
+ },
+ "samplingReplay": {
+  "archivedUniqueKeys": {
+   "8.0.20": "94c07cb6752d3b7777bf91484d3e476e997f52dcab22070d0b4b095d405d1b15",
+   "8.0.44": "b8d515d225b02edbafe1e5b4cb7dc8c4aca97c023c54049fabb8e035e0e4aaf1"
+  },
+  "uniquePolicyCases": 8,
+  "rankingAndBudgetCases": 6,
+  "liveMysql": false,
+  "jarSha256": "d2926b075ed0ad5d5eb820767f355e48556c2a5b811ff707cbb21b521ea2b2b8",
+  "referenceSha256": "0dc05857996dcba7068673566859293bd2d8160d3bbd6454c023fa01ac5bdf05",
+  "scope": "I11 合成聚合统计、排序及预算边界；I12 两版历史真库的服务器请求数、计数及显式兼容策略；当前构建无库回放。"
+ },
+ "indexNamesReplay": {
+  "archivedObservations": {
+   "8.0.20": "9286761cf5b118a78e758dac0a3a789ec919319a6f0b19ffde6b7f6c5d2316c3",
+   "8.0.44": "ca0df93af71d6421090dcb6dae9dbd70543b0e4c53af54973139f1d001e61ef3"
+  },
+  "syntheticControls": [
+   "custom-prefix",
+   "invisible-name",
+   "64-character-limit",
+   "pending-collision"
+  ],
+  "liveMysql": false,
+  "jarSha256": "d2926b075ed0ad5d5eb820767f355e48556c2a5b811ff707cbb21b521ea2b2b8",
+  "referenceSha256": "d359fdc0de193d9b1fe73ceb45ac318ba89c81f0d84cce677f333e8daa385e24",
+  "scope": "两版历史命名预览与当前 workload 输出核对，另查 64 字符、自定义前缀、不可见键和待建名冲突；不预留名字。"
+ },
+ "indexFormatReplay": {
+  "scenarios": [
+   "empty",
+   "single",
+   "grouped",
+   "concatCollision"
+  ],
+  "intentionalDifference": "concatCollision",
+  "escapedPreviewParsed": true,
+  "liveMysql": false,
+  "jarSha256": "d2926b075ed0ad5d5eb820767f355e48556c2a5b811ff707cbb21b521ea2b2b8",
+  "referenceSha256": "413ae393df02a2ca60ae01619ecda614fb0daac01af14432f9ff835c91e17044",
+  "scope": "固定回调和打包 workload 的归组、动作与列序；修正上游目标拼接碰撞，不验证候选发现或真库收益。"
+ },
+ "sessionReplay": {
+  "archivedObservations": {
+   "8.0.20": "9da0f0835f0b6f45ba98f5548964995b3e7d35bc4c64918826c942cbf008f730",
+   "8.0.44": "09d3a2873cb8abcf623a455a03e22a38014e620284bdc27315176cb6d530b3e2"
+  },
+  "transcriptsPerVersion": 8,
+  "liveMysql": false,
+  "jarSha256": "d2926b075ed0ad5d5eb820767f355e48556c2a5b811ff707cbb21b521ea2b2b8",
+  "referenceSha256": "1e51a34c3b2c48ea5b380ab90db52c50557472bbc0c4081cffa630f72ef25c71",
+  "scope": "两版历史观测的成本和警告编号；用受限 JDBC 替身回放顺序、阈值、拒绝和取消。不是当前真库或驱动验收。"
+ }
+}

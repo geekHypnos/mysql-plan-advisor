@@ -1,0 +1,13 @@
+{
+  "mysql": "8.0.20",
+  "existing": "REVIEWED_INSTALLED_COVER",
+  "proposed": "REPLACEMENT_NOT_INSTALLED",
+  "addEvidencePath": "$.items[3].catalogIndexAdvice.tables[0].actions[0]",
+  "steps": [
+    "REVIEW_ADD_PREVIEW",
+    "CONFIRM_INSTALLED_DEFINITION",
+    "RECHECK_DEPENDENCIES_AND_WORKLOAD",
+    "REQUEST_SEPARATE_DROP_PREVIEW"
+  ],
+  "executedDdl": false
+}

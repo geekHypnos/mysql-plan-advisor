@@ -1,6 +1,9 @@
 {
   "command": "./mvnw -o -Pit verify",
-  "engine": "isolated Colima Docker",
+  "engine": "colima-mysqlqa",
+  "externalDevice": "/dev/disk6s1",
+  "guestDockerSource": "/dev/vdb1[/docker]",
+  "guestContainerdSource": "/dev/vdb1[/containerd]",
   "jarSha256": "9da9660e4414bb4943b3c9135414e6b9284d17cd306b96fa307bf72c91165b3a",
   "versions": {
     "8.0.20": {

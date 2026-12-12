@@ -1,0 +1,44 @@
+{
+  "mysql": "8.0.44",
+  "oracle": "SDK against physical DDL at the same step, not SOAR",
+  "checkpoints": {
+    "int": [
+      {
+        "afterStatement": 1,
+        "candidateCount": 1,
+        "prefixLengths": {}
+      },
+      {
+        "afterStatement": 2,
+        "candidateCount": 0,
+        "prefixLengths": {}
+      },
+      {
+        "afterStatement": 3,
+        "candidateCount": 1,
+        "prefixLengths": {}
+      }
+    ],
+    "text": [
+      {
+        "afterStatement": 1,
+        "candidateCount": 1,
+        "prefixLengths": {
+          "state": 191
+        }
+      },
+      {
+        "afterStatement": 2,
+        "candidateCount": 0,
+        "prefixLengths": {}
+      },
+      {
+        "afterStatement": 3,
+        "candidateCount": 1,
+        "prefixLengths": {
+          "state": 191
+        }
+      }
+    ]
+  }
+}

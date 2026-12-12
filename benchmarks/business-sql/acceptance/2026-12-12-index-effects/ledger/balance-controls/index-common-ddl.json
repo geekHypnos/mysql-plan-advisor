@@ -1,0 +1,732 @@
+{
+  "joinReferenceSha256": "da71bcd08a49d13ece691169512d1cff494e08e6cca0d1e9fee93cdbbce5c87d",
+  "joinControls": [
+    {
+      "referenceStatus": "OBSERVED",
+      "joinControl": 0,
+      "matched": true,
+      "missing": [],
+      "extra": [],
+      "referenceCount": 2
+    },
+    {
+      "referenceStatus": "OBSERVED",
+      "joinControl": 1,
+      "matched": true,
+      "missing": [],
+      "extra": [],
+      "referenceCount": 2
+    },
+    {
+      "referenceStatus": "OBSERVED",
+      "joinControl": 2,
+      "matched": true,
+      "missing": [],
+      "extra": [],
+      "referenceCount": 2
+    },
+    {
+      "referenceStatus": "OBSERVED",
+      "joinControl": 3,
+      "matched": true,
+      "missing": [],
+      "extra": [],
+      "referenceCount": 0
+    },
+    {
+      "referenceStatus": "OBSERVED",
+      "joinControl": 4,
+      "matched": true,
+      "missing": [],
+      "extra": [],
+      "referenceCount": 3
+    },
+    {
+      "referenceStatus": "OBSERVED",
+      "joinControl": 5,
+      "matched": true,
+      "missing": [],
+      "extra": [],
+      "referenceCount": 3
+    },
+    {
+      "referenceStatus": "OBSERVED",
+      "joinControl": 6,
+      "matched": true,
+      "missing": [],
+      "extra": [],
+      "referenceCount": 2
+    },
+    {
+      "referenceStatus": "OBSERVED",
+      "joinControl": 7,
+      "matched": true,
+      "missing": [],
+      "extra": [],
+      "referenceCount": 2
+    }
+  ],
+  "jarSha256": "569b926baec89da00f484a8a55792d5f645fb1afd99b7a424b1c1b7f37e5c757",
+  "referenceSha256": "37b958c4f2a5c27dd630e62990030f700d56e0738ac72d35e55110ce0ed9470f",
+  "liveMysql": false,
+  "observed": 79,
+  "matched": 79,
+  "rows": [
+    {
+      "referenceStatus": "OBSERVED",
+      "sourceLine": 27,
+      "matched": true,
+      "missing": [],
+      "extra": [],
+      "referenceCount": 0
+    },
+    {
+      "referenceStatus": "OBSERVED",
+      "sourceLine": 28,
+      "matched": true,
+      "missing": [],
+      "extra": [],
+      "referenceCount": 0
+    },
+    {
+      "referenceStatus": "OBSERVED",
+      "sourceLine": 29,
+      "matched": true,
+      "missing": [],
+      "extra": [],
+      "referenceCount": 0
+    },
+    {
+      "referenceStatus": "OBSERVED",
+      "sourceLine": 32,
+      "matched": true,
+      "missing": [],
+      "extra": [],
+      "referenceCount": 1
+    },
+    {
+      "referenceStatus": "OBSERVED",
+      "sourceLine": 33,
+      "matched": true,
+      "missing": [],
+      "extra": [],
+      "referenceCount": 1
+    },
+    {
+      "referenceStatus": "OBSERVED",
+      "sourceLine": 34,
+      "matched": true,
+      "missing": [],
+      "extra": [],
+      "referenceCount": 0
+    },
+    {
+      "referenceStatus": "OBSERVED",
+      "sourceLine": 35,
+      "matched": true,
+      "missing": [],
+      "extra": [],
+      "referenceCount": 0
+    },
+    {
+      "referenceStatus": "OBSERVED",
+      "sourceLine": 36,
+      "matched": true,
+      "missing": [],
+      "extra": [],
+      "referenceCount": 0
+    },
+    {
+      "referenceStatus": "OBSERVED",
+      "sourceLine": 39,
+      "matched": true,
+      "missing": [],
+      "extra": [],
+      "referenceCount": 0
+    },
+    {
+      "referenceStatus": "OBSERVED",
+      "sourceLine": 42,
+      "matched": true,
+      "missing": [],
+      "extra": [],
+      "referenceCount": 0
+    },
+    {
+      "referenceStatus": "OBSERVED",
+      "sourceLine": 45,
+      "matched": true,
+      "missing": [],
+      "extra": [],
+      "referenceCount": 0
+    },
+    {
+      "referenceStatus": "OBSERVED",
+      "sourceLine": 46,
+      "matched": true,
+      "missing": [],
+      "extra": [],
+      "referenceCount": 0
+    },
+    {
+      "referenceStatus": "OBSERVED",
+      "sourceLine": 49,
+      "matched": true,
+      "missing": [],
+      "extra": [],
+      "referenceCount": 0
+    },
+    {
+      "referenceStatus": "OBSERVED",
+      "sourceLine": 50,
+      "matched": true,
+      "missing": [],
+      "extra": [],
+      "referenceCount": 0
+    },
+    {
+      "referenceStatus": "OBSERVED",
+      "sourceLine": 51,
+      "matched": true,
+      "missing": [],
+      "extra": [],
+      "referenceCount": 0
+    },
+    {
+      "referenceStatus": "OBSERVED",
+      "sourceLine": 52,
+      "matched": true,
+      "missing": [],
+      "extra": [],
+      "referenceCount": 0
+    },
+    {
+      "referenceStatus": "OBSERVED",
+      "sourceLine": 53,
+      "matched": true,
+      "missing": [],
+      "extra": [],
+      "referenceCount": 0
+    },
+    {
+      "referenceStatus": "OBSERVED",
+      "sourceLine": 54,
+      "matched": true,
+      "missing": [],
+      "extra": [],
+      "referenceCount": 0
+    },
+    {
+      "referenceStatus": "OBSERVED",
+      "sourceLine": 55,
+      "matched": true,
+      "missing": [],
+      "extra": [],
+      "referenceCount": 0
+    },
+    {
+      "referenceStatus": "OBSERVED",
+      "sourceLine": 58,
+      "matched": true,
+      "missing": [],
+      "extra": [],
+      "referenceCount": 0
+    },
+    {
+      "referenceStatus": "OBSERVED",
+      "sourceLine": 59,
+      "matched": true,
+      "missing": [],
+      "extra": [],
+      "referenceCount": 0
+    },
+    {
+      "referenceStatus": "OBSERVED",
+      "sourceLine": 60,
+      "matched": true,
+      "missing": [],
+      "extra": [],
+      "referenceCount": 0
+    },
+    {
+      "referenceStatus": "OBSERVED",
+      "sourceLine": 61,
+      "matched": true,
+      "missing": [],
+      "extra": [],
+      "referenceCount": 0
+    },
+    {
+      "referenceStatus": "OBSERVED",
+      "sourceLine": 62,
+      "matched": true,
+      "missing": [],
+      "extra": [],
+      "referenceCount": 0
+    },
+    {
+      "referenceStatus": "OBSERVED",
+      "sourceLine": 63,
+      "matched": true,
+      "missing": [],
+      "extra": [],
+      "referenceCount": 0
+    },
+    {
+      "referenceStatus": "OBSERVED",
+      "sourceLine": 64,
+      "matched": true,
+      "missing": [],
+      "extra": [],
+      "referenceCount": 0
+    },
+    {
+      "referenceStatus": "OBSERVED",
+      "sourceLine": 65,
+      "matched": true,
+      "missing": [],
+      "extra": [],
+      "referenceCount": 0
+    },
+    {
+      "referenceStatus": "OBSERVED",
+      "sourceLine": 66,
+      "matched": true,
+      "missing": [],
+      "extra": [],
+      "referenceCount": 0
+    },
+    {
+      "referenceStatus": "OBSERVED",
+      "sourceLine": 67,
+      "matched": true,
+      "missing": [],
+      "extra": [],
+      "referenceCount": 0
+    },
+    {
+      "referenceStatus": "OBSERVED",
+      "sourceLine": 68,
+      "matched": true,
+      "missing": [],
+      "extra": [],
+      "referenceCount": 0
+    },
+    {
+      "referenceStatus": "OBSERVED",
+      "sourceLine": 71,
+      "matched": true,
+      "missing": [],
+      "extra": [],
+      "referenceCount": 0
+    },
+    {
+      "referenceStatus": "OBSERVED",
+      "sourceLine": 72,
+      "matched": true,
+      "missing": [],
+      "extra": [],
+      "referenceCount": 0
+    },
+    {
+      "referenceStatus": "OBSERVED",
+      "sourceLine": 73,
+      "matched": true,
+      "missing": [],
+      "extra": [],
+      "referenceCount": 0
+    },
+    {
+      "referenceStatus": "OBSERVED",
+      "sourceLine": 76,
+      "matched": true,
+      "missing": [],
+      "extra": [],
+      "referenceCount": 0
+    },
+    {
+      "referenceStatus": "OBSERVED",
+      "sourceLine": 79,
+      "matched": true,
+      "missing": [],
+      "extra": [],
+      "referenceCount": 0
+    },
+    {
+      "referenceStatus": "OBSERVED",
+      "sourceLine": 80,
+      "matched": true,
+      "missing": [],
+      "extra": [],
+      "referenceCount": 0
+    },
+    {
+      "referenceStatus": "OBSERVED",
+      "sourceLine": 99,
+      "matched": true,
+      "missing": [],
+      "extra": [],
+      "referenceCount": 2
+    },
+    {
+      "referenceStatus": "OBSERVED",
+      "sourceLine": 102,
+      "matched": true,
+      "missing": [],
+      "extra": [],
+      "referenceCount": 2
+    },
+    {
+      "referenceStatus": "OBSERVED",
+      "sourceLine": 105,
+      "matched": true,
+      "missing": [],
+      "extra": [],
+      "referenceCount": 2
+    },
+    {
+      "referenceStatus": "OBSERVED",
+      "sourceLine": 108,
+      "matched": true,
+      "missing": [],
+      "extra": [],
+      "referenceCount": 3
+    },
+    {
+      "referenceStatus": "OBSERVED",
+      "sourceLine": 111,
+      "matched": true,
+      "missing": [],
+      "extra": [],
+      "referenceCount": 3
+    },
+    {
+      "referenceStatus": "OBSERVED",
+      "sourceLine": 114,
+      "matched": true,
+      "missing": [],
+      "extra": [],
+      "referenceCount": 2
+    },
+    {
+      "referenceStatus": "OBSERVED",
+      "sourceLine": 119,
+      "matched": true,
+      "missing": [],
+      "extra": [],
+      "referenceCount": 4
+    },
+    {
+      "referenceStatus": "OBSERVED",
+      "sourceLine": 124,
+      "matched": true,
+      "missing": [],
+      "extra": [],
+      "referenceCount": 0
+    },
+    {
+      "referenceStatus": "OBSERVED",
+      "sourceLine": 127,
+      "matched": true,
+      "missing": [],
+      "extra": [],
+      "referenceCount": 0
+    },
+    {
+      "referenceStatus": "OBSERVED",
+      "sourceLine": 130,
+      "matched": true,
+      "missing": [],
+      "extra": [],
+      "referenceCount": 0
+    },
+    {
+      "referenceStatus": "OBSERVED",
+      "sourceLine": 134,
+      "matched": true,
+      "missing": [],
+      "extra": [],
+      "referenceCount": 2
+    },
+    {
+      "referenceStatus": "RECURSIVE_ADVISOR_REQUIRES_ENV",
+      "sourceLine": 140
+    },
+    {
+      "referenceStatus": "RECURSIVE_ADVISOR_REQUIRES_ENV",
+      "sourceLine": 144
+    },
+    {
+      "referenceStatus": "OBSERVED",
+      "sourceLine": 147,
+      "matched": true,
+      "missing": [],
+      "extra": [],
+      "referenceCount": 3
+    },
+    {
+      "referenceStatus": "OBSERVED",
+      "sourceLine": 148,
+      "matched": true,
+      "missing": [],
+      "extra": [],
+      "referenceCount": 3
+    },
+    {
+      "referenceStatus": "OBSERVED",
+      "sourceLine": 149,
+      "matched": true,
+      "missing": [],
+      "extra": [],
+      "referenceCount": 0
+    },
+    {
+      "referenceStatus": "OBSERVED",
+      "sourceLine": 150,
+      "matched": true,
+      "missing": [],
+      "extra": [],
+      "referenceCount": 0
+    },
+    {
+      "referenceStatus": "OBSERVED",
+      "sourceLine": 151,
+      "matched": true,
+      "missing": [],
+      "extra": [],
+      "referenceCount": 0
+    },
+    {
+      "referenceStatus": "OBSERVED",
+      "sourceLine": 154,
+      "matched": true,
+      "missing": [],
+      "extra": [],
+      "referenceCount": 3
+    },
+    {
+      "referenceStatus": "OBSERVED",
+      "sourceLine": 155,
+      "matched": true,
+      "missing": [],
+      "extra": [],
+      "referenceCount": 4
+    },
+    {
+      "referenceStatus": "OBSERVED",
+      "sourceLine": 156,
+      "matched": true,
+      "missing": [],
+      "extra": [],
+      "referenceCount": 1
+    },
+    {
+      "referenceStatus": "OBSERVED",
+      "sourceLine": 157,
+      "matched": true,
+      "missing": [],
+      "extra": [],
+      "referenceCount": 0
+    },
+    {
+      "referenceStatus": "OBSERVED",
+      "sourceLine": 160,
+      "matched": true,
+      "missing": [],
+      "extra": [],
+      "referenceCount": 0
+    },
+    {
+      "referenceStatus": "OBSERVED",
+      "sourceLine": 161,
+      "matched": true,
+      "missing": [],
+      "extra": [],
+      "referenceCount": 0
+    },
+    {
+      "referenceStatus": "OBSERVED",
+      "sourceLine": 162,
+      "matched": true,
+      "missing": [],
+      "extra": [],
+      "referenceCount": 0
+    },
+    {
+      "referenceStatus": "OBSERVED",
+      "sourceLine": 163,
+      "matched": true,
+      "missing": [],
+      "extra": [],
+      "referenceCount": 0
+    },
+    {
+      "referenceStatus": "OBSERVED",
+      "sourceLine": 166,
+      "matched": true,
+      "missing": [],
+      "extra": [],
+      "referenceCount": 0
+    },
+    {
+      "referenceStatus": "OBSERVED",
+      "sourceLine": 167,
+      "matched": true,
+      "missing": [],
+      "extra": [],
+      "referenceCount": 0
+    },
+    {
+      "referenceStatus": "OBSERVED",
+      "sourceLine": 168,
+      "matched": true,
+      "missing": [],
+      "extra": [],
+      "referenceCount": 0
+    },
+    {
+      "referenceStatus": "OBSERVED",
+      "sourceLine": 169,
+      "matched": true,
+      "missing": [],
+      "extra": [],
+      "referenceCount": 0
+    },
+    {
+      "referenceStatus": "RECURSIVE_ADVISOR_REQUIRES_ENV",
+      "sourceLine": 172
+    },
+    {
+      "referenceStatus": "RECURSIVE_ADVISOR_REQUIRES_ENV",
+      "sourceLine": 175
+    },
+    {
+      "referenceStatus": "OBSERVED",
+      "sourceLine": 177,
+      "matched": true,
+      "missing": [],
+      "extra": [],
+      "referenceCount": 2
+    },
+    {
+      "referenceStatus": "RECURSIVE_ADVISOR_REQUIRES_ENV",
+      "sourceLine": 178
+    },
+    {
+      "referenceStatus": "OBSERVED",
+      "sourceLine": 179,
+      "matched": true,
+      "missing": [],
+      "extra": [],
+      "referenceCount": 2
+    },
+    {
+      "referenceStatus": "OBSERVED",
+      "sourceLine": 180,
+      "matched": true,
+      "missing": [],
+      "extra": [],
+      "referenceCount": 2
+    },
+    {
+      "referenceStatus": "OBSERVED",
+      "sourceLine": 181,
+      "matched": true,
+      "missing": [],
+      "extra": [],
+      "referenceCount": 2
+    },
+    {
+      "referenceStatus": "RECURSIVE_ADVISOR_REQUIRES_ENV",
+      "sourceLine": 182
+    },
+    {
+      "referenceStatus": "OBSERVED",
+      "sourceLine": 185,
+      "matched": true,
+      "missing": [],
+      "extra": [],
+      "referenceCount": 0
+    },
+    {
+      "referenceStatus": "OBSERVED",
+      "sourceLine": 186,
+      "matched": true,
+      "missing": [],
+      "extra": [],
+      "referenceCount": 0
+    },
+    {
+      "referenceStatus": "OBSERVED",
+      "sourceLine": 187,
+      "matched": true,
+      "missing": [],
+      "extra": [],
+      "referenceCount": 0
+    },
+    {
+      "referenceStatus": "OBSERVED",
+      "sourceLine": 190,
+      "matched": true,
+      "missing": [],
+      "extra": [],
+      "referenceCount": 0
+    },
+    {
+      "referenceStatus": "OBSERVED",
+      "sourceLine": 194,
+      "matched": true,
+      "missing": [],
+      "extra": [],
+      "referenceCount": 0
+    },
+    {
+      "referenceStatus": "OBSERVED",
+      "sourceLine": 195,
+      "matched": true,
+      "missing": [],
+      "extra": [],
+      "referenceCount": 0
+    },
+    {
+      "referenceStatus": "OBSERVED",
+      "sourceLine": 196,
+      "matched": true,
+      "missing": [],
+      "extra": [],
+      "referenceCount": 0
+    },
+    {
+      "referenceStatus": "OBSERVED",
+      "sourceLine": 199,
+      "matched": true,
+      "missing": [],
+      "extra": [],
+      "referenceCount": 2
+    },
+    {
+      "referenceStatus": "OBSERVED",
+      "sourceLine": 201,
+      "matched": true,
+      "missing": [],
+      "extra": [],
+      "referenceCount": 0
+    },
+    {
+      "referenceStatus": "OBSERVED",
+      "sourceLine": 204,
+      "matched": true,
+      "missing": [],
+      "extra": [],
+      "referenceCount": 0
+    },
+    {
+      "referenceStatus": "OBSERVED",
+      "sourceLine": 207,
+      "matched": true,
+      "missing": [],
+      "extra": [],
+      "referenceCount": 0
+    }
+  ]
+}

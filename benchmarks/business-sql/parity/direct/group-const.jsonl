@@ -1,0 +1,10 @@
+{"code":"GRP.001","sql":"select f.film_id from film f where f.film_id=1 group by f.film_id"}
+{"code":"OK","sql":"select f.film_id from film f where f.film_id=1 group by f.release_year"}
+{"code":"GRP.001","sql":"select f.film_id from film f where f.film_id in (1) group by f.film_id"}
+{"code":"OK","sql":"select f.film_id from film f where f.film_id in (1,2) group by f.film_id"}
+{"code":"OK","sql":"select f.film_id from film f where f.film_id\u003e1 group by f.film_id"}
+{"code":"OK","sql":"select f.film_id from film f where f.film_id between 1 and 1 group by f.film_id"}
+{"code":"GRP.001","sql":"select f.film_id from film f where f.film_id \u003c=\u003e 1 group by f.film_id"}
+{"code":"GRP.001","sql":"select f.film_id from film f where f.film_id is null group by f.film_id"}
+{"code":"OK","sql":"select f.film_id from film f where f.film_id=1 or f.release_year=2006 group by f.film_id"}
+{"code":"OK","sql":"select f.film_id from film f join film g on f.film_id=g.film_id where f.film_id=1 group by g.film_id"}

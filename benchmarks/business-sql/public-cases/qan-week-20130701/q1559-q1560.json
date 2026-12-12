@@ -1,0 +1,31 @@
+{
+  "Q1559": {
+    "calls": 108822236,
+    "ms": "11665774.599000",
+    "mean_ms": "0.107200",
+    "examined": 540503589,
+    "sent": 540503589,
+    "examined_per_call": "4.966849",
+    "equal_row_buckets": 1980,
+    "buckets": 1980
+  },
+  "Q1560": {
+    "calls": 108825139,
+    "ms": "8384482.201000",
+    "mean_ms": "0.077045",
+    "examined": 48774731,
+    "sent": 48774731,
+    "examined_per_call": "0.448194",
+    "equal_row_buckets": 1962,
+    "buckets": 1962
+  },
+  "comparison": {
+    "both_buckets": 1955,
+    "a_only": 25,
+    "b_only": 7,
+    "pearson": 0.9999999838331495,
+    "median_abs_count_diff": 13,
+    "example_periods": 7,
+    "same_user_example_pairs": 0
+  }
+}

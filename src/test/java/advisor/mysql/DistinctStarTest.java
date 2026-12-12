@@ -24,12 +24,14 @@ class DistinctStarTest {
         f.ddl="CREATE TABLE t (k int NOT NULL, a int NOT NULL, b bigint unsigned NOT NULL, PRIMARY KEY(k), UNIQUE KEY uq(a,b)) ENGINE=InnoDB";
         assertEquals(sql.replace("DISTINCT",""),f.sdk.removeDistinctStar(f.connection("b","a"),sql).candidateSql());
     }
-    @ParameterizedTest @ValueSource(strings={"DATE","DATETIME(6)","DECIMAL(12,2)"})
-    void exactValueKeyCanIncludeTemporalOrDecimalPart(String type) throws SQLException {
+    @ParameterizedTest @ValueSource(strings={"DATE","DATETIME(6)","DECIMAL(12,2)","BINARY(16)","VARBINARY(255)"})
+    void exactValueKeyCanIncludeTemporalDecimalOrBinaryPart(String type) throws SQLException {
         f.ddl="CREATE TABLE t (a INT NOT NULL, b "+type+" NOT NULL, UNIQUE KEY uq(a,b)) ENGINE=InnoDB";
         assertEquals(sql.replace("DISTINCT",""),f.sdk.removeDistinctStar(f.connection("b","a"),sql).candidateSql());
     }
     @ParameterizedTest @ValueSource(strings={
+        "CREATE TABLE t (a VARBINARY(256) NOT NULL, UNIQUE KEY k(a)) ENGINE=InnoDB",
+        "CREATE TABLE t (a VARBINARY(16), UNIQUE KEY k(a)) ENGINE=InnoDB",
         "CREATE TABLE t (a DATE, UNIQUE KEY k(a)) ENGINE=InnoDB",
         "CREATE TABLE t (a DATETIME(6) COMMENT 'NOT NULL', UNIQUE KEY k(a)) ENGINE=InnoDB",
         "CREATE TABLE t (a DOUBLE NOT NULL, UNIQUE KEY k(a)) ENGINE=InnoDB",

@@ -1,0 +1,3705 @@
+{
+ "commit": "c12ae96ca63adac5eda38ca07b6d0fdf33a8552b",
+ "jarSha256": "569b926baec89da00f484a8a55792d5f645fb1afd99b7a424b1c1b7f37e5c757",
+ "scope": "Evidence only; physical and comparison-only output are distinct.",
+ "indexes": {
+  "8.0.20": {
+   "recursive-index": {
+    "MATCH": 7
+   },
+   "physical": {
+    "MATCH": 37,
+    "MISMATCH": 25,
+    "UNCOMPARABLE": 2
+   },
+   "fixedDisplay": {
+    "MATCH": 62,
+    "UNCOMPARABLE": 2
+   },
+   "separateIndexOnlyControls": {
+    "MATCH": 2
+   },
+   "indexEffects": {
+    "equal": 10,
+    "physicalFewer": 14,
+    "fixedFewer": 1
+   }
+  },
+  "8.0.44": {
+   "recursive-index": {
+    "MATCH": 7
+   },
+   "physical": {
+    "MATCH": 37,
+    "MISMATCH": 25,
+    "UNCOMPARABLE": 2
+   },
+   "fixedDisplay": {
+    "MATCH": 62,
+    "UNCOMPARABLE": 2
+   },
+   "separateIndexOnlyControls": {
+    "MATCH": 2
+   },
+   "indexEffects": {
+    "equal": 10,
+    "physicalFewer": 14,
+    "fixedFewer": 1
+   }
+  }
+ },
+ "rewriteOutcomes": {
+  "LEXICAL": [
+   33,
+   37,
+   41,
+   45,
+   57,
+   61,
+   73,
+   77,
+   243,
+   260,
+   264,
+   421,
+   433,
+   437,
+   441,
+   445,
+   449,
+   461,
+   469,
+   477,
+   481,
+   537,
+   540,
+   543,
+   546,
+   549,
+   552,
+   555,
+   558,
+   561,
+   564,
+   567,
+   570,
+   573,
+   576,
+   687,
+   703,
+   763,
+   767,
+   771,
+   775
+  ],
+  "EXACT": [
+   49,
+   53,
+   65,
+   69
+  ],
+  "UPSTREAM_EXACT": [
+   112,
+   116,
+   139,
+   143,
+   174,
+   178,
+   182,
+   186
+  ],
+  "EXPLICIT_FIXED_PREVIEW": [
+   218,
+   222,
+   226,
+   594,
+   602,
+   720,
+   734,
+   738,
+   742,
+   746
+  ],
+  "INVALID_GROUPING_REFUSED": [
+   329,
+   333
+  ],
+  "NO_OUTPUT": [
+   350,
+   354,
+   371,
+   375,
+   392,
+   396,
+   400,
+   404
+  ],
+  "UPSTREAM_LEXICAL": [
+   425,
+   429,
+   473,
+   508,
+   513,
+   518,
+   606,
+   610,
+   615,
+   725,
+   730
+  ],
+  "NON_EQUIVALENT_FIXED_PREVIEW": [
+   453,
+   457,
+   465,
+   485
+  ],
+  "CLI_ERROR": [
+   598,
+   633
+  ]
+ },
+ "rows": [
+  {
+   "category": "diagnostics",
+   "key": "ALI.001",
+   "entry": "workload",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "boundary": "见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。",
+   "pair": "ledger/release-rows.json#ALI.001",
+   "registryExampleTriggeredOwnRule": true,
+   "isolatedPair": "isolated.json#ALI.001",
+   "fixedExamples": [
+    "heuristic_test.go:36",
+    "heuristic_test.go:37",
+    "heuristic_test.go:327",
+    "heuristic_test.go:369"
+   ],
+   "controls": []
+  },
+  {
+   "category": "diagnostics",
+   "key": "ALI.002",
+   "entry": "workload",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "boundary": "见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。",
+   "pair": "ledger/release-rows.json#ALI.002",
+   "registryExampleTriggeredOwnRule": true,
+   "isolatedPair": "isolated.json#ALI.002",
+   "fixedExamples": [
+    "heuristic_test.go:64"
+   ],
+   "controls": []
+  },
+  {
+   "category": "diagnostics",
+   "key": "ALI.003",
+   "entry": "workload",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "boundary": "见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。",
+   "pair": "ledger/release-rows.json#ALI.003",
+   "registryExampleTriggeredOwnRule": true,
+   "isolatedPair": "isolated.json#ALI.003",
+   "fixedExamples": [
+    "heuristic_test.go:80",
+    "heuristic_test.go:81"
+   ],
+   "controls": []
+  },
+  {
+   "category": "diagnostics",
+   "key": "ALT.001",
+   "entry": "workload",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "boundary": "见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。",
+   "pair": "ledger/release-rows.json#ALT.001",
+   "registryExampleTriggeredOwnRule": true,
+   "isolatedPair": "isolated.json#ALT.001",
+   "fixedExamples": [
+    "heuristic_test.go:2348",
+    "heuristic_test.go:2349",
+    "heuristic_test.go:2350",
+    "heuristic_test.go:2351",
+    "heuristic_test.go:2352",
+    "heuristic_test.go:2353",
+    "heuristic_test.go:2354",
+    "heuristic_test.go:2355",
+    "heuristic_test.go:2356",
+    "heuristic_test.go:2835"
+   ],
+   "controls": []
+  },
+  {
+   "category": "diagnostics",
+   "key": "ALT.002",
+   "entry": "workload",
+   "review": "SPECIAL_ROUTE_PAIR",
+   "boundary": "仅显式 --ordered-ddl，有序关联不从排名反推。",
+   "pair": "ledger/release-rows.json#ALT.002",
+   "registryExampleTriggeredOwnRule": false,
+   "fixedExamples": [],
+   "controls": []
+  },
+  {
+   "category": "diagnostics",
+   "key": "ALT.003",
+   "entry": "workload",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "boundary": "见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。",
+   "pair": "ledger/release-rows.json#ALT.003",
+   "registryExampleTriggeredOwnRule": true,
+   "isolatedPair": "isolated.json#ALT.003",
+   "fixedExamples": [
+    "heuristic_test.go:2394"
+   ],
+   "controls": []
+  },
+  {
+   "category": "diagnostics",
+   "key": "ALT.004",
+   "entry": "workload",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "boundary": "见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。",
+   "pair": "ledger/release-rows.json#ALT.004",
+   "registryExampleTriggeredOwnRule": true,
+   "isolatedPair": "isolated.json#ALT.004",
+   "fixedExamples": [
+    "heuristic_test.go:2431",
+    "heuristic_test.go:2432"
+   ],
+   "controls": []
+  },
+  {
+   "category": "diagnostics",
+   "key": "ARG.001",
+   "entry": "workload",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "boundary": "见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。",
+   "pair": "ledger/release-rows.json#ARG.001",
+   "registryExampleTriggeredOwnRule": true,
+   "isolatedPair": "isolated.json#ARG.001",
+   "fixedExamples": [
+    "heuristic_test.go:101",
+    "heuristic_test.go:102"
+   ],
+   "controls": []
+  },
+  {
+   "category": "diagnostics",
+   "key": "ARG.002",
+   "entry": "workload",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "boundary": "见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。",
+   "pair": "ledger/release-rows.json#ARG.002",
+   "registryExampleTriggeredOwnRule": true,
+   "isolatedPair": "isolated.json#ARG.002",
+   "fixedExamples": [
+    "heuristic_test.go:122",
+    "heuristic_test.go:123"
+   ],
+   "controls": []
+  },
+  {
+   "category": "diagnostics",
+   "key": "ARG.003",
+   "entry": "workload",
+   "review": "SPECIAL_ROUTE_PAIR",
+   "boundary": "见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。",
+   "pair": "ledger/release-rows.json#ARG.003",
+   "registryExampleTriggeredOwnRule": false,
+   "dualMysql": "plan-dispatch:metadataPairs",
+   "fixedExamples": [],
+   "controls": []
+  },
+  {
+   "category": "diagnostics",
+   "key": "ARG.004",
+   "entry": "workload",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "boundary": "见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。",
+   "pair": "ledger/release-rows.json#ARG.004",
+   "registryExampleTriggeredOwnRule": true,
+   "isolatedPair": "isolated.json#ARG.004",
+   "fixedExamples": [
+    "heuristic_test.go:2262",
+    "heuristic_test.go:2263"
+   ],
+   "controls": [
+    {
+     "suite": "thresholds",
+     "case": 25,
+     "level": "L4"
+    },
+    {
+     "suite": "thresholds",
+     "case": 27,
+     "level": "L4"
+    },
+    {
+     "suite": "thresholds",
+     "case": 29,
+     "level": "L4"
+    }
+   ]
+  },
+  {
+   "category": "diagnostics",
+   "key": "ARG.005",
+   "entry": "workload",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "boundary": "见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。",
+   "pair": "ledger/release-rows.json#ARG.005",
+   "registryExampleTriggeredOwnRule": false,
+   "isolatedPair": "isolated.json#ARG.005",
+   "fixedExamples": [],
+   "controls": [
+    {
+     "suite": "thresholds",
+     "case": 18,
+     "level": "L1"
+    },
+    {
+     "suite": "thresholds",
+     "case": 28,
+     "level": "L1"
+    },
+    {
+     "suite": "thresholds",
+     "case": 30,
+     "level": "L1"
+    }
+   ]
+  },
+  {
+   "category": "diagnostics",
+   "key": "ARG.006",
+   "entry": "workload",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "boundary": "见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。",
+   "pair": "ledger/release-rows.json#ARG.006",
+   "registryExampleTriggeredOwnRule": true,
+   "isolatedPair": "isolated.json#ARG.006",
+   "fixedExamples": [
+    "heuristic_test.go:1377",
+    "heuristic_test.go:2284",
+    "heuristic_test.go:2285"
+   ],
+   "controls": []
+  },
+  {
+   "category": "diagnostics",
+   "key": "ARG.007",
+   "entry": "workload",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "boundary": "见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。",
+   "pair": "ledger/release-rows.json#ARG.007",
+   "registryExampleTriggeredOwnRule": false,
+   "isolatedPair": "isolated.json#ARG.007",
+   "fixedExamples": [
+    "heuristic_test.go:1192",
+    "heuristic_test.go:1515"
+   ],
+   "controls": []
+  },
+  {
+   "category": "diagnostics",
+   "key": "ARG.008",
+   "entry": "workload",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "boundary": "见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。",
+   "pair": "ledger/release-rows.json#ARG.008",
+   "registryExampleTriggeredOwnRule": true,
+   "isolatedPair": "isolated.json#ARG.008",
+   "fixedExamples": [
+    "heuristic_test.go:1377",
+    "heuristic_test.go:1397",
+    "heuristic_test.go:1844"
+   ],
+   "controls": []
+  },
+  {
+   "category": "diagnostics",
+   "key": "ARG.009",
+   "entry": "workload",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "boundary": "见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。",
+   "pair": "ledger/release-rows.json#ARG.009",
+   "registryExampleTriggeredOwnRule": true,
+   "isolatedPair": "isolated.json#ARG.009",
+   "fixedExamples": [
+    "heuristic_test.go:1397",
+    "heuristic_test.go:1865",
+    "heuristic_test.go:1866",
+    "heuristic_test.go:1867",
+    "heuristic_test.go:1868"
+   ],
+   "controls": []
+  },
+  {
+   "category": "diagnostics",
+   "key": "ARG.010",
+   "entry": "workload",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "boundary": "见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。",
+   "pair": "ledger/release-rows.json#ARG.010",
+   "registryExampleTriggeredOwnRule": true,
+   "isolatedPair": "isolated.json#ARG.010",
+   "fixedExamples": [
+    "heuristic_test.go:1905",
+    "heuristic_test.go:1906"
+   ],
+   "controls": []
+  },
+  {
+   "category": "diagnostics",
+   "key": "ARG.011",
+   "entry": "workload",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "boundary": "见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。",
+   "pair": "ledger/release-rows.json#ARG.011",
+   "registryExampleTriggeredOwnRule": true,
+   "isolatedPair": "isolated.json#ARG.011",
+   "fixedExamples": [
+    "heuristic_test.go:1946",
+    "heuristic_test.go:1947",
+    "heuristic_test.go:2263"
+   ],
+   "controls": []
+  },
+  {
+   "category": "diagnostics",
+   "key": "ARG.012",
+   "entry": "workload",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "boundary": "见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。",
+   "pair": "ledger/release-rows.json#ARG.012",
+   "registryExampleTriggeredOwnRule": false,
+   "isolatedPair": "isolated.json#ARG.012",
+   "fixedExamples": [],
+   "controls": [
+    {
+     "suite": "thresholds",
+     "case": 19,
+     "level": "L2"
+    },
+    {
+     "suite": "thresholds",
+     "case": 20,
+     "level": "L2"
+    }
+   ]
+  },
+  {
+   "category": "diagnostics",
+   "key": "CLA.001",
+   "entry": "workload",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "boundary": "见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。",
+   "pair": "ledger/release-rows.json#CLA.001",
+   "registryExampleTriggeredOwnRule": true,
+   "isolatedPair": "isolated.json#CLA.001",
+   "fixedExamples": [
+    "heuristic_test.go:143",
+    "heuristic_test.go:146",
+    "heuristic_test.go:223",
+    "heuristic_test.go:326",
+    "heuristic_test.go:327",
+    "heuristic_test.go:328",
+    "heuristic_test.go:329",
+    "heuristic_test.go:332",
+    "heuristic_test.go:333",
+    "heuristic_test.go:335",
+    "heuristic_test.go:368",
+    "heuristic_test.go:369",
+    "heuristic_test.go:370",
+    "heuristic_test.go:371",
+    "heuristic_test.go:656",
+    "heuristic_test.go:657",
+    "heuristic_test.go:658",
+    "heuristic_test.go:663",
+    "heuristic_test.go:664",
+    "heuristic_test.go:665",
+    "heuristic_test.go:666",
+    "heuristic_test.go:667",
+    "heuristic_test.go:1095",
+    "heuristic_test.go:1098",
+    "heuristic_test.go:1131",
+    "heuristic_test.go:1171",
+    "heuristic_test.go:1172",
+    "heuristic_test.go:1397",
+    "heuristic_test.go:1438",
+    "heuristic_test.go:1439",
+    "heuristic_test.go:1442",
+    "heuristic_test.go:1443",
+    "heuristic_test.go:1478",
+    "heuristic_test.go:1479",
+    "heuristic_test.go:1482",
+    "heuristic_test.go:1576",
+    "heuristic_test.go:1597",
+    "heuristic_test.go:1600",
+    "heuristic_test.go:1601",
+    "heuristic_test.go:1636",
+    "heuristic_test.go:1637",
+    "heuristic_test.go:1640",
+    "heuristic_test.go:1641",
+    "heuristic_test.go:1642",
+    "heuristic_test.go:1905",
+    "heuristic_test.go:1906",
+    "heuristic_test.go:2064",
+    "heuristic_test.go:2067",
+    "heuristic_test.go:2068",
+    "heuristic_test.go:2101",
+    "heuristic_test.go:2104",
+    "heuristic_test.go:2105",
+    "heuristic_test.go:2595",
+    "heuristic_test.go:2598",
+    "heuristic_test.go:3450",
+    "heuristic_test.go:3451",
+    "heuristic_test.go:3454",
+    "heuristic_test.go:3455"
+   ],
+   "controls": []
+  },
+  {
+   "category": "diagnostics",
+   "key": "CLA.002",
+   "entry": "workload",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "boundary": "见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。",
+   "pair": "ledger/release-rows.json#CLA.002",
+   "registryExampleTriggeredOwnRule": true,
+   "isolatedPair": "isolated.json#CLA.002",
+   "fixedExamples": [
+    "heuristic_test.go:181"
+   ],
+   "controls": []
+  },
+  {
+   "category": "diagnostics",
+   "key": "CLA.003",
+   "entry": "workload",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "boundary": "见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。",
+   "pair": "ledger/release-rows.json#CLA.003",
+   "registryExampleTriggeredOwnRule": false,
+   "isolatedPair": "isolated.json#CLA.003",
+   "fixedExamples": [
+    "heuristic_test.go:201",
+    "heuristic_test.go:202"
+   ],
+   "controls": []
+  },
+  {
+   "category": "diagnostics",
+   "key": "CLA.004",
+   "entry": "workload",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "boundary": "见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。",
+   "pair": "ledger/release-rows.json#CLA.004",
+   "registryExampleTriggeredOwnRule": true,
+   "isolatedPair": "isolated.json#CLA.004",
+   "fixedExamples": [
+    "heuristic_test.go:222",
+    "heuristic_test.go:223"
+   ],
+   "controls": []
+  },
+  {
+   "category": "diagnostics",
+   "key": "CLA.005",
+   "entry": "workload",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "boundary": "见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。",
+   "pair": "ledger/release-rows.json#CLA.005",
+   "registryExampleTriggeredOwnRule": false,
+   "isolatedPair": "isolated.json#CLA.005",
+   "fixedExamples": [
+    "heuristic_test.go:244"
+   ],
+   "controls": []
+  },
+  {
+   "category": "diagnostics",
+   "key": "CLA.006",
+   "entry": "workload",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "boundary": "见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。",
+   "pair": "ledger/release-rows.json#CLA.006",
+   "registryExampleTriggeredOwnRule": true,
+   "isolatedPair": "isolated.json#CLA.006",
+   "fixedExamples": [
+    "heuristic_test.go:264",
+    "heuristic_test.go:265"
+   ],
+   "controls": []
+  },
+  {
+   "category": "diagnostics",
+   "key": "CLA.007",
+   "entry": "workload",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "boundary": "见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。",
+   "pair": "ledger/release-rows.json#CLA.007",
+   "registryExampleTriggeredOwnRule": true,
+   "isolatedPair": "isolated.json#CLA.007",
+   "fixedExamples": [
+    "heuristic_test.go:285",
+    "heuristic_test.go:2595"
+   ],
+   "controls": []
+  },
+  {
+   "category": "diagnostics",
+   "key": "CLA.008",
+   "entry": "workload",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "boundary": "见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。",
+   "pair": "ledger/release-rows.json#CLA.008",
+   "registryExampleTriggeredOwnRule": true,
+   "isolatedPair": "isolated.json#CLA.008",
+   "fixedExamples": [
+    "heuristic_test.go:222",
+    "heuristic_test.go:223",
+    "heuristic_test.go:264",
+    "heuristic_test.go:305",
+    "heuristic_test.go:368",
+    "heuristic_test.go:369",
+    "heuristic_test.go:370",
+    "heuristic_test.go:371",
+    "heuristic_test.go:655",
+    "heuristic_test.go:656",
+    "heuristic_test.go:657",
+    "heuristic_test.go:658",
+    "heuristic_test.go:664",
+    "heuristic_test.go:666",
+    "heuristic_test.go:667",
+    "heuristic_test.go:1601"
+   ],
+   "controls": []
+  },
+  {
+   "category": "diagnostics",
+   "key": "CLA.009",
+   "entry": "workload",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "boundary": "见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。",
+   "pair": "ledger/release-rows.json#CLA.009",
+   "registryExampleTriggeredOwnRule": true,
+   "isolatedPair": "isolated.json#CLA.009",
+   "fixedExamples": [
+    "heuristic_test.go:181",
+    "heuristic_test.go:326",
+    "heuristic_test.go:327",
+    "heuristic_test.go:328",
+    "heuristic_test.go:329"
+   ],
+   "controls": []
+  },
+  {
+   "category": "diagnostics",
+   "key": "CLA.010",
+   "entry": "workload",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "boundary": "见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。",
+   "pair": "ledger/release-rows.json#CLA.010",
+   "registryExampleTriggeredOwnRule": true,
+   "isolatedPair": "isolated.json#CLA.010",
+   "fixedExamples": [
+    "heuristic_test.go:368",
+    "heuristic_test.go:369",
+    "heuristic_test.go:370",
+    "heuristic_test.go:371",
+    "heuristic_test.go:657"
+   ],
+   "controls": []
+  },
+  {
+   "category": "diagnostics",
+   "key": "CLA.011",
+   "entry": "workload",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "boundary": "见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。",
+   "pair": "ledger/release-rows.json#CLA.011",
+   "registryExampleTriggeredOwnRule": true,
+   "isolatedPair": "isolated.json#CLA.011",
+   "fixedExamples": [
+    "heuristic_test.go:397",
+    "heuristic_test.go:468",
+    "heuristic_test.go:475",
+    "heuristic_test.go:476",
+    "heuristic_test.go:511",
+    "heuristic_test.go:516",
+    "heuristic_test.go:1016",
+    "heuristic_test.go:1017",
+    "heuristic_test.go:1021",
+    "heuristic_test.go:1055",
+    "heuristic_test.go:1056",
+    "heuristic_test.go:1060",
+    "heuristic_test.go:1246",
+    "heuristic_test.go:1289",
+    "heuristic_test.go:1357",
+    "heuristic_test.go:2137",
+    "heuristic_test.go:2305",
+    "heuristic_test.go:2306",
+    "heuristic_test.go:2327",
+    "heuristic_test.go:2469",
+    "heuristic_test.go:2472",
+    "heuristic_test.go:2508",
+    "heuristic_test.go:2530",
+    "heuristic_test.go:2531",
+    "heuristic_test.go:2553",
+    "heuristic_test.go:2554",
+    "heuristic_test.go:2555",
+    "heuristic_test.go:2556",
+    "heuristic_test.go:2557",
+    "heuristic_test.go:2560",
+    "heuristic_test.go:2714",
+    "heuristic_test.go:2718",
+    "heuristic_test.go:2755",
+    "heuristic_test.go:2759",
+    "heuristic_test.go:2760",
+    "heuristic_test.go:2761",
+    "heuristic_test.go:2795",
+    "heuristic_test.go:2800",
+    "heuristic_test.go:2834",
+    "heuristic_test.go:2838",
+    "heuristic_test.go:2874",
+    "heuristic_test.go:2877",
+    "heuristic_test.go:2911",
+    "heuristic_test.go:2915",
+    "heuristic_test.go:2916",
+    "heuristic_test.go:2919",
+    "heuristic_test.go:2957",
+    "heuristic_test.go:2958",
+    "heuristic_test.go:2963",
+    "heuristic_test.go:2964",
+    "heuristic_test.go:2967",
+    "heuristic_test.go:3003",
+    "heuristic_test.go:3004",
+    "heuristic_test.go:3008",
+    "heuristic_test.go:3009",
+    "heuristic_test.go:3051",
+    "heuristic_test.go:3088",
+    "heuristic_test.go:3093",
+    "heuristic_test.go:3129",
+    "heuristic_test.go:3133",
+    "heuristic_test.go:3134",
+    "heuristic_test.go:3166",
+    "heuristic_test.go:3188",
+    "heuristic_test.go:3283",
+    "heuristic_test.go:3285",
+    "heuristic_test.go:3288",
+    "heuristic_test.go:3320",
+    "heuristic_test.go:3347",
+    "heuristic_test.go:3369",
+    "heuristic_test.go:3370",
+    "heuristic_test.go:3409",
+    "heuristic_test.go:3410",
+    "heuristic_test.go:3411",
+    "heuristic_test.go:3414",
+    "heuristic_test.go:3415",
+    "heuristic_test.go:3416"
+   ],
+   "controls": []
+  },
+  {
+   "category": "diagnostics",
+   "key": "CLA.012",
+   "entry": "workload",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "boundary": "见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。",
+   "pair": "ledger/release-rows.json#CLA.012",
+   "registryExampleTriggeredOwnRule": false,
+   "isolatedPair": "isolated.json#CLA.012",
+   "fixedExamples": [],
+   "controls": [
+    {
+     "suite": "thresholds",
+     "case": 3,
+     "level": "L2"
+    }
+   ]
+  },
+  {
+   "category": "diagnostics",
+   "key": "CLA.013",
+   "entry": "workload",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "boundary": "见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。",
+   "pair": "ledger/release-rows.json#CLA.013",
+   "registryExampleTriggeredOwnRule": true,
+   "isolatedPair": "isolated.json#CLA.013",
+   "fixedExamples": [
+    "heuristic_test.go:1675"
+   ],
+   "controls": []
+  },
+  {
+   "category": "diagnostics",
+   "key": "CLA.014",
+   "entry": "workload",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "boundary": "见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。",
+   "pair": "ledger/release-rows.json#CLA.014",
+   "registryExampleTriggeredOwnRule": true,
+   "isolatedPair": "isolated.json#CLA.014",
+   "fixedExamples": [
+    "heuristic_test.go:144"
+   ],
+   "controls": []
+  },
+  {
+   "category": "diagnostics",
+   "key": "CLA.015",
+   "entry": "workload",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "boundary": "见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。",
+   "pair": "ledger/release-rows.json#CLA.015",
+   "registryExampleTriggeredOwnRule": true,
+   "isolatedPair": "isolated.json#CLA.015",
+   "fixedExamples": [
+    "heuristic_test.go:145"
+   ],
+   "controls": []
+  },
+  {
+   "category": "diagnostics",
+   "key": "CLA.016",
+   "entry": "workload",
+   "review": "SPECIAL_ROUTE_PAIR",
+   "boundary": "见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。",
+   "pair": "ledger/release-rows.json#CLA.016",
+   "registryExampleTriggeredOwnRule": false,
+   "dualMysql": "plan-dispatch:metadataPairs",
+   "fixedExamples": [],
+   "controls": []
+  },
+  {
+   "category": "diagnostics",
+   "key": "COL.001",
+   "entry": "workload",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "boundary": "见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。",
+   "pair": "ledger/release-rows.json#COL.001",
+   "registryExampleTriggeredOwnRule": true,
+   "isolatedPair": "isolated.json#COL.001",
+   "fixedExamples": [
+    "heuristic_test.go:422",
+    "heuristic_test.go:423",
+    "heuristic_test.go:658",
+    "heuristic_test.go:665",
+    "heuristic_test.go:832",
+    "heuristic_test.go:833",
+    "heuristic_test.go:834",
+    "heuristic_test.go:837",
+    "heuristic_test.go:838",
+    "heuristic_test.go:872",
+    "heuristic_test.go:873",
+    "heuristic_test.go:874",
+    "heuristic_test.go:875",
+    "heuristic_test.go:876",
+    "heuristic_test.go:877",
+    "heuristic_test.go:878",
+    "heuristic_test.go:881",
+    "heuristic_test.go:882",
+    "heuristic_test.go:956",
+    "heuristic_test.go:958",
+    "heuristic_test.go:1131",
+    "heuristic_test.go:1297",
+    "heuristic_test.go:1636",
+    "heuristic_test.go:1637",
+    "heuristic_test.go:1641",
+    "heuristic_test.go:1642",
+    "heuristic_test.go:1905",
+    "heuristic_test.go:1906",
+    "heuristic_test.go:2064",
+    "heuristic_test.go:2067",
+    "heuristic_test.go:2068",
+    "heuristic_test.go:2101",
+    "heuristic_test.go:2104",
+    "heuristic_test.go:2105",
+    "heuristic_test.go:2262",
+    "heuristic_test.go:2263",
+    "heuristic_test.go:3450",
+    "heuristic_test.go:3454",
+    "heuristic_test.go:3456"
+   ],
+   "controls": []
+  },
+  {
+   "category": "diagnostics",
+   "key": "COL.002",
+   "entry": "workload",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "boundary": "见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。",
+   "pair": "ledger/release-rows.json#COL.002",
+   "registryExampleTriggeredOwnRule": true,
+   "isolatedPair": "isolated.json#COL.002",
+   "fixedExamples": [
+    "heuristic_test.go:446",
+    "heuristic_test.go:447",
+    "heuristic_test.go:1131",
+    "heuristic_test.go:1984",
+    "heuristic_test.go:1985",
+    "heuristic_test.go:1988"
+   ],
+   "controls": []
+  },
+  {
+   "category": "diagnostics",
+   "key": "COL.003",
+   "entry": "workload",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "boundary": "见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。",
+   "pair": "ledger/release-rows.json#COL.003",
+   "registryExampleTriggeredOwnRule": true,
+   "isolatedPair": "isolated.json#COL.003",
+   "fixedExamples": [
+    "heuristic_test.go:397",
+    "heuristic_test.go:3347",
+    "heuristic_test.go:3348"
+   ],
+   "controls": []
+  },
+  {
+   "category": "diagnostics",
+   "key": "COL.004",
+   "entry": "workload",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "boundary": "见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。",
+   "pair": "ledger/release-rows.json#COL.004",
+   "registryExampleTriggeredOwnRule": true,
+   "isolatedPair": "isolated.json#COL.004",
+   "fixedExamples": [
+    "heuristic_test.go:397",
+    "heuristic_test.go:468",
+    "heuristic_test.go:469",
+    "heuristic_test.go:470",
+    "heuristic_test.go:512",
+    "heuristic_test.go:513",
+    "heuristic_test.go:517",
+    "heuristic_test.go:519",
+    "heuristic_test.go:1016",
+    "heuristic_test.go:1017",
+    "heuristic_test.go:1018",
+    "heuristic_test.go:1021",
+    "heuristic_test.go:1022",
+    "heuristic_test.go:1055",
+    "heuristic_test.go:1056",
+    "heuristic_test.go:1057",
+    "heuristic_test.go:1060",
+    "heuristic_test.go:1061",
+    "heuristic_test.go:1246",
+    "heuristic_test.go:1289",
+    "heuristic_test.go:1295",
+    "heuristic_test.go:1333",
+    "heuristic_test.go:1334",
+    "heuristic_test.go:1357",
+    "heuristic_test.go:2137",
+    "heuristic_test.go:2138",
+    "heuristic_test.go:2305",
+    "heuristic_test.go:2306",
+    "heuristic_test.go:2307",
+    "heuristic_test.go:2327",
+    "heuristic_test.go:2350",
+    "heuristic_test.go:2351",
+    "heuristic_test.go:2353",
+    "heuristic_test.go:2354",
+    "heuristic_test.go:2530",
+    "heuristic_test.go:2531",
+    "heuristic_test.go:2553",
+    "heuristic_test.go:2554",
+    "heuristic_test.go:2555",
+    "heuristic_test.go:2556",
+    "heuristic_test.go:2557",
+    "heuristic_test.go:2560",
+    "heuristic_test.go:2714",
+    "heuristic_test.go:2715",
+    "heuristic_test.go:2718",
+    "heuristic_test.go:2834",
+    "heuristic_test.go:2838",
+    "heuristic_test.go:2839",
+    "heuristic_test.go:2874",
+    "heuristic_test.go:2877",
+    "heuristic_test.go:2878",
+    "heuristic_test.go:2957",
+    "heuristic_test.go:2958",
+    "heuristic_test.go:2959",
+    "heuristic_test.go:2960",
+    "heuristic_test.go:2963",
+    "heuristic_test.go:2964",
+    "heuristic_test.go:2965",
+    "heuristic_test.go:2966",
+    "heuristic_test.go:2967",
+    "heuristic_test.go:2968",
+    "heuristic_test.go:3003",
+    "heuristic_test.go:3004",
+    "heuristic_test.go:3005",
+    "heuristic_test.go:3008",
+    "heuristic_test.go:3009",
+    "heuristic_test.go:3010",
+    "heuristic_test.go:3046",
+    "heuristic_test.go:3047",
+    "heuristic_test.go:3048",
+    "heuristic_test.go:3051",
+    "heuristic_test.go:3052",
+    "heuristic_test.go:3088",
+    "heuristic_test.go:3089",
+    "heuristic_test.go:3093",
+    "heuristic_test.go:3094",
+    "heuristic_test.go:3129",
+    "heuristic_test.go:3133",
+    "heuristic_test.go:3134",
+    "heuristic_test.go:3166",
+    "heuristic_test.go:3188",
+    "heuristic_test.go:3283",
+    "heuristic_test.go:3285",
+    "heuristic_test.go:3288",
+    "heuristic_test.go:3320",
+    "heuristic_test.go:3369",
+    "heuristic_test.go:3370",
+    "heuristic_test.go:3409",
+    "heuristic_test.go:3410",
+    "heuristic_test.go:3411",
+    "heuristic_test.go:3414",
+    "heuristic_test.go:3415",
+    "heuristic_test.go:3416"
+   ],
+   "controls": []
+  },
+  {
+   "category": "diagnostics",
+   "key": "COL.005",
+   "entry": "workload",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "boundary": "见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。",
+   "pair": "ledger/release-rows.json#COL.005",
+   "registryExampleTriggeredOwnRule": true,
+   "isolatedPair": "isolated.json#COL.005",
+   "fixedExamples": [
+    "heuristic_test.go:397",
+    "heuristic_test.go:468",
+    "heuristic_test.go:469",
+    "heuristic_test.go:470",
+    "heuristic_test.go:473",
+    "heuristic_test.go:474",
+    "heuristic_test.go:476",
+    "heuristic_test.go:477",
+    "heuristic_test.go:511",
+    "heuristic_test.go:512",
+    "heuristic_test.go:513",
+    "heuristic_test.go:1016",
+    "heuristic_test.go:1017",
+    "heuristic_test.go:1018",
+    "heuristic_test.go:1021",
+    "heuristic_test.go:1022",
+    "heuristic_test.go:1055",
+    "heuristic_test.go:1056",
+    "heuristic_test.go:1057",
+    "heuristic_test.go:1060",
+    "heuristic_test.go:1061",
+    "heuristic_test.go:1246",
+    "heuristic_test.go:1289",
+    "heuristic_test.go:1295",
+    "heuristic_test.go:1333",
+    "heuristic_test.go:1334",
+    "heuristic_test.go:1357",
+    "heuristic_test.go:2137",
+    "heuristic_test.go:2138",
+    "heuristic_test.go:2305",
+    "heuristic_test.go:2306",
+    "heuristic_test.go:2307",
+    "heuristic_test.go:2327",
+    "heuristic_test.go:2350",
+    "heuristic_test.go:2351",
+    "heuristic_test.go:2353",
+    "heuristic_test.go:2354",
+    "heuristic_test.go:2360",
+    "heuristic_test.go:2361",
+    "heuristic_test.go:2398",
+    "heuristic_test.go:2436",
+    "heuristic_test.go:2469",
+    "heuristic_test.go:2472",
+    "heuristic_test.go:2473",
+    "heuristic_test.go:2474",
+    "heuristic_test.go:2475",
+    "heuristic_test.go:2508",
+    "heuristic_test.go:2530",
+    "heuristic_test.go:2531",
+    "heuristic_test.go:2553",
+    "heuristic_test.go:2554",
+    "heuristic_test.go:2555",
+    "heuristic_test.go:2556",
+    "heuristic_test.go:2557",
+    "heuristic_test.go:2560",
+    "heuristic_test.go:2675",
+    "heuristic_test.go:2714",
+    "heuristic_test.go:2715",
+    "heuristic_test.go:2718",
+    "heuristic_test.go:2719",
+    "heuristic_test.go:2755",
+    "heuristic_test.go:2759",
+    "heuristic_test.go:2760",
+    "heuristic_test.go:2761",
+    "heuristic_test.go:2795",
+    "heuristic_test.go:2796",
+    "heuristic_test.go:2800",
+    "heuristic_test.go:2834",
+    "heuristic_test.go:2838",
+    "heuristic_test.go:2839",
+    "heuristic_test.go:2874",
+    "heuristic_test.go:2877",
+    "heuristic_test.go:2878",
+    "heuristic_test.go:2911",
+    "heuristic_test.go:2912",
+    "heuristic_test.go:2915",
+    "heuristic_test.go:2916",
+    "heuristic_test.go:2917",
+    "heuristic_test.go:2918",
+    "heuristic_test.go:2919",
+    "heuristic_test.go:2920",
+    "heuristic_test.go:2921",
+    "heuristic_test.go:2922",
+    "heuristic_test.go:2957",
+    "heuristic_test.go:2958",
+    "heuristic_test.go:2959",
+    "heuristic_test.go:2960",
+    "heuristic_test.go:2963",
+    "heuristic_test.go:2964",
+    "heuristic_test.go:2965",
+    "heuristic_test.go:2966",
+    "heuristic_test.go:2967",
+    "heuristic_test.go:2968",
+    "heuristic_test.go:3003",
+    "heuristic_test.go:3004",
+    "heuristic_test.go:3005",
+    "heuristic_test.go:3008",
+    "heuristic_test.go:3009",
+    "heuristic_test.go:3010",
+    "heuristic_test.go:3046",
+    "heuristic_test.go:3047",
+    "heuristic_test.go:3048",
+    "heuristic_test.go:3051",
+    "heuristic_test.go:3052",
+    "heuristic_test.go:3088",
+    "heuristic_test.go:3089",
+    "heuristic_test.go:3093",
+    "heuristic_test.go:3094",
+    "heuristic_test.go:3129",
+    "heuristic_test.go:3133",
+    "heuristic_test.go:3134",
+    "heuristic_test.go:3166",
+    "heuristic_test.go:3188",
+    "heuristic_test.go:3283",
+    "heuristic_test.go:3285",
+    "heuristic_test.go:3288",
+    "heuristic_test.go:3320",
+    "heuristic_test.go:3347",
+    "heuristic_test.go:3348",
+    "heuristic_test.go:3369",
+    "heuristic_test.go:3370",
+    "heuristic_test.go:3409",
+    "heuristic_test.go:3410",
+    "heuristic_test.go:3411",
+    "heuristic_test.go:3414",
+    "heuristic_test.go:3415",
+    "heuristic_test.go:3416"
+   ],
+   "controls": []
+  },
+  {
+   "category": "diagnostics",
+   "key": "COL.006",
+   "entry": "workload",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "boundary": "见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。",
+   "pair": "ledger/release-rows.json#COL.006",
+   "registryExampleTriggeredOwnRule": false,
+   "isolatedPair": "isolated.json#COL.006",
+   "fixedExamples": [],
+   "controls": [
+    {
+     "suite": "thresholds",
+     "case": 21,
+     "level": "L3"
+    }
+   ]
+  },
+  {
+   "category": "diagnostics",
+   "key": "COL.007",
+   "entry": "workload",
+   "review": "SPECIAL_ROUTE_PAIR",
+   "boundary": "原生 CREATE LOB 数量诊断保留；固定版静态注册的字段数回调不返回 COL.007，ALTER 字典分派单独核对。",
+   "pair": "ledger/release-rows.json#COL.007",
+   "registryExampleTriggeredOwnRule": false,
+   "dualMysql": "plan-dispatch:metadataPairs",
+   "fixedExamples": [],
+   "controls": []
+  },
+  {
+   "category": "diagnostics",
+   "key": "COL.008",
+   "entry": "workload",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "boundary": "见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。",
+   "pair": "ledger/release-rows.json#COL.008",
+   "registryExampleTriggeredOwnRule": true,
+   "isolatedPair": "isolated.json#COL.008",
+   "fixedExamples": [
+    "heuristic_test.go:2305",
+    "heuristic_test.go:2306",
+    "heuristic_test.go:2307",
+    "heuristic_test.go:2530",
+    "heuristic_test.go:2553",
+    "heuristic_test.go:2755",
+    "heuristic_test.go:2759",
+    "heuristic_test.go:2760",
+    "heuristic_test.go:2761",
+    "heuristic_test.go:2795",
+    "heuristic_test.go:2796",
+    "heuristic_test.go:2800"
+   ],
+   "controls": []
+  },
+  {
+   "category": "diagnostics",
+   "key": "COL.009",
+   "entry": "workload",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "boundary": "见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。",
+   "pair": "ledger/release-rows.json#COL.009",
+   "registryExampleTriggeredOwnRule": true,
+   "isolatedPair": "isolated.json#COL.009",
+   "fixedExamples": [
+    "heuristic_test.go:397",
+    "heuristic_test.go:1289",
+    "heuristic_test.go:1295",
+    "heuristic_test.go:1296",
+    "heuristic_test.go:1297"
+   ],
+   "controls": []
+  },
+  {
+   "category": "diagnostics",
+   "key": "COL.010",
+   "entry": "workload",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "boundary": "见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。",
+   "pair": "ledger/release-rows.json#COL.010",
+   "registryExampleTriggeredOwnRule": true,
+   "isolatedPair": "isolated.json#COL.010",
+   "fixedExamples": [
+    "heuristic_test.go:1333",
+    "heuristic_test.go:1334"
+   ],
+   "controls": []
+  },
+  {
+   "category": "diagnostics",
+   "key": "COL.011",
+   "entry": "workload",
+   "review": "CONFIGURED_FINAL_CLI_PAIR",
+   "boundary": "见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。",
+   "pair": "ledger/release-rows.json#COL.011",
+   "registryExampleTriggeredOwnRule": false,
+   "isolatedPair": "isolated.json#COL.011",
+   "fixedExamples": [],
+   "controls": [
+    {
+     "suite": "unmasked",
+     "case": 4,
+     "level": "L0"
+    }
+   ]
+  },
+  {
+   "category": "diagnostics",
+   "key": "COL.012",
+   "entry": "workload",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "boundary": "见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。",
+   "pair": "ledger/release-rows.json#COL.012",
+   "registryExampleTriggeredOwnRule": true,
+   "isolatedPair": "isolated.json#COL.012",
+   "fixedExamples": [
+    "heuristic_test.go:397",
+    "heuristic_test.go:2469",
+    "heuristic_test.go:2508",
+    "heuristic_test.go:2911",
+    "heuristic_test.go:2912",
+    "heuristic_test.go:2915",
+    "heuristic_test.go:2916",
+    "heuristic_test.go:2917"
+   ],
+   "controls": []
+  },
+  {
+   "category": "diagnostics",
+   "key": "COL.013",
+   "entry": "workload",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "boundary": "见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。",
+   "pair": "ledger/release-rows.json#COL.013",
+   "registryExampleTriggeredOwnRule": true,
+   "isolatedPair": "isolated.json#COL.013",
+   "fixedExamples": [
+    "heuristic_test.go:2714",
+    "heuristic_test.go:2715"
+   ],
+   "controls": []
+  },
+  {
+   "category": "diagnostics",
+   "key": "COL.014",
+   "entry": "workload",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "boundary": "见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。",
+   "pair": "ledger/release-rows.json#COL.014",
+   "registryExampleTriggeredOwnRule": true,
+   "isolatedPair": "isolated.json#COL.014",
+   "fixedExamples": [
+    "heuristic_test.go:1357",
+    "heuristic_test.go:2306",
+    "heuristic_test.go:2307",
+    "heuristic_test.go:2360",
+    "heuristic_test.go:2361",
+    "heuristic_test.go:2398",
+    "heuristic_test.go:2436",
+    "heuristic_test.go:2469",
+    "heuristic_test.go:2472",
+    "heuristic_test.go:2473",
+    "heuristic_test.go:2475",
+    "heuristic_test.go:2508",
+    "heuristic_test.go:2795",
+    "heuristic_test.go:2796",
+    "heuristic_test.go:2911",
+    "heuristic_test.go:2912",
+    "heuristic_test.go:2915",
+    "heuristic_test.go:2917",
+    "heuristic_test.go:2918",
+    "heuristic_test.go:2919",
+    "heuristic_test.go:2920",
+    "heuristic_test.go:2922",
+    "heuristic_test.go:3188",
+    "heuristic_test.go:3347"
+   ],
+   "controls": []
+  },
+  {
+   "category": "diagnostics",
+   "key": "COL.015",
+   "entry": "workload",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "boundary": "见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。",
+   "pair": "ledger/release-rows.json#COL.015",
+   "registryExampleTriggeredOwnRule": false,
+   "isolatedPair": "isolated.json#COL.015",
+   "fixedExamples": [
+    "heuristic_test.go:2508",
+    "heuristic_test.go:2911",
+    "heuristic_test.go:2912"
+   ],
+   "controls": []
+  },
+  {
+   "category": "diagnostics",
+   "key": "COL.016",
+   "entry": "workload",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "boundary": "见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。",
+   "pair": "ledger/release-rows.json#COL.016",
+   "registryExampleTriggeredOwnRule": true,
+   "isolatedPair": "isolated.json#COL.016",
+   "fixedExamples": [
+    "heuristic_test.go:2957",
+    "heuristic_test.go:2958",
+    "heuristic_test.go:2959",
+    "heuristic_test.go:2960"
+   ],
+   "controls": []
+  },
+  {
+   "category": "diagnostics",
+   "key": "COL.017",
+   "entry": "workload",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "boundary": "见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。",
+   "pair": "ledger/release-rows.json#COL.017",
+   "registryExampleTriggeredOwnRule": true,
+   "isolatedPair": "isolated.json#COL.017",
+   "fixedExamples": [
+    "heuristic_test.go:3003",
+    "heuristic_test.go:3004",
+    "heuristic_test.go:3005"
+   ],
+   "controls": []
+  },
+  {
+   "category": "diagnostics",
+   "key": "COL.018",
+   "entry": "workload",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "boundary": "见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。",
+   "pair": "ledger/release-rows.json#COL.018",
+   "registryExampleTriggeredOwnRule": true,
+   "isolatedPair": "isolated.json#COL.018",
+   "fixedExamples": [
+    "heuristic_test.go:3046",
+    "heuristic_test.go:3047",
+    "heuristic_test.go:3048"
+   ],
+   "controls": []
+  },
+  {
+   "category": "diagnostics",
+   "key": "COL.019",
+   "entry": "workload",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "boundary": "见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。",
+   "pair": "ledger/release-rows.json#COL.019",
+   "registryExampleTriggeredOwnRule": true,
+   "isolatedPair": "isolated.json#COL.019",
+   "fixedExamples": [
+    "heuristic_test.go:3088",
+    "heuristic_test.go:3089"
+   ],
+   "controls": []
+  },
+  {
+   "category": "diagnostics",
+   "key": "DIS.001",
+   "entry": "workload",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "boundary": "见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。",
+   "pair": "ledger/release-rows.json#DIS.001",
+   "registryExampleTriggeredOwnRule": true,
+   "isolatedPair": "isolated.json#DIS.001",
+   "fixedExamples": [
+    "heuristic_test.go:1576"
+   ],
+   "controls": []
+  },
+  {
+   "category": "diagnostics",
+   "key": "DIS.002",
+   "entry": "workload",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "boundary": "见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。",
+   "pair": "ledger/release-rows.json#DIS.002",
+   "registryExampleTriggeredOwnRule": true,
+   "isolatedPair": "isolated.json#DIS.002",
+   "fixedExamples": [
+    "heuristic_test.go:1597"
+   ],
+   "controls": []
+  },
+  {
+   "category": "diagnostics",
+   "key": "DIS.003",
+   "entry": "workload",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "boundary": "见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。",
+   "pair": "ledger/release-rows.json#DIS.003",
+   "registryExampleTriggeredOwnRule": true,
+   "isolatedPair": "isolated.json#DIS.003",
+   "fixedExamples": [
+    "heuristic_test.go:1636",
+    "heuristic_test.go:1637"
+   ],
+   "controls": []
+  },
+  {
+   "category": "diagnostics",
+   "key": "FUN.001",
+   "entry": "workload",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "boundary": "见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。",
+   "pair": "ledger/release-rows.json#FUN.001",
+   "registryExampleTriggeredOwnRule": true,
+   "isolatedPair": "isolated.json#FUN.001",
+   "fixedExamples": [],
+   "controls": [
+    {
+     "suite": "unmasked",
+     "case": 6,
+     "level": "L2"
+    }
+   ]
+  },
+  {
+   "category": "diagnostics",
+   "key": "FUN.002",
+   "entry": "workload",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "boundary": "见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。",
+   "pair": "ledger/release-rows.json#FUN.002",
+   "registryExampleTriggeredOwnRule": true,
+   "isolatedPair": "isolated.json#FUN.002",
+   "fixedExamples": [
+    "heuristic_test.go:2221"
+   ],
+   "controls": []
+  },
+  {
+   "category": "diagnostics",
+   "key": "FUN.003",
+   "entry": "workload",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "boundary": "见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。",
+   "pair": "ledger/release-rows.json#FUN.003",
+   "registryExampleTriggeredOwnRule": true,
+   "isolatedPair": "isolated.json#FUN.003",
+   "fixedExamples": [
+    "heuristic_test.go:1397"
+   ],
+   "controls": []
+  },
+  {
+   "category": "diagnostics",
+   "key": "FUN.004",
+   "entry": "workload",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "boundary": "见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。",
+   "pair": "ledger/release-rows.json#FUN.004",
+   "registryExampleTriggeredOwnRule": false,
+   "isolatedPair": "isolated.json#FUN.004",
+   "fixedExamples": [
+    "heuristic_test.go:1417"
+   ],
+   "controls": []
+  },
+  {
+   "category": "diagnostics",
+   "key": "FUN.005",
+   "entry": "workload",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "boundary": "见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。",
+   "pair": "ledger/release-rows.json#FUN.005",
+   "registryExampleTriggeredOwnRule": true,
+   "isolatedPair": "isolated.json#FUN.005",
+   "fixedExamples": [
+    "heuristic_test.go:1438",
+    "heuristic_test.go:1439"
+   ],
+   "controls": []
+  },
+  {
+   "category": "diagnostics",
+   "key": "FUN.006",
+   "entry": "workload",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "boundary": "见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。",
+   "pair": "ledger/release-rows.json#FUN.006",
+   "registryExampleTriggeredOwnRule": true,
+   "isolatedPair": "isolated.json#FUN.006",
+   "fixedExamples": [
+    "heuristic_test.go:333",
+    "heuristic_test.go:656",
+    "heuristic_test.go:657",
+    "heuristic_test.go:664",
+    "heuristic_test.go:1478",
+    "heuristic_test.go:1479"
+   ],
+   "controls": []
+  },
+  {
+   "category": "diagnostics",
+   "key": "FUN.007",
+   "entry": "workload",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "boundary": "见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。",
+   "pair": "ledger/release-rows.json#FUN.007",
+   "registryExampleTriggeredOwnRule": true,
+   "isolatedPair": "isolated.json#FUN.007",
+   "fixedExamples": [
+    "heuristic_test.go:1695"
+   ],
+   "controls": []
+  },
+  {
+   "category": "diagnostics",
+   "key": "FUN.008",
+   "entry": "workload",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "boundary": "见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。",
+   "pair": "ledger/release-rows.json#FUN.008",
+   "registryExampleTriggeredOwnRule": true,
+   "isolatedPair": "isolated.json#FUN.008",
+   "fixedExamples": [
+    "heuristic_test.go:1712"
+   ],
+   "controls": []
+  },
+  {
+   "category": "diagnostics",
+   "key": "FUN.009",
+   "entry": "workload",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "boundary": "见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。",
+   "pair": "ledger/release-rows.json#FUN.009",
+   "registryExampleTriggeredOwnRule": true,
+   "isolatedPair": "isolated.json#FUN.009",
+   "fixedExamples": [
+    "heuristic_test.go:1729"
+   ],
+   "controls": []
+  },
+  {
+   "category": "diagnostics",
+   "key": "GRP.001",
+   "entry": "workload",
+   "review": "SPECIAL_ROUTE_PAIR",
+   "boundary": "见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。",
+   "pair": "ledger/release-rows.json#GRP.001",
+   "registryExampleTriggeredOwnRule": false,
+   "dualMysql": "plan-dispatch:metadataPairs",
+   "fixedExamples": [],
+   "controls": []
+  },
+  {
+   "category": "diagnostics",
+   "key": "JOI.001",
+   "entry": "workload",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "boundary": "见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。",
+   "pair": "ledger/release-rows.json#JOI.001",
+   "registryExampleTriggeredOwnRule": false,
+   "isolatedPair": "isolated.json#JOI.001",
+   "fixedExamples": [
+    "heuristic_test.go:613"
+   ],
+   "controls": []
+  },
+  {
+   "category": "diagnostics",
+   "key": "JOI.002",
+   "entry": "workload",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "boundary": "见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。",
+   "pair": "ledger/release-rows.json#JOI.002",
+   "registryExampleTriggeredOwnRule": true,
+   "isolatedPair": "isolated.json#JOI.002",
+   "fixedExamples": [
+    "heuristic_test.go:633",
+    "heuristic_test.go:1172",
+    "heuristic_test.go:1556",
+    "heuristic_test.go:1781",
+    "heuristic_test.go:2068",
+    "heuristic_test.go:2105"
+   ],
+   "controls": []
+  },
+  {
+   "category": "diagnostics",
+   "key": "JOI.003",
+   "entry": "上游未启用",
+   "review": "UPSTREAM_INACTIVE_OR_NOOP",
+   "boundary": "见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。",
+   "registryExampleTriggeredOwnRule": false,
+   "fixedExamples": [],
+   "controls": []
+  },
+  {
+   "category": "diagnostics",
+   "key": "JOI.004",
+   "entry": "上游未启用",
+   "review": "UPSTREAM_INACTIVE_OR_NOOP",
+   "boundary": "见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。",
+   "registryExampleTriggeredOwnRule": false,
+   "fixedExamples": [],
+   "controls": []
+  },
+  {
+   "category": "diagnostics",
+   "key": "JOI.005",
+   "entry": "workload",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "boundary": "见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。",
+   "pair": "ledger/release-rows.json#JOI.005",
+   "registryExampleTriggeredOwnRule": true,
+   "isolatedPair": "isolated.json#JOI.005",
+   "fixedExamples": [
+    "heuristic_test.go:1556"
+   ],
+   "controls": []
+  },
+  {
+   "category": "diagnostics",
+   "key": "JOI.006",
+   "entry": "workload",
+   "review": "CONFIGURED_FINAL_CLI_PAIR",
+   "boundary": "见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。",
+   "pair": "ledger/release-rows.json#JOI.006",
+   "registryExampleTriggeredOwnRule": false,
+   "isolatedPair": "isolated.json#JOI.006",
+   "fixedExamples": [],
+   "controls": [
+    {
+     "suite": "unmasked",
+     "case": 1,
+     "level": "L4"
+    }
+   ]
+  },
+  {
+   "category": "diagnostics",
+   "key": "JOI.007",
+   "entry": "workload",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "boundary": "见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。",
+   "pair": "ledger/release-rows.json#JOI.007",
+   "registryExampleTriggeredOwnRule": true,
+   "isolatedPair": "isolated.json#JOI.007",
+   "fixedExamples": [
+    "heuristic_test.go:1801",
+    "heuristic_test.go:1802"
+   ],
+   "controls": []
+  },
+  {
+   "category": "diagnostics",
+   "key": "JOI.008",
+   "entry": "workload",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "boundary": "见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。",
+   "pair": "ledger/release-rows.json#JOI.008",
+   "registryExampleTriggeredOwnRule": false,
+   "isolatedPair": "isolated.json#JOI.008",
+   "fixedExamples": [
+    "heuristic_test.go:1822",
+    "heuristic_test.go:1823"
+   ],
+   "controls": []
+  },
+  {
+   "category": "diagnostics",
+   "key": "KEY.001",
+   "entry": "workload",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "boundary": "见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。",
+   "pair": "ledger/release-rows.json#KEY.001",
+   "registryExampleTriggeredOwnRule": false,
+   "isolatedPair": "isolated.json#KEY.001",
+   "fixedExamples": [
+    "heuristic_test.go:2327",
+    "heuristic_test.go:2554",
+    "heuristic_test.go:2555",
+    "heuristic_test.go:2556",
+    "heuristic_test.go:2557",
+    "heuristic_test.go:3133"
+   ],
+   "controls": []
+  },
+  {
+   "category": "diagnostics",
+   "key": "KEY.002",
+   "entry": "workload",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "boundary": "固定 CREATE VIEW 分派保留上游文本判断，不是视图索引建议；其他 DDL 仍按实测差异单列验收。",
+   "pair": "ledger/release-rows.json#KEY.002",
+   "registryExampleTriggeredOwnRule": false,
+   "isolatedPair": "isolated.json#KEY.002",
+   "fixedExamples": [
+    "heuristic_test.go:1333",
+    "heuristic_test.go:1746",
+    "heuristic_test.go:1747",
+    "heuristic_test.go:3046",
+    "heuristic_test.go:3047"
+   ],
+   "controls": []
+  },
+  {
+   "category": "diagnostics",
+   "key": "KEY.003",
+   "entry": "workload",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "boundary": "见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。",
+   "pair": "ledger/release-rows.json#KEY.003",
+   "registryExampleTriggeredOwnRule": true,
+   "isolatedPair": "isolated.json#KEY.003",
+   "fixedExamples": [
+    "heuristic_test.go:1246",
+    "heuristic_test.go:1253"
+   ],
+   "controls": []
+  },
+  {
+   "category": "diagnostics",
+   "key": "KEY.004",
+   "entry": "workload",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "boundary": "见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。",
+   "pair": "ledger/release-rows.json#KEY.004",
+   "registryExampleTriggeredOwnRule": true,
+   "isolatedPair": "isolated.json#KEY.004",
+   "fixedExamples": [
+    "heuristic_test.go:397",
+    "heuristic_test.go:1246",
+    "heuristic_test.go:1289",
+    "heuristic_test.go:1355",
+    "heuristic_test.go:1356",
+    "heuristic_test.go:1357",
+    "heuristic_test.go:2531"
+   ],
+   "controls": []
+  },
+  {
+   "category": "diagnostics",
+   "key": "KEY.005",
+   "entry": "workload",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "boundary": "见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。",
+   "pair": "ledger/release-rows.json#KEY.005",
+   "registryExampleTriggeredOwnRule": false,
+   "isolatedPair": "isolated.json#KEY.005",
+   "fixedExamples": [],
+   "controls": [
+    {
+     "suite": "thresholds",
+     "case": 22,
+     "level": "L2"
+    }
+   ]
+  },
+  {
+   "category": "diagnostics",
+   "key": "KEY.006",
+   "entry": "workload",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "boundary": "见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。",
+   "pair": "ledger/release-rows.json#KEY.006",
+   "registryExampleTriggeredOwnRule": false,
+   "isolatedPair": "isolated.json#KEY.006",
+   "fixedExamples": [],
+   "controls": [
+    {
+     "suite": "thresholds",
+     "case": 23,
+     "level": "L4"
+    },
+    {
+     "suite": "thresholds",
+     "case": 24,
+     "level": "L4"
+    }
+   ]
+  },
+  {
+   "category": "diagnostics",
+   "key": "KEY.007",
+   "entry": "workload",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "boundary": "见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。",
+   "pair": "ledger/release-rows.json#KEY.007",
+   "registryExampleTriggeredOwnRule": true,
+   "isolatedPair": "isolated.json#KEY.007",
+   "fixedExamples": [
+    "heuristic_test.go:397",
+    "heuristic_test.go:468",
+    "heuristic_test.go:475",
+    "heuristic_test.go:476",
+    "heuristic_test.go:511",
+    "heuristic_test.go:516",
+    "heuristic_test.go:1016",
+    "heuristic_test.go:1017",
+    "heuristic_test.go:1021",
+    "heuristic_test.go:1055",
+    "heuristic_test.go:1056",
+    "heuristic_test.go:1060",
+    "heuristic_test.go:1246",
+    "heuristic_test.go:1289",
+    "heuristic_test.go:1357",
+    "heuristic_test.go:2137",
+    "heuristic_test.go:2305",
+    "heuristic_test.go:2306",
+    "heuristic_test.go:2469",
+    "heuristic_test.go:2472",
+    "heuristic_test.go:2530",
+    "heuristic_test.go:2531",
+    "heuristic_test.go:2553",
+    "heuristic_test.go:2714",
+    "heuristic_test.go:2718",
+    "heuristic_test.go:2795",
+    "heuristic_test.go:2834",
+    "heuristic_test.go:2838",
+    "heuristic_test.go:2874",
+    "heuristic_test.go:2877",
+    "heuristic_test.go:2916",
+    "heuristic_test.go:2919",
+    "heuristic_test.go:2957",
+    "heuristic_test.go:2958",
+    "heuristic_test.go:2963",
+    "heuristic_test.go:2964",
+    "heuristic_test.go:2967",
+    "heuristic_test.go:3003",
+    "heuristic_test.go:3004",
+    "heuristic_test.go:3008",
+    "heuristic_test.go:3009",
+    "heuristic_test.go:3051",
+    "heuristic_test.go:3088",
+    "heuristic_test.go:3093",
+    "heuristic_test.go:3129",
+    "heuristic_test.go:3134",
+    "heuristic_test.go:3166",
+    "heuristic_test.go:3188",
+    "heuristic_test.go:3283",
+    "heuristic_test.go:3285",
+    "heuristic_test.go:3288",
+    "heuristic_test.go:3320",
+    "heuristic_test.go:3347",
+    "heuristic_test.go:3369",
+    "heuristic_test.go:3370",
+    "heuristic_test.go:3409",
+    "heuristic_test.go:3410",
+    "heuristic_test.go:3411",
+    "heuristic_test.go:3414",
+    "heuristic_test.go:3415",
+    "heuristic_test.go:3416"
+   ],
+   "controls": []
+  },
+  {
+   "category": "diagnostics",
+   "key": "KEY.008",
+   "entry": "workload",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "boundary": "独立编号；同一 ORDER BY 首个混合方向的键提供原文证据。不同查询块、函数内部逗号不合并。",
+   "pair": "ledger/release-rows.json#KEY.008",
+   "registryExampleTriggeredOwnRule": true,
+   "isolatedPair": "isolated.json#KEY.008",
+   "fixedExamples": [
+    "heuristic_test.go:285",
+    "heuristic_test.go:2595"
+   ],
+   "controls": []
+  },
+  {
+   "category": "diagnostics",
+   "key": "KEY.009",
+   "entry": "workload",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "boundary": "见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。",
+   "pair": "ledger/release-rows.json#KEY.009",
+   "registryExampleTriggeredOwnRule": true,
+   "isolatedPair": "isolated.json#KEY.009",
+   "fixedExamples": [
+    "heuristic_test.go:2633",
+    "heuristic_test.go:2634",
+    "heuristic_test.go:3372",
+    "heuristic_test.go:3376"
+   ],
+   "controls": []
+  },
+  {
+   "category": "diagnostics",
+   "key": "KEY.010",
+   "entry": "workload",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "boundary": "见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。",
+   "pair": "ledger/release-rows.json#KEY.010",
+   "registryExampleTriggeredOwnRule": true,
+   "isolatedPair": "isolated.json#KEY.010",
+   "fixedExamples": [
+    "heuristic_test.go:2673",
+    "heuristic_test.go:2675"
+   ],
+   "controls": []
+  },
+  {
+   "category": "diagnostics",
+   "key": "KWR.001",
+   "entry": "workload",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "boundary": "见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。",
+   "pair": "ledger/release-rows.json#KWR.001",
+   "registryExampleTriggeredOwnRule": true,
+   "isolatedPair": "isolated.json#KWR.001",
+   "fixedExamples": [
+    "heuristic_test.go:593"
+   ],
+   "controls": []
+  },
+  {
+   "category": "diagnostics",
+   "key": "KWR.002",
+   "entry": "workload",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "boundary": "见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。",
+   "pair": "ledger/release-rows.json#KWR.002",
+   "registryExampleTriggeredOwnRule": true,
+   "isolatedPair": "isolated.json#KWR.002",
+   "fixedExamples": [
+    "heuristic_test.go:1016",
+    "heuristic_test.go:1017",
+    "heuristic_test.go:1018",
+    "heuristic_test.go:1333",
+    "heuristic_test.go:1334"
+   ],
+   "controls": []
+  },
+  {
+   "category": "diagnostics",
+   "key": "KWR.003",
+   "entry": "workload",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "boundary": "见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。",
+   "pair": "ledger/release-rows.json#KWR.003",
+   "registryExampleTriggeredOwnRule": true,
+   "isolatedPair": "isolated.json#KWR.003",
+   "fixedExamples": [
+    "heuristic_test.go:1055",
+    "heuristic_test.go:1056",
+    "heuristic_test.go:1057",
+    "heuristic_test.go:1289"
+   ],
+   "controls": []
+  },
+  {
+   "category": "diagnostics",
+   "key": "KWR.004",
+   "entry": "workload",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "boundary": "见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。",
+   "pair": "ledger/release-rows.json#KWR.004",
+   "registryExampleTriggeredOwnRule": true,
+   "isolatedPair": "isolated.json#KWR.004",
+   "fixedExamples": [
+    "heuristic_test.go:1094",
+    "heuristic_test.go:1095"
+   ],
+   "controls": []
+  },
+  {
+   "category": "diagnostics",
+   "key": "LCK.001",
+   "entry": "workload",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "boundary": "见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。",
+   "pair": "ledger/release-rows.json#LCK.001",
+   "registryExampleTriggeredOwnRule": true,
+   "isolatedPair": "isolated.json#LCK.001",
+   "fixedExamples": [
+    "heuristic_test.go:146",
+    "heuristic_test.go:1131"
+   ],
+   "controls": []
+  },
+  {
+   "category": "diagnostics",
+   "key": "LCK.002",
+   "entry": "workload",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "boundary": "见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。",
+   "pair": "ledger/release-rows.json#LCK.002",
+   "registryExampleTriggeredOwnRule": true,
+   "isolatedPair": "isolated.json#LCK.002",
+   "fixedExamples": [
+    "heuristic_test.go:1151"
+   ],
+   "controls": []
+  },
+  {
+   "category": "diagnostics",
+   "key": "LIT.001",
+   "entry": "workload",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "boundary": "见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。",
+   "pair": "ledger/release-rows.json#LIT.001",
+   "registryExampleTriggeredOwnRule": true,
+   "isolatedPair": "isolated.json#LIT.001",
+   "fixedExamples": [
+    "heuristic_test.go:552"
+   ],
+   "controls": []
+  },
+  {
+   "category": "diagnostics",
+   "key": "LIT.002",
+   "entry": "workload",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "boundary": "见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。",
+   "pair": "ledger/release-rows.json#LIT.002",
+   "registryExampleTriggeredOwnRule": true,
+   "isolatedPair": "isolated.json#LIT.002",
+   "fixedExamples": [
+    "heuristic_test.go:572",
+    "heuristic_test.go:573"
+   ],
+   "controls": []
+  },
+  {
+   "category": "diagnostics",
+   "key": "LIT.003",
+   "entry": "workload",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "boundary": "见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。",
+   "pair": "ledger/release-rows.json#LIT.003",
+   "registryExampleTriggeredOwnRule": true,
+   "isolatedPair": "isolated.json#LIT.003",
+   "fixedExamples": [
+    "heuristic_test.go:469",
+    "heuristic_test.go:470",
+    "heuristic_test.go:473",
+    "heuristic_test.go:474",
+    "heuristic_test.go:1192",
+    "heuristic_test.go:1515"
+   ],
+   "controls": []
+  },
+  {
+   "category": "diagnostics",
+   "key": "LIT.004",
+   "entry": "workload",
+   "review": "SPECIAL_ROUTE_PAIR",
+   "boundary": "见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。",
+   "pair": "ledger/release-rows.json#LIT.004",
+   "registryExampleTriggeredOwnRule": false,
+   "fixedExamples": [],
+   "controls": []
+  },
+  {
+   "category": "diagnostics",
+   "key": "RES.001",
+   "entry": "workload",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "boundary": "见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。",
+   "pair": "ledger/release-rows.json#RES.001",
+   "registryExampleTriggeredOwnRule": true,
+   "isolatedPair": "isolated.json#RES.001",
+   "fixedExamples": [
+    "heuristic_test.go:305",
+    "heuristic_test.go:369",
+    "heuristic_test.go:655",
+    "heuristic_test.go:656",
+    "heuristic_test.go:657",
+    "heuristic_test.go:658"
+   ],
+   "controls": []
+  },
+  {
+   "category": "diagnostics",
+   "key": "RES.002",
+   "entry": "workload",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "boundary": "见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。",
+   "pair": "ledger/release-rows.json#RES.002",
+   "registryExampleTriggeredOwnRule": true,
+   "isolatedPair": "isolated.json#RES.002",
+   "fixedExamples": [
+    "heuristic_test.go:700",
+    "heuristic_test.go:876",
+    "heuristic_test.go:878",
+    "heuristic_test.go:1172",
+    "heuristic_test.go:2067",
+    "heuristic_test.go:2068",
+    "heuristic_test.go:2104",
+    "heuristic_test.go:2105"
+   ],
+   "controls": []
+  },
+  {
+   "category": "diagnostics",
+   "key": "RES.003",
+   "entry": "workload",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "boundary": "见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。",
+   "pair": "ledger/release-rows.json#RES.003",
+   "registryExampleTriggeredOwnRule": true,
+   "isolatedPair": "isolated.json#RES.003",
+   "fixedExamples": [
+    "heuristic_test.go:721"
+   ],
+   "controls": []
+  },
+  {
+   "category": "diagnostics",
+   "key": "RES.004",
+   "entry": "workload",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "boundary": "见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。",
+   "pair": "ledger/release-rows.json#RES.004",
+   "registryExampleTriggeredOwnRule": true,
+   "isolatedPair": "isolated.json#RES.004",
+   "fixedExamples": [
+    "heuristic_test.go:758"
+   ],
+   "controls": []
+  },
+  {
+   "category": "diagnostics",
+   "key": "RES.005",
+   "entry": "workload",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "boundary": "见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。",
+   "pair": "ledger/release-rows.json#RES.005",
+   "registryExampleTriggeredOwnRule": true,
+   "isolatedPair": "isolated.json#RES.005",
+   "fixedExamples": [
+    "heuristic_test.go:795"
+   ],
+   "controls": []
+  },
+  {
+   "category": "diagnostics",
+   "key": "RES.006",
+   "entry": "workload",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "boundary": "见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。",
+   "pair": "ledger/release-rows.json#RES.006",
+   "registryExampleTriggeredOwnRule": true,
+   "isolatedPair": "isolated.json#RES.006",
+   "fixedExamples": [
+    "heuristic_test.go:832",
+    "heuristic_test.go:833",
+    "heuristic_test.go:834",
+    "heuristic_test.go:881",
+    "heuristic_test.go:882"
+   ],
+   "controls": []
+  },
+  {
+   "category": "diagnostics",
+   "key": "RES.007",
+   "entry": "workload",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "boundary": "见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。",
+   "pair": "ledger/release-rows.json#RES.007",
+   "registryExampleTriggeredOwnRule": true,
+   "isolatedPair": "isolated.json#RES.007",
+   "fixedExamples": [
+    "heuristic_test.go:837",
+    "heuristic_test.go:838",
+    "heuristic_test.go:872",
+    "heuristic_test.go:873",
+    "heuristic_test.go:874",
+    "heuristic_test.go:875",
+    "heuristic_test.go:876",
+    "heuristic_test.go:877",
+    "heuristic_test.go:878"
+   ],
+   "controls": []
+  },
+  {
+   "category": "diagnostics",
+   "key": "RES.008",
+   "entry": "workload",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "boundary": "见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。",
+   "pair": "ledger/release-rows.json#RES.008",
+   "registryExampleTriggeredOwnRule": true,
+   "isolatedPair": "isolated.json#RES.008",
+   "fixedExamples": [
+    "heuristic_test.go:916",
+    "heuristic_test.go:917",
+    "heuristic_test.go:918",
+    "heuristic_test.go:919"
+   ],
+   "controls": []
+  },
+  {
+   "category": "diagnostics",
+   "key": "RES.009",
+   "entry": "workload",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "boundary": "见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。",
+   "pair": "ledger/release-rows.json#RES.009",
+   "registryExampleTriggeredOwnRule": true,
+   "isolatedPair": "isolated.json#RES.009",
+   "fixedExamples": [
+    "heuristic_test.go:948",
+    "heuristic_test.go:949",
+    "heuristic_test.go:950",
+    "heuristic_test.go:951",
+    "heuristic_test.go:952",
+    "heuristic_test.go:953"
+   ],
+   "controls": []
+  },
+  {
+   "category": "diagnostics",
+   "key": "SEC.001",
+   "entry": "workload",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "boundary": "见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。",
+   "pair": "ledger/release-rows.json#SEC.001",
+   "registryExampleTriggeredOwnRule": true,
+   "isolatedPair": "isolated.json#SEC.001",
+   "fixedExamples": [
+    "heuristic_test.go:2159",
+    "heuristic_test.go:2241"
+   ],
+   "controls": []
+  },
+  {
+   "category": "diagnostics",
+   "key": "SEC.002",
+   "entry": "workload",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "boundary": "见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。",
+   "pair": "ledger/release-rows.json#SEC.002",
+   "registryExampleTriggeredOwnRule": true,
+   "isolatedPair": "isolated.json#SEC.002",
+   "fixedExamples": [
+    "heuristic_test.go:2137",
+    "heuristic_test.go:2138"
+   ],
+   "controls": []
+  },
+  {
+   "category": "diagnostics",
+   "key": "SEC.003",
+   "entry": "workload",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "boundary": "见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。",
+   "pair": "ledger/release-rows.json#SEC.003",
+   "registryExampleTriggeredOwnRule": false,
+   "isolatedPair": "isolated.json#SEC.003",
+   "fixedExamples": [
+    "heuristic_test.go:144",
+    "heuristic_test.go:960",
+    "heuristic_test.go:1801",
+    "heuristic_test.go:2158",
+    "heuristic_test.go:2159",
+    "heuristic_test.go:2160",
+    "heuristic_test.go:2161",
+    "heuristic_test.go:2241"
+   ],
+   "controls": []
+  },
+  {
+   "category": "diagnostics",
+   "key": "STA.001",
+   "entry": "workload",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "boundary": "见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。",
+   "pair": "ledger/release-rows.json#STA.001",
+   "registryExampleTriggeredOwnRule": true,
+   "isolatedPair": "isolated.json#STA.001",
+   "fixedExamples": [
+    "heuristic_test.go:832",
+    "heuristic_test.go:833",
+    "heuristic_test.go:838",
+    "heuristic_test.go:874",
+    "heuristic_test.go:994"
+   ],
+   "controls": []
+  },
+  {
+   "category": "diagnostics",
+   "key": "STA.002",
+   "entry": "workload",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "boundary": "见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。",
+   "pair": "ledger/release-rows.json#STA.002",
+   "registryExampleTriggeredOwnRule": true,
+   "isolatedPair": "isolated.json#STA.002",
+   "fixedExamples": [
+    "heuristic_test.go:3450",
+    "heuristic_test.go:3451"
+   ],
+   "controls": []
+  },
+  {
+   "category": "diagnostics",
+   "key": "STA.003",
+   "entry": "workload",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "boundary": "普通和唯一表级索引若未显式命名，按已配置前缀诊断；不推断实际分配名，不含列内联 UNIQUE 或 PRIMARY KEY。 固定策略的独立 CREATE INDEX 不走 CREATE TABLE / ALTER TABLE 约束回调。",
+   "pair": "ledger/release-rows.json#STA.003",
+   "registryExampleTriggeredOwnRule": false,
+   "isolatedPair": "isolated.json#STA.003",
+   "fixedExamples": [
+    "heuristic_test.go:1256",
+    "heuristic_test.go:1356",
+    "heuristic_test.go:1357",
+    "heuristic_test.go:2633",
+    "heuristic_test.go:3134",
+    "heuristic_test.go:3369",
+    "heuristic_test.go:3370",
+    "heuristic_test.go:3371",
+    "heuristic_test.go:3372"
+   ],
+   "controls": []
+  },
+  {
+   "category": "diagnostics",
+   "key": "STA.004",
+   "entry": "workload",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "boundary": "见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。",
+   "pair": "ledger/release-rows.json#STA.004",
+   "registryExampleTriggeredOwnRule": true,
+   "isolatedPair": "isolated.json#STA.004",
+   "fixedExamples": [
+    "heuristic_test.go:1095",
+    "heuristic_test.go:3409",
+    "heuristic_test.go:3410",
+    "heuristic_test.go:3411"
+   ],
+   "controls": []
+  },
+  {
+   "category": "diagnostics",
+   "key": "SUB.001",
+   "entry": "workload",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "boundary": "见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。",
+   "pair": "ledger/release-rows.json#SUB.001",
+   "registryExampleTriggeredOwnRule": true,
+   "isolatedPair": "isolated.json#SUB.001",
+   "fixedExamples": [
+    "heuristic_test.go:1171",
+    "heuristic_test.go:1172",
+    "heuristic_test.go:1576",
+    "heuristic_test.go:1781",
+    "heuristic_test.go:2064",
+    "heuristic_test.go:2067",
+    "heuristic_test.go:2068",
+    "heuristic_test.go:2101",
+    "heuristic_test.go:2104",
+    "heuristic_test.go:2105"
+   ],
+   "controls": []
+  },
+  {
+   "category": "diagnostics",
+   "key": "SUB.002",
+   "entry": "workload",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "boundary": "见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。",
+   "pair": "ledger/release-rows.json#SUB.002",
+   "registryExampleTriggeredOwnRule": true,
+   "isolatedPair": "isolated.json#SUB.002",
+   "fixedExamples": [
+    "heuristic_test.go:2023"
+   ],
+   "controls": []
+  },
+  {
+   "category": "diagnostics",
+   "key": "SUB.003",
+   "entry": "workload",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "boundary": "见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。",
+   "pair": "ledger/release-rows.json#SUB.003",
+   "registryExampleTriggeredOwnRule": true,
+   "isolatedPair": "isolated.json#SUB.003",
+   "fixedExamples": [
+    "heuristic_test.go:1641",
+    "heuristic_test.go:1642",
+    "heuristic_test.go:2043"
+   ],
+   "controls": []
+  },
+  {
+   "category": "diagnostics",
+   "key": "SUB.004",
+   "entry": "workload",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "boundary": "见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。",
+   "pair": "ledger/release-rows.json#SUB.004",
+   "registryExampleTriggeredOwnRule": false,
+   "isolatedPair": "isolated.json#SUB.004",
+   "fixedExamples": [],
+   "controls": [
+    {
+     "suite": "thresholds",
+     "case": 33,
+     "level": "L3"
+    },
+    {
+     "suite": "thresholds",
+     "case": 34,
+     "level": "L3"
+    }
+   ]
+  },
+  {
+   "category": "diagnostics",
+   "key": "SUB.005",
+   "entry": "workload",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "boundary": "见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。",
+   "pair": "ledger/release-rows.json#SUB.005",
+   "registryExampleTriggeredOwnRule": true,
+   "isolatedPair": "isolated.json#SUB.005",
+   "fixedExamples": [
+    "heuristic_test.go:2064"
+   ],
+   "controls": []
+  },
+  {
+   "category": "diagnostics",
+   "key": "SUB.006",
+   "entry": "workload",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "boundary": "见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。",
+   "pair": "ledger/release-rows.json#SUB.006",
+   "registryExampleTriggeredOwnRule": true,
+   "isolatedPair": "isolated.json#SUB.006",
+   "fixedExamples": [
+    "heuristic_test.go:2101"
+   ],
+   "controls": []
+  },
+  {
+   "category": "diagnostics",
+   "key": "TBL.001",
+   "entry": "workload",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "boundary": "见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。",
+   "pair": "ledger/release-rows.json#TBL.001",
+   "registryExampleTriggeredOwnRule": true,
+   "isolatedPair": "isolated.json#TBL.001",
+   "fixedExamples": [
+    "heuristic_test.go:3320",
+    "heuristic_test.go:3327"
+   ],
+   "controls": []
+  },
+  {
+   "category": "diagnostics",
+   "key": "TBL.002",
+   "entry": "workload",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "boundary": "见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。",
+   "pair": "ledger/release-rows.json#TBL.002",
+   "registryExampleTriggeredOwnRule": true,
+   "isolatedPair": "isolated.json#TBL.002",
+   "fixedExamples": [
+    "heuristic_test.go:468",
+    "heuristic_test.go:475",
+    "heuristic_test.go:476",
+    "heuristic_test.go:511",
+    "heuristic_test.go:516",
+    "heuristic_test.go:1016",
+    "heuristic_test.go:1017",
+    "heuristic_test.go:1021",
+    "heuristic_test.go:1055",
+    "heuristic_test.go:1056",
+    "heuristic_test.go:1060",
+    "heuristic_test.go:1246",
+    "heuristic_test.go:1289",
+    "heuristic_test.go:1333",
+    "heuristic_test.go:1357",
+    "heuristic_test.go:2137",
+    "heuristic_test.go:2305",
+    "heuristic_test.go:2306",
+    "heuristic_test.go:2327",
+    "heuristic_test.go:2469",
+    "heuristic_test.go:2472",
+    "heuristic_test.go:2508",
+    "heuristic_test.go:2718",
+    "heuristic_test.go:2759",
+    "heuristic_test.go:2760",
+    "heuristic_test.go:2761",
+    "heuristic_test.go:2795",
+    "heuristic_test.go:2800",
+    "heuristic_test.go:2834",
+    "heuristic_test.go:2838",
+    "heuristic_test.go:2874",
+    "heuristic_test.go:2877",
+    "heuristic_test.go:2911",
+    "heuristic_test.go:2915",
+    "heuristic_test.go:2916",
+    "heuristic_test.go:2919",
+    "heuristic_test.go:2957",
+    "heuristic_test.go:2958",
+    "heuristic_test.go:2963",
+    "heuristic_test.go:2964",
+    "heuristic_test.go:2967",
+    "heuristic_test.go:3003",
+    "heuristic_test.go:3004",
+    "heuristic_test.go:3008",
+    "heuristic_test.go:3009",
+    "heuristic_test.go:3046",
+    "heuristic_test.go:3047",
+    "heuristic_test.go:3051",
+    "heuristic_test.go:3088",
+    "heuristic_test.go:3093",
+    "heuristic_test.go:3129",
+    "heuristic_test.go:3133",
+    "heuristic_test.go:3134",
+    "heuristic_test.go:3166",
+    "heuristic_test.go:3188",
+    "heuristic_test.go:3283",
+    "heuristic_test.go:3284",
+    "heuristic_test.go:3285",
+    "heuristic_test.go:3320",
+    "heuristic_test.go:3347",
+    "heuristic_test.go:3369",
+    "heuristic_test.go:3370",
+    "heuristic_test.go:3409",
+    "heuristic_test.go:3410",
+    "heuristic_test.go:3411",
+    "heuristic_test.go:3414",
+    "heuristic_test.go:3415"
+   ],
+   "controls": []
+  },
+  {
+   "category": "diagnostics",
+   "key": "TBL.003",
+   "entry": "workload",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "boundary": "见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。",
+   "pair": "ledger/release-rows.json#TBL.003",
+   "registryExampleTriggeredOwnRule": true,
+   "isolatedPair": "isolated.json#TBL.003",
+   "fixedExamples": [
+    "heuristic_test.go:2327"
+   ],
+   "controls": []
+  },
+  {
+   "category": "diagnostics",
+   "key": "TBL.004",
+   "entry": "workload",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "boundary": "见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。",
+   "pair": "ledger/release-rows.json#TBL.004",
+   "registryExampleTriggeredOwnRule": true,
+   "isolatedPair": "isolated.json#TBL.004",
+   "fixedExamples": [
+    "heuristic_test.go:2755"
+   ],
+   "controls": []
+  },
+  {
+   "category": "diagnostics",
+   "key": "TBL.005",
+   "entry": "workload",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "boundary": "见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。",
+   "pair": "ledger/release-rows.json#TBL.005",
+   "registryExampleTriggeredOwnRule": true,
+   "isolatedPair": "isolated.json#TBL.005",
+   "fixedExamples": [
+    "heuristic_test.go:2352",
+    "heuristic_test.go:2761",
+    "heuristic_test.go:2833",
+    "heuristic_test.go:2834",
+    "heuristic_test.go:2835"
+   ],
+   "controls": []
+  },
+  {
+   "category": "diagnostics",
+   "key": "TBL.006",
+   "entry": "workload",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "boundary": "见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。",
+   "pair": "ledger/release-rows.json#TBL.006",
+   "registryExampleTriggeredOwnRule": true,
+   "isolatedPair": "isolated.json#TBL.006",
+   "fixedExamples": [
+    "heuristic_test.go:1746",
+    "heuristic_test.go:1747"
+   ],
+   "controls": []
+  },
+  {
+   "category": "diagnostics",
+   "key": "TBL.007",
+   "entry": "workload",
+   "review": "SINGLE_EDIT_FINAL_CLI_PAIR",
+   "boundary": "见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。",
+   "pair": "ledger/release-rows.json#TBL.007",
+   "registryExampleTriggeredOwnRule": true,
+   "isolatedPair": "isolated.json#TBL.007",
+   "fixedExamples": [
+    "heuristic_test.go:1764"
+   ],
+   "controls": []
+  },
+  {
+   "category": "diagnostics",
+   "key": "TBL.008",
+   "entry": "workload",
+   "review": "SPECIAL_ROUTE_PAIR",
+   "boundary": "见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。",
+   "pair": "ledger/release-rows.json#TBL.008",
+   "registryExampleTriggeredOwnRule": false,
+   "fixedExamples": [],
+   "controls": []
+  },
+  {
+   "category": "rewrites",
+   "key": "dml2select",
+   "entry": "workload",
+   "review": "SINGLE_RULE_REPLAY_OBSERVED",
+   "boundary": "7 个固定样本的访问预览在两版 MySQL 与上游 SELECT 的标签、类型及行多重集一致；不模拟原写语句影响行数。见 dual-mysql/*-dml-preview.json。",
+   "live": {
+    "source": "preview-dml",
+    "ids": [
+     537,
+     543,
+     546,
+     552,
+     555,
+     573,
+     576
+    ]
+   },
+   "offline": {
+    "537": "LEXICAL",
+    "540": "LEXICAL",
+    "543": "LEXICAL",
+    "546": "LEXICAL",
+    "549": "LEXICAL",
+    "552": "LEXICAL",
+    "555": "LEXICAL",
+    "558": "LEXICAL",
+    "561": "LEXICAL",
+    "564": "LEXICAL",
+    "567": "LEXICAL",
+    "570": "LEXICAL",
+    "573": "LEXICAL",
+    "576": "LEXICAL"
+   }
+  },
+  {
+   "category": "rewrites",
+   "key": "star2columns",
+   "entry": "workload",
+   "review": "SINGLE_RULE_REPLAY_OBSERVED",
+   "boundary": "--soar-rewrite；语义改变、缺字典和不适用分别报告；见离线回放。",
+   "live": {
+    "source": "metadata-rewrites",
+    "ids": [
+     905,
+     914,
+     915,
+     916,
+     917,
+     923,
+     924,
+     928,
+     925,
+     926,
+     927,
+     929
+    ]
+   },
+   "offline": {
+    "112": "NO_LOCAL_CANDIDATE",
+    "116": "NO_LOCAL_CANDIDATE",
+    "139": "NO_LOCAL_CANDIDATE",
+    "143": "NO_LOCAL_CANDIDATE"
+   }
+  },
+  {
+   "category": "rewrites",
+   "key": "insertcolumns",
+   "entry": "workload",
+   "review": "SINGLE_RULE_REPLAY_OBSERVED",
+   "boundary": "--soar-rewrite；语义改变、缺字典和不适用分别报告；见离线回放。",
+   "live": {
+    "source": "metadata-rewrites",
+    "ids": [
+     907,
+     908,
+     909,
+     910,
+     911,
+     912,
+     913,
+     914,
+     915,
+     916,
+     917
+    ]
+   },
+   "offline": {
+    "174": "NO_LOCAL_CANDIDATE",
+    "178": "NO_LOCAL_CANDIDATE",
+    "182": "NO_LOCAL_CANDIDATE",
+    "186": "NO_LOCAL_CANDIDATE"
+   }
+  },
+  {
+   "category": "rewrites",
+   "key": "having",
+   "entry": "workload",
+   "review": "SINGLE_RULE_REPLAY_OBSERVED",
+   "boundary": "元数据专用 analyze；两版 fixture 218/222/226 用有序行、列标签和类型与固定 CLI 候选三方比对；仅当前合成表的精确文本域，不推断其他排序规则。 详见 IMPLEMENTATION.md 的 12 例真库核对。",
+   "live": {
+    "source": "metadata-rewrites",
+    "ids": [
+     218,
+     222,
+     226
+    ]
+   },
+   "offline": {
+    "218": "NO_LOCAL_CANDIDATE",
+    "222": "NO_LOCAL_CANDIDATE",
+    "226": "NO_LOCAL_CANDIDATE"
+   }
+  },
+  {
+   "category": "rewrites",
+   "key": "orderbynull",
+   "entry": "workload",
+   "review": "SINGLE_RULE_REPLAY_OBSERVED",
+   "boundary": "--soar-rewrite；语义改变、缺字典和不适用分别报告；见离线回放。",
+   "live": {
+    "source": "select-effects",
+    "ids": [
+     1,
+     2
+    ]
+   },
+   "offline": {
+    "243": "LEXICAL"
+   }
+  },
+  {
+   "category": "rewrites",
+   "key": "unionall",
+   "entry": "workload",
+   "review": "SINGLE_RULE_REPLAY_OBSERVED",
+   "boundary": "--soar-rewrite；语义改变、缺字典和不适用分别报告；见离线回放。",
+   "live": {
+    "source": "select-effects",
+    "ids": [
+     3,
+     4
+    ]
+   },
+   "offline": {
+    "687": "LEXICAL"
+   }
+  },
+  {
+   "category": "rewrites",
+   "key": "or2in",
+   "entry": "workload",
+   "review": "SINGLE_RULE_REPLAY_OBSERVED",
+   "boundary": "固定输入 720/734/738/742/746 按重复数、NULL、列类型及标签三方比对；保留元数据准入和 compare 单表边界。 详见 IMPLEMENTATION.md 的 12 例真库核对。",
+   "live": {
+    "source": "metadata-rewrites",
+    "ids": [
+     720,
+     734,
+     738,
+     742,
+     746
+    ],
+    "previewDmlIds": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     9,
+     10,
+     11,
+     12,
+     13,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25
+    ]
+   },
+   "offline": {
+    "720": "NO_LOCAL_CANDIDATE",
+    "725": "NO_LOCAL_CANDIDATE",
+    "730": "NO_LOCAL_CANDIDATE",
+    "734": "NO_LOCAL_CANDIDATE",
+    "738": "NO_LOCAL_CANDIDATE",
+    "742": "NO_LOCAL_CANDIDATE",
+    "746": "NO_LOCAL_CANDIDATE"
+   }
+  },
+  {
+   "category": "rewrites",
+   "key": "innull",
+   "entry": "上游空操作",
+   "review": "UPSTREAM_INACTIVE_OR_NOOP",
+   "boundary": "见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。",
+   "live": {
+    "source": "select-effects",
+    "ids": [
+     13,
+     14
+    ]
+   },
+   "offline": {}
+  },
+  {
+   "category": "rewrites",
+   "key": "or2union",
+   "entry": "上游空操作",
+   "review": "UPSTREAM_INACTIVE_OR_NOOP",
+   "boundary": "见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。",
+   "live": {
+    "source": "select-effects",
+    "ids": [
+     15,
+     16
+    ]
+   },
+   "offline": {}
+  },
+  {
+   "category": "rewrites",
+   "key": "dmlorderby",
+   "entry": "workload",
+   "review": "SINGLE_RULE_REPLAY_OBSERVED",
+   "boundary": "--soar-rewrite；语义改变、缺字典和不适用分别报告；见离线回放。",
+   "live": {
+    "source": "ddl-effects",
+    "ids": [
+     "dmlorderby"
+    ]
+   },
+   "offline": {
+    "260": "LEXICAL",
+    "264": "LEXICAL"
+   }
+  },
+  {
+   "category": "rewrites",
+   "key": "sub2join",
+   "entry": "workload",
+   "review": "SINGLE_RULE_REPLAY_OBSERVED",
+   "boundary": "--soar-rewrite；语义改变、缺字典和不适用分别报告；见离线回放。",
+   "live": {
+    "source": "metadata-rewrites",
+    "ids": [
+     904
+    ]
+   },
+   "offline": {
+    "508": "NO_LOCAL_CANDIDATE",
+    "513": "NO_LOCAL_CANDIDATE",
+    "518": "NO_LOCAL_CANDIDATE"
+   }
+  },
+  {
+   "category": "rewrites",
+   "key": "join2sub",
+   "entry": "上游空操作",
+   "review": "UPSTREAM_INACTIVE_OR_NOOP",
+   "boundary": "见冻结基线与 IMPLEMENTATION.md；入口可用不代表行为等价。",
+   "live": {
+    "source": "select-effects",
+    "ids": [
+     17
+    ]
+   },
+   "offline": {}
+  },
+  {
+   "category": "rewrites",
+   "key": "distinctstar",
+   "entry": "workload",
+   "review": "SINGLE_RULE_REPLAY_OBSERVED",
+   "boundary": "元数据专用 analyze；固定输入 594/602 验证可见主键上的等价；无唯一键的 903 保留重复行语义，不去重写。 详见 IMPLEMENTATION.md 的 12 例真库核对。",
+   "live": {
+    "source": "metadata-rewrites",
+    "ids": [
+     594,
+     602,
+     903,
+     923,
+     924,
+     928,
+     929
+    ]
+   },
+   "offline": {
+    "594": "NO_LOCAL_CANDIDATE",
+    "598": "CLI_ERROR",
+    "602": "NO_LOCAL_CANDIDATE",
+    "606": "NO_LOCAL_CANDIDATE",
+    "610": "NO_LOCAL_CANDIDATE",
+    "615": "NO_LOCAL_CANDIDATE"
+   }
+  },
+  {
+   "category": "rewrites",
+   "key": "standard",
+   "entry": "workload",
+   "review": "DIRECT_CONTROL_OBSERVED",
+   "boundary": "--soar-rewrite；语义改变、缺字典和不适用分别报告；见离线回放。",
+   "live": {
+    "source": "select-effects",
+    "ids": [
+     9,
+     10
+    ]
+   },
+   "offline": {}
+  },
+  {
+   "category": "rewrites",
+   "key": "mergealter",
+   "entry": "workload",
+   "review": "SINGLE_RULE_REPLAY_OBSERVED",
+   "boundary": "--ordered-ddl 批量预览。",
+   "live": {
+    "source": "mergealter",
+    "ids": [
+     0,
+     1,
+     2
+    ]
+   },
+   "offline": {
+    "633": "CLI_ERROR"
+   }
+  },
+  {
+   "category": "rewrites",
+   "key": "alwaystrue",
+   "entry": "workload",
+   "review": "SINGLE_RULE_REPLAY_OBSERVED",
+   "boundary": "默认保持三值逻辑；显式接受语义时仅离线复现简单 WHERE 比较的字节删除行为。17 个上游输入与独立控制见 fixed-true-controls.json，4 个非等价反例见 dual-mysql/*-fixed-alwaystrue.json。",
+   "live": {
+    "source": "fixed-true",
+    "ids": [
+     453,
+     457,
+     465,
+     485
+    ]
+   },
+   "offline": {
+    "421": "LEXICAL",
+    "425": "NO_LOCAL_CANDIDATE",
+    "429": "NO_LOCAL_CANDIDATE",
+    "433": "LEXICAL",
+    "437": "LEXICAL",
+    "441": "LEXICAL",
+    "445": "LEXICAL",
+    "449": "LEXICAL",
+    "453": "DIFFERENT",
+    "457": "DIFFERENT",
+    "461": "LEXICAL",
+    "465": "DIFFERENT",
+    "469": "LEXICAL",
+    "473": "NO_LOCAL_CANDIDATE",
+    "477": "LEXICAL",
+    "481": "LEXICAL",
+    "485": "DIFFERENT"
+   }
+  },
+  {
+   "category": "rewrites",
+   "key": "countstar",
+   "entry": "workload",
+   "review": "SINGLE_RULE_REPLAY_OBSERVED",
+   "boundary": "元数据专用 analyze；固定输入 329/333 原语句无效，不能算等价改写；独立对照 901/902 区分非空列和可空列（保留列名）。 详见 IMPLEMENTATION.md 的 12 例真库核对。",
+   "live": {
+    "source": "metadata-rewrites",
+    "ids": [
+     329,
+     333,
+     901,
+     902,
+     906,
+     918,
+     919,
+     920,
+     921,
+     922,
+     925,
+     926,
+     927,
+     929
+    ]
+   },
+   "offline": {
+    "329": "NO_LOCAL_CANDIDATE",
+    "333": "NO_LOCAL_CANDIDATE"
+   }
+  },
+  {
+   "category": "rewrites",
+   "key": "innodb",
+   "entry": "workload",
+   "review": "SINGLE_RULE_REPLAY_OBSERVED",
+   "boundary": "--soar-rewrite；语义改变、缺字典和不适用分别报告；见离线回放。",
+   "live": {
+    "source": "ddl-effects",
+    "ids": [
+     "innodb"
+    ]
+   },
+   "offline": {
+    "350": "NO_OUTPUT",
+    "354": "NO_OUTPUT"
+   }
+  },
+  {
+   "category": "rewrites",
+   "key": "autoincrement",
+   "entry": "workload",
+   "review": "SINGLE_RULE_REPLAY_OBSERVED",
+   "boundary": "--soar-rewrite；语义改变、缺字典和不适用分别报告；见离线回放。",
+   "live": {
+    "source": "ddl-effects",
+    "ids": [
+     "autoincrement"
+    ]
+   },
+   "offline": {
+    "371": "NO_OUTPUT",
+    "375": "NO_OUTPUT"
+   }
+  },
+  {
+   "category": "rewrites",
+   "key": "intwidth",
+   "entry": "workload",
+   "review": "SINGLE_RULE_REPLAY_OBSERVED",
+   "boundary": "--soar-rewrite；语义改变、缺字典和不适用分别报告；见离线回放。",
+   "live": {
+    "source": "ddl-effects",
+    "ids": [
+     "intwidth"
+    ]
+   },
+   "offline": {
+    "392": "NO_OUTPUT",
+    "396": "NO_OUTPUT",
+    "400": "NO_OUTPUT",
+    "404": "NO_OUTPUT"
+   }
+  },
+  {
+   "category": "rewrites",
+   "key": "truncate",
+   "entry": "workload",
+   "review": "SINGLE_RULE_REPLAY_OBSERVED",
+   "boundary": "--soar-rewrite；语义改变、缺字典和不适用分别报告；见离线回放。",
+   "live": {
+    "source": "ddl-effects",
+    "ids": [
+     "truncate"
+    ]
+   },
+   "offline": {
+    "703": "LEXICAL"
+   }
+  },
+  {
+   "category": "rewrites",
+   "key": "rmparenthesis",
+   "entry": "workload",
+   "review": "SINGLE_RULE_REPLAY_OBSERVED",
+   "boundary": "--soar-rewrite；语义改变、缺字典和不适用分别报告；见离线回放。",
+   "live": {
+    "source": "select-effects",
+    "ids": [
+     5,
+     6,
+     7,
+     8
+    ]
+   },
+   "offline": {
+    "763": "LEXICAL",
+    "767": "LEXICAL",
+    "771": "LEXICAL",
+    "775": "LEXICAL"
+   }
+  },
+  {
+   "category": "rewrites",
+   "key": "delimiter",
+   "entry": "workload",
+   "review": "DIRECT_CONTROL_OBSERVED",
+   "boundary": "--soar-rewrite；语义改变、缺字典和不适用分别报告；见离线回放。",
+   "live": {
+    "source": "select-effects",
+    "ids": [
+     11,
+     12
+    ]
+   },
+   "offline": {}
+  },
+  {
+   "category": "indexes",
+   "key": "I01",
+   "entry": "workload",
+   "review": "DIRECT_NOENV_INDEX_REPLAY",
+   "boundary": "见 workload-index.csv 与双版本证据；含受限子集。",
+   "catalogOrdinals": [],
+   "dualMysql": [],
+   "offline": "ledger/acceptance-balance.json#noenvIndexReplay"
+  },
+  {
+   "category": "indexes",
+   "key": "I02",
+   "entry": "workload",
+   "review": "DIRECT_NOENV_INDEX_REPLAY",
+   "boundary": "见 workload-index.csv 与双版本证据；含受限子集。",
+   "catalogOrdinals": [],
+   "dualMysql": [],
+   "offline": "ledger/acceptance-balance.json#noenvIndexReplay"
+  },
+  {
+   "category": "indexes",
+   "key": "I03",
+   "entry": "workload",
+   "review": "INDEX_CANDIDATE_BINDING_REPLAY",
+   "boundary": "见 workload-index.csv 与双版本证据；含受限子集。",
+   "catalogOrdinals": [
+    101,
+    102,
+    103,
+    127
+   ],
+   "dualMysql": []
+  },
+  {
+   "category": "indexes",
+   "key": "I04",
+   "entry": "workload",
+   "review": "INDEX_CANDIDATE_BINDING_REPLAY",
+   "boundary": "见 workload-index.csv 与双版本证据；含受限子集。",
+   "catalogOrdinals": [
+    104,
+    105,
+    106,
+    107,
+    108,
+    109
+   ],
+   "dualMysql": []
+  },
+  {
+   "category": "indexes",
+   "key": "I05",
+   "entry": "workload",
+   "review": "INDEX_CANDIDATE_BINDING_REPLAY",
+   "boundary": "见 workload-index.csv 与双版本证据；含受限子集。",
+   "catalogOrdinals": [
+    110,
+    111,
+    112,
+    113,
+    130,
+    136,
+    137,
+    138,
+    139,
+    140,
+    141,
+    142,
+    143,
+    144
+   ],
+   "dualMysql": []
+  },
+  {
+   "category": "indexes",
+   "key": "I06",
+   "entry": "workload",
+   "review": "INDEX_SOURCE_BINDING_REPLAY",
+   "boundary": "物理键按查询块绑定；另含受限的顺序相关 UNION 展示参考（非物理键）。",
+   "catalogOrdinals": [
+    114,
+    115,
+    116,
+    145,
+    146,
+    147,
+    148,
+    149,
+    150,
+    151,
+    152,
+    153,
+    154,
+    155,
+    156,
+    157,
+    158,
+    159,
+    160,
+    161,
+    162,
+    163
+   ],
+   "dualMysql": [
+    "recursive-index"
+   ]
+  },
+  {
+   "category": "indexes",
+   "key": "I07",
+   "entry": "workload",
+   "review": "INDEX_SUFFIX_BINDING_REPLAY",
+   "boundary": "见 workload-index.csv 与双版本证据；含受限子集。",
+   "catalogOrdinals": [
+    117,
+    118,
+    119,
+    123
+   ],
+   "dualMysql": []
+  },
+  {
+   "category": "indexes",
+   "key": "I08",
+   "entry": "workload",
+   "review": "INDEX_SUFFIX_BINDING_REPLAY",
+   "boundary": "见 workload-index.csv 与双版本证据；含受限子集。",
+   "catalogOrdinals": [
+    120,
+    121,
+    122,
+    128,
+    129
+   ],
+   "dualMysql": []
+  },
+  {
+   "category": "indexes",
+   "key": "I09",
+   "entry": "workload",
+   "review": "INDEX_CANDIDATE_BINDING_REPLAY",
+   "boundary": "见 workload-index.csv 与双版本证据；含受限子集。",
+   "catalogOrdinals": [
+    131,
+    132,
+    133,
+    134,
+    135
+   ],
+   "dualMysql": []
+  },
+  {
+   "category": "indexes",
+   "key": "I10",
+   "entry": "workload",
+   "review": "COMPARISON_DOMAIN_TRANSCRIPT_REPLAY",
+   "boundary": "见 workload-index.csv 与双版本证据；含受限子集。",
+   "catalogOrdinals": [],
+   "dualMysql": [
+    "observations:collation",
+    "integration:TemporaryShadowIT"
+   ]
+  },
+  {
+   "category": "indexes",
+   "key": "I11",
+   "entry": "workload",
+   "review": "SAMPLING_TRANSCRIPT_REPLAY",
+   "boundary": "显式有界快照采样；不外推全表。",
+   "catalogOrdinals": [],
+   "dualMysql": [
+    "index-budget:thresholds",
+    "index-budget:unmeasured"
+   ]
+  },
+  {
+   "category": "indexes",
+   "key": "I12",
+   "entry": "workload",
+   "review": "SAMPLING_TRANSCRIPT_REPLAY",
+   "boundary": "双版本固定二进制与打包 workload 核验单列主键、非空唯一、可空唯一、复合唯一。默认不虚报可空列；显式兼容只标记 100% 排名假设；服务器 独立核对 0/1 次统计请求。见 dual-mysql/*-unique-sampling.json。",
+   "catalogOrdinals": [],
+   "dualMysql": [
+    "unique-sampling"
+   ]
+  },
+  {
+   "category": "indexes",
+   "key": "I13",
+   "entry": "workload",
+   "review": "INDEX_WIDTH_TRANSCRIPT_REPLAY",
+   "boundary": "见 workload-index.csv 与双版本证据；含受限子集。",
+   "catalogOrdinals": [],
+   "dualMysql": [
+    "index-budget:ddl"
+   ]
+  },
+  {
+   "category": "indexes",
+   "key": "I14",
+   "entry": "workload",
+   "review": "INDEX_COVERAGE_TRANSCRIPT_REPLAY",
+   "boundary": "见 workload-index.csv 与双版本证据；含受限子集。",
+   "catalogOrdinals": [
+    102,
+    124,
+    125,
+    126,
+    127
+   ],
+   "dualMysql": [
+    "index-budget:installedByFixtureAdmin"
+   ]
+  },
+  {
+   "category": "indexes",
+   "key": "I15",
+   "entry": "workload",
+   "review": "INDEX_NAMES_TRANSCRIPT_REPLAY",
+   "boundary": "避让已占用名；不预留多个新键名字。",
+   "catalogOrdinals": [],
+   "dualMysql": [
+    "index-budget:installedByFixtureAdmin"
+   ]
+  },
+  {
+   "category": "indexes",
+   "key": "I16",
+   "entry": "workload",
+   "review": "INDEX_FORMAT_CALLBACK_REPLAY",
+   "boundary": "见 workload-index.csv 与双版本证据；含受限子集。",
+   "catalogOrdinals": [],
+   "dualMysql": [
+    "index-budget:ddl"
+   ]
+  },
+  {
+   "category": "indexes",
+   "key": "I17",
+   "entry": "workload",
+   "review": "INDEX_INVENTORY_TRANSCRIPT_REPLAY",
+   "boundary": "已存在的严格覆盖须实名复核后才预览；拟建覆盖按 ADD 证据路径给出有序步骤，不生成 DROP。",
+   "catalogOrdinals": [],
+   "dualMysql": [
+    "catalog:schemaIndexReview"
+   ]
+  },
+  {
+   "category": "indexes",
+   "key": "I18",
+   "entry": "workload",
+   "review": "INDEX_INVENTORY_TRANSCRIPT_REPLAY",
+   "boundary": "显式 schema 页，保留每表证据与游标；不跨库，不读取业务行。",
+   "catalogOrdinals": [],
+   "dualMysql": [
+    "catalog:schemaIndexReview",
+    "plan-dispatch:catalogChange"
+   ]
+  },
+  {
+   "category": "indexes",
+   "key": "I19",
+   "entry": "workload",
+   "review": "INDEX_FORMAT_CALLBACK_REPLAY",
+   "boundary": "已按表分组；动态编号的行为等价待验。",
+   "catalogOrdinals": [
+    110,
+    130,
+    135
+   ],
+   "dualMysql": []
+  },
+  {
+   "category": "indexes",
+   "key": "I20",
+   "entry": "workload",
+   "review": "ARCHIVED_DB_NAME_HISTORY_REPLAY",
+   "boundary": "显式 analyze 比对持久表已占用名；有序侧车独立报告条件性冲突。区分名字和列，不向源连接提交 DDL。",
+   "catalogOrdinals": [],
+   "dualMysql": [
+    "catalog:nameHistory",
+    "catalog:nameConflict"
+   ]
+  },
+  {
+   "category": "indexes",
+   "key": "I21",
+   "entry": "workload",
+   "review": "ARCHIVED_DB_CHECKPOINT_REPLAY",
+   "boundary": "有序 DDL 可在指定下标用投影后的列/键审核 SELECT；原文不执行，支持显式快照及部分列/键变更，复杂 DDL、未知类型和无法绑定分别降级。",
+   "catalogOrdinals": [],
+   "dualMysql": [
+    "fixed-soar-virtual",
+    "catalog:intCheckpoints",
+    "catalog:textCheckpoints",
+    "observations:buildErrors"
+   ]
+  },
+  {
+   "category": "dispatch",
+   "key": "P01",
+   "entry": "workload",
+   "review": "PLAN_SCREEN_CALLBACK_REPLAY",
+   "boundary": "见实施记录；含受限子集。",
+   "replay": "planScreenReplay",
+   "dualMysql": "plan-dispatch:cases"
+  },
+  {
+   "category": "dispatch",
+   "key": "P02",
+   "entry": "workload",
+   "review": "PLAN_SCREEN_CALLBACK_REPLAY",
+   "boundary": "见实施记录；含受限子集。",
+   "replay": "planScreenReplay",
+   "dualMysql": "plan-dispatch:cases"
+  },
+  {
+   "category": "dispatch",
+   "key": "P03",
+   "entry": "workload",
+   "review": "PLAN_SCREEN_CALLBACK_REPLAY",
+   "boundary": "见实施记录；含受限子集。",
+   "replay": "planScreenReplay",
+   "dualMysql": "plan-dispatch:cases"
+  },
+  {
+   "category": "dispatch",
+   "key": "P04",
+   "entry": "workload",
+   "review": "PLAN_SCREEN_CALLBACK_REPLAY",
+   "boundary": "见实施记录；含受限子集。",
+   "replay": "planScreenReplay",
+   "dualMysql": "plan-dispatch:cases"
+  },
+  {
+   "category": "dispatch",
+   "key": "P05",
+   "entry": "workload",
+   "review": "PLAN_SCREEN_CALLBACK_REPLAY",
+   "boundary": "见实施记录；含受限子集。",
+   "replay": "planScreenReplay",
+   "dualMysql": "plan-dispatch:cases"
+  },
+  {
+   "category": "dispatch",
+   "key": "P06",
+   "entry": "workload",
+   "review": "FIXED_GLOSSARY_REPLAY",
+   "boundary": "见实施记录；含受限子集。",
+   "replay": "glossaryReplay",
+   "dualMysql": "plan-dispatch:cases"
+  },
+  {
+   "category": "dispatch",
+   "key": "P07",
+   "entry": "workload",
+   "review": "ARCHIVED_SESSION_TRANSCRIPT_REPLAY",
+   "boundary": "见实施记录；含受限子集。",
+   "replay": "sessionReplay",
+   "dualMysql": "plan-dispatch:observed"
+  },
+  {
+   "category": "dispatch",
+   "key": "P08",
+   "entry": "workload",
+   "review": "ARCHIVED_SESSION_TRANSCRIPT_REPLAY",
+   "boundary": "见实施记录；含受限子集。",
+   "replay": "sessionReplay",
+   "dualMysql": "plan-dispatch:observed"
+  },
+  {
+   "category": "dispatch",
+   "key": "P09",
+   "entry": "workload",
+   "review": "PARSER_DISPATCH_REPLAY",
+   "boundary": "固定策略输出有原文位置的 ERR.000/L8；已验证的离线方言限制，不等同完整 TiDB 解析器或实际 MySQL 错误。见 dialect-controls.json。",
+   "replay": "parserDispatchReplay",
+   "dualMysql": null
+  },
+  {
+   "category": "dispatch",
+   "key": "P10",
+   "entry": "workload",
+   "review": "SCRATCH_ERROR_TRANSCRIPT_REPLAY",
+   "boundary": "--ordered-scratch-mysql：仅有序输入中的简单 CREATE / ALTER ADD；真实隔离 MySQL errno、失败下标与清理状态。声明结构推演仍明确为非实错；不复制来源库，不宣称任意 DDL 均可重放。",
+   "replay": "scratchErrorReplay",
+   "dualMysql": "observations:buildErrors"
+  },
+  {
+   "category": "dispatch",
+   "key": "P11",
+   "entry": "workload",
+   "review": "EXPLAIN_FAILURE_STAGE_REPLAY",
+   "boundary": "见实施记录；含受限子集。",
+   "replay": "explainFailureReplay",
+   "dualMysql": "plan-dispatch:explainErrors"
+  },
+  {
+   "category": "dispatch",
+   "key": "P12",
+   "entry": "workload",
+   "review": "INDEX_INVENTORY_TRANSCRIPT_REPLAY",
+   "boundary": "字典列表或 SHOW INDEX 读取失败标 ERR.003；双版本管理员改名夹具验证 1146 与同页结果保留。",
+   "replay": "indexInventoryReplay",
+   "dualMysql": "plan-dispatch:visiblePage + catalogChange (real 1146 after fixture admin rename, in-process CLI)"
+  },
+  {
+   "category": "dispatch",
+   "key": "P13",
+   "entry": "workload",
+   "review": "OWNED_SESSION_OBSERVATION_REPLAY",
+   "boundary": "仅已准入的 compare 预热，不执行写语句。",
+   "replay": "ownedObservationReplay",
+   "dualMysql": "observations:profiling"
+  },
+  {
+   "category": "dispatch",
+   "key": "P14",
+   "entry": "workload",
+   "review": "OWNED_SESSION_OBSERVATION_REPLAY",
+   "boundary": "仅普通 EXPLAIN trace。",
+   "replay": "ownedObservationReplay",
+   "dualMysql": "catalog:trace"
+  },
+  {
+   "category": "dispatch",
+   "key": "P15",
+   "entry": "workload",
+   "review": "IGNORE_BLACKLIST_REPLAY",
+   "boundary": "见实施记录；含受限子集。",
+   "replay": "ignoreBlacklistReplay",
+   "dualMysql": null
+  },
+  {
+   "category": "dispatch",
+   "key": "P16",
+   "entry": "workload",
+   "review": "CONFLICT_SET_REPLAY",
+   "boundary": "见实施记录；含受限子集。",
+   "replay": "conflictReplay",
+   "dualMysql": null
+  },
+  {
+   "category": "dispatch",
+   "key": "P17",
+   "entry": "workload",
+   "review": "THRESHOLD_AND_DDL_POLICY_REPLAY",
+   "boundary": "仅文档所列配置子集。",
+   "replay": "ddlPolicyReplay",
+   "dualMysql": "plan-dispatch:settings (plan options only)"
+  },
+  {
+   "category": "dispatch",
+   "key": "P18",
+   "entry": "workload",
+   "review": "REGISTERED_STEP_ORDER_REPLAY",
+   "boundary": "见实施记录；含受限子集。",
+   "replay": "stepOrderReplay",
+   "dualMysql": null
+  },
+  {
+   "category": "dispatch",
+   "key": "P19",
+   "entry": "workload",
+   "review": "DIRECT_GROUP_CALLBACK_REPLAY",
+   "boundary": "独立离线 --direct-groupbyconst；21 个固定回调对照及双版本空输入反例。不是注册规则；不宣告任意字面量语法或格式完全一致。",
+   "replay": "directGroupReplay",
+   "dualMysql": "observations:groupPreview (fixture admin checks empty input)"
+  }
+ ]
+}

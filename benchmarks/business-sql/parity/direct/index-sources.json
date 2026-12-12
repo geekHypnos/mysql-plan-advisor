@@ -1,0 +1,111 @@
+[
+ {
+  "case": "self-aliases",
+  "sql": "select x.a from t x,t y where x.a=1 and y.b=2",
+  "sources": [
+   "t"
+  ],
+  "sourceBindings": {
+   "a": [
+    [
+     0,
+     "x"
+    ]
+   ],
+   "b": [
+    [
+     0,
+     "y"
+    ]
+   ]
+  }
+ },
+ {
+  "case": "self-same-key",
+  "sql": "select x.a from t x,t y where x.a=1 and y.a=2",
+  "sources": [
+   "t"
+  ],
+  "sourceBindings": {
+   "a": [
+    [
+     0,
+     "x"
+    ],
+    [
+     0,
+     "y"
+    ]
+   ]
+  }
+ },
+ {
+  "case": "correlated",
+  "sql": "select x.a from t x where x.a=1 and exists(select y.a from t y where y.a=x.a and y.b=2)",
+  "sources": [
+   "t"
+  ],
+  "sourceBindings": {
+   "a": [
+    [
+     0,
+     "x"
+    ]
+   ],
+   "b": [
+    [
+     1,
+     "y"
+    ]
+   ]
+  }
+ },
+ {
+  "case": "union-alias-reuse",
+  "sql": "select x.a from t x where x.a=1 union all select x.a from t x where x.b=2",
+  "sources": [
+   "t"
+  ],
+  "sourceBindings": {
+   "a": [
+    [
+     0,
+     "x"
+    ]
+   ],
+   "b": [
+    [
+     1,
+     "x"
+    ]
+   ]
+  }
+ },
+ {
+  "case": "union-same-key",
+  "sql": "select x.a from t x where x.a=1 union all select x.a from t x where x.a=2",
+  "sources": [
+   "t"
+  ],
+  "sourceBindings": {
+   "a": [
+    [
+     0,
+     "x"
+    ],
+    [
+     1,
+     "x"
+    ]
+   ]
+  }
+ },
+ {
+  "case": "ambiguous",
+  "sql": "select x.a from t x,t y where a=1",
+  "sources": [
+   "t"
+  ],
+  "sourceBindings": {}
+ }
+]

@@ -18,24 +18,35 @@ final class ComparisonReview {
             // One finding per predicate. A mixed list is not classified by its first element.
             if(values.stream().allMatch(ComparisonLiteral::listMember))
                 for(var v:values)if(literal(in,fact.block(),cols.get(c),v,out,mode))break;
-        }else if(p instanceof BinaryExpression b && (p instanceof EqualsTo || p instanceof NotEqualsTo || p instanceof MinorThan ||
+        }else if(p instanceof BinaryExpression b && (p instanceof EqualsTo || p instanceof CosineSimilarity || p instanceof NotEqualsTo || p instanceof MinorThan ||
                 p instanceof MinorThanEquals || p instanceof GreaterThan || p instanceof GreaterThanEquals)){
             Expression left=b.getLeftExpression(),right=b.getRightExpression();
             if(left instanceof Column l && right instanceof Column r){
-                var a=cols.get(l);var z=cols.get(r);
-                if(a==null || z==null || a.type().equals(z.type()) && !a.text().conflicts(z.text()))return;
-                var evidence=new ArrayList<Evidence>();
-                pair(evidence,l,r,"Type",a.type(),z.type());
-                if(MetadataReader.TextDomain.different(a.text().charset(),z.text().charset()))
-                    pair(evidence,l,r,"Charset",a.text().charset(),z.text().charset());
-                if(MetadataReader.TextDomain.different(a.text().collation(),z.text().collation()))
-                    pair(evidence,l,r,"Collation",a.text().collation(),z.text().collation());
-                evidence.add(Evidence.sql(ParsedQuery.span(b),"blockId",fact.block(),"block"));
-                out.add(new Finding("ARG.003",Finding.Severity.INFO,"比较两侧列的类型、字符集或排序规则不一致。",
-                        evidence,"核对业务比较语义和 EXPLAIN。定义不同不等于索引失效；不自动补 CAST 或 COLLATE。"));
+                columns(l,r,cols.get(l),cols.get(r),ParsedQuery.span(b),fact.block(),out);
             }else if(left instanceof Column c)literal(b,fact.block(),cols.get(c),right,out,mode);
             else if(right instanceof Column c)literal(b,fact.block(),cols.get(c),left,out,mode);
         }
+    }
+    // USING has two input bindings but only one written identifier. Never resolve its merged output instead.
+    static void inspectUsing(QueryFacts facts,MetadataReader meta,List<Finding> out){
+        for(var key:facts.usingKeys()){
+            var l=key.left();var r=key.right();
+            if(l==null || r==null)continue;
+            columns(l.node(),r.node(),meta.boundColumn(l),meta.boundColumn(r),ParsedQuery.span(l.node()),l.block(),out);
+        }
+    }
+    private static void columns(Column l,Column r,MetadataReader.BoundColumn a,MetadataReader.BoundColumn z,
+                                Evidence.Span predicate,int block,List<Finding> out){
+        if(a==null || z==null || a.type().equals(z.type()) && !a.text().conflicts(z.text()))return;
+        var evidence=new ArrayList<Evidence>();
+        pair(evidence,l,r,"Type",a.type(),z.type());
+        if(MetadataReader.TextDomain.different(a.text().charset(),z.text().charset()))
+            pair(evidence,l,r,"Charset",a.text().charset(),z.text().charset());
+        if(MetadataReader.TextDomain.different(a.text().collation(),z.text().collation()))
+            pair(evidence,l,r,"Collation",a.text().collation(),z.text().collation());
+        evidence.add(Evidence.sql(predicate,"blockId",block,"block"));
+        out.add(new Finding("ARG.003",Finding.Severity.INFO,"比较两侧列的类型、字符集或排序规则不一致。",
+                evidence,"核对业务比较语义和 EXPLAIN。定义不同不等于索引失效；不自动补 CAST 或 COLLATE。"));
     }
     private static void pair(List<Evidence> out,Column left,Column right,String key,String a,String b){
         out.add(Evidence.sql(ParsedQuery.span(left),"left"+key,a,"metadata"));

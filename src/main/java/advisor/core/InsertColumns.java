@@ -2,6 +2,9 @@ package advisor.core;
 
 import java.sql.*;
 import java.util.List;
+import java.util.Optional;
+import advisor.core.StatementRewriteSequence.Step;
+import static advisor.core.StatementRewriteSequence.Rule.*;
 import net.sf.jsqlparser.parser.Token;
 import net.sf.jsqlparser.statement.insert.Insert;
 import net.sf.jsqlparser.schema.Table;
@@ -30,6 +33,10 @@ final class InsertColumns {
         if(sql==null || sql.contains("/*!") || sql.contains("/*+"))throw unsupported();
         Statement stmt=OfflineInput.single(sql);
         var t=target(stmt);
+        int start=sourceStart(sql,stmt,t);
+        return StarExpansion.expandBody(borrowed,sql,start,t.source(),t.namedColumns());
+    }
+    private static int sourceStart(String sql,Statement stmt,Target t){
         if(t.source()==null || t.source() instanceof Values)throw unsupported();
         var name=t.table().getFullyQualifiedName();
         if(!name.matches("[A-Za-z_][A-Za-z_0-9]*(\\.[A-Za-z_][A-Za-z_0-9]*)?"))throw unsupported();
@@ -57,7 +64,44 @@ final class InsertColumns {
         if(!is(tok,"SELECT") && !is(tok,"("))throw unsupported();
         int start=tok.absoluteBegin-1;
         if(!SelectGuard.tokens(sql.substring(0,start)).equals(SelectGuard.tokens(head)))throw unsupported();
-        return StarExpansion.expandBody(borrowed,sql,start,t.source(),t.namedColumns());
+        return start;
+    }
+    // One parsed INSERT/REPLACE and one request-local metadata cache. A source
+    // edit is strictly after the target; its original target span stays valid.
+    static MysqlAdvisor.PreparedLocalSteps prepareLocalProjection(String sql,boolean includeTarget){
+        if(sql==null || sql.contains("/*!") || sql.contains("/*+"))throw unsupported();
+        var stmt=OfflineInput.single(sql);
+        var target=target(stmt);
+        var table=target.table();
+        if(!MetadataReader.validName(table.getName()) || !table.getName().equals(table.getFullyQualifiedName()))throw unsupported();
+        String noStar="当前投影没有需要展开的星号。";
+        if(target.source() instanceof Values){
+            if(!includeTarget)throw unsupported();
+            var single=prepareTarget(sql,target,null,true,true);
+            return c->List.of(new Step(STAR_TO_COLUMNS,sql,Optional.empty(),noStar),
+                    new Step(INSERT_COLUMNS,sql,Optional.of(single.build(c)),""));
+        }
+        int start=sourceStart(sql,stmt,target);
+        var location=OfflineInput.fragment(sql,table);
+        var source=StarExpansion.prepareLocalBody(sql,start,target.source());
+        return c->{
+            var metadata=new StarExpansion.Metadata(c);
+            metadata.confirm(table);
+            var projection=source.resolve(metadata);
+            int width=projection.width();
+            if(target.namedColumns()>0){
+                if(width!=target.namedColumns())throw new IllegalArgumentException("展开后的来源列数与显式目标列数不一致。");
+            }else if(metadata.columns(table).size()!=width)
+                throw new IllegalArgumentException("来源列数与当前会话可见的目标列数不一致。");
+            var expanded=projection.expanded();
+            var first=new Step(STAR_TO_COLUMNS,sql,expanded,expanded.isPresent()?"":noStar);
+            if(!includeTarget)return List.of(first);
+            var input=expanded.map(OfflineSqlCandidate::candidateSql).orElse(sql);
+            var second=target.namedColumns()>0?
+                    new Step(INSERT_COLUMNS,input,Optional.empty(),"已显式指定目标列清单。"):
+                    new Step(INSERT_COLUMNS,input,Optional.of(nameTarget(input,target,location,null,width,metadata)),"");
+            return List.of(first,second);
+        };
     }
     static OfflineSqlCandidate previewPrefix(Connection borrowed,String sql,List<String> intended) throws SQLException {
         if(intended==null || intended.isEmpty())throw new IllegalArgumentException("须明确提供按来源位置排列的目标列。");
@@ -68,28 +112,47 @@ final class InsertColumns {
         return build(borrowed,sql,names,false);
     }
     private static OfflineSqlCandidate build(Connection borrowed,String sql,List<String> prefix,boolean resolveSource) throws SQLException {
+        return prepare(sql,prefix,resolveSource,false).build(borrowed);
+    }
+    static MysqlAdvisor.PreparedLocalRewrite prepareLocal(String sql){return prepare(sql,null,true,true);}
+    private static MysqlAdvisor.PreparedLocalRewrite prepare(String sql,List<String> prefix,boolean resolveSource,boolean localOnly){
         if(sql==null || sql.contains("/*!") || sql.contains("/*+"))throw unsupported();
-        var target=target(OfflineInput.single(sql));
+        return prepareTarget(sql,target(OfflineInput.single(sql)),prefix,resolveSource,localOnly);
+    }
+    private static MysqlAdvisor.PreparedLocalRewrite prepareTarget(String sql,Target target,List<String> prefix,boolean resolveSource,boolean localOnly){
         if(target.namedColumns()!=0)throw unsupported();
         var table=target.table();
+        if(localOnly && (!MetadataReader.validName(table.getName()) || !table.getName().equals(table.getFullyQualifiedName())))throw unsupported();
         var location=OfflineInput.fragment(sql,table);
         if(!location.value().equals(table.getFullyQualifiedName()) ||
                 !table.getFullyQualifiedName().matches("[A-Za-z_][A-Za-z_0-9]*(\\.[A-Za-z_][A-Za-z_0-9]*)?"))throw unsupported();
         if(!sql.substring(0,location.span().start()).matches("(?i)\\s*"+target.verb()+"\\s+INTO\\s+"))throw unsupported();
         var token=table.getASTNode().jjtGetLastToken().next;
-        var metadata=new StarExpansion.Metadata(borrowed);
-        int width;
-        if(target.source() instanceof Values && is(token,"VALUES"))width=literalRowWidth(token.next,false);
-        else if(target.source()!=null && (is(token,"SELECT") || is(token,"("))){
-            // Validate the entire suffix, not just the parser's source node: a write modifier
-            // or an unbound parameter must fail before even the read-only target lookup.
+        StarExpansion.PreparedWidth sourceWidth;
+        if(target.source() instanceof Values && is(token,"VALUES")){
+            int known=literalRowWidth(token.next,false);sourceWidth=m->known;
+        }else if(target.source()!=null && (is(token,"SELECT") || is(token,"("))){
             String suffix=sql.substring(token.absoluteBegin-1);
-            width=resolveSource?StarExpansion.sourceWidth(sql,suffix,target.source(),metadata):
-                    SelectGuard.dmlSourceWidth(suffix,target.source(),true);
-            if(width<1)throw unsupported();
+            if(localOnly)sourceWidth=StarExpansion.prepareLocalWidth(sql,suffix,target.source());
+            else if(resolveSource)sourceWidth=m->StarExpansion.sourceWidth(sql,suffix,target.source(),m);
+            else{
+                int known=SelectGuard.dmlSourceWidth(suffix,target.source(),true);
+                if(known<1)throw unsupported();
+                sourceWidth=m->known;
+            }
         }else throw unsupported();
+        return borrowed->{
+            var metadata=new StarExpansion.Metadata(borrowed);
+            if(localOnly)metadata.confirm(table);
+            int width=sourceWidth.resolve(metadata);
+            return nameTarget(sql,target,location,prefix,width,metadata);
+        };
+    }
+    private static OfflineSqlCandidate nameTarget(String sql,Target target,Evidence location,List<String> prefix,
+                                                   int width,StarExpansion.Metadata metadata)throws SQLException{
+        if(width<1)throw unsupported();
         if(prefix!=null && width!=prefix.size())throw new IllegalArgumentException("来源列数与明确指定的目标列数不一致。");
-        var visible=metadata.columns(table);
+        var visible=metadata.columns(target.table());
         var columns=visible;
         if(prefix==null){
             if(visible.size()!=width)throw new IllegalArgumentException("来源列数与当前会话可见的目标列数不一致。");

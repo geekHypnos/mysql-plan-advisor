@@ -20,6 +20,36 @@ class CountStarTest {
         assertEquals(java.util.List.of("SHOW CREATE TABLE `db`.`t`","SELECT `id` FROM `db`.`t` LIMIT 0"),fixture.calls);
         assertEquals(4,fixture.closed);
     }
+    @Test void nullableKeyProvenBySameBlockAfterJoinFilter()throws SQLException{
+        fixture.nullability=ResultSetMetaData.columnNullable;
+        String sql="SELECT COUNT(r.id) n, COUNT(l.id) m FROM t l LEFT JOIN t r ON l.id=r.id "+
+                "WHERE (r.id IS NOT NULL) AND (l.id=2 OR l.id=3)";
+        var result=sdk.rewriteCountStar(fixture.connection("id"),sql);
+        assertEquals(sql.replace("COUNT(r.id)","COUNT(*)"),result.candidateSql());
+        assertEquals(List.of("r.id","r.id IS NOT NULL"),result.evidence().stream().map(Evidence::value).toList());
+        assertEquals(List.of("SHOW CREATE TABLE `t`","SELECT `id` FROM `t` LIMIT 0"),fixture.calls);
+    }
+    @Test void unqualifiedSingleTableFilterIsBoundToTheSameCountColumn()throws SQLException{
+        String sql="SELECT COUNT(x.id) n FROM t x WHERE id IS NOT NULL";
+        fixture.nullability=ResultSetMetaData.columnNullableUnknown;
+        assertEquals(sql.replace("COUNT(x.id)","COUNT(*)"),sdk.rewriteCountStar(fixture.connection("id"),sql).candidateSql());
+    }
+    @ParameterizedTest @ValueSource(strings={"WHERE l.id IS NOT NULL","WHERE r.id IS NULL",
+            "WHERE r.id IS NOT NULL OR l.id=2","AND r.id IS NOT NULL"})
+    void otherAliasOrOnOrDisjunctionCannotProveCount(String suffix){
+        String sql="SELECT COUNT(r.id) n FROM t l LEFT JOIN t r ON l.id=r.id "+suffix;
+        assertThrows(IllegalArgumentException.class,()->sdk.rewriteCountStar(fixture.connection("id"),sql));
+        assertTrue(fixture.calls.isEmpty());
+    }
+    @Test void requiredFilterDoesNotLeakAcrossUnionOrAuthorizeTemporaryTables()throws SQLException{
+        fixture.nullability=ResultSetMetaData.columnNullable;
+        String a="SELECT COUNT(x.id) n FROM t x WHERE x.id IS NOT NULL";
+        String b=" UNION ALL SELECT COUNT(x.id) n FROM t x";
+        assertEquals(a.replace("COUNT(x.id)","COUNT(*)")+b,sdk.rewriteCountStar(fixture.connection("id"),a+b).candidateSql());
+        fixture.temporary=true;fixture.calls.clear();
+        assertThrows(IllegalArgumentException.class,()->sdk.rewriteCountStar(fixture.connection("id"),a));
+        assertEquals(List.of("SHOW CREATE TABLE `t`"),fixture.calls);
+    }
     @Test void refusesNullableAndUnknown(){
         for(var n:new int[]{ResultSetMetaData.columnNullable,ResultSetMetaData.columnNullableUnknown}){
             fixture.nullability=n;
@@ -105,5 +135,32 @@ class CountStarTest {
     @Test void tempShadow(){fixture.temporary=true;
         assertThrows(IllegalArgumentException.class,()->sdk.rewriteCountStar(fixture.connection("id"),"select count(id) n from t"));
         assertEquals(1,fixture.calls.size());
+    }
+    @Test void localCountConfirmsEvenUncountedTablesAndSharesMetadataAcrossUnionBranches()throws Exception{
+        String sql="SELECT COUNT(l.id) AS n,COUNT(r.id) AS m FROM t l LEFT JOIN u r ON l.id=r.id "+
+                "UNION ALL SELECT id,id FROM v";
+        var prepared=sdk.prepareLocalRewriteMetadata(sql,StatementRewriteSequence.Rule.COUNT_STAR).orElseThrow();
+        fixture.nullability=ResultSetMetaData.columnNoNulls;
+        for(String table:List.of("u","v")){
+            fixture.calls.clear();fixture.shadowed="SHOW CREATE TABLE `"+table+"`";
+            assertThrows(IllegalArgumentException.class,()->prepared.build(fixture.connection("id")));
+            assertTrue(fixture.calls.contains(fixture.shadowed));
+            assertFalse(fixture.calls.stream().anyMatch(q->q.startsWith("SELECT")));
+        }
+        fixture.calls.clear();fixture.shadowed=null;
+        var candidate=prepared.build(fixture.connection("id"));
+        assertEquals(sql.replace("COUNT(l.id)","COUNT(*)"),candidate.candidateSql());
+        assertEquals(List.of("SHOW CREATE TABLE `t`","SHOW CREATE TABLE `u`","SHOW CREATE TABLE `v`",
+                "SELECT `id` FROM `t` LIMIT 0"),fixture.calls);
+    }
+    @Test void localCountProofDoesNotCrossUnionEvenWhenTheTableAndAliasRepeat()throws Exception{
+        String first="SELECT COUNT(x.id) n FROM t x WHERE x.id IS NOT NULL";
+        String second="SELECT COUNT(x.id) n FROM t x WHERE x.id IS NULL";
+        var prepared=sdk.prepareLocalRewriteMetadata(first+" UNION ALL "+second,StatementRewriteSequence.Rule.COUNT_STAR).orElseThrow();
+        fixture.nullability=ResultSetMetaData.columnNullable;
+        var result=prepared.build(fixture.connection("id"));
+        assertEquals(first.replace("COUNT(x.id)","COUNT(*)")+" UNION ALL "+second,result.candidateSql());
+        assertEquals(List.of("x.id","x.id IS NOT NULL"),result.evidence().stream().map(Evidence::value).toList());
+        assertEquals(List.of("SHOW CREATE TABLE `t`","SELECT `id` FROM `t` LIMIT 0"),fixture.calls);
     }
 }

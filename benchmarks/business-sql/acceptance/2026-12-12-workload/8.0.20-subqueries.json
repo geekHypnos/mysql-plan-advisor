@@ -1,0 +1,428 @@
+{
+  "mysql": "8.0.20",
+  "jarSha256": "d2926b075ed0ad5d5eb820767f355e48556c2a5b811ff707cbb21b521ea2b2b8",
+  "cases": [
+    {
+      "line": 1,
+      "verification": "REWRITE_METADATA_ONLY",
+      "checkedSameLabelsTypesRows": true,
+      "fixedErrno": 0,
+      "original": [
+        [
+          1,
+          null
+        ]
+      ],
+      "fixed": [
+        [
+          1,
+          null
+        ],
+        [
+          1,
+          null
+        ]
+      ]
+    },
+    {
+      "line": 2,
+      "verification": "REWRITE_METADATA_ONLY",
+      "checkedSameLabelsTypesRows": true,
+      "fixedErrno": 1054,
+      "original": []
+    },
+    {
+      "line": 3,
+      "verification": "REWRITE_METADATA_ONLY",
+      "checkedSameLabelsTypesRows": true,
+      "fixedErrno": 0,
+      "original": [
+        [
+          2,
+          null
+        ],
+        [
+          null,
+          null
+        ]
+      ],
+      "fixed": [
+        [
+          2,
+          null
+        ],
+        [
+          null,
+          null
+        ]
+      ]
+    },
+    {
+      "line": 4,
+      "verification": "REWRITE_METADATA_ONLY",
+      "checkedSameLabelsTypesRows": true,
+      "fixedErrno": 0,
+      "original": [
+        [
+          1
+        ]
+      ],
+      "fixed": [
+        [
+          1
+        ],
+        [
+          1
+        ]
+      ]
+    },
+    {
+      "line": 5,
+      "verification": "REWRITE_METADATA_ONLY",
+      "checkedSameLabelsTypesRows": true,
+      "fixedErrno": 0,
+      "original": [
+        [
+          1
+        ]
+      ],
+      "fixed": [
+        [
+          1
+        ],
+        [
+          1
+        ]
+      ]
+    },
+    {
+      "line": 6,
+      "verification": "REWRITE_METADATA_ONLY",
+      "checkedSameLabelsTypesRows": true,
+      "fixedErrno": 0,
+      "original": [
+        [
+          1,
+          null
+        ]
+      ],
+      "fixed": [
+        [
+          1,
+          null
+        ],
+        [
+          1,
+          null
+        ]
+      ]
+    },
+    {
+      "line": 7,
+      "verification": "REWRITE_METADATA_ONLY",
+      "checkedSameLabelsTypesRows": true,
+      "fixedErrno": 0,
+      "original": [
+        [
+          1
+        ]
+      ],
+      "fixed": [
+        [
+          1
+        ],
+        [
+          1
+        ]
+      ]
+    },
+    {
+      "line": 8,
+      "verification": "REWRITE_METADATA_ONLY",
+      "checkedSameLabelsTypesRows": true,
+      "fixedErrno": 0,
+      "original": [
+        [
+          1
+        ]
+      ],
+      "fixed": [
+        [
+          1
+        ]
+      ]
+    },
+    {
+      "line": 9,
+      "verification": "REWRITE_METADATA_ONLY",
+      "checkedSameLabelsTypesRows": true,
+      "fixedErrno": 0,
+      "original": [],
+      "fixed": []
+    },
+    {
+      "line": 10,
+      "verification": "REWRITE_METADATA_ONLY",
+      "checkedSameLabelsTypesRows": true,
+      "fixedErrno": 1052,
+      "original": []
+    },
+    {
+      "line": 11,
+      "verification": "REWRITE_METADATA_ONLY",
+      "checkedSameLabelsTypesRows": true,
+      "fixedErrno": 1052,
+      "original": []
+    },
+    {
+      "line": 12,
+      "verification": "REWRITE_METADATA_ONLY",
+      "checkedSameLabelsTypesRows": true,
+      "fixedErrno": 0,
+      "original": [
+        [
+          1
+        ]
+      ],
+      "fixed": [
+        [
+          1
+        ],
+        [
+          1
+        ]
+      ]
+    },
+    {
+      "line": 13,
+      "verification": "REWRITE_METADATA_ONLY",
+      "checkedSameLabelsTypesRows": true,
+      "fixedErrno": 1052,
+      "original": [
+        [
+          1
+        ]
+      ]
+    },
+    {
+      "line": 14,
+      "verification": "REWRITE_METADATA_ONLY",
+      "checkedSameLabelsTypesRows": true,
+      "fixedErrno": 1052,
+      "original": [
+        [
+          1
+        ]
+      ]
+    },
+    {
+      "line": 15,
+      "verification": "REWRITE_METADATA_ONLY",
+      "checkedSameLabelsTypesRows": true,
+      "fixedErrno": 0,
+      "original": [
+        [
+          1
+        ]
+      ],
+      "fixed": [
+        [
+          1
+        ],
+        [
+          1
+        ]
+      ]
+    },
+    {
+      "line": 16,
+      "verification": "REWRITE_METADATA_ONLY",
+      "checkedSameLabelsTypesRows": true,
+      "fixedErrno": 0,
+      "original": [
+        [
+          1
+        ]
+      ],
+      "fixed": [
+        [
+          1
+        ],
+        [
+          1
+        ]
+      ]
+    },
+    {
+      "line": 17,
+      "verification": "REWRITE_METADATA_ONLY",
+      "checkedSameLabelsTypesRows": true,
+      "fixedErrno": 0,
+      "original": [
+        [
+          1
+        ]
+      ],
+      "fixed": [
+        [
+          1
+        ],
+        [
+          1
+        ]
+      ]
+    },
+    {
+      "line": 18,
+      "verification": "REWRITE_METADATA_ONLY",
+      "checkedSameLabelsTypesRows": true,
+      "fixedErrno": 1054,
+      "original": [
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          null
+        ]
+      ]
+    },
+    {
+      "line": 19,
+      "verification": "ANALYZE_ONLY",
+      "checkedSameLabelsTypesRows": true,
+      "fixedErrno": 0,
+      "original": [
+        [
+          1,
+          null
+        ]
+      ],
+      "fixed": [
+        [
+          1,
+          null
+        ]
+      ]
+    },
+    {
+      "line": 20,
+      "verification": "REWRITE_METADATA_ONLY",
+      "checkedSameLabelsTypesRows": true,
+      "fixedErrno": 1054,
+      "original": [
+        [
+          1
+        ]
+      ]
+    },
+    {
+      "line": 21,
+      "verification": "REWRITE_METADATA_ONLY",
+      "checkedSameLabelsTypesRows": true,
+      "fixedErrno": 1054,
+      "original": []
+    },
+    {
+      "line": 22,
+      "verification": "REWRITE_METADATA_ONLY",
+      "checkedSameLabelsTypesRows": true,
+      "fixedErrno": 0,
+      "original": [],
+      "fixed": []
+    },
+    {
+      "line": 23,
+      "verification": "REWRITE_METADATA_ONLY",
+      "checkedSameLabelsTypesRows": true,
+      "fixedErrno": 1052,
+      "original": []
+    },
+    {
+      "line": 24,
+      "verification": "REWRITE_METADATA_ONLY",
+      "checkedSameLabelsTypesRows": true,
+      "fixedErrno": 0,
+      "original": [],
+      "fixed": []
+    },
+    {
+      "line": 25,
+      "verification": "REWRITE_METADATA_ONLY",
+      "checkedSameLabelsTypesRows": true,
+      "fixedErrno": 0,
+      "original": [
+        [
+          1
+        ]
+      ],
+      "fixed": [
+        [
+          1
+        ],
+        [
+          1
+        ]
+      ]
+    },
+    {
+      "line": 26,
+      "verification": "REWRITE_METADATA_ONLY",
+      "checkedSameLabelsTypesRows": true,
+      "fixedErrno": 0,
+      "original": [
+        [
+          1
+        ]
+      ],
+      "fixed": [
+        [
+          1
+        ],
+        [
+          1
+        ]
+      ]
+    },
+    {
+      "line": 27,
+      "verification": "REWRITE_METADATA_ONLY",
+      "checkedSameLabelsTypesRows": true,
+      "fixedErrno": 1052,
+      "original": []
+    },
+    {
+      "line": 28,
+      "verification": "REWRITE_METADATA_ONLY",
+      "checkedSameLabelsTypesRows": true,
+      "fixedErrno": 0,
+      "original": [
+        [
+          1
+        ]
+      ],
+      "fixed": [
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          2
+        ],
+        [
+          null
+        ],
+        [
+          null
+        ]
+      ]
+    }
+  ]
+}

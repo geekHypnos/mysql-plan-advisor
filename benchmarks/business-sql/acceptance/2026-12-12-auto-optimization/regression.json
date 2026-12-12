@@ -1,0 +1,44 @@
+{
+  "commit": "c12ae96ca63adac5eda38ca07b6d0fdf33a8552b",
+  "soarSha256": "a07b4750e2b5f9a650b8876f98eaa4787ebd4bfabdc60e520124ec157bc1469c",
+  "jarSha256": "864d9ea6b4a6e4491312d33a24d88a3d12222d1b9f111e001f639a99e9bd08f3",
+  "liveMysql": false,
+  "corpora": {
+    "membership": {
+      "matched": 103,
+      "reportSha256": "66b706ae45dc81ac1be748ddfacb51a631ba0689bd40cdd4415bee83a8a39faf"
+    },
+    "aliases": {
+      "matched": 52,
+      "reportSha256": "7a331f108e21c2f67f5d8332b9d5aba886ae446ac0a3ede57b54fea6313790ef"
+    },
+    "registry": {
+      "matched": 125,
+      "reportSha256": "14985b950e4aaecaf2ee4e25b4547b15283331a3faaccda7ce7504b4e27e1313"
+    },
+    "grammar": {
+      "matched": 113,
+      "reportSha256": "5db5003d2d3b355e61bf797751fb450b15100938a35c45a6674cbebbeaea0f08"
+    },
+    "statements": {
+      "matched": 103,
+      "reportSha256": "9f10ef28b74ee089d0c06117ef28100255573a9854750be56f27f6c846a8a4d3"
+    },
+    "rewrite-inputs": {
+      "matched": 107,
+      "reportSha256": "6197eff480704f71a7c246a5aadf2b1252088f7e4dc14f1c8df3dde9671f9a2f"
+    },
+    "index-inputs": {
+      "matched": 85,
+      "reportSha256": "3989e54cd1b56e12b69f7d30c75df4e04d646676a1baff9043fde97154bcbd34"
+    }
+  },
+  "heuristic": {
+    "matched": 349,
+    "reportSha256": "a4a4c05920a67e51148b3ce49ea4f4db6ed7560aa350914f3a8a2659c8030587"
+  },
+  "isolated": {
+    "pairs": 116,
+    "reportSha256": "7954a899107eb0b98fc2cd0a81a1d9a010487d0bbcd2d100a2f79229fa29193f"
+  }
+}

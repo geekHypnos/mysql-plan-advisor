@@ -1,0 +1,1745 @@
+{
+ "commit": "c12ae96ca63adac5eda38ca07b6d0fdf33a8552b",
+ "archiveSha256": "6ceedf9131802e8c9ead51996caf7876217a2db3a83e069321ca8b7d724898c6",
+ "probeSha256": "9ad13139199b239c4bc7e2d1f7e4111d60a9c52f6ff23cb2a6d617272513622c",
+ "isolatedSha256": "c816b490e8e427888f6cfbea12f96308ca32fc1bf8952b4b1eaf5cc39ca462fa",
+ "jarSha256": "2c67a0f468a53f1a81dd57fb536558cc269854cab07cb0bb15a78dd105889cd2",
+ "repeatSha256": [
+  "3fc8b07626887bb5d8e49e4605f790cdd162af984edf2958ddacaf6e5cd07400",
+  "3fc8b07626887bb5d8e49e4605f790cdd162af984edf2958ddacaf6e5cd07400"
+ ],
+ "nonzeroPositions": 12,
+ "parseErrors": [
+  "KEY.010",
+  "RES.008",
+  "ALI.002",
+  "TBL.003",
+  "TBL.007"
+ ],
+ "callbacks": [
+  {
+   "code": "ALT.001",
+   "parseError": false,
+   "position": 0,
+   "requested": "ALT.001",
+   "severity": "L4"
+  },
+  {
+   "code": "OK",
+   "parseError": false,
+   "position": 0,
+   "requested": "ALT.001",
+   "severity": "L0"
+  },
+  {
+   "code": "ALT.003",
+   "parseError": false,
+   "position": 14,
+   "requested": "ALT.003",
+   "severity": "L0"
+  },
+  {
+   "code": "OK",
+   "parseError": false,
+   "position": 0,
+   "requested": "ALT.003",
+   "severity": "L0"
+  },
+  {
+   "code": "ALT.004",
+   "parseError": false,
+   "position": 0,
+   "requested": "ALT.004",
+   "severity": "L0"
+  },
+  {
+   "code": "OK",
+   "parseError": false,
+   "position": 0,
+   "requested": "ALT.004",
+   "severity": "L0"
+  },
+  {
+   "code": "ARG.001",
+   "parseError": false,
+   "position": 0,
+   "requested": "ARG.001",
+   "severity": "L4"
+  },
+  {
+   "code": "OK",
+   "parseError": false,
+   "position": 0,
+   "requested": "ARG.001",
+   "severity": "L0"
+  },
+  {
+   "code": "ARG.002",
+   "parseError": false,
+   "position": 0,
+   "requested": "ARG.002",
+   "severity": "L1"
+  },
+  {
+   "code": "OK",
+   "parseError": false,
+   "position": 0,
+   "requested": "ARG.002",
+   "severity": "L0"
+  },
+  {
+   "code": "ARG.004",
+   "parseError": false,
+   "position": 0,
+   "requested": "ARG.004",
+   "severity": "L4"
+  },
+  {
+   "code": "OK",
+   "parseError": false,
+   "position": 0,
+   "requested": "ARG.004",
+   "severity": "L0"
+  },
+  {
+   "code": "ARG.005",
+   "parseError": false,
+   "position": 0,
+   "requested": "ARG.005",
+   "severity": "L1"
+  },
+  {
+   "code": "OK",
+   "parseError": false,
+   "position": 0,
+   "requested": "ARG.005",
+   "severity": "L0"
+  },
+  {
+   "code": "ARG.006",
+   "parseError": false,
+   "position": 0,
+   "requested": "ARG.006",
+   "severity": "L1"
+  },
+  {
+   "code": "OK",
+   "parseError": false,
+   "position": 0,
+   "requested": "ARG.006",
+   "severity": "L0"
+  },
+  {
+   "code": "ARG.007",
+   "parseError": false,
+   "position": 0,
+   "requested": "ARG.007",
+   "severity": "L3"
+  },
+  {
+   "code": "OK",
+   "parseError": false,
+   "position": 0,
+   "requested": "ARG.007",
+   "severity": "L0"
+  },
+  {
+   "code": "ARG.008",
+   "parseError": false,
+   "position": 0,
+   "requested": "ARG.008",
+   "severity": "L1"
+  },
+  {
+   "code": "OK",
+   "parseError": false,
+   "position": 0,
+   "requested": "ARG.008",
+   "severity": "L0"
+  },
+  {
+   "code": "ARG.009",
+   "parseError": false,
+   "position": 0,
+   "requested": "ARG.009",
+   "severity": "L1"
+  },
+  {
+   "code": "OK",
+   "parseError": false,
+   "position": 0,
+   "requested": "ARG.009",
+   "severity": "L0"
+  },
+  {
+   "code": "ARG.010",
+   "parseError": false,
+   "position": 0,
+   "requested": "ARG.010",
+   "severity": "L1"
+  },
+  {
+   "code": "OK",
+   "parseError": false,
+   "position": 0,
+   "requested": "ARG.010",
+   "severity": "L0"
+  },
+  {
+   "code": "ARG.011",
+   "parseError": false,
+   "position": 0,
+   "requested": "ARG.011",
+   "severity": "L3"
+  },
+  {
+   "code": "OK",
+   "parseError": false,
+   "position": 0,
+   "requested": "ARG.011",
+   "severity": "L0"
+  },
+  {
+   "code": "ARG.012",
+   "parseError": false,
+   "position": 0,
+   "requested": "ARG.012",
+   "severity": "L2"
+  },
+  {
+   "code": "OK",
+   "parseError": false,
+   "position": 0,
+   "requested": "ARG.012",
+   "severity": "L0"
+  },
+  {
+   "code": "CLA.001",
+   "parseError": false,
+   "position": 0,
+   "requested": "CLA.001",
+   "severity": "L4"
+  },
+  {
+   "code": "OK",
+   "parseError": false,
+   "position": 0,
+   "requested": "CLA.001",
+   "severity": "L0"
+  },
+  {
+   "code": "CLA.002",
+   "parseError": false,
+   "position": 0,
+   "requested": "CLA.002",
+   "severity": "L3"
+  },
+  {
+   "code": "OK",
+   "parseError": false,
+   "position": 0,
+   "requested": "CLA.002",
+   "severity": "L0"
+  },
+  {
+   "code": "CLA.003",
+   "parseError": false,
+   "position": 0,
+   "requested": "CLA.003",
+   "severity": "L2"
+  },
+  {
+   "code": "OK",
+   "parseError": false,
+   "position": 0,
+   "requested": "CLA.003",
+   "severity": "L0"
+  },
+  {
+   "code": "CLA.004",
+   "parseError": false,
+   "position": 0,
+   "requested": "CLA.004",
+   "severity": "L2"
+  },
+  {
+   "code": "OK",
+   "parseError": false,
+   "position": 0,
+   "requested": "CLA.004",
+   "severity": "L0"
+  },
+  {
+   "code": "CLA.005",
+   "parseError": false,
+   "position": 0,
+   "requested": "CLA.005",
+   "severity": "L2"
+  },
+  {
+   "code": "OK",
+   "parseError": false,
+   "position": 0,
+   "requested": "CLA.005",
+   "severity": "L0"
+  },
+  {
+   "code": "CLA.006",
+   "parseError": false,
+   "position": 0,
+   "requested": "CLA.006",
+   "severity": "L4"
+  },
+  {
+   "code": "OK",
+   "parseError": false,
+   "position": 0,
+   "requested": "CLA.006",
+   "severity": "L0"
+  },
+  {
+   "code": "CLA.007",
+   "parseError": false,
+   "position": 0,
+   "requested": "CLA.007",
+   "severity": "L2"
+  },
+  {
+   "code": "OK",
+   "parseError": false,
+   "position": 0,
+   "requested": "CLA.007",
+   "severity": "L0"
+  },
+  {
+   "code": "CLA.008",
+   "parseError": false,
+   "position": 0,
+   "requested": "CLA.008",
+   "severity": "L2"
+  },
+  {
+   "code": "OK",
+   "parseError": false,
+   "position": 0,
+   "requested": "CLA.008",
+   "severity": "L0"
+  },
+  {
+   "code": "CLA.009",
+   "parseError": false,
+   "position": 0,
+   "requested": "CLA.009",
+   "severity": "L2"
+  },
+  {
+   "code": "OK",
+   "parseError": false,
+   "position": 0,
+   "requested": "CLA.009",
+   "severity": "L0"
+  },
+  {
+   "code": "CLA.010",
+   "parseError": false,
+   "position": 0,
+   "requested": "CLA.010",
+   "severity": "L2"
+  },
+  {
+   "code": "OK",
+   "parseError": false,
+   "position": 0,
+   "requested": "CLA.010",
+   "severity": "L0"
+  },
+  {
+   "code": "CLA.011",
+   "parseError": false,
+   "position": 0,
+   "requested": "CLA.011",
+   "severity": "L1"
+  },
+  {
+   "code": "OK",
+   "parseError": false,
+   "position": 0,
+   "requested": "CLA.011",
+   "severity": "L0"
+  },
+  {
+   "code": "CLA.014",
+   "parseError": false,
+   "position": 0,
+   "requested": "CLA.014",
+   "severity": "L2"
+  },
+  {
+   "code": "OK",
+   "parseError": false,
+   "position": 0,
+   "requested": "CLA.014",
+   "severity": "L0"
+  },
+  {
+   "code": "CLA.015",
+   "parseError": false,
+   "position": 0,
+   "requested": "CLA.015",
+   "severity": "L4"
+  },
+  {
+   "code": "OK",
+   "parseError": false,
+   "position": 0,
+   "requested": "CLA.015",
+   "severity": "L0"
+  },
+  {
+   "code": "COL.004",
+   "parseError": false,
+   "position": 0,
+   "requested": "COL.004",
+   "severity": "L1"
+  },
+  {
+   "code": "OK",
+   "parseError": false,
+   "position": 0,
+   "requested": "COL.004",
+   "severity": "L0"
+  },
+  {
+   "code": "COL.005",
+   "parseError": false,
+   "position": 0,
+   "requested": "COL.005",
+   "severity": "L1"
+  },
+  {
+   "code": "OK",
+   "parseError": false,
+   "position": 0,
+   "requested": "COL.005",
+   "severity": "L0"
+  },
+  {
+   "code": "COL.006",
+   "parseError": false,
+   "position": 0,
+   "requested": "COL.006",
+   "severity": "L3"
+  },
+  {
+   "code": "OK",
+   "parseError": false,
+   "position": 0,
+   "requested": "COL.006",
+   "severity": "L0"
+  },
+  {
+   "code": "COL.009",
+   "parseError": false,
+   "position": 0,
+   "requested": "COL.009",
+   "severity": "L2"
+  },
+  {
+   "code": "OK",
+   "parseError": false,
+   "position": 0,
+   "requested": "COL.009",
+   "severity": "L0"
+  },
+  {
+   "code": "COL.012",
+   "parseError": false,
+   "position": 0,
+   "requested": "COL.012",
+   "severity": "L5"
+  },
+  {
+   "code": "OK",
+   "parseError": false,
+   "position": 0,
+   "requested": "COL.012",
+   "severity": "L0"
+  },
+  {
+   "code": "COL.013",
+   "parseError": false,
+   "position": 0,
+   "requested": "COL.013",
+   "severity": "L4"
+  },
+  {
+   "code": "OK",
+   "parseError": false,
+   "position": 0,
+   "requested": "COL.013",
+   "severity": "L0"
+  },
+  {
+   "code": "COL.014",
+   "parseError": false,
+   "position": 0,
+   "requested": "COL.014",
+   "severity": "L5"
+  },
+  {
+   "code": "OK",
+   "parseError": false,
+   "position": 0,
+   "requested": "COL.014",
+   "severity": "L0"
+  },
+  {
+   "code": "COL.015",
+   "parseError": false,
+   "position": 0,
+   "requested": "COL.015",
+   "severity": "L4"
+  },
+  {
+   "code": "OK",
+   "parseError": false,
+   "position": 0,
+   "requested": "COL.015",
+   "severity": "L0"
+  },
+  {
+   "code": "COL.016",
+   "parseError": false,
+   "position": 0,
+   "requested": "COL.016",
+   "severity": "L1"
+  },
+  {
+   "code": "OK",
+   "parseError": false,
+   "position": 0,
+   "requested": "COL.016",
+   "severity": "L0"
+  },
+  {
+   "code": "COL.017",
+   "parseError": false,
+   "position": 0,
+   "requested": "COL.017",
+   "severity": "L2"
+  },
+  {
+   "code": "OK",
+   "parseError": false,
+   "position": 0,
+   "requested": "COL.017",
+   "severity": "L0"
+  },
+  {
+   "code": "COL.018",
+   "parseError": false,
+   "position": 0,
+   "requested": "COL.018",
+   "severity": "L1"
+  },
+  {
+   "code": "OK",
+   "parseError": false,
+   "position": 0,
+   "requested": "COL.018",
+   "severity": "L0"
+  },
+  {
+   "code": "COL.019",
+   "parseError": false,
+   "position": 0,
+   "requested": "COL.019",
+   "severity": "L1"
+  },
+  {
+   "code": "OK",
+   "parseError": false,
+   "position": 0,
+   "requested": "COL.019",
+   "severity": "L0"
+  },
+  {
+   "code": "DIS.001",
+   "parseError": false,
+   "position": 0,
+   "requested": "DIS.001",
+   "severity": "L1"
+  },
+  {
+   "code": "OK",
+   "parseError": false,
+   "position": 0,
+   "requested": "DIS.001",
+   "severity": "L0"
+  },
+  {
+   "code": "DIS.002",
+   "parseError": false,
+   "position": 0,
+   "requested": "DIS.002",
+   "severity": "L3"
+  },
+  {
+   "code": "OK",
+   "parseError": false,
+   "position": 0,
+   "requested": "DIS.002",
+   "severity": "L0"
+  },
+  {
+   "code": "DIS.003",
+   "parseError": false,
+   "position": 0,
+   "requested": "DIS.003",
+   "severity": "L3"
+  },
+  {
+   "code": "OK",
+   "parseError": false,
+   "position": 0,
+   "requested": "DIS.003",
+   "severity": "L0"
+  },
+  {
+   "code": "FUN.002",
+   "parseError": false,
+   "position": 0,
+   "requested": "FUN.002",
+   "severity": "L1"
+  },
+  {
+   "code": "OK",
+   "parseError": false,
+   "position": 0,
+   "requested": "FUN.002",
+   "severity": "L0"
+  },
+  {
+   "code": "JOI.005",
+   "parseError": false,
+   "position": 0,
+   "requested": "JOI.005",
+   "severity": "L2"
+  },
+  {
+   "code": "OK",
+   "parseError": false,
+   "position": 0,
+   "requested": "JOI.005",
+   "severity": "L0"
+  },
+  {
+   "code": "KEY.001",
+   "parseError": false,
+   "position": 0,
+   "requested": "KEY.001",
+   "severity": "L2"
+  },
+  {
+   "code": "OK",
+   "parseError": false,
+   "position": 0,
+   "requested": "KEY.001",
+   "severity": "L0"
+  },
+  {
+   "code": "KEY.002",
+   "parseError": false,
+   "position": 0,
+   "requested": "KEY.002",
+   "severity": "L4"
+  },
+  {
+   "code": "OK",
+   "parseError": false,
+   "position": 0,
+   "requested": "KEY.002",
+   "severity": "L0"
+  },
+  {
+   "code": "KEY.003",
+   "parseError": false,
+   "position": 36,
+   "requested": "KEY.003",
+   "severity": "L4"
+  },
+  {
+   "code": "OK",
+   "parseError": false,
+   "position": 0,
+   "requested": "KEY.003",
+   "severity": "L0"
+  },
+  {
+   "code": "KEY.004",
+   "parseError": false,
+   "position": 0,
+   "requested": "KEY.004",
+   "severity": "L0"
+  },
+  {
+   "code": "OK",
+   "parseError": false,
+   "position": 0,
+   "requested": "KEY.004",
+   "severity": "L0"
+  },
+  {
+   "code": "KEY.005",
+   "parseError": false,
+   "position": 0,
+   "requested": "KEY.005",
+   "severity": "L2"
+  },
+  {
+   "code": "OK",
+   "parseError": false,
+   "position": 0,
+   "requested": "KEY.005",
+   "severity": "L0"
+  },
+  {
+   "code": "KEY.006",
+   "parseError": false,
+   "position": 0,
+   "requested": "KEY.006",
+   "severity": "L4"
+  },
+  {
+   "code": "OK",
+   "parseError": false,
+   "position": 0,
+   "requested": "KEY.006",
+   "severity": "L0"
+  },
+  {
+   "code": "KEY.007",
+   "parseError": false,
+   "position": 0,
+   "requested": "KEY.007",
+   "severity": "L4"
+  },
+  {
+   "code": "OK",
+   "parseError": false,
+   "position": 0,
+   "requested": "KEY.007",
+   "severity": "L0"
+  },
+  {
+   "code": "KEY.008",
+   "parseError": false,
+   "position": 0,
+   "requested": "KEY.008",
+   "severity": "L4"
+  },
+  {
+   "code": "OK",
+   "parseError": false,
+   "position": 0,
+   "requested": "KEY.008",
+   "severity": "L0"
+  },
+  {
+   "code": "KEY.009",
+   "parseError": false,
+   "position": 0,
+   "requested": "KEY.009",
+   "severity": "L0"
+  },
+  {
+   "code": "OK",
+   "parseError": false,
+   "position": 0,
+   "requested": "KEY.009",
+   "severity": "L0"
+  },
+  {
+   "code": "KEY.010",
+   "parseError": true,
+   "position": 0,
+   "requested": "KEY.010",
+   "severity": "L0"
+  },
+  {
+   "code": "OK",
+   "parseError": false,
+   "position": 0,
+   "requested": "KEY.010",
+   "severity": "L0"
+  },
+  {
+   "code": "KWR.002",
+   "parseError": false,
+   "position": 0,
+   "requested": "KWR.002",
+   "severity": "L2"
+  },
+  {
+   "code": "OK",
+   "parseError": false,
+   "position": 0,
+   "requested": "KWR.002",
+   "severity": "L0"
+  },
+  {
+   "code": "KWR.003",
+   "parseError": false,
+   "position": 0,
+   "requested": "KWR.003",
+   "severity": "L1"
+  },
+  {
+   "code": "OK",
+   "parseError": false,
+   "position": 0,
+   "requested": "KWR.003",
+   "severity": "L0"
+  },
+  {
+   "code": "KWR.004",
+   "parseError": false,
+   "position": 0,
+   "requested": "KWR.004",
+   "severity": "L1"
+  },
+  {
+   "code": "OK",
+   "parseError": false,
+   "position": 0,
+   "requested": "KWR.004",
+   "severity": "L0"
+  },
+  {
+   "code": "LIT.003",
+   "parseError": false,
+   "position": 21,
+   "requested": "LIT.003",
+   "severity": "L3"
+  },
+  {
+   "code": "OK",
+   "parseError": false,
+   "position": 0,
+   "requested": "LIT.003",
+   "severity": "L0"
+  },
+  {
+   "code": "RES.001",
+   "parseError": false,
+   "position": 0,
+   "requested": "RES.001",
+   "severity": "L4"
+  },
+  {
+   "code": "OK",
+   "parseError": false,
+   "position": 0,
+   "requested": "RES.001",
+   "severity": "L0"
+  },
+  {
+   "code": "RES.003",
+   "parseError": false,
+   "position": 0,
+   "requested": "RES.003",
+   "severity": "L4"
+  },
+  {
+   "code": "OK",
+   "parseError": false,
+   "position": 0,
+   "requested": "RES.003",
+   "severity": "L0"
+  },
+  {
+   "code": "RES.004",
+   "parseError": false,
+   "position": 0,
+   "requested": "RES.004",
+   "severity": "L4"
+  },
+  {
+   "code": "OK",
+   "parseError": false,
+   "position": 0,
+   "requested": "RES.004",
+   "severity": "L0"
+  },
+  {
+   "code": "RES.005",
+   "parseError": false,
+   "position": 0,
+   "requested": "RES.005",
+   "severity": "L4"
+  },
+  {
+   "code": "OK",
+   "parseError": false,
+   "position": 0,
+   "requested": "RES.005",
+   "severity": "L0"
+  },
+  {
+   "code": "RES.006",
+   "parseError": false,
+   "position": 0,
+   "requested": "RES.006",
+   "severity": "L4"
+  },
+  {
+   "code": "OK",
+   "parseError": false,
+   "position": 0,
+   "requested": "RES.006",
+   "severity": "L0"
+  },
+  {
+   "code": "RES.007",
+   "parseError": false,
+   "position": 0,
+   "requested": "RES.007",
+   "severity": "L4"
+  },
+  {
+   "code": "OK",
+   "parseError": false,
+   "position": 0,
+   "requested": "RES.007",
+   "severity": "L0"
+  },
+  {
+   "code": "RES.008",
+   "parseError": true,
+   "position": 0,
+   "requested": "RES.008",
+   "severity": "L2"
+  },
+  {
+   "code": "OK",
+   "parseError": false,
+   "position": 0,
+   "requested": "RES.008",
+   "severity": "L0"
+  },
+  {
+   "code": "RES.009",
+   "parseError": false,
+   "position": 0,
+   "requested": "RES.009",
+   "severity": "L2"
+  },
+  {
+   "code": "OK",
+   "parseError": false,
+   "position": 0,
+   "requested": "RES.009",
+   "severity": "L0"
+  },
+  {
+   "code": "STA.002",
+   "parseError": false,
+   "position": 0,
+   "requested": "STA.002",
+   "severity": "L1"
+  },
+  {
+   "code": "OK",
+   "parseError": false,
+   "position": 0,
+   "requested": "STA.002",
+   "severity": "L0"
+  },
+  {
+   "code": "STA.003",
+   "parseError": false,
+   "position": 0,
+   "requested": "STA.003",
+   "severity": "L1"
+  },
+  {
+   "code": "OK",
+   "parseError": false,
+   "position": 0,
+   "requested": "STA.003",
+   "severity": "L0"
+  },
+  {
+   "code": "STA.004",
+   "parseError": false,
+   "position": 0,
+   "requested": "STA.004",
+   "severity": "L1"
+  },
+  {
+   "code": "OK",
+   "parseError": false,
+   "position": 0,
+   "requested": "STA.004",
+   "severity": "L0"
+  },
+  {
+   "code": "SUB.003",
+   "parseError": false,
+   "position": 0,
+   "requested": "SUB.003",
+   "severity": "L3"
+  },
+  {
+   "code": "OK",
+   "parseError": false,
+   "position": 0,
+   "requested": "SUB.003",
+   "severity": "L0"
+  },
+  {
+   "code": "SUB.004",
+   "parseError": false,
+   "position": 0,
+   "requested": "SUB.004",
+   "severity": "L3"
+  },
+  {
+   "code": "OK",
+   "parseError": false,
+   "position": 0,
+   "requested": "SUB.004",
+   "severity": "L0"
+  },
+  {
+   "code": "SUB.005",
+   "parseError": false,
+   "position": 0,
+   "requested": "SUB.005",
+   "severity": "L8"
+  },
+  {
+   "code": "OK",
+   "parseError": false,
+   "position": 0,
+   "requested": "SUB.005",
+   "severity": "L0"
+  },
+  {
+   "code": "SUB.006",
+   "parseError": false,
+   "position": 0,
+   "requested": "SUB.006",
+   "severity": "L2"
+  },
+  {
+   "code": "OK",
+   "parseError": false,
+   "position": 0,
+   "requested": "SUB.006",
+   "severity": "L0"
+  },
+  {
+   "code": "TBL.001",
+   "parseError": false,
+   "position": 0,
+   "requested": "TBL.001",
+   "severity": "L4"
+  },
+  {
+   "code": "OK",
+   "parseError": false,
+   "position": 0,
+   "requested": "TBL.001",
+   "severity": "L0"
+  },
+  {
+   "code": "TBL.002",
+   "parseError": false,
+   "position": 0,
+   "requested": "TBL.002",
+   "severity": "L4"
+  },
+  {
+   "code": "OK",
+   "parseError": false,
+   "position": 0,
+   "requested": "TBL.002",
+   "severity": "L0"
+  },
+  {
+   "code": "TBL.004",
+   "parseError": false,
+   "position": 0,
+   "requested": "TBL.004",
+   "severity": "L2"
+  },
+  {
+   "code": "OK",
+   "parseError": false,
+   "position": 0,
+   "requested": "TBL.004",
+   "severity": "L0"
+  },
+  {
+   "code": "TBL.005",
+   "parseError": false,
+   "position": 0,
+   "requested": "TBL.005",
+   "severity": "L4"
+  },
+  {
+   "code": "OK",
+   "parseError": false,
+   "position": 0,
+   "requested": "TBL.005",
+   "severity": "L0"
+  },
+  {
+   "code": "CLA.012",
+   "parseError": false,
+   "position": 0,
+   "requested": "CLA.012",
+   "severity": "L2"
+  },
+  {
+   "code": "OK",
+   "parseError": false,
+   "position": 0,
+   "requested": "CLA.012",
+   "severity": "L0"
+  },
+  {
+   "code": "COL.011",
+   "parseError": false,
+   "position": 6,
+   "requested": "COL.011",
+   "severity": "L0"
+  },
+  {
+   "code": "OK",
+   "parseError": false,
+   "position": 0,
+   "requested": "COL.011",
+   "severity": "L0"
+  },
+  {
+   "code": "JOI.006",
+   "parseError": false,
+   "position": 0,
+   "requested": "JOI.006",
+   "severity": "L4"
+  },
+  {
+   "code": "OK",
+   "parseError": false,
+   "position": 0,
+   "requested": "JOI.006",
+   "severity": "L0"
+  },
+  {
+   "code": "ALI.001",
+   "parseError": false,
+   "position": 0,
+   "requested": "ALI.001",
+   "severity": "L0"
+  },
+  {
+   "code": "OK",
+   "parseError": false,
+   "position": 0,
+   "requested": "ALI.001",
+   "severity": "L0"
+  },
+  {
+   "code": "ALI.002",
+   "parseError": true,
+   "position": 0,
+   "requested": "ALI.002",
+   "severity": "L8"
+  },
+  {
+   "code": "OK",
+   "parseError": false,
+   "position": 0,
+   "requested": "ALI.002",
+   "severity": "L0"
+  },
+  {
+   "code": "ALI.003",
+   "parseError": false,
+   "position": 0,
+   "requested": "ALI.003",
+   "severity": "L1"
+  },
+  {
+   "code": "OK",
+   "parseError": false,
+   "position": 0,
+   "requested": "ALI.003",
+   "severity": "L0"
+  },
+  {
+   "code": "CLA.013",
+   "parseError": false,
+   "position": 0,
+   "requested": "CLA.013",
+   "severity": "L3"
+  },
+  {
+   "code": "OK",
+   "parseError": false,
+   "position": 0,
+   "requested": "CLA.013",
+   "severity": "L0"
+  },
+  {
+   "code": "COL.001",
+   "parseError": false,
+   "position": 0,
+   "requested": "COL.001",
+   "severity": "L1"
+  },
+  {
+   "code": "OK",
+   "parseError": false,
+   "position": 0,
+   "requested": "COL.001",
+   "severity": "L0"
+  },
+  {
+   "code": "COL.002",
+   "parseError": false,
+   "position": 0,
+   "requested": "COL.002",
+   "severity": "L2"
+  },
+  {
+   "code": "OK",
+   "parseError": false,
+   "position": 0,
+   "requested": "COL.002",
+   "severity": "L0"
+  },
+  {
+   "code": "COL.003",
+   "parseError": false,
+   "position": 0,
+   "requested": "COL.003",
+   "severity": "L2"
+  },
+  {
+   "code": "OK",
+   "parseError": false,
+   "position": 0,
+   "requested": "COL.003",
+   "severity": "L0"
+  },
+  {
+   "code": "COL.008",
+   "parseError": false,
+   "position": 0,
+   "requested": "COL.008",
+   "severity": "L1"
+  },
+  {
+   "code": "OK",
+   "parseError": false,
+   "position": 0,
+   "requested": "COL.008",
+   "severity": "L0"
+  },
+  {
+   "code": "COL.010",
+   "parseError": false,
+   "position": 0,
+   "requested": "COL.010",
+   "severity": "L2"
+  },
+  {
+   "code": "OK",
+   "parseError": false,
+   "position": 0,
+   "requested": "COL.010",
+   "severity": "L0"
+  },
+  {
+   "code": "FUN.001",
+   "parseError": false,
+   "position": 0,
+   "requested": "FUN.001",
+   "severity": "L2"
+  },
+  {
+   "code": "OK",
+   "parseError": false,
+   "position": 0,
+   "requested": "FUN.001",
+   "severity": "L0"
+  },
+  {
+   "code": "FUN.003",
+   "parseError": false,
+   "position": 9,
+   "requested": "FUN.003",
+   "severity": "L3"
+  },
+  {
+   "code": "OK",
+   "parseError": false,
+   "position": 0,
+   "requested": "FUN.003",
+   "severity": "L0"
+  },
+  {
+   "code": "FUN.004",
+   "parseError": false,
+   "position": 0,
+   "requested": "FUN.004",
+   "severity": "L4"
+  },
+  {
+   "code": "OK",
+   "parseError": false,
+   "position": 0,
+   "requested": "FUN.004",
+   "severity": "L0"
+  },
+  {
+   "code": "FUN.005",
+   "parseError": false,
+   "position": 7,
+   "requested": "FUN.005",
+   "severity": "L1"
+  },
+  {
+   "code": "OK",
+   "parseError": false,
+   "position": 0,
+   "requested": "FUN.005",
+   "severity": "L0"
+  },
+  {
+   "code": "FUN.006",
+   "parseError": false,
+   "position": 0,
+   "requested": "FUN.006",
+   "severity": "L1"
+  },
+  {
+   "code": "OK",
+   "parseError": false,
+   "position": 0,
+   "requested": "FUN.006",
+   "severity": "L0"
+  },
+  {
+   "code": "FUN.007",
+   "parseError": false,
+   "position": 8,
+   "requested": "FUN.007",
+   "severity": "L1"
+  },
+  {
+   "code": "OK",
+   "parseError": false,
+   "position": 0,
+   "requested": "FUN.007",
+   "severity": "L0"
+  },
+  {
+   "code": "FUN.008",
+   "parseError": false,
+   "position": 8,
+   "requested": "FUN.008",
+   "severity": "L1"
+  },
+  {
+   "code": "OK",
+   "parseError": false,
+   "position": 0,
+   "requested": "FUN.008",
+   "severity": "L0"
+  },
+  {
+   "code": "FUN.009",
+   "parseError": false,
+   "position": 8,
+   "requested": "FUN.009",
+   "severity": "L1"
+  },
+  {
+   "code": "OK",
+   "parseError": false,
+   "position": 0,
+   "requested": "FUN.009",
+   "severity": "L0"
+  },
+  {
+   "code": "JOI.001",
+   "parseError": false,
+   "position": 0,
+   "requested": "JOI.001",
+   "severity": "L2"
+  },
+  {
+   "code": "OK",
+   "parseError": false,
+   "position": 0,
+   "requested": "JOI.001",
+   "severity": "L0"
+  },
+  {
+   "code": "JOI.002",
+   "parseError": false,
+   "position": 0,
+   "requested": "JOI.002",
+   "severity": "L4"
+  },
+  {
+   "code": "OK",
+   "parseError": false,
+   "position": 0,
+   "requested": "JOI.002",
+   "severity": "L0"
+  },
+  {
+   "code": "JOI.007",
+   "parseError": false,
+   "position": 0,
+   "requested": "JOI.007",
+   "severity": "L4"
+  },
+  {
+   "code": "OK",
+   "parseError": false,
+   "position": 0,
+   "requested": "JOI.007",
+   "severity": "L0"
+  },
+  {
+   "code": "JOI.008",
+   "parseError": false,
+   "position": 0,
+   "requested": "JOI.008",
+   "severity": "L4"
+  },
+  {
+   "code": "OK",
+   "parseError": false,
+   "position": 0,
+   "requested": "JOI.008",
+   "severity": "L0"
+  },
+  {
+   "code": "KWR.001",
+   "parseError": false,
+   "position": 0,
+   "requested": "KWR.001",
+   "severity": "L2"
+  },
+  {
+   "code": "OK",
+   "parseError": false,
+   "position": 0,
+   "requested": "KWR.001",
+   "severity": "L0"
+  },
+  {
+   "code": "LCK.001",
+   "parseError": false,
+   "position": 0,
+   "requested": "LCK.001",
+   "severity": "L3"
+  },
+  {
+   "code": "OK",
+   "parseError": false,
+   "position": 0,
+   "requested": "LCK.001",
+   "severity": "L0"
+  },
+  {
+   "code": "LCK.002",
+   "parseError": false,
+   "position": 0,
+   "requested": "LCK.002",
+   "severity": "L3"
+  },
+  {
+   "code": "OK",
+   "parseError": false,
+   "position": 0,
+   "requested": "LCK.002",
+   "severity": "L0"
+  },
+  {
+   "code": "LIT.001",
+   "parseError": false,
+   "position": 7,
+   "requested": "LIT.001",
+   "severity": "L2"
+  },
+  {
+   "code": "OK",
+   "parseError": false,
+   "position": 0,
+   "requested": "LIT.001",
+   "severity": "L0"
+  },
+  {
+   "code": "LIT.002",
+   "parseError": false,
+   "position": 0,
+   "requested": "LIT.002",
+   "severity": "L4"
+  },
+  {
+   "code": "OK",
+   "parseError": false,
+   "position": 0,
+   "requested": "LIT.002",
+   "severity": "L0"
+  },
+  {
+   "code": "RES.002",
+   "parseError": false,
+   "position": 0,
+   "requested": "RES.002",
+   "severity": "L4"
+  },
+  {
+   "code": "OK",
+   "parseError": false,
+   "position": 0,
+   "requested": "RES.002",
+   "severity": "L0"
+  },
+  {
+   "code": "SEC.001",
+   "parseError": false,
+   "position": 0,
+   "requested": "SEC.001",
+   "severity": "L0"
+  },
+  {
+   "code": "OK",
+   "parseError": false,
+   "position": 0,
+   "requested": "SEC.001",
+   "severity": "L0"
+  },
+  {
+   "code": "SEC.002",
+   "parseError": false,
+   "position": 0,
+   "requested": "SEC.002",
+   "severity": "L0"
+  },
+  {
+   "code": "OK",
+   "parseError": false,
+   "position": 0,
+   "requested": "SEC.002",
+   "severity": "L0"
+  },
+  {
+   "code": "SEC.003",
+   "parseError": false,
+   "position": 0,
+   "requested": "SEC.003",
+   "severity": "L0"
+  },
+  {
+   "code": "OK",
+   "parseError": false,
+   "position": 0,
+   "requested": "SEC.003",
+   "severity": "L0"
+  },
+  {
+   "code": "STA.001",
+   "parseError": false,
+   "position": 23,
+   "requested": "STA.001",
+   "severity": "L0"
+  },
+  {
+   "code": "OK",
+   "parseError": false,
+   "position": 0,
+   "requested": "STA.001",
+   "severity": "L0"
+  },
+  {
+   "code": "SUB.001",
+   "parseError": false,
+   "position": 0,
+   "requested": "SUB.001",
+   "severity": "L4"
+  },
+  {
+   "code": "OK",
+   "parseError": false,
+   "position": 0,
+   "requested": "SUB.001",
+   "severity": "L0"
+  },
+  {
+   "code": "SUB.002",
+   "parseError": false,
+   "position": 0,
+   "requested": "SUB.002",
+   "severity": "L2"
+  },
+  {
+   "code": "OK",
+   "parseError": false,
+   "position": 0,
+   "requested": "SUB.002",
+   "severity": "L0"
+  },
+  {
+   "code": "TBL.003",
+   "parseError": true,
+   "position": 0,
+   "requested": "TBL.003",
+   "severity": "L8"
+  },
+  {
+   "code": "OK",
+   "parseError": false,
+   "position": 0,
+   "requested": "TBL.003",
+   "severity": "L0"
+  },
+  {
+   "code": "TBL.006",
+   "parseError": false,
+   "position": 8,
+   "requested": "TBL.006",
+   "severity": "L1"
+  },
+  {
+   "code": "OK",
+   "parseError": false,
+   "position": 0,
+   "requested": "TBL.006",
+   "severity": "L0"
+  },
+  {
+   "code": "TBL.007",
+   "parseError": true,
+   "position": 0,
+   "requested": "TBL.007",
+   "severity": "L1"
+  },
+  {
+   "code": "OK",
+   "parseError": false,
+   "position": 0,
+   "requested": "TBL.007",
+   "severity": "L0"
+  }
+ ],
+ "inactiveJoins": [
+  {
+   "sql": "SELECT * FROM t LEFT JOIN u ON t.id=u.id WHERE u.id IS NULL",
+   "upstream": {
+    "ARG.006": "L1",
+    "COL.001": "L1"
+   },
+   "workload": {
+    "COL.001": "L1",
+    "ARG.006": "L1"
+   }
+  },
+  {
+   "sql": "SELECT * FROM t LEFT JOIN u ON t.id=u.id WHERE t.id IS NULL",
+   "upstream": {
+    "ARG.006": "L1",
+    "COL.001": "L1"
+   },
+   "workload": {
+    "COL.001": "L1",
+    "ARG.006": "L1"
+   }
+  },
+  {
+   "sql": "SELECT * FROM t RIGHT JOIN u ON t.id=u.id WHERE t.id=1",
+   "upstream": {
+    "COL.001": "L1"
+   },
+   "workload": {
+    "COL.001": "L1"
+   }
+  },
+  {
+   "sql": "SELECT * FROM t INNER JOIN u ON t.id=u.id WHERE u.id=1",
+   "upstream": {
+    "COL.001": "L1"
+   },
+   "workload": {
+    "COL.001": "L1"
+   }
+  }
+ ],
+ "inactiveCallbacks": [
+  {
+   "code": "OK",
+   "parseError": false,
+   "position": 0,
+   "requested": "JOI.003",
+   "severity": "L0"
+  },
+  {
+   "code": "OK",
+   "parseError": false,
+   "position": 0,
+   "requested": "JOI.003",
+   "severity": "L0"
+  },
+  {
+   "code": "OK",
+   "parseError": false,
+   "position": 0,
+   "requested": "JOI.003",
+   "severity": "L0"
+  },
+  {
+   "code": "OK",
+   "parseError": false,
+   "position": 0,
+   "requested": "JOI.003",
+   "severity": "L0"
+  },
+  {
+   "code": "OK",
+   "parseError": false,
+   "position": 0,
+   "requested": "JOI.004",
+   "severity": "L0"
+  },
+  {
+   "code": "OK",
+   "parseError": false,
+   "position": 0,
+   "requested": "JOI.004",
+   "severity": "L0"
+  },
+  {
+   "code": "OK",
+   "parseError": false,
+   "position": 0,
+   "requested": "JOI.004",
+   "severity": "L0"
+  },
+  {
+   "code": "OK",
+   "parseError": false,
+   "position": 0,
+   "requested": "JOI.004",
+   "severity": "L0"
+  }
+ ]
+}

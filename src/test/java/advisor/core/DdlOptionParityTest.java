@@ -29,6 +29,25 @@ class DdlOptionParityTest {
         assertEquals(expected?1:0,hits.size());
         for(var f:hits)for(var e:f.evidence())assertEquals(e.value(),sql.substring(e.span().start(),e.span().end()));
     }
+    @Test void alterEvidenceUsesTheOptionInItsOwnClauseRatherThanTableOrComment(){
+        String sql="ALTER TABLE latin1_bin ADD note VARCHAR(8) COMMENT 'COLLATE latin1_bin', DEFAULT COLLATE=latin1_bin";
+        var finding=sdk.reviewMutationSql(sql).stream().filter(f->f.code().equals("TBL.008")).findFirst().orElseThrow();
+        var span=finding.evidence().getFirst().span();
+        assertEquals(sql.lastIndexOf("latin1_bin"),span.start());assertEquals(sql.length(),span.end());
+    }
+    @Test void matchesPinnedTableCollateCallback() throws Exception {
+        var mapper=new com.fasterxml.jackson.databind.ObjectMapper();
+        var rows=java.nio.file.Files.readAllLines(java.nio.file.Path.of("benchmarks/business-sql/parity/direct/table-collate.jsonl"));
+        assertFalse(rows.isEmpty());
+        for(var row:rows){
+            var c=mapper.readTree(row);var sql=c.get("sql").asText();
+            var hits=sdk.reviewMutationSql(sql,1024,Set.of(c.get("allowed").asText())).stream()
+                    .filter(f->f.code().equals("TBL.008")).toList();
+            assertEquals(c.get("code").asText().equals("TBL.008")?1:0,hits.size(),row);
+            for(var hit:hits)for(var e:hit.evidence())
+                assertEquals(e.value(),sql.substring(e.span().start(),e.span().end()),row);
+        }
+    }
     @Test void callerPolicyChecksExplicitCollationOnly(){
         var sql="CREATE DATABASE db DEFAULT CHARACTER SET latin1 COLLATE latin1_bin";
         var hits=sdk.reviewMutationSql(sql,1024,Set.of(" LaTiN1_bIn "));
@@ -40,7 +59,8 @@ class DdlOptionParityTest {
     @ParameterizedTest @ValueSource(strings={"CREATE DATABASE d /*!40100 DEFAULT COLLATE latin1_bin; DELETE FROM t */",
         "CREATE DATABASE d COLLATE latin1_bin; SELECT 1","CREATE DATABASE d DEFAULT CHARACTER SET",
         "CREATE DATABASE d /*!40100 DEFAULT COLLATE latin1_bin */ unexpected",
-        "CREATE DATABASE d COLLATE latin1_bin COLLATE utf8_bin"})
+        "CREATE DATABASE d COLLATE latin1_bin COLLATE utf8_bin",
+        "CREATE DATABASE d COLLATE 'latin1_bin", "CREATE DATABASE d COLLATE 'latin1_bin; SELECT 1'"})
     void unknownOrMultipleClausesAreNotSilentlyAccepted(String sql){
         assertThrows(IllegalArgumentException.class,()->sdk.reviewMutationSql(sql));
     }

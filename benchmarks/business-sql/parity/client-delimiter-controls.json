@@ -1,0 +1,25 @@
+{
+  "commit": "c12ae96ca63adac5eda38ca07b6d0fdf33a8552b",
+  "binarySha256": "a07b4750e2b5f9a650b8876f98eaa4787ebd4bfabdc60e520124ec157bc1469c",
+  "jarSha256": "013249b703b16598e47f4d5a1f85d9d1f16df9347e5115f51674373d75d0dc36",
+  "controls": [
+    {
+      "input": "SELECT 1",
+      "delimiter": "$$",
+      "fixed": "SELECT 1$$",
+      "privateCandidate": "SELECT 1$$"
+    },
+    {
+      "input": "SHOW TABLES",
+      "delimiter": "//",
+      "fixed": "SHOW TABLES//",
+      "privateCandidate": "SHOW TABLES//"
+    },
+    {
+      "input": "SELECT 'not_a_terminator' FROM t",
+      "delimiter": "||",
+      "fixed": "SELECT 'not_a_terminator' FROM t||",
+      "privateCandidate": "SELECT 'not_a_terminator' FROM t||"
+    }
+  ]
+}

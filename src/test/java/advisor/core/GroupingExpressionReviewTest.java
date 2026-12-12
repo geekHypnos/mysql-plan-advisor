@@ -7,6 +7,7 @@ import static org.junit.jupiter.api.Assertions.*;
 class GroupingExpressionReviewTest {
     @ParameterizedTest @CsvSource(delimiter='|',value={
         "select a-b from t order by a-b|CLA.009|a-b",
+        "select a from t group by a,(a+b)|CLA.010|(a+b)",
         "select a from t group by (a + b)*2|CLA.010|(a + b)*2",
         "select a from t group by (/*x*/ a+b /*end*/) * 2|CLA.010|(/*x*/ a+b /*end*/) * 2",
         "select lower(a) as k from t order by k|CLA.009|k",

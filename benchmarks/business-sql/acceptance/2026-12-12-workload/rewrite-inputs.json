@@ -1,0 +1,1511 @@
+{
+ "commit": "c12ae96ca63adac5eda38ca07b6d0fdf33a8552b",
+ "archiveSha256": "6ceedf9131802e8c9ead51996caf7876217a2db3a83e069321ca8b7d724898c6",
+ "soarBinarySha256": "a07b4750e2b5f9a650b8876f98eaa4787ebd4bfabdc60e520124ec157bc1469c",
+ "jarSha256": "d2926b075ed0ad5d5eb820767f355e48556c2a5b811ff707cbb21b521ea2b2b8",
+ "mode": "offline; isolated cwd; explicit per-fixture rules; no fixture metadata",
+ "counts": {
+  "CLI_ERROR": 2,
+  "DIFFERENT": 4,
+  "EXACT": 4,
+  "LEXICAL": 41,
+  "NO_LOCAL_CANDIDATE": 31,
+  "NO_OUTPUT": 8
+ },
+ "fixtures": [
+  {
+   "line": 33,
+   "callback": "TestRewrite",
+   "rules": [
+    "star2columns",
+    "insertcolumns",
+    "having",
+    "orderbynull",
+    "dmlorderby",
+    "distinctstar",
+    "delimiter"
+   ],
+   "inputSha256": "6fd559336140d01a500f3eb1bb06084ac9f1d35b82e42c843398afa2596f3c26",
+   "upstreamVsInput": "LEXICAL",
+   "exitCode": 0,
+   "localReason": "CANDIDATE_GENERATED",
+   "localSteps": [
+    "star2columns:METADATA_REQUIRED",
+    "insertcolumns:STATEMENT_TYPE_NOT_APPLICABLE",
+    "having:RULE_PRECONDITION_NOT_MET",
+    "orderbynull:RULE_PRECONDITION_NOT_MET",
+    "dmlorderby:STATEMENT_TYPE_NOT_APPLICABLE",
+    "distinctstar:RULE_PRECONDITION_NOT_MET",
+    "delimiter:CANDIDATE_GENERATED"
+   ],
+   "comparison": "LEXICAL"
+  },
+  {
+   "line": 37,
+   "callback": "TestRewrite",
+   "rules": [
+    "star2columns",
+    "insertcolumns",
+    "having",
+    "orderbynull",
+    "dmlorderby",
+    "distinctstar",
+    "delimiter"
+   ],
+   "inputSha256": "e5b0482f113d7f47b674e27b0e6859b996ba609b1b3f64e92eadfa3edbe7814c",
+   "upstreamVsInput": "LEXICAL",
+   "exitCode": 0,
+   "localReason": "CANDIDATE_GENERATED",
+   "localSteps": [
+    "star2columns:METADATA_REQUIRED",
+    "insertcolumns:STATEMENT_TYPE_NOT_APPLICABLE",
+    "having:RULE_PRECONDITION_NOT_MET",
+    "orderbynull:RULE_PRECONDITION_NOT_MET",
+    "dmlorderby:STATEMENT_TYPE_NOT_APPLICABLE",
+    "distinctstar:RULE_PRECONDITION_NOT_MET",
+    "delimiter:CANDIDATE_GENERATED"
+   ],
+   "comparison": "LEXICAL"
+  },
+  {
+   "line": 41,
+   "callback": "TestRewrite",
+   "rules": [
+    "star2columns",
+    "insertcolumns",
+    "having",
+    "orderbynull",
+    "dmlorderby",
+    "distinctstar",
+    "delimiter"
+   ],
+   "inputSha256": "3bbcfaa037bbcc7c789bee0c43b6f2bb76a24670af6754dd7f9aa98509e67e5c",
+   "upstreamVsInput": "LEXICAL",
+   "exitCode": 0,
+   "localReason": "CANDIDATE_GENERATED",
+   "localSteps": [
+    "star2columns:METADATA_REQUIRED",
+    "insertcolumns:METADATA_REQUIRED",
+    "having:STATEMENT_TYPE_NOT_APPLICABLE",
+    "orderbynull:STATEMENT_TYPE_NOT_APPLICABLE",
+    "dmlorderby:STATEMENT_TYPE_NOT_APPLICABLE",
+    "distinctstar:STATEMENT_TYPE_NOT_APPLICABLE",
+    "delimiter:CANDIDATE_GENERATED"
+   ],
+   "comparison": "LEXICAL"
+  },
+  {
+   "line": 45,
+   "callback": "TestRewrite",
+   "rules": [
+    "star2columns",
+    "insertcolumns",
+    "having",
+    "orderbynull",
+    "dmlorderby",
+    "distinctstar",
+    "delimiter"
+   ],
+   "inputSha256": "6b86976db02a13b1bf39635c1b0cd3e882f9af3d5b38cfb07515861b20f3bde2",
+   "upstreamVsInput": "LEXICAL",
+   "exitCode": 0,
+   "localReason": "CANDIDATE_GENERATED",
+   "localSteps": [
+    "star2columns:METADATA_REQUIRED",
+    "insertcolumns:METADATA_REQUIRED",
+    "having:STATEMENT_TYPE_NOT_APPLICABLE",
+    "orderbynull:STATEMENT_TYPE_NOT_APPLICABLE",
+    "dmlorderby:STATEMENT_TYPE_NOT_APPLICABLE",
+    "distinctstar:STATEMENT_TYPE_NOT_APPLICABLE",
+    "delimiter:CANDIDATE_GENERATED"
+   ],
+   "comparison": "LEXICAL"
+  },
+  {
+   "line": 49,
+   "callback": "TestRewrite",
+   "rules": [
+    "star2columns",
+    "insertcolumns",
+    "having",
+    "orderbynull",
+    "dmlorderby",
+    "distinctstar",
+    "delimiter"
+   ],
+   "inputSha256": "44cc3869256930d7051d03867585ac3e20a938db858300f714e8f46c9ba0576b",
+   "upstreamVsInput": "LEXICAL",
+   "exitCode": 0,
+   "localReason": "CANDIDATE_GENERATED",
+   "localSteps": [
+    "star2columns:METADATA_REQUIRED",
+    "insertcolumns:METADATA_REQUIRED",
+    "having:STATEMENT_TYPE_NOT_APPLICABLE",
+    "orderbynull:STATEMENT_TYPE_NOT_APPLICABLE",
+    "dmlorderby:STATEMENT_TYPE_NOT_APPLICABLE",
+    "distinctstar:STATEMENT_TYPE_NOT_APPLICABLE",
+    "delimiter:CANDIDATE_GENERATED"
+   ],
+   "comparison": "EXACT"
+  },
+  {
+   "line": 53,
+   "callback": "TestRewrite",
+   "rules": [
+    "star2columns",
+    "insertcolumns",
+    "having",
+    "orderbynull",
+    "dmlorderby",
+    "distinctstar",
+    "delimiter"
+   ],
+   "inputSha256": "ad2ac6429e5c74203267abed8969268b38643f9535732f118911031e4071244d",
+   "upstreamVsInput": "LEXICAL",
+   "exitCode": 0,
+   "localReason": "CANDIDATE_GENERATED",
+   "localSteps": [
+    "star2columns:METADATA_REQUIRED",
+    "insertcolumns:METADATA_REQUIRED",
+    "having:STATEMENT_TYPE_NOT_APPLICABLE",
+    "orderbynull:STATEMENT_TYPE_NOT_APPLICABLE",
+    "dmlorderby:STATEMENT_TYPE_NOT_APPLICABLE",
+    "distinctstar:STATEMENT_TYPE_NOT_APPLICABLE",
+    "delimiter:CANDIDATE_GENERATED"
+   ],
+   "comparison": "EXACT"
+  },
+  {
+   "line": 57,
+   "callback": "TestRewrite",
+   "rules": [
+    "star2columns",
+    "insertcolumns",
+    "having",
+    "orderbynull",
+    "dmlorderby",
+    "distinctstar",
+    "delimiter"
+   ],
+   "inputSha256": "3bbcfaa037bbcc7c789bee0c43b6f2bb76a24670af6754dd7f9aa98509e67e5c",
+   "upstreamVsInput": "LEXICAL",
+   "exitCode": 0,
+   "localReason": "CANDIDATE_GENERATED",
+   "localSteps": [
+    "star2columns:METADATA_REQUIRED",
+    "insertcolumns:METADATA_REQUIRED",
+    "having:STATEMENT_TYPE_NOT_APPLICABLE",
+    "orderbynull:STATEMENT_TYPE_NOT_APPLICABLE",
+    "dmlorderby:STATEMENT_TYPE_NOT_APPLICABLE",
+    "distinctstar:STATEMENT_TYPE_NOT_APPLICABLE",
+    "delimiter:CANDIDATE_GENERATED"
+   ],
+   "comparison": "LEXICAL"
+  },
+  {
+   "line": 61,
+   "callback": "TestRewrite",
+   "rules": [
+    "star2columns",
+    "insertcolumns",
+    "having",
+    "orderbynull",
+    "dmlorderby",
+    "distinctstar",
+    "delimiter"
+   ],
+   "inputSha256": "6b86976db02a13b1bf39635c1b0cd3e882f9af3d5b38cfb07515861b20f3bde2",
+   "upstreamVsInput": "LEXICAL",
+   "exitCode": 0,
+   "localReason": "CANDIDATE_GENERATED",
+   "localSteps": [
+    "star2columns:METADATA_REQUIRED",
+    "insertcolumns:METADATA_REQUIRED",
+    "having:STATEMENT_TYPE_NOT_APPLICABLE",
+    "orderbynull:STATEMENT_TYPE_NOT_APPLICABLE",
+    "dmlorderby:STATEMENT_TYPE_NOT_APPLICABLE",
+    "distinctstar:STATEMENT_TYPE_NOT_APPLICABLE",
+    "delimiter:CANDIDATE_GENERATED"
+   ],
+   "comparison": "LEXICAL"
+  },
+  {
+   "line": 65,
+   "callback": "TestRewrite",
+   "rules": [
+    "star2columns",
+    "insertcolumns",
+    "having",
+    "orderbynull",
+    "dmlorderby",
+    "distinctstar",
+    "delimiter"
+   ],
+   "inputSha256": "44cc3869256930d7051d03867585ac3e20a938db858300f714e8f46c9ba0576b",
+   "upstreamVsInput": "LEXICAL",
+   "exitCode": 0,
+   "localReason": "CANDIDATE_GENERATED",
+   "localSteps": [
+    "star2columns:METADATA_REQUIRED",
+    "insertcolumns:METADATA_REQUIRED",
+    "having:STATEMENT_TYPE_NOT_APPLICABLE",
+    "orderbynull:STATEMENT_TYPE_NOT_APPLICABLE",
+    "dmlorderby:STATEMENT_TYPE_NOT_APPLICABLE",
+    "distinctstar:STATEMENT_TYPE_NOT_APPLICABLE",
+    "delimiter:CANDIDATE_GENERATED"
+   ],
+   "comparison": "EXACT"
+  },
+  {
+   "line": 69,
+   "callback": "TestRewrite",
+   "rules": [
+    "star2columns",
+    "insertcolumns",
+    "having",
+    "orderbynull",
+    "dmlorderby",
+    "distinctstar",
+    "delimiter"
+   ],
+   "inputSha256": "ad2ac6429e5c74203267abed8969268b38643f9535732f118911031e4071244d",
+   "upstreamVsInput": "LEXICAL",
+   "exitCode": 0,
+   "localReason": "CANDIDATE_GENERATED",
+   "localSteps": [
+    "star2columns:METADATA_REQUIRED",
+    "insertcolumns:METADATA_REQUIRED",
+    "having:STATEMENT_TYPE_NOT_APPLICABLE",
+    "orderbynull:STATEMENT_TYPE_NOT_APPLICABLE",
+    "dmlorderby:STATEMENT_TYPE_NOT_APPLICABLE",
+    "distinctstar:STATEMENT_TYPE_NOT_APPLICABLE",
+    "delimiter:CANDIDATE_GENERATED"
+   ],
+   "comparison": "EXACT"
+  },
+  {
+   "line": 73,
+   "callback": "TestRewrite",
+   "rules": [
+    "star2columns",
+    "insertcolumns",
+    "having",
+    "orderbynull",
+    "dmlorderby",
+    "distinctstar",
+    "delimiter"
+   ],
+   "inputSha256": "8d03d588fcd6fce8d3bcf778755ffad4b3b74636d6446abe5f6c004edaf83fef",
+   "upstreamVsInput": "DIFFERENT",
+   "exitCode": 0,
+   "localReason": "CANDIDATE_GENERATED",
+   "localSteps": [
+    "star2columns:STATEMENT_TYPE_NOT_APPLICABLE",
+    "insertcolumns:STATEMENT_TYPE_NOT_APPLICABLE",
+    "having:STATEMENT_TYPE_NOT_APPLICABLE",
+    "orderbynull:STATEMENT_TYPE_NOT_APPLICABLE",
+    "dmlorderby:CANDIDATE_GENERATED",
+    "distinctstar:STATEMENT_TYPE_NOT_APPLICABLE",
+    "delimiter:CANDIDATE_GENERATED"
+   ],
+   "comparison": "LEXICAL"
+  },
+  {
+   "line": 77,
+   "callback": "TestRewrite",
+   "rules": [
+    "star2columns",
+    "insertcolumns",
+    "having",
+    "orderbynull",
+    "dmlorderby",
+    "distinctstar",
+    "delimiter"
+   ],
+   "inputSha256": "e89540ac8d58f00229f9dd6b7715b13c44b00f938b5649253fe13a7d5b92f0ea",
+   "upstreamVsInput": "DIFFERENT",
+   "exitCode": 0,
+   "localReason": "CANDIDATE_GENERATED",
+   "localSteps": [
+    "star2columns:STATEMENT_TYPE_NOT_APPLICABLE",
+    "insertcolumns:STATEMENT_TYPE_NOT_APPLICABLE",
+    "having:STATEMENT_TYPE_NOT_APPLICABLE",
+    "orderbynull:STATEMENT_TYPE_NOT_APPLICABLE",
+    "dmlorderby:CANDIDATE_GENERATED",
+    "distinctstar:STATEMENT_TYPE_NOT_APPLICABLE",
+    "delimiter:CANDIDATE_GENERATED"
+   ],
+   "comparison": "LEXICAL"
+  },
+  {
+   "line": 112,
+   "callback": "TestRewriteStar2Columns",
+   "rules": [
+    "star2columns"
+   ],
+   "inputSha256": "6fd559336140d01a500f3eb1bb06084ac9f1d35b82e42c843398afa2596f3c26",
+   "upstreamVsInput": "EXACT",
+   "exitCode": 0,
+   "localReason": "NO_APPLICABLE_REWRITE",
+   "localSteps": [
+    "star2columns:METADATA_REQUIRED"
+   ],
+   "comparison": "NO_LOCAL_CANDIDATE"
+  },
+  {
+   "line": 116,
+   "callback": "TestRewriteStar2Columns",
+   "rules": [
+    "star2columns"
+   ],
+   "inputSha256": "190a41ec4d40f69c5966a59c8778706194043d4e8e6bd76df4540873738805b3",
+   "upstreamVsInput": "EXACT",
+   "exitCode": 0,
+   "localReason": "NO_APPLICABLE_REWRITE",
+   "localSteps": [
+    "star2columns:METADATA_REQUIRED"
+   ],
+   "comparison": "NO_LOCAL_CANDIDATE"
+  },
+  {
+   "line": 139,
+   "callback": "TestRewriteStar2Columns",
+   "rules": [
+    "star2columns"
+   ],
+   "inputSha256": "46d06bbc581263a088129827bf2b38dd860fd7d40f15fc0ec33919541309092a",
+   "upstreamVsInput": "EXACT",
+   "exitCode": 0,
+   "localReason": "NO_APPLICABLE_REWRITE",
+   "localSteps": [
+    "star2columns:METADATA_REQUIRED"
+   ],
+   "comparison": "NO_LOCAL_CANDIDATE"
+  },
+  {
+   "line": 143,
+   "callback": "TestRewriteStar2Columns",
+   "rules": [
+    "star2columns"
+   ],
+   "inputSha256": "0b6c42e227668d2ce694838ba3a1fbe30f8075be0d36970b5c7794b3f9fe6ee9",
+   "upstreamVsInput": "EXACT",
+   "exitCode": 0,
+   "localReason": "NO_APPLICABLE_REWRITE",
+   "localSteps": [
+    "star2columns:METADATA_REQUIRED"
+   ],
+   "comparison": "NO_LOCAL_CANDIDATE"
+  },
+  {
+   "line": 174,
+   "callback": "TestRewriteInsertColumns",
+   "rules": [
+    "insertcolumns"
+   ],
+   "inputSha256": "3bbcfaa037bbcc7c789bee0c43b6f2bb76a24670af6754dd7f9aa98509e67e5c",
+   "upstreamVsInput": "EXACT",
+   "exitCode": 0,
+   "localReason": "NO_APPLICABLE_REWRITE",
+   "localSteps": [
+    "insertcolumns:METADATA_REQUIRED"
+   ],
+   "comparison": "NO_LOCAL_CANDIDATE"
+  },
+  {
+   "line": 178,
+   "callback": "TestRewriteInsertColumns",
+   "rules": [
+    "insertcolumns"
+   ],
+   "inputSha256": "6b86976db02a13b1bf39635c1b0cd3e882f9af3d5b38cfb07515861b20f3bde2",
+   "upstreamVsInput": "EXACT",
+   "exitCode": 0,
+   "localReason": "NO_APPLICABLE_REWRITE",
+   "localSteps": [
+    "insertcolumns:METADATA_REQUIRED"
+   ],
+   "comparison": "NO_LOCAL_CANDIDATE"
+  },
+  {
+   "line": 182,
+   "callback": "TestRewriteInsertColumns",
+   "rules": [
+    "insertcolumns"
+   ],
+   "inputSha256": "44cc3869256930d7051d03867585ac3e20a938db858300f714e8f46c9ba0576b",
+   "upstreamVsInput": "EXACT",
+   "exitCode": 0,
+   "localReason": "NO_APPLICABLE_REWRITE",
+   "localSteps": [
+    "insertcolumns:METADATA_REQUIRED"
+   ],
+   "comparison": "NO_LOCAL_CANDIDATE"
+  },
+  {
+   "line": 186,
+   "callback": "TestRewriteInsertColumns",
+   "rules": [
+    "insertcolumns"
+   ],
+   "inputSha256": "ad2ac6429e5c74203267abed8969268b38643f9535732f118911031e4071244d",
+   "upstreamVsInput": "EXACT",
+   "exitCode": 0,
+   "localReason": "NO_APPLICABLE_REWRITE",
+   "localSteps": [
+    "insertcolumns:METADATA_REQUIRED"
+   ],
+   "comparison": "NO_LOCAL_CANDIDATE"
+  },
+  {
+   "line": 218,
+   "callback": "TestRewriteHaving",
+   "rules": [
+    "having"
+   ],
+   "inputSha256": "7a47c7055e47014dd15ff4a7a7cc94141d8c578f36627bde52184ba7b4420907",
+   "upstreamVsInput": "DIFFERENT",
+   "exitCode": 0,
+   "localReason": "NO_APPLICABLE_REWRITE",
+   "localSteps": [
+    "having:METADATA_REQUIRED"
+   ],
+   "comparison": "NO_LOCAL_CANDIDATE"
+  },
+  {
+   "line": 222,
+   "callback": "TestRewriteHaving",
+   "rules": [
+    "having"
+   ],
+   "inputSha256": "749e8d7ea2c5bb7b4be877253f4a93208554724e91b7e2db775ceccda881b5cb",
+   "upstreamVsInput": "DIFFERENT",
+   "exitCode": 0,
+   "localReason": "NO_APPLICABLE_REWRITE",
+   "localSteps": [
+    "having:METADATA_REQUIRED"
+   ],
+   "comparison": "NO_LOCAL_CANDIDATE"
+  },
+  {
+   "line": 226,
+   "callback": "TestRewriteHaving",
+   "rules": [
+    "having"
+   ],
+   "inputSha256": "db052f06b8ecbf767f0e206618fff467bf33b56855e2dde22969328e80b8b501",
+   "upstreamVsInput": "DIFFERENT",
+   "exitCode": 0,
+   "localReason": "NO_APPLICABLE_REWRITE",
+   "localSteps": [
+    "having:METADATA_REQUIRED"
+   ],
+   "comparison": "NO_LOCAL_CANDIDATE"
+  },
+  {
+   "line": 243,
+   "callback": "TestRewriteAddOrderByNull",
+   "rules": [
+    "orderbynull"
+   ],
+   "inputSha256": "8b96c908d6eed4133f15398d218e565108426f8dcf070f6e30f6b70802d034d3",
+   "upstreamVsInput": "DIFFERENT",
+   "exitCode": 0,
+   "localReason": "CANDIDATE_GENERATED",
+   "localSteps": [
+    "orderbynull:CANDIDATE_GENERATED"
+   ],
+   "comparison": "LEXICAL"
+  },
+  {
+   "line": 260,
+   "callback": "TestRewriteRemoveDMLOrderBy",
+   "rules": [
+    "dmlorderby"
+   ],
+   "inputSha256": "8d03d588fcd6fce8d3bcf778755ffad4b3b74636d6446abe5f6c004edaf83fef",
+   "upstreamVsInput": "DIFFERENT",
+   "exitCode": 0,
+   "localReason": "CANDIDATE_GENERATED",
+   "localSteps": [
+    "dmlorderby:CANDIDATE_GENERATED"
+   ],
+   "comparison": "LEXICAL"
+  },
+  {
+   "line": 264,
+   "callback": "TestRewriteRemoveDMLOrderBy",
+   "rules": [
+    "dmlorderby"
+   ],
+   "inputSha256": "e89540ac8d58f00229f9dd6b7715b13c44b00f938b5649253fe13a7d5b92f0ea",
+   "upstreamVsInput": "DIFFERENT",
+   "exitCode": 0,
+   "localReason": "CANDIDATE_GENERATED",
+   "localSteps": [
+    "dmlorderby:CANDIDATE_GENERATED"
+   ],
+   "comparison": "LEXICAL"
+  },
+  {
+   "line": 329,
+   "callback": "TestRewriteCountStar",
+   "rules": [
+    "countstar"
+   ],
+   "inputSha256": "526cb9e7423ac4632287685ef1b4dc402d9e01fded523b2362c97d29212924e1",
+   "upstreamVsInput": "DIFFERENT",
+   "exitCode": 0,
+   "localReason": "NO_APPLICABLE_REWRITE",
+   "localSteps": [
+    "countstar:AGGREGATE_GROUP_ORDINAL"
+   ],
+   "comparison": "NO_LOCAL_CANDIDATE"
+  },
+  {
+   "line": 333,
+   "callback": "TestRewriteCountStar",
+   "rules": [
+    "countstar"
+   ],
+   "inputSha256": "f17f58303b96462ff8aab915080652801faa4f02fd5daeda80de5f272256da98",
+   "upstreamVsInput": "DIFFERENT",
+   "exitCode": 0,
+   "localReason": "NO_APPLICABLE_REWRITE",
+   "localSteps": [
+    "countstar:UNRESOLVED_COUNT_QUALIFIER"
+   ],
+   "comparison": "NO_LOCAL_CANDIDATE"
+  },
+  {
+   "line": 350,
+   "callback": "TestRewriteInnoDB",
+   "rules": [
+    "innodb"
+   ],
+   "inputSha256": "96610b881fb75c21fd05df3e42677db9aa044d0db915d33eff85082bb19ca2b0",
+   "upstreamVsInput": "NO_OUTPUT",
+   "exitCode": 0,
+   "localReason": "CANDIDATE_GENERATED",
+   "localSteps": [
+    "innodb:CANDIDATE_GENERATED"
+   ],
+   "comparison": "NO_OUTPUT"
+  },
+  {
+   "line": 354,
+   "callback": "TestRewriteInnoDB",
+   "rules": [
+    "innodb"
+   ],
+   "inputSha256": "358253f8d5f63a71e586ce976afd39d3ad1172cd3efe3e2005a6f388e33daec6",
+   "upstreamVsInput": "NO_OUTPUT",
+   "exitCode": 0,
+   "localReason": "CANDIDATE_GENERATED",
+   "localSteps": [
+    "innodb:CANDIDATE_GENERATED"
+   ],
+   "comparison": "NO_OUTPUT"
+  },
+  {
+   "line": 371,
+   "callback": "TestRewriteAutoIncrement",
+   "rules": [
+    "autoincrement"
+   ],
+   "inputSha256": "4ca9ede2f8c3e56135a9de19081b16ee7f554bec7ac2751d1d4335cba2c57acf",
+   "upstreamVsInput": "NO_OUTPUT",
+   "exitCode": 0,
+   "localReason": "CANDIDATE_GENERATED",
+   "localSteps": [
+    "autoincrement:CANDIDATE_GENERATED"
+   ],
+   "comparison": "NO_OUTPUT"
+  },
+  {
+   "line": 375,
+   "callback": "TestRewriteAutoIncrement",
+   "rules": [
+    "autoincrement"
+   ],
+   "inputSha256": "795af63d14b719c5d49983a10e8c4e9399c42f3bd93fdf132932d502a4b25d73",
+   "upstreamVsInput": "NO_OUTPUT",
+   "exitCode": 0,
+   "localReason": "NO_APPLICABLE_REWRITE",
+   "localSteps": [
+    "autoincrement:RULE_PRECONDITION_NOT_MET"
+   ],
+   "comparison": "NO_OUTPUT"
+  },
+  {
+   "line": 392,
+   "callback": "TestRewriteIntWidth",
+   "rules": [
+    "intwidth"
+   ],
+   "inputSha256": "54b47d78e9b9c5674bf45d13c22d364e3001ed94a19103ba0844c1e2ce614e7e",
+   "upstreamVsInput": "NO_OUTPUT",
+   "exitCode": 0,
+   "localReason": "CANDIDATE_GENERATED",
+   "localSteps": [
+    "intwidth:CANDIDATE_GENERATED"
+   ],
+   "comparison": "NO_OUTPUT"
+  },
+  {
+   "line": 396,
+   "callback": "TestRewriteIntWidth",
+   "rules": [
+    "intwidth"
+   ],
+   "inputSha256": "2fbffacd393225c4181361e971e1771b2a966ea38a5d5b3c0950efc9ec7949f7",
+   "upstreamVsInput": "NO_OUTPUT",
+   "exitCode": 0,
+   "localReason": "CANDIDATE_GENERATED",
+   "localSteps": [
+    "intwidth:CANDIDATE_GENERATED"
+   ],
+   "comparison": "NO_OUTPUT"
+  },
+  {
+   "line": 400,
+   "callback": "TestRewriteIntWidth",
+   "rules": [
+    "intwidth"
+   ],
+   "inputSha256": "e811bd27a33db63dd7ff81186e03df2e0e512884bb68b240729ef70033c88b25",
+   "upstreamVsInput": "NO_OUTPUT",
+   "exitCode": 0,
+   "localReason": "CANDIDATE_GENERATED",
+   "localSteps": [
+    "intwidth:CANDIDATE_GENERATED"
+   ],
+   "comparison": "NO_OUTPUT"
+  },
+  {
+   "line": 404,
+   "callback": "TestRewriteIntWidth",
+   "rules": [
+    "intwidth"
+   ],
+   "inputSha256": "4487b86846cfdfd4599323fd7e054150c3e3b14974fb7fcb13118bde867e0348",
+   "upstreamVsInput": "NO_OUTPUT",
+   "exitCode": 0,
+   "localReason": "NO_APPLICABLE_REWRITE",
+   "localSteps": [
+    "intwidth:RULE_PRECONDITION_NOT_MET"
+   ],
+   "comparison": "NO_OUTPUT"
+  },
+  {
+   "line": 421,
+   "callback": "TestRewriteAlwaysTrue",
+   "rules": [
+    "alwaystrue"
+   ],
+   "inputSha256": "d25e745a9257e12ce4f270512d7cfde06ad0758ba06d5fa029bf9430ea960a5c",
+   "upstreamVsInput": "DIFFERENT",
+   "exitCode": 0,
+   "localReason": "CANDIDATE_GENERATED",
+   "localSteps": [
+    "alwaystrue:CANDIDATE_GENERATED"
+   ],
+   "comparison": "LEXICAL"
+  },
+  {
+   "line": 425,
+   "callback": "TestRewriteAlwaysTrue",
+   "rules": [
+    "alwaystrue"
+   ],
+   "inputSha256": "9be76fee81280a8524404344b5c4ee136e5935f8cb2700caab9f5ab4898c7e66",
+   "upstreamVsInput": "LEXICAL",
+   "exitCode": 0,
+   "localReason": "NO_APPLICABLE_REWRITE",
+   "localSteps": [
+    "alwaystrue:RULE_PRECONDITION_NOT_MET"
+   ],
+   "comparison": "NO_LOCAL_CANDIDATE"
+  },
+  {
+   "line": 429,
+   "callback": "TestRewriteAlwaysTrue",
+   "rules": [
+    "alwaystrue"
+   ],
+   "inputSha256": "f39df1c3e8f644e5362f0aa9c21799605aa03bd2bb18821787f0b4c6b836637e",
+   "upstreamVsInput": "LEXICAL",
+   "exitCode": 0,
+   "localReason": "NO_APPLICABLE_REWRITE",
+   "localSteps": [
+    "alwaystrue:RULE_PRECONDITION_NOT_MET"
+   ],
+   "comparison": "NO_LOCAL_CANDIDATE"
+  },
+  {
+   "line": 433,
+   "callback": "TestRewriteAlwaysTrue",
+   "rules": [
+    "alwaystrue"
+   ],
+   "inputSha256": "cba6c1a13ef6d051d19287ef8fd37be845742828ecfd743a41254785bc28b348",
+   "upstreamVsInput": "DIFFERENT",
+   "exitCode": 0,
+   "localReason": "CANDIDATE_GENERATED",
+   "localSteps": [
+    "alwaystrue:CANDIDATE_GENERATED"
+   ],
+   "comparison": "LEXICAL"
+  },
+  {
+   "line": 437,
+   "callback": "TestRewriteAlwaysTrue",
+   "rules": [
+    "alwaystrue"
+   ],
+   "inputSha256": "239eb64cb6f554cb097ae42046810f18248b2e6f41bb8d6485a41b7dd0d72405",
+   "upstreamVsInput": "DIFFERENT",
+   "exitCode": 0,
+   "localReason": "CANDIDATE_GENERATED",
+   "localSteps": [
+    "alwaystrue:CANDIDATE_GENERATED"
+   ],
+   "comparison": "LEXICAL"
+  },
+  {
+   "line": 441,
+   "callback": "TestRewriteAlwaysTrue",
+   "rules": [
+    "alwaystrue"
+   ],
+   "inputSha256": "c593d2a6d0b577bc5ef14e583bd37ba2a6434da5dc360ea6ce2345bd8d06eb84",
+   "upstreamVsInput": "DIFFERENT",
+   "exitCode": 0,
+   "localReason": "CANDIDATE_GENERATED",
+   "localSteps": [
+    "alwaystrue:CANDIDATE_GENERATED"
+   ],
+   "comparison": "LEXICAL"
+  },
+  {
+   "line": 445,
+   "callback": "TestRewriteAlwaysTrue",
+   "rules": [
+    "alwaystrue"
+   ],
+   "inputSha256": "613003230143b339aba8939ae9e7fc6bbf19f5080d7b4dc6b00853b4090f59b9",
+   "upstreamVsInput": "DIFFERENT",
+   "exitCode": 0,
+   "localReason": "CANDIDATE_GENERATED",
+   "localSteps": [
+    "alwaystrue:CANDIDATE_GENERATED"
+   ],
+   "comparison": "LEXICAL"
+  },
+  {
+   "line": 449,
+   "callback": "TestRewriteAlwaysTrue",
+   "rules": [
+    "alwaystrue"
+   ],
+   "inputSha256": "2b6089a8d1fde2b0555c8f2163a1552e0dba4c82ea061521007a17e62bc0880e",
+   "upstreamVsInput": "DIFFERENT",
+   "exitCode": 0,
+   "localReason": "CANDIDATE_GENERATED",
+   "localSteps": [
+    "alwaystrue:CANDIDATE_GENERATED"
+   ],
+   "comparison": "LEXICAL"
+  },
+  {
+   "line": 453,
+   "callback": "TestRewriteAlwaysTrue",
+   "rules": [
+    "alwaystrue"
+   ],
+   "inputSha256": "5a4fbee2b96ce903e0b42ed60b47095ba2751c06079517313fd6470fe6bbacc9",
+   "upstreamVsInput": "DIFFERENT",
+   "exitCode": 0,
+   "localReason": "CANDIDATE_GENERATED",
+   "localSteps": [
+    "alwaystrue:CANDIDATE_GENERATED"
+   ],
+   "comparison": "DIFFERENT"
+  },
+  {
+   "line": 457,
+   "callback": "TestRewriteAlwaysTrue",
+   "rules": [
+    "alwaystrue"
+   ],
+   "inputSha256": "1be4cebec503470eea420ffd5628a532b91568ad99f1b4b76805f2080c9c85e1",
+   "upstreamVsInput": "DIFFERENT",
+   "exitCode": 0,
+   "localReason": "CANDIDATE_GENERATED",
+   "localSteps": [
+    "alwaystrue:CANDIDATE_GENERATED"
+   ],
+   "comparison": "DIFFERENT"
+  },
+  {
+   "line": 461,
+   "callback": "TestRewriteAlwaysTrue",
+   "rules": [
+    "alwaystrue"
+   ],
+   "inputSha256": "acc4e7da0d5599c6367639ed4f1d70ff8fbe1963f8865cb5c53a41a28f63d6cc",
+   "upstreamVsInput": "DIFFERENT",
+   "exitCode": 0,
+   "localReason": "CANDIDATE_GENERATED",
+   "localSteps": [
+    "alwaystrue:CANDIDATE_GENERATED"
+   ],
+   "comparison": "LEXICAL"
+  },
+  {
+   "line": 465,
+   "callback": "TestRewriteAlwaysTrue",
+   "rules": [
+    "alwaystrue"
+   ],
+   "inputSha256": "f52e8a3df744b4741745569b95024d14c71a490c57d830d12bec7df854fe6f7a",
+   "upstreamVsInput": "DIFFERENT",
+   "exitCode": 0,
+   "localReason": "CANDIDATE_GENERATED",
+   "localSteps": [
+    "alwaystrue:CANDIDATE_GENERATED"
+   ],
+   "comparison": "DIFFERENT"
+  },
+  {
+   "line": 469,
+   "callback": "TestRewriteAlwaysTrue",
+   "rules": [
+    "alwaystrue"
+   ],
+   "inputSha256": "fb2c0c24b9ee04e3737fb0157a7a8cc72c50543f9783361277c8e1c865feedce",
+   "upstreamVsInput": "DIFFERENT",
+   "exitCode": 0,
+   "localReason": "CANDIDATE_GENERATED",
+   "localSteps": [
+    "alwaystrue:CANDIDATE_GENERATED"
+   ],
+   "comparison": "LEXICAL"
+  },
+  {
+   "line": 473,
+   "callback": "TestRewriteAlwaysTrue",
+   "rules": [
+    "alwaystrue"
+   ],
+   "inputSha256": "1afc851454d07fb369ad5cb0534a6318b5ba8f168ada79295d10d62dc3129d35",
+   "upstreamVsInput": "LEXICAL",
+   "exitCode": 0,
+   "localReason": "NO_APPLICABLE_REWRITE",
+   "localSteps": [
+    "alwaystrue:RULE_PRECONDITION_NOT_MET"
+   ],
+   "comparison": "NO_LOCAL_CANDIDATE"
+  },
+  {
+   "line": 477,
+   "callback": "TestRewriteAlwaysTrue",
+   "rules": [
+    "alwaystrue"
+   ],
+   "inputSha256": "47769e745de1ece6bbe87304a038e0bad3dd73af8cda108dc8f55dfab40fc2bb",
+   "upstreamVsInput": "DIFFERENT",
+   "exitCode": 0,
+   "localReason": "CANDIDATE_GENERATED",
+   "localSteps": [
+    "alwaystrue:CANDIDATE_GENERATED"
+   ],
+   "comparison": "LEXICAL"
+  },
+  {
+   "line": 481,
+   "callback": "TestRewriteAlwaysTrue",
+   "rules": [
+    "alwaystrue"
+   ],
+   "inputSha256": "a3c368d13c41868ad76bbe46d448d03833a2f5d3bad56f4552efe9f5c8cf2200",
+   "upstreamVsInput": "DIFFERENT",
+   "exitCode": 0,
+   "localReason": "CANDIDATE_GENERATED",
+   "localSteps": [
+    "alwaystrue:CANDIDATE_GENERATED"
+   ],
+   "comparison": "LEXICAL"
+  },
+  {
+   "line": 485,
+   "callback": "TestRewriteAlwaysTrue",
+   "rules": [
+    "alwaystrue"
+   ],
+   "inputSha256": "453855d8838a85c7e9238489c58303d7ffbc9b6056edd699bdd864029be25347",
+   "upstreamVsInput": "DIFFERENT",
+   "exitCode": 0,
+   "localReason": "CANDIDATE_GENERATED",
+   "localSteps": [
+    "alwaystrue:CANDIDATE_GENERATED"
+   ],
+   "comparison": "DIFFERENT"
+  },
+  {
+   "line": 508,
+   "callback": "TestRewriteSubQuery2Join",
+   "rules": [
+    "sub2join"
+   ],
+   "inputSha256": "8f96135a5ab06591815f5515fd06f042709fa3cd5a66438fbfa7704ca9189ac2",
+   "upstreamVsInput": "LEXICAL",
+   "exitCode": 0,
+   "localReason": "NO_APPLICABLE_REWRITE",
+   "localSteps": [
+    "sub2join:METADATA_REQUIRED"
+   ],
+   "comparison": "NO_LOCAL_CANDIDATE"
+  },
+  {
+   "line": 513,
+   "callback": "TestRewriteSubQuery2Join",
+   "rules": [
+    "sub2join"
+   ],
+   "inputSha256": "c0ed8367cf1222badb31b564bcd0769e50674aafb4f177b69597eabbc59ccaec",
+   "upstreamVsInput": "LEXICAL",
+   "exitCode": 0,
+   "localReason": "NO_APPLICABLE_REWRITE",
+   "localSteps": [
+    "sub2join:METADATA_REQUIRED"
+   ],
+   "comparison": "NO_LOCAL_CANDIDATE"
+  },
+  {
+   "line": 518,
+   "callback": "TestRewriteSubQuery2Join",
+   "rules": [
+    "sub2join"
+   ],
+   "inputSha256": "bbc6137f1327d4e3ac8fa8e2165410d9706e8cb528f7b12d48a303f05041041f",
+   "upstreamVsInput": "LEXICAL",
+   "exitCode": 0,
+   "localReason": "NO_APPLICABLE_REWRITE",
+   "localSteps": [
+    "sub2join:METADATA_REQUIRED"
+   ],
+   "comparison": "NO_LOCAL_CANDIDATE"
+  },
+  {
+   "line": 537,
+   "callback": "TestRewriteDML2Select",
+   "rules": [
+    "dml2select"
+   ],
+   "inputSha256": "0dba796d3695129a9ac3ce7f6a5b461b0d2b5808cd0bd6d21ce37fcd9f3fd940",
+   "upstreamVsInput": "DIFFERENT",
+   "exitCode": 0,
+   "localReason": "CANDIDATE_GENERATED",
+   "localSteps": [
+    "dml2select:CANDIDATE_GENERATED"
+   ],
+   "comparison": "LEXICAL"
+  },
+  {
+   "line": 540,
+   "callback": "TestRewriteDML2Select",
+   "rules": [
+    "dml2select"
+   ],
+   "inputSha256": "9cd689667b30c18688ddc18f8044f74ee6ec5f30bdc6babdfbdc7ca435ee715d",
+   "upstreamVsInput": "DIFFERENT",
+   "exitCode": 0,
+   "localReason": "CANDIDATE_GENERATED",
+   "localSteps": [
+    "dml2select:CANDIDATE_GENERATED"
+   ],
+   "comparison": "LEXICAL"
+  },
+  {
+   "line": 543,
+   "callback": "TestRewriteDML2Select",
+   "rules": [
+    "dml2select"
+   ],
+   "inputSha256": "965837161dd5115d4dbb8c71490cbbb07c3ddf7559d080ab7f72f5d2f332d5f8",
+   "upstreamVsInput": "DIFFERENT",
+   "exitCode": 0,
+   "localReason": "CANDIDATE_GENERATED",
+   "localSteps": [
+    "dml2select:CANDIDATE_GENERATED"
+   ],
+   "comparison": "LEXICAL"
+  },
+  {
+   "line": 546,
+   "callback": "TestRewriteDML2Select",
+   "rules": [
+    "dml2select"
+   ],
+   "inputSha256": "815c2306a9ae8afa249caa319cac38d014d5bb5b8a88368864e973b5bbf439f8",
+   "upstreamVsInput": "DIFFERENT",
+   "exitCode": 0,
+   "localReason": "CANDIDATE_GENERATED",
+   "localSteps": [
+    "dml2select:CANDIDATE_GENERATED"
+   ],
+   "comparison": "LEXICAL"
+  },
+  {
+   "line": 549,
+   "callback": "TestRewriteDML2Select",
+   "rules": [
+    "dml2select"
+   ],
+   "inputSha256": "b3b3bd9242899683ffd5858a4f3318545542dbb8c3cc50fe1182f2212aa06575",
+   "upstreamVsInput": "DIFFERENT",
+   "exitCode": 0,
+   "localReason": "CANDIDATE_GENERATED",
+   "localSteps": [
+    "dml2select:CANDIDATE_GENERATED"
+   ],
+   "comparison": "LEXICAL"
+  },
+  {
+   "line": 552,
+   "callback": "TestRewriteDML2Select",
+   "rules": [
+    "dml2select"
+   ],
+   "inputSha256": "bcb19000d51a63aca44678a302f7e7da6af948a600cac64cbd8654514cbb21e7",
+   "upstreamVsInput": "DIFFERENT",
+   "exitCode": 0,
+   "localReason": "CANDIDATE_GENERATED",
+   "localSteps": [
+    "dml2select:CANDIDATE_GENERATED"
+   ],
+   "comparison": "LEXICAL"
+  },
+  {
+   "line": 555,
+   "callback": "TestRewriteDML2Select",
+   "rules": [
+    "dml2select"
+   ],
+   "inputSha256": "1771b8557cb2a4e5a568296c0b3ac2c0bf316457746ddb292fa6b9ae734fee4c",
+   "upstreamVsInput": "DIFFERENT",
+   "exitCode": 0,
+   "localReason": "CANDIDATE_GENERATED",
+   "localSteps": [
+    "dml2select:CANDIDATE_GENERATED"
+   ],
+   "comparison": "LEXICAL"
+  },
+  {
+   "line": 558,
+   "callback": "TestRewriteDML2Select",
+   "rules": [
+    "dml2select"
+   ],
+   "inputSha256": "e1ca903e8632c84e7849fb8c4a80ab35d9fe78fa655af3e92f5b748c34d0ffa2",
+   "upstreamVsInput": "DIFFERENT",
+   "exitCode": 0,
+   "localReason": "CANDIDATE_GENERATED",
+   "localSteps": [
+    "dml2select:CANDIDATE_GENERATED"
+   ],
+   "comparison": "LEXICAL"
+  },
+  {
+   "line": 561,
+   "callback": "TestRewriteDML2Select",
+   "rules": [
+    "dml2select"
+   ],
+   "inputSha256": "abf359f64ba6eade286c2b79f845f1c9236698a002dc1e0777c15344e84b6560",
+   "upstreamVsInput": "DIFFERENT",
+   "exitCode": 0,
+   "localReason": "CANDIDATE_GENERATED",
+   "localSteps": [
+    "dml2select:CANDIDATE_GENERATED"
+   ],
+   "comparison": "LEXICAL"
+  },
+  {
+   "line": 564,
+   "callback": "TestRewriteDML2Select",
+   "rules": [
+    "dml2select"
+   ],
+   "inputSha256": "6bda7bda3b53395a6235a4261b03a86e9298a50923b946c287a96ddb88f963e7",
+   "upstreamVsInput": "DIFFERENT",
+   "exitCode": 0,
+   "localReason": "CANDIDATE_GENERATED",
+   "localSteps": [
+    "dml2select:CANDIDATE_GENERATED"
+   ],
+   "comparison": "LEXICAL"
+  },
+  {
+   "line": 567,
+   "callback": "TestRewriteDML2Select",
+   "rules": [
+    "dml2select"
+   ],
+   "inputSha256": "9607a7e375caa2da6e56f76333138c6fd340783342192f934cdc3e49a3259724",
+   "upstreamVsInput": "DIFFERENT",
+   "exitCode": 0,
+   "localReason": "CANDIDATE_GENERATED",
+   "localSteps": [
+    "dml2select:CANDIDATE_GENERATED"
+   ],
+   "comparison": "LEXICAL"
+  },
+  {
+   "line": 570,
+   "callback": "TestRewriteDML2Select",
+   "rules": [
+    "dml2select"
+   ],
+   "inputSha256": "cf6e24e198b2ca90ebc5b68b1497cb8ba62e6b8d51ab58afa5ab79cc427e6f0b",
+   "upstreamVsInput": "DIFFERENT",
+   "exitCode": 0,
+   "localReason": "CANDIDATE_GENERATED",
+   "localSteps": [
+    "dml2select:CANDIDATE_GENERATED"
+   ],
+   "comparison": "LEXICAL"
+  },
+  {
+   "line": 573,
+   "callback": "TestRewriteDML2Select",
+   "rules": [
+    "dml2select"
+   ],
+   "inputSha256": "0451d01fcd62a14b54d970046d5f2d35d587a7aedfac0b212d9a1049745753fe",
+   "upstreamVsInput": "DIFFERENT",
+   "exitCode": 0,
+   "localReason": "CANDIDATE_GENERATED",
+   "localSteps": [
+    "dml2select:CANDIDATE_GENERATED"
+   ],
+   "comparison": "LEXICAL"
+  },
+  {
+   "line": 576,
+   "callback": "TestRewriteDML2Select",
+   "rules": [
+    "dml2select"
+   ],
+   "inputSha256": "3acd2469b38b811931328126c4b9f8d4bed59b4811de49e513fe7391da33df61",
+   "upstreamVsInput": "DIFFERENT",
+   "exitCode": 0,
+   "localReason": "CANDIDATE_GENERATED",
+   "localSteps": [
+    "dml2select:CANDIDATE_GENERATED"
+   ],
+   "comparison": "LEXICAL"
+  },
+  {
+   "line": 594,
+   "callback": "TestRewriteDistinctStar",
+   "rules": [
+    "distinctstar"
+   ],
+   "inputSha256": "cce7b58f8c52655221f016d86d4ff554e5dc1cefabf4952bf899f546cc14b4a9",
+   "upstreamVsInput": "DIFFERENT",
+   "exitCode": 0,
+   "localReason": "NO_APPLICABLE_REWRITE",
+   "localSteps": [
+    "distinctstar:METADATA_REQUIRED"
+   ],
+   "comparison": "NO_LOCAL_CANDIDATE"
+  },
+  {
+   "line": 598,
+   "callback": "TestRewriteDistinctStar",
+   "rules": [
+    "distinctstar"
+   ],
+   "inputSha256": "0488730e9c115a4478de2ede431a2fa03f2aa5b158719a14482617954c03f37a",
+   "upstreamVsInput": "CLI_ERROR",
+   "exitCode": 1,
+   "localReason": "NO_APPLICABLE_REWRITE",
+   "localSteps": [
+    "distinctstar:RULE_PRECONDITION_NOT_MET"
+   ],
+   "comparison": "CLI_ERROR"
+  },
+  {
+   "line": 602,
+   "callback": "TestRewriteDistinctStar",
+   "rules": [
+    "distinctstar"
+   ],
+   "inputSha256": "5c79f8f96a629374e3d99d5a86e0894b10c88f205d0796def0da365872b21752",
+   "upstreamVsInput": "DIFFERENT",
+   "exitCode": 0,
+   "localReason": "NO_APPLICABLE_REWRITE",
+   "localSteps": [
+    "distinctstar:METADATA_REQUIRED"
+   ],
+   "comparison": "NO_LOCAL_CANDIDATE"
+  },
+  {
+   "line": 606,
+   "callback": "TestRewriteDistinctStar",
+   "rules": [
+    "distinctstar"
+   ],
+   "inputSha256": "3f601433d79ee7791999576e3c208f0de28f3077beb571ed7d10d0d1e9fd37e8",
+   "upstreamVsInput": "LEXICAL",
+   "exitCode": 0,
+   "localReason": "NO_APPLICABLE_REWRITE",
+   "localSteps": [
+    "distinctstar:RULE_PRECONDITION_NOT_MET"
+   ],
+   "comparison": "NO_LOCAL_CANDIDATE"
+  },
+  {
+   "line": 610,
+   "callback": "TestRewriteDistinctStar",
+   "rules": [
+    "distinctstar"
+   ],
+   "inputSha256": "7bdc1d1bb2add62d167208d7148d42ba6fc5c91ce957ee593ed132083f052ab8",
+   "upstreamVsInput": "LEXICAL",
+   "exitCode": 0,
+   "localReason": "NO_APPLICABLE_REWRITE",
+   "localSteps": [
+    "distinctstar:RULE_PRECONDITION_NOT_MET"
+   ],
+   "comparison": "NO_LOCAL_CANDIDATE"
+  },
+  {
+   "line": 615,
+   "callback": "TestRewriteDistinctStar",
+   "rules": [
+    "distinctstar"
+   ],
+   "inputSha256": "8dacd5450ddad12f8b409de76fe9ce4dbe878d17d4c2f5a5cd20bc82d690ce78",
+   "upstreamVsInput": "LEXICAL",
+   "exitCode": 0,
+   "localReason": "NO_APPLICABLE_REWRITE",
+   "localSteps": [
+    "distinctstar:RULE_PRECONDITION_NOT_MET"
+   ],
+   "comparison": "NO_LOCAL_CANDIDATE"
+  },
+  {
+   "line": 633,
+   "callback": "TestMergeAlterTables",
+   "rules": [
+    "mergealter"
+   ],
+   "inputSha256": "9984227d310efbc961a76199ec6570937fd8f25831da1400078b3c5b9d37c937",
+   "upstreamVsInput": "CLI_ERROR",
+   "exitCode": 1,
+   "localReason": "ORDERED_INPUT_REFUSED",
+   "localSteps": [
+    "mergealter:ORDERED_STATEMENT_UNSUPPORTED@ordered-ddl[17]"
+   ],
+   "comparison": "CLI_ERROR"
+  },
+  {
+   "line": 687,
+   "callback": "TestRewriteUnionAll",
+   "rules": [
+    "unionall"
+   ],
+   "inputSha256": "d20964c96c2ef91473d4229987c7f178cfbf5947052a385d07fae0efd0fb5eef",
+   "upstreamVsInput": "DIFFERENT",
+   "exitCode": 0,
+   "localReason": "CANDIDATE_GENERATED",
+   "localSteps": [
+    "unionall:CANDIDATE_GENERATED"
+   ],
+   "comparison": "LEXICAL"
+  },
+  {
+   "line": 703,
+   "callback": "TestRewriteTruncate",
+   "rules": [
+    "truncate"
+   ],
+   "inputSha256": "ba3b38e0cbc4d63e4b81cbf81812220d47e11e49e19742063671dbdc37d86cea",
+   "upstreamVsInput": "DIFFERENT",
+   "exitCode": 0,
+   "localReason": "CANDIDATE_GENERATED",
+   "localSteps": [
+    "truncate:CANDIDATE_GENERATED"
+   ],
+   "comparison": "LEXICAL"
+  },
+  {
+   "line": 720,
+   "callback": "TestRewriteOr2In",
+   "rules": [
+    "or2in"
+   ],
+   "inputSha256": "c960999722fa180376923c92bae96b630bc0cadd7842a4f5453272bb20840357",
+   "upstreamVsInput": "DIFFERENT",
+   "exitCode": 0,
+   "localReason": "NO_APPLICABLE_REWRITE",
+   "localSteps": [
+    "or2in:METADATA_REQUIRED"
+   ],
+   "comparison": "NO_LOCAL_CANDIDATE"
+  },
+  {
+   "line": 725,
+   "callback": "TestRewriteOr2In",
+   "rules": [
+    "or2in"
+   ],
+   "inputSha256": "159f275bcdfb238022e9bb87647dd37efd27d264935866ee65606a7d9868ac5e",
+   "upstreamVsInput": "LEXICAL",
+   "exitCode": 0,
+   "localReason": "NO_APPLICABLE_REWRITE",
+   "localSteps": [
+    "or2in:RULE_PRECONDITION_NOT_MET"
+   ],
+   "comparison": "NO_LOCAL_CANDIDATE"
+  },
+  {
+   "line": 730,
+   "callback": "TestRewriteOr2In",
+   "rules": [
+    "or2in"
+   ],
+   "inputSha256": "e3f5d4108fab77fed63a4dab4b86e2fb58e9994ec42f01ee0f2b24d84adf5715",
+   "upstreamVsInput": "LEXICAL",
+   "exitCode": 0,
+   "localReason": "NO_APPLICABLE_REWRITE",
+   "localSteps": [
+    "or2in:RULE_PRECONDITION_NOT_MET"
+   ],
+   "comparison": "NO_LOCAL_CANDIDATE"
+  },
+  {
+   "line": 734,
+   "callback": "TestRewriteOr2In",
+   "rules": [
+    "or2in"
+   ],
+   "inputSha256": "4629ce8156ca267b2fe7ebc33ed7e43089aef0c471132d2ab734dea9250daa23",
+   "upstreamVsInput": "DIFFERENT",
+   "exitCode": 0,
+   "localReason": "NO_APPLICABLE_REWRITE",
+   "localSteps": [
+    "or2in:METADATA_REQUIRED"
+   ],
+   "comparison": "NO_LOCAL_CANDIDATE"
+  },
+  {
+   "line": 738,
+   "callback": "TestRewriteOr2In",
+   "rules": [
+    "or2in"
+   ],
+   "inputSha256": "84ebce6d6ad5dbc54cf29e63a45968097fe348815eb88848aea801cbae5b1a39",
+   "upstreamVsInput": "DIFFERENT",
+   "exitCode": 0,
+   "localReason": "NO_APPLICABLE_REWRITE",
+   "localSteps": [
+    "or2in:METADATA_REQUIRED"
+   ],
+   "comparison": "NO_LOCAL_CANDIDATE"
+  },
+  {
+   "line": 742,
+   "callback": "TestRewriteOr2In",
+   "rules": [
+    "or2in"
+   ],
+   "inputSha256": "c95239aa498cb6ed7be759ac8596c3b27799c95da39f29a13f9e89ff8a60ad8d",
+   "upstreamVsInput": "DIFFERENT",
+   "exitCode": 0,
+   "localReason": "NO_APPLICABLE_REWRITE",
+   "localSteps": [
+    "or2in:METADATA_REQUIRED"
+   ],
+   "comparison": "NO_LOCAL_CANDIDATE"
+  },
+  {
+   "line": 746,
+   "callback": "TestRewriteOr2In",
+   "rules": [
+    "or2in"
+   ],
+   "inputSha256": "98ebdde93512afbfb00eb96b8a999eb7d1750d49372f2e31a1c54da79adf3aaf",
+   "upstreamVsInput": "DIFFERENT",
+   "exitCode": 0,
+   "localReason": "NO_APPLICABLE_REWRITE",
+   "localSteps": [
+    "or2in:METADATA_REQUIRED"
+   ],
+   "comparison": "NO_LOCAL_CANDIDATE"
+  },
+  {
+   "line": 763,
+   "callback": "TestRmParenthesis",
+   "rules": [
+    "rmparenthesis"
+   ],
+   "inputSha256": "653fa509bf2dbf9bcafb7e2236027b69802cd9360268bb6f9c3ca22f2d371521",
+   "upstreamVsInput": "DIFFERENT",
+   "exitCode": 0,
+   "localReason": "CANDIDATE_GENERATED",
+   "localSteps": [
+    "rmparenthesis:CANDIDATE_GENERATED"
+   ],
+   "comparison": "LEXICAL"
+  },
+  {
+   "line": 767,
+   "callback": "TestRmParenthesis",
+   "rules": [
+    "rmparenthesis"
+   ],
+   "inputSha256": "c9f946b909568df4dcb9db9a8b1e0df5db670959cd2857226b857298a8244d2e",
+   "upstreamVsInput": "DIFFERENT",
+   "exitCode": 0,
+   "localReason": "CANDIDATE_GENERATED",
+   "localSteps": [
+    "rmparenthesis:CANDIDATE_GENERATED"
+   ],
+   "comparison": "LEXICAL"
+  },
+  {
+   "line": 771,
+   "callback": "TestRmParenthesis",
+   "rules": [
+    "rmparenthesis"
+   ],
+   "inputSha256": "e8d50f9e404fac00d076a05a3dee5b3e92a7db5ece48c04d1fb9ab9b0ca9b4e9",
+   "upstreamVsInput": "DIFFERENT",
+   "exitCode": 0,
+   "localReason": "CANDIDATE_GENERATED",
+   "localSteps": [
+    "rmparenthesis:CANDIDATE_GENERATED"
+   ],
+   "comparison": "LEXICAL"
+  },
+  {
+   "line": 775,
+   "callback": "TestRmParenthesis",
+   "rules": [
+    "rmparenthesis"
+   ],
+   "inputSha256": "af4bf798a80619b79a52f7bb8ce21fcf51a4656533ac69c67e7955e8387e6802",
+   "upstreamVsInput": "DIFFERENT",
+   "exitCode": 0,
+   "localReason": "CANDIDATE_GENERATED",
+   "localSteps": [
+    "rmparenthesis:CANDIDATE_GENERATED"
+   ],
+   "comparison": "LEXICAL"
+  }
+ ]
+}

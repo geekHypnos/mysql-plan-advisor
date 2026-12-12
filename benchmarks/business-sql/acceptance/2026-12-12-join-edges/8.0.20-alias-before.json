@@ -1,0 +1,1038 @@
+{
+  "mysql": "8.0.20",
+  "jarSha256": "baa5804cf1468a0cb902ae31332ad9b594dc6093ac69eca686a4036fcf5d744c",
+  "soarSha256": "a07b4750e2b5f9a650b8876f98eaa4787ebd4bfabdc60e520124ec157bc1469c",
+  "sourceSnapshotSha256": "ec0da8b9e47133ead90453a36e9cbaee8042b440c0c42e6ac908e1376ff8a194",
+  "sourceUnchanged": true,
+  "aliasJoins": [
+    {
+      "ordinal": 201,
+      "control": false,
+      "sqlSha256": "9f4bdc8845a30b6072115b74857b48e332f436a3ab8a90a0c84ae655ae5ef4b9",
+      "sql": "SELECT x.id FROM tickets x LEFT JOIN tickets y ON x.a=y.b",
+      "offlineReason": "UNVERIFIED_HINTS",
+      "upstreamErrors": [],
+      "comparison": {
+        "status": "MISMATCH",
+        "missing": [
+          "`sakila`.`tickets` `idx_a_b` (`a`,`b`)"
+        ],
+        "extra": [
+          "`sakila`.`tickets` `idx_b` (`b`)"
+        ],
+        "reason": ""
+      },
+      "additionalFixedReferences": {
+        "basis": "FIXED_JOIN_NON_LOOKUP_SIDE",
+        "tables": [
+          {
+            "table": "sakila.tickets",
+            "upstreamDisplayCode": "IDX.001",
+            "actions": [
+              {
+                "type": "ADD_INDEX",
+                "executed": false,
+                "columns": [
+                  "a"
+                ],
+                "prefixLengths": {},
+                "sources": [
+                  {
+                    "queryBlock": 0,
+                    "alias": "x"
+                  }
+                ],
+                "ddlPreview": "ALTER TABLE `sakila`.`tickets` ADD INDEX `idx_a` (`a`)",
+                "reasonCode": "CATALOG_CHECKED",
+                "comparisonOnly": true
+              }
+            ],
+            "combinedDdlPreview": "ALTER TABLE `sakila`.`tickets` ADD INDEX `idx_a` (`a`)"
+          }
+        ],
+        "reasonCode": "CATALOG_CHECKED",
+        "comparisonOnly": true
+      },
+      "fixedComparison": {
+        "status": "MISMATCH",
+        "missing": [
+          "`sakila`.`tickets` `idx_a_b` (`a`,`b`)"
+        ],
+        "extra": [
+          "`sakila`.`tickets` `idx_b` (`b`)",
+          "`sakila`.`tickets` `idx_a` (`a`)"
+        ],
+        "reason": ""
+      },
+      "catalogReason": "CATALOG_CHECKED",
+      "diagnosisReason": "ESTIMATED_PLAN",
+      "verificationReason": "ANALYZE_ONLY",
+      "catalogTables": [
+        {
+          "table": "sakila.tickets",
+          "upstreamDisplayCode": "IDX.001",
+          "actions": [
+            {
+              "type": "ADD_INDEX",
+              "executed": false,
+              "columns": [
+                "b"
+              ],
+              "prefixLengths": {},
+              "sources": [
+                {
+                  "queryBlock": 0,
+                  "alias": "y"
+                }
+              ],
+              "ddlPreview": "ALTER TABLE `sakila`.`tickets` ADD INDEX `idx_b` (`b`)",
+              "reasonCode": "CATALOG_CHECKED"
+            }
+          ],
+          "combinedDdlPreview": "ALTER TABLE `sakila`.`tickets` ADD INDEX `idx_b` (`b`)"
+        }
+      ],
+      "upstreamIndexCases": [
+        "ALTER TABLE `sakila`.`tickets` add index `idx_a_b` (`a`,`b`) ;\n"
+      ]
+    },
+    {
+      "ordinal": 202,
+      "control": false,
+      "sqlSha256": "5716abeb7a479dc88a665297611b7c570e9bce4b07d76a37a70f010e345f9e3e",
+      "sql": "SELECT x.id FROM tickets x RIGHT JOIN tickets y ON x.a=y.b",
+      "offlineReason": "UNVERIFIED_HINTS",
+      "upstreamErrors": [],
+      "comparison": {
+        "status": "MISMATCH",
+        "missing": [
+          "`sakila`.`tickets` `idx_a_b` (`a`,`b`)"
+        ],
+        "extra": [
+          "`sakila`.`tickets` `idx_a` (`a`)"
+        ],
+        "reason": ""
+      },
+      "additionalFixedReferences": {
+        "basis": "FIXED_JOIN_NON_LOOKUP_SIDE",
+        "tables": [
+          {
+            "table": "sakila.tickets",
+            "upstreamDisplayCode": "IDX.001",
+            "actions": [
+              {
+                "type": "ADD_INDEX",
+                "executed": false,
+                "columns": [
+                  "b"
+                ],
+                "prefixLengths": {},
+                "sources": [
+                  {
+                    "queryBlock": 0,
+                    "alias": "y"
+                  }
+                ],
+                "ddlPreview": "ALTER TABLE `sakila`.`tickets` ADD INDEX `idx_b` (`b`)",
+                "reasonCode": "CATALOG_CHECKED",
+                "comparisonOnly": true
+              }
+            ],
+            "combinedDdlPreview": "ALTER TABLE `sakila`.`tickets` ADD INDEX `idx_b` (`b`)"
+          }
+        ],
+        "reasonCode": "CATALOG_CHECKED",
+        "comparisonOnly": true
+      },
+      "fixedComparison": {
+        "status": "MISMATCH",
+        "missing": [
+          "`sakila`.`tickets` `idx_a_b` (`a`,`b`)"
+        ],
+        "extra": [
+          "`sakila`.`tickets` `idx_a` (`a`)",
+          "`sakila`.`tickets` `idx_b` (`b`)"
+        ],
+        "reason": ""
+      },
+      "catalogReason": "CATALOG_CHECKED",
+      "diagnosisReason": "ESTIMATED_PLAN",
+      "verificationReason": "ANALYZE_ONLY",
+      "catalogTables": [
+        {
+          "table": "sakila.tickets",
+          "upstreamDisplayCode": "IDX.001",
+          "actions": [
+            {
+              "type": "ADD_INDEX",
+              "executed": false,
+              "columns": [
+                "a"
+              ],
+              "prefixLengths": {},
+              "sources": [
+                {
+                  "queryBlock": 0,
+                  "alias": "x"
+                }
+              ],
+              "ddlPreview": "ALTER TABLE `sakila`.`tickets` ADD INDEX `idx_a` (`a`)",
+              "reasonCode": "CATALOG_CHECKED"
+            }
+          ],
+          "combinedDdlPreview": "ALTER TABLE `sakila`.`tickets` ADD INDEX `idx_a` (`a`)"
+        }
+      ],
+      "upstreamIndexCases": [
+        "ALTER TABLE `sakila`.`tickets` add index `idx_a_b` (`a`,`b`) ;\n"
+      ]
+    },
+    {
+      "ordinal": 203,
+      "control": false,
+      "sqlSha256": "2af7ff89549f3776f581ddef699dba34b005687513bf793cd9a8acc89c95ad62",
+      "sql": "SELECT x.id FROM tickets x LEFT JOIN tickets y ON y.b=x.a",
+      "offlineReason": "UNVERIFIED_HINTS",
+      "upstreamErrors": [],
+      "comparison": {
+        "status": "MISMATCH",
+        "missing": [
+          "`sakila`.`tickets` `idx_b_a` (`b`,`a`)"
+        ],
+        "extra": [
+          "`sakila`.`tickets` `idx_b` (`b`)"
+        ],
+        "reason": ""
+      },
+      "additionalFixedReferences": {
+        "basis": "FIXED_JOIN_NON_LOOKUP_SIDE",
+        "tables": [
+          {
+            "table": "sakila.tickets",
+            "upstreamDisplayCode": "IDX.001",
+            "actions": [
+              {
+                "type": "ADD_INDEX",
+                "executed": false,
+                "columns": [
+                  "a"
+                ],
+                "prefixLengths": {},
+                "sources": [
+                  {
+                    "queryBlock": 0,
+                    "alias": "x"
+                  }
+                ],
+                "ddlPreview": "ALTER TABLE `sakila`.`tickets` ADD INDEX `idx_a` (`a`)",
+                "reasonCode": "CATALOG_CHECKED",
+                "comparisonOnly": true
+              }
+            ],
+            "combinedDdlPreview": "ALTER TABLE `sakila`.`tickets` ADD INDEX `idx_a` (`a`)"
+          }
+        ],
+        "reasonCode": "CATALOG_CHECKED",
+        "comparisonOnly": true
+      },
+      "fixedComparison": {
+        "status": "MISMATCH",
+        "missing": [
+          "`sakila`.`tickets` `idx_b_a` (`b`,`a`)"
+        ],
+        "extra": [
+          "`sakila`.`tickets` `idx_b` (`b`)",
+          "`sakila`.`tickets` `idx_a` (`a`)"
+        ],
+        "reason": ""
+      },
+      "catalogReason": "CATALOG_CHECKED",
+      "diagnosisReason": "ESTIMATED_PLAN",
+      "verificationReason": "ANALYZE_ONLY",
+      "catalogTables": [
+        {
+          "table": "sakila.tickets",
+          "upstreamDisplayCode": "IDX.001",
+          "actions": [
+            {
+              "type": "ADD_INDEX",
+              "executed": false,
+              "columns": [
+                "b"
+              ],
+              "prefixLengths": {},
+              "sources": [
+                {
+                  "queryBlock": 0,
+                  "alias": "y"
+                }
+              ],
+              "ddlPreview": "ALTER TABLE `sakila`.`tickets` ADD INDEX `idx_b` (`b`)",
+              "reasonCode": "CATALOG_CHECKED"
+            }
+          ],
+          "combinedDdlPreview": "ALTER TABLE `sakila`.`tickets` ADD INDEX `idx_b` (`b`)"
+        }
+      ],
+      "upstreamIndexCases": [
+        "ALTER TABLE `sakila`.`tickets` add index `idx_b_a` (`b`,`a`) ;\n"
+      ]
+    },
+    {
+      "ordinal": 204,
+      "control": false,
+      "sqlSha256": "973a4eb10bf46c2740d39e5c203c604d7ede0facab28d604dffcfdfbae142da4",
+      "sql": "SELECT x.id FROM tickets x RIGHT JOIN tickets y ON y.b=x.a",
+      "offlineReason": "UNVERIFIED_HINTS",
+      "upstreamErrors": [],
+      "comparison": {
+        "status": "MISMATCH",
+        "missing": [
+          "`sakila`.`tickets` `idx_b_a` (`b`,`a`)"
+        ],
+        "extra": [
+          "`sakila`.`tickets` `idx_a` (`a`)"
+        ],
+        "reason": ""
+      },
+      "additionalFixedReferences": {
+        "basis": "FIXED_JOIN_NON_LOOKUP_SIDE",
+        "tables": [
+          {
+            "table": "sakila.tickets",
+            "upstreamDisplayCode": "IDX.001",
+            "actions": [
+              {
+                "type": "ADD_INDEX",
+                "executed": false,
+                "columns": [
+                  "b"
+                ],
+                "prefixLengths": {},
+                "sources": [
+                  {
+                    "queryBlock": 0,
+                    "alias": "y"
+                  }
+                ],
+                "ddlPreview": "ALTER TABLE `sakila`.`tickets` ADD INDEX `idx_b` (`b`)",
+                "reasonCode": "CATALOG_CHECKED",
+                "comparisonOnly": true
+              }
+            ],
+            "combinedDdlPreview": "ALTER TABLE `sakila`.`tickets` ADD INDEX `idx_b` (`b`)"
+          }
+        ],
+        "reasonCode": "CATALOG_CHECKED",
+        "comparisonOnly": true
+      },
+      "fixedComparison": {
+        "status": "MISMATCH",
+        "missing": [
+          "`sakila`.`tickets` `idx_b_a` (`b`,`a`)"
+        ],
+        "extra": [
+          "`sakila`.`tickets` `idx_a` (`a`)",
+          "`sakila`.`tickets` `idx_b` (`b`)"
+        ],
+        "reason": ""
+      },
+      "catalogReason": "CATALOG_CHECKED",
+      "diagnosisReason": "ESTIMATED_PLAN",
+      "verificationReason": "ANALYZE_ONLY",
+      "catalogTables": [
+        {
+          "table": "sakila.tickets",
+          "upstreamDisplayCode": "IDX.001",
+          "actions": [
+            {
+              "type": "ADD_INDEX",
+              "executed": false,
+              "columns": [
+                "a"
+              ],
+              "prefixLengths": {},
+              "sources": [
+                {
+                  "queryBlock": 0,
+                  "alias": "x"
+                }
+              ],
+              "ddlPreview": "ALTER TABLE `sakila`.`tickets` ADD INDEX `idx_a` (`a`)",
+              "reasonCode": "CATALOG_CHECKED"
+            }
+          ],
+          "combinedDdlPreview": "ALTER TABLE `sakila`.`tickets` ADD INDEX `idx_a` (`a`)"
+        }
+      ],
+      "upstreamIndexCases": [
+        "ALTER TABLE `sakila`.`tickets` add index `idx_b_a` (`b`,`a`) ;\n"
+      ]
+    },
+    {
+      "ordinal": 205,
+      "control": false,
+      "sqlSha256": "58e3e85f456908e0889aa860f11c0e6dff16018327285036324b677b290bfe22",
+      "sql": "SELECT x.id FROM tickets x LEFT JOIN tickets y ON x.a=y.a",
+      "offlineReason": "UNVERIFIED_HINTS",
+      "upstreamErrors": [],
+      "comparison": {
+        "status": "MATCH",
+        "missing": [],
+        "extra": [],
+        "reason": ""
+      },
+      "catalogReason": "CATALOG_CHECKED",
+      "diagnosisReason": "ESTIMATED_PLAN",
+      "verificationReason": "ANALYZE_ONLY",
+      "catalogTables": [
+        {
+          "table": "sakila.tickets",
+          "upstreamDisplayCode": "IDX.001",
+          "actions": [
+            {
+              "type": "ADD_INDEX",
+              "executed": false,
+              "columns": [
+                "a"
+              ],
+              "prefixLengths": {},
+              "sources": [
+                {
+                  "queryBlock": 0,
+                  "alias": "y"
+                }
+              ],
+              "ddlPreview": "ALTER TABLE `sakila`.`tickets` ADD INDEX `idx_a` (`a`)",
+              "reasonCode": "CATALOG_CHECKED"
+            }
+          ],
+          "combinedDdlPreview": "ALTER TABLE `sakila`.`tickets` ADD INDEX `idx_a` (`a`)"
+        }
+      ],
+      "upstreamIndexCases": [
+        "ALTER TABLE `sakila`.`tickets` add index `idx_a` (`a`) ;\n"
+      ]
+    },
+    {
+      "ordinal": 206,
+      "control": false,
+      "sqlSha256": "377ab0e8b4675026e3f76983d0d5fc864fb031a59293e4bc2aa7a0d9b82163a1",
+      "sql": "SELECT x.id FROM tickets x LEFT JOIN tickets y USING(a)",
+      "offlineReason": "NO_INDEX_HINT",
+      "upstreamErrors": [],
+      "comparison": {
+        "status": "MATCH",
+        "missing": [],
+        "extra": [],
+        "reason": ""
+      },
+      "catalogReason": "CATALOG_CHECKED",
+      "diagnosisReason": "ESTIMATED_PLAN",
+      "verificationReason": "ANALYZE_ONLY",
+      "catalogTables": [
+        {
+          "table": "sakila.tickets",
+          "upstreamDisplayCode": "IDX.001",
+          "actions": [
+            {
+              "type": "ADD_INDEX",
+              "executed": false,
+              "columns": [
+                "a"
+              ],
+              "prefixLengths": {},
+              "sources": [
+                {
+                  "queryBlock": 0,
+                  "alias": "y"
+                }
+              ],
+              "ddlPreview": "ALTER TABLE `sakila`.`tickets` ADD INDEX `idx_a` (`a`)",
+              "reasonCode": "CATALOG_CHECKED"
+            }
+          ],
+          "combinedDdlPreview": "ALTER TABLE `sakila`.`tickets` ADD INDEX `idx_a` (`a`)"
+        }
+      ],
+      "upstreamIndexCases": [
+        "ALTER TABLE `sakila`.`tickets` add index `idx_a` (`a`) ;\n"
+      ]
+    },
+    {
+      "ordinal": 207,
+      "control": false,
+      "sqlSha256": "d11b995a2a9e9ed3d38402d831bf688b02dd04bc16d2f9da7967962060fbb0a4",
+      "sql": "SELECT x.id FROM tickets x LEFT JOIN tickets y ON x.a=y.b WHERE x.c=1",
+      "offlineReason": "UNVERIFIED_HINTS",
+      "upstreamErrors": [],
+      "comparison": {
+        "status": "MISMATCH",
+        "missing": [
+          "`sakila`.`tickets` `idx_a_b` (`a`,`b`)"
+        ],
+        "extra": [
+          "`sakila`.`tickets` `idx_b` (`b`)"
+        ],
+        "reason": ""
+      },
+      "additionalFixedReferences": {
+        "basis": "FIXED_JOIN_NON_LOOKUP_SIDE",
+        "tables": [
+          {
+            "table": "sakila.tickets",
+            "upstreamDisplayCode": "IDX.001",
+            "actions": [
+              {
+                "type": "ADD_INDEX",
+                "executed": false,
+                "columns": [
+                  "a"
+                ],
+                "prefixLengths": {},
+                "sources": [
+                  {
+                    "queryBlock": 0,
+                    "alias": "x"
+                  }
+                ],
+                "ddlPreview": "ALTER TABLE `sakila`.`tickets` ADD INDEX `idx_a` (`a`)",
+                "reasonCode": "CATALOG_CHECKED",
+                "comparisonOnly": true
+              }
+            ],
+            "combinedDdlPreview": "ALTER TABLE `sakila`.`tickets` ADD INDEX `idx_a` (`a`)"
+          }
+        ],
+        "reasonCode": "CATALOG_CHECKED",
+        "comparisonOnly": true
+      },
+      "fixedComparison": {
+        "status": "MISMATCH",
+        "missing": [
+          "`sakila`.`tickets` `idx_a_b` (`a`,`b`)"
+        ],
+        "extra": [
+          "`sakila`.`tickets` `idx_b` (`b`)",
+          "`sakila`.`tickets` `idx_a` (`a`)"
+        ],
+        "reason": ""
+      },
+      "catalogReason": "CATALOG_CHECKED",
+      "diagnosisReason": "ESTIMATED_PLAN",
+      "verificationReason": "ANALYZE_ONLY",
+      "catalogTables": [
+        {
+          "table": "sakila.tickets",
+          "upstreamDisplayCode": "IDX.001",
+          "actions": [
+            {
+              "type": "ADD_INDEX",
+              "executed": false,
+              "columns": [
+                "b"
+              ],
+              "prefixLengths": {},
+              "sources": [
+                {
+                  "queryBlock": 0,
+                  "alias": "y"
+                }
+              ],
+              "ddlPreview": "ALTER TABLE `sakila`.`tickets` ADD INDEX `idx_b` (`b`)",
+              "reasonCode": "CATALOG_CHECKED"
+            },
+            {
+              "type": "ADD_INDEX",
+              "executed": false,
+              "columns": [
+                "c"
+              ],
+              "prefixLengths": {},
+              "sources": [
+                {
+                  "queryBlock": 0,
+                  "alias": "x"
+                }
+              ],
+              "ddlPreview": "ALTER TABLE `sakila`.`tickets` ADD INDEX `idx_c` (`c`)",
+              "reasonCode": "CATALOG_CHECKED"
+            }
+          ],
+          "combinedDdlPreview": "ALTER TABLE `sakila`.`tickets` ADD INDEX `idx_b` (`b`), ADD INDEX `idx_c` (`c`)"
+        }
+      ],
+      "upstreamIndexCases": [
+        "ALTER TABLE `sakila`.`tickets` add index `idx_a_b` (`a`,`b`), add index `idx_c` (`c`) ;\n"
+      ]
+    },
+    {
+      "ordinal": 208,
+      "control": false,
+      "sqlSha256": "2efb44257a3193400ced73cf24a4469b65512e186be2a0ec3330903bc25ee125",
+      "sql": "SELECT x.id FROM tickets x LEFT JOIN tickets y ON x.a=y.b WHERE x.c=1 AND y.a=2",
+      "offlineReason": "UNVERIFIED_HINTS",
+      "upstreamErrors": [],
+      "comparison": {
+        "status": "MISMATCH",
+        "missing": [
+          "`sakila`.`tickets` `idx_a_b` (`a`,`b`)",
+          "`sakila`.`tickets` `idx_c_a` (`c`,`a`)"
+        ],
+        "extra": [
+          "`sakila`.`tickets` `idx_a` (`a`)",
+          "`sakila`.`tickets` `idx_b` (`b`)",
+          "`sakila`.`tickets` `idx_c` (`c`)"
+        ],
+        "reason": ""
+      },
+      "catalogReason": "CATALOG_CHECKED",
+      "diagnosisReason": "ESTIMATED_PLAN",
+      "verificationReason": "ANALYZE_ONLY",
+      "catalogTables": [
+        {
+          "table": "sakila.tickets",
+          "upstreamDisplayCode": "IDX.001",
+          "actions": [
+            {
+              "type": "ADD_INDEX",
+              "executed": false,
+              "columns": [
+                "a"
+              ],
+              "prefixLengths": {},
+              "sources": [
+                {
+                  "queryBlock": 0,
+                  "alias": "y"
+                }
+              ],
+              "ddlPreview": "ALTER TABLE `sakila`.`tickets` ADD INDEX `idx_a` (`a`)",
+              "reasonCode": "CATALOG_CHECKED"
+            },
+            {
+              "type": "ADD_INDEX",
+              "executed": false,
+              "columns": [
+                "b"
+              ],
+              "prefixLengths": {},
+              "sources": [
+                {
+                  "queryBlock": 0,
+                  "alias": "y"
+                }
+              ],
+              "ddlPreview": "ALTER TABLE `sakila`.`tickets` ADD INDEX `idx_b` (`b`)",
+              "reasonCode": "CATALOG_CHECKED"
+            },
+            {
+              "type": "ADD_INDEX",
+              "executed": false,
+              "columns": [
+                "c"
+              ],
+              "prefixLengths": {},
+              "sources": [
+                {
+                  "queryBlock": 0,
+                  "alias": "x"
+                }
+              ],
+              "ddlPreview": "ALTER TABLE `sakila`.`tickets` ADD INDEX `idx_c` (`c`)",
+              "reasonCode": "CATALOG_CHECKED"
+            }
+          ],
+          "combinedDdlPreview": "ALTER TABLE `sakila`.`tickets` ADD INDEX `idx_a` (`a`), ADD INDEX `idx_b` (`b`), ADD INDEX `idx_c` (`c`)"
+        }
+      ],
+      "upstreamIndexCases": [
+        "ALTER TABLE `sakila`.`tickets` add index `idx_a_b` (`a`,`b`), add index `idx_c_a` (`c`,`a`) ;\n"
+      ]
+    },
+    {
+      "ordinal": 209,
+      "control": false,
+      "sqlSha256": "22e05d5a9413e410238420332295a94278c118e2b93fd9c20d3f292c248c59d4",
+      "sql": "SELECT x.id FROM tickets x LEFT JOIN tickets y ON x.a=y.b AND x.c=y.a",
+      "offlineReason": "UNVERIFIED_HINTS",
+      "upstreamErrors": [],
+      "comparison": {
+        "status": "MISMATCH",
+        "missing": [
+          "`sakila`.`tickets` `idx_a_b_c` (`a`,`b`,`c`)"
+        ],
+        "extra": [
+          "`sakila`.`tickets` `idx_b_a` (`b`,`a`)"
+        ],
+        "reason": ""
+      },
+      "additionalFixedReferences": {
+        "basis": "FIXED_JOIN_NON_LOOKUP_SIDE",
+        "tables": [
+          {
+            "table": "sakila.tickets",
+            "upstreamDisplayCode": "IDX.001",
+            "actions": [
+              {
+                "type": "ADD_INDEX",
+                "executed": false,
+                "columns": [
+                  "a",
+                  "c"
+                ],
+                "prefixLengths": {},
+                "sources": [
+                  {
+                    "queryBlock": 0,
+                    "alias": "x"
+                  }
+                ],
+                "ddlPreview": "ALTER TABLE `sakila`.`tickets` ADD INDEX `idx_a_c` (`a`, `c`)",
+                "reasonCode": "CATALOG_CHECKED",
+                "comparisonOnly": true
+              }
+            ],
+            "combinedDdlPreview": "ALTER TABLE `sakila`.`tickets` ADD INDEX `idx_a_c` (`a`, `c`)"
+          }
+        ],
+        "reasonCode": "CATALOG_CHECKED",
+        "comparisonOnly": true
+      },
+      "fixedComparison": {
+        "status": "MISMATCH",
+        "missing": [
+          "`sakila`.`tickets` `idx_a_b_c` (`a`,`b`,`c`)"
+        ],
+        "extra": [
+          "`sakila`.`tickets` `idx_b_a` (`b`,`a`)",
+          "`sakila`.`tickets` `idx_a_c` (`a`,`c`)"
+        ],
+        "reason": ""
+      },
+      "catalogReason": "CATALOG_CHECKED",
+      "diagnosisReason": "ESTIMATED_PLAN",
+      "verificationReason": "ANALYZE_ONLY",
+      "catalogTables": [
+        {
+          "table": "sakila.tickets",
+          "upstreamDisplayCode": "IDX.001",
+          "actions": [
+            {
+              "type": "ADD_INDEX",
+              "executed": false,
+              "columns": [
+                "b",
+                "a"
+              ],
+              "prefixLengths": {},
+              "sources": [
+                {
+                  "queryBlock": 0,
+                  "alias": "y"
+                }
+              ],
+              "ddlPreview": "ALTER TABLE `sakila`.`tickets` ADD INDEX `idx_b_a` (`b`, `a`)",
+              "reasonCode": "CATALOG_CHECKED"
+            }
+          ],
+          "combinedDdlPreview": "ALTER TABLE `sakila`.`tickets` ADD INDEX `idx_b_a` (`b`, `a`)"
+        }
+      ],
+      "upstreamIndexCases": [
+        "ALTER TABLE `sakila`.`tickets` add index `idx_a_b_c` (`a`,`b`,`c`) ;\n"
+      ]
+    },
+    {
+      "ordinal": 210,
+      "control": false,
+      "sqlSha256": "72727ec6c9ebd7f46aa8556f50c289d99fb8f0bf839482c37f68e6e91f0a2287",
+      "sql": "SELECT x.id FROM tickets x JOIN tickets y ON x.a=y.b AND x.c=y.a",
+      "offlineReason": "UNVERIFIED_HINTS",
+      "upstreamErrors": [],
+      "comparison": {
+        "status": "MISMATCH",
+        "missing": [
+          "`sakila`.`tickets` `idx_a_b_c` (`a`,`b`,`c`)"
+        ],
+        "extra": [
+          "`sakila`.`tickets` `idx_a_c` (`a`,`c`)",
+          "`sakila`.`tickets` `idx_b_a` (`b`,`a`)"
+        ],
+        "reason": ""
+      },
+      "catalogReason": "CATALOG_CHECKED",
+      "diagnosisReason": "ESTIMATED_PLAN",
+      "verificationReason": "ANALYZE_ONLY",
+      "fixedReferenceView": {
+        "basis": "FIXED_TABLE_GROUPING",
+        "tables": [
+          {
+            "table": "sakila.tickets",
+            "upstreamDisplayCode": "IDX.001",
+            "actions": [
+              {
+                "type": "ADD_INDEX",
+                "executed": false,
+                "columns": [
+                  "a",
+                  "c",
+                  "b"
+                ],
+                "prefixLengths": {},
+                "sources": [
+                  {
+                    "queryBlock": 0,
+                    "alias": "x"
+                  },
+                  {
+                    "queryBlock": 0,
+                    "alias": "y"
+                  }
+                ],
+                "ddlPreview": "ALTER TABLE `sakila`.`tickets` ADD INDEX `idx_a_c_b` (`a`, `c`, `b`)",
+                "reasonCode": "CATALOG_CHECKED",
+                "comparisonOnly": true
+              }
+            ],
+            "combinedDdlPreview": "ALTER TABLE `sakila`.`tickets` ADD INDEX `idx_a_c_b` (`a`, `c`, `b`)"
+          }
+        ],
+        "reasonCode": "CATALOG_CHECKED",
+        "comparisonOnly": true
+      },
+      "fixedComparison": {
+        "status": "MISMATCH",
+        "missing": [
+          "`sakila`.`tickets` `idx_a_b_c` (`a`,`b`,`c`)"
+        ],
+        "extra": [
+          "`sakila`.`tickets` `idx_a_c_b` (`a`,`c`,`b`)"
+        ],
+        "reason": ""
+      },
+      "catalogTables": [
+        {
+          "table": "sakila.tickets",
+          "upstreamDisplayCode": "IDX.001",
+          "actions": [
+            {
+              "type": "ADD_INDEX",
+              "executed": false,
+              "columns": [
+                "a",
+                "c"
+              ],
+              "prefixLengths": {},
+              "sources": [
+                {
+                  "queryBlock": 0,
+                  "alias": "x"
+                }
+              ],
+              "ddlPreview": "ALTER TABLE `sakila`.`tickets` ADD INDEX `idx_a_c` (`a`, `c`)",
+              "reasonCode": "CATALOG_CHECKED"
+            },
+            {
+              "type": "ADD_INDEX",
+              "executed": false,
+              "columns": [
+                "b",
+                "a"
+              ],
+              "prefixLengths": {},
+              "sources": [
+                {
+                  "queryBlock": 0,
+                  "alias": "y"
+                }
+              ],
+              "ddlPreview": "ALTER TABLE `sakila`.`tickets` ADD INDEX `idx_b_a` (`b`, `a`)",
+              "reasonCode": "CATALOG_CHECKED"
+            }
+          ],
+          "combinedDdlPreview": "ALTER TABLE `sakila`.`tickets` ADD INDEX `idx_a_c` (`a`, `c`), ADD INDEX `idx_b_a` (`b`, `a`)"
+        }
+      ],
+      "upstreamIndexCases": [
+        "ALTER TABLE `sakila`.`tickets` add index `idx_a_b_c` (`a`,`b`,`c`) ;\n"
+      ]
+    },
+    {
+      "ordinal": 211,
+      "control": false,
+      "sqlSha256": "f6ee204f94a6ed20cb8d342e0309c58bb15d428c3058bc771e43d823a445077c",
+      "sql": "SELECT x.id FROM covered x LEFT JOIN covered y ON x.a=y.b",
+      "offlineReason": "UNVERIFIED_HINTS",
+      "upstreamErrors": [],
+      "comparison": {
+        "status": "MISMATCH",
+        "missing": [],
+        "extra": [
+          "`sakila`.`covered` `idx_b` (`b`)"
+        ],
+        "reason": ""
+      },
+      "catalogReason": "CATALOG_CHECKED",
+      "diagnosisReason": "ESTIMATED_PLAN",
+      "verificationReason": "ANALYZE_ONLY",
+      "catalogTables": [
+        {
+          "table": "sakila.covered",
+          "upstreamDisplayCode": "IDX.001",
+          "actions": [
+            {
+              "type": "ADD_INDEX",
+              "executed": false,
+              "columns": [
+                "b"
+              ],
+              "prefixLengths": {},
+              "sources": [
+                {
+                  "queryBlock": 0,
+                  "alias": "y"
+                }
+              ],
+              "ddlPreview": "ALTER TABLE `sakila`.`covered` ADD INDEX `idx_b` (`b`)",
+              "reasonCode": "CATALOG_CHECKED"
+            }
+          ],
+          "combinedDdlPreview": "ALTER TABLE `sakila`.`covered` ADD INDEX `idx_b` (`b`)"
+        }
+      ],
+      "upstreamIndexCases": []
+    },
+    {
+      "ordinal": 212,
+      "control": false,
+      "sqlSha256": "0c9c31e28cba29c259825454e27b84061444c5d92c4dd8eed123b3a897f5f02b",
+      "sql": "SELECT x.id FROM tickets x LEFT JOIN tickets y ON x.a=y.b JOIN peers p ON p.c=x.c",
+      "offlineReason": "UNVERIFIED_HINTS",
+      "upstreamErrors": [],
+      "comparison": {
+        "status": "MISMATCH",
+        "missing": [
+          "`sakila`.`tickets` `idx_a_b` (`a`,`b`)"
+        ],
+        "extra": [
+          "`sakila`.`tickets` `idx_b` (`b`)"
+        ],
+        "reason": ""
+      },
+      "additionalFixedReferences": {
+        "basis": "FIXED_JOIN_NON_LOOKUP_SIDE",
+        "tables": [
+          {
+            "table": "sakila.tickets",
+            "upstreamDisplayCode": "IDX.001",
+            "actions": [
+              {
+                "type": "ADD_INDEX",
+                "executed": false,
+                "columns": [
+                  "a"
+                ],
+                "prefixLengths": {},
+                "sources": [
+                  {
+                    "queryBlock": 0,
+                    "alias": "x"
+                  }
+                ],
+                "ddlPreview": "ALTER TABLE `sakila`.`tickets` ADD INDEX `idx_a` (`a`)",
+                "reasonCode": "CATALOG_CHECKED",
+                "comparisonOnly": true
+              }
+            ],
+            "combinedDdlPreview": "ALTER TABLE `sakila`.`tickets` ADD INDEX `idx_a` (`a`)"
+          }
+        ],
+        "reasonCode": "CATALOG_CHECKED",
+        "comparisonOnly": true
+      },
+      "fixedComparison": {
+        "status": "MISMATCH",
+        "missing": [
+          "`sakila`.`tickets` `idx_a_b` (`a`,`b`)"
+        ],
+        "extra": [
+          "`sakila`.`tickets` `idx_b` (`b`)",
+          "`sakila`.`tickets` `idx_a` (`a`)"
+        ],
+        "reason": ""
+      },
+      "catalogReason": "CATALOG_CHECKED",
+      "diagnosisReason": "ESTIMATED_PLAN",
+      "verificationReason": "ANALYZE_ONLY",
+      "catalogTables": [
+        {
+          "table": "sakila.peers",
+          "upstreamDisplayCode": "IDX.001",
+          "actions": [
+            {
+              "type": "ADD_INDEX",
+              "executed": false,
+              "columns": [
+                "c"
+              ],
+              "prefixLengths": {},
+              "sources": [
+                {
+                  "queryBlock": 0,
+                  "alias": "p"
+                }
+              ],
+              "ddlPreview": "ALTER TABLE `sakila`.`peers` ADD INDEX `idx_c` (`c`)",
+              "reasonCode": "CATALOG_CHECKED"
+            }
+          ],
+          "combinedDdlPreview": "ALTER TABLE `sakila`.`peers` ADD INDEX `idx_c` (`c`)"
+        },
+        {
+          "table": "sakila.tickets",
+          "upstreamDisplayCode": "IDX.002",
+          "actions": [
+            {
+              "type": "ADD_INDEX",
+              "executed": false,
+              "columns": [
+                "b"
+              ],
+              "prefixLengths": {},
+              "sources": [
+                {
+                  "queryBlock": 0,
+                  "alias": "y"
+                }
+              ],
+              "ddlPreview": "ALTER TABLE `sakila`.`tickets` ADD INDEX `idx_b` (`b`)",
+              "reasonCode": "CATALOG_CHECKED"
+            },
+            {
+              "type": "ADD_INDEX",
+              "executed": false,
+              "columns": [
+                "c"
+              ],
+              "prefixLengths": {},
+              "sources": [
+                {
+                  "queryBlock": 0,
+                  "alias": "x"
+                }
+              ],
+              "ddlPreview": "ALTER TABLE `sakila`.`tickets` ADD INDEX `idx_c` (`c`)",
+              "reasonCode": "CATALOG_CHECKED"
+            }
+          ],
+          "combinedDdlPreview": "ALTER TABLE `sakila`.`tickets` ADD INDEX `idx_b` (`b`), ADD INDEX `idx_c` (`c`)"
+        }
+      ],
+      "upstreamIndexCases": [
+        "ALTER TABLE `sakila`.`peers` add index `idx_c` (`c`) ;\n",
+        "ALTER TABLE `sakila`.`tickets` add index `idx_c` (`c`), add index `idx_a_b` (`a`,`b`) ;\n"
+      ]
+    }
+  ]
+}

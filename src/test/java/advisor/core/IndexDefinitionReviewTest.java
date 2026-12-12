@@ -25,6 +25,8 @@ class IndexDefinitionReviewTest {
         "create unique index uk_t on t(a)|KEY.009|true","create index idx_t on t(a)|KEY.009|false",
         "create table t(a int, unique key uk_a(a))|KEY.009|false","alter table t add primary key(a)|KEY.009|true",
         "create fulltext index ix on t(body)|KEY.010|true","create table t(a text comment 'FULLTEXT')|KEY.010|false",
+        "create table t(a int, unique key(a))|STA.003|true","create table t(a int, key(a))|STA.003|true",
+        "create table t(a int unique)|STA.003|false",
         "create table t(a int, key bad(a))|STA.003|true","create table t(a int, key idx_a(a))|STA.003|false",
         "create table t(a int, unique key idx_a(a))|STA.003|true","create table t(a int, primary key(a))|STA.003|false"})
     void check(String sql,String code,boolean expected){
@@ -38,7 +40,9 @@ class IndexDefinitionReviewTest {
         var report=new MysqlAdvisor().reviewMutationSql(sql);
         assertEquals(2,report.stream().filter(f->f.code().equals("KEY.004")).count());
         var badNames=report.stream().filter(f->f.code().equals("STA.003")).toList();
-        assertEquals(1,badNames.size());assertTrue(badNames.getFirst().message().contains("_advisor_unnamed"));
+        assertEquals(3,badNames.size());
+        assertEquals(2,badNames.stream().filter(f->f.message().contains("未显式命名")).count());
+        assertEquals(1,badNames.stream().filter(f->f.message().contains("_advisor_unnamed")).count());
         var ip=report.stream().filter(f->f.code().equals("LIT.001")).findFirst().orElseThrow().evidence().getFirst();
         assertEquals("192.0.2.3",sql.substring(ip.span().start(),ip.span().end()));
         assertThrows(IllegalArgumentException.class,()->new MysqlAdvisor().reviewMutationSql(sql+"; DELETE FROM t"));

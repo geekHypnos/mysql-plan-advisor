@@ -1,0 +1,8 @@
+template_id,total_ms,source_kind,observed_rule,official_source,decision,reason,counterexample
+percona-052-2,308467.548000,开源慢日志夹具,CLA.001,https://github.com/XiaoMi/soar/blob/c12ae96ca63adac5eda38ca07b6d0fdf33a8552b/advisor/rules.go,只诊断,无 WHERE 不能确定所需行；没有业务条件或可用计划,需要导出全部行时，加 WHERE 或 LIMIT 会丢数据；常量投影也须保留重复行
+percona-030-2,130689.360000,开源慢日志夹具,CLA.001,https://github.com/XiaoMi/soar/blob/c12ae96ca63adac5eda38ca07b6d0fdf33a8552b/advisor/rules.go,只诊断,无 WHERE 不能确定所需行；没有业务条件或可用计划,需要导出全部行时，加 WHERE 或 LIMIT 会丢数据；常量投影也须保留重复行
+percona-030-2,130689.360000,开源慢日志夹具,COL.001,https://github.com/XiaoMi/soar/blob/c12ae96ca63adac5eda38ca07b6d0fdf33a8552b/advisor/rules.go,资料不足待评估,未提供原表列清单、可见性和消费端列契约，不能据此生成或推荐裁列,消费端按列序读取 SELECT *；随意裁列或改序会改变结果
+percona-052-1,104934.358000,开源慢日志夹具,CLA.001,https://github.com/XiaoMi/soar/blob/c12ae96ca63adac5eda38ca07b6d0fdf33a8552b/advisor/rules.go,只诊断,无 WHERE 不能确定所需行；没有业务条件或可用计划,需要导出全部行时，加 WHERE 或 LIMIT 会丢数据；常量投影也须保留重复行
+percona-009-1,1798.899000,开源慢日志夹具,CLA.001,https://github.com/XiaoMi/soar/blob/c12ae96ca63adac5eda38ca07b6d0fdf33a8552b/advisor/rules.go,只诊断,无 WHERE 不能确定所需行；没有业务条件或可用计划,需要导出全部行时，加 WHERE 或 LIMIT 会丢数据；常量投影也须保留重复行
+percona-030-1,726.052000,开源慢日志夹具,CLA.001,https://github.com/XiaoMi/soar/blob/c12ae96ca63adac5eda38ca07b6d0fdf33a8552b/advisor/rules.go,只诊断,无 WHERE 不能确定所需行；没有业务条件或可用计划,需要导出全部行时，加 WHERE 或 LIMIT 会丢数据；常量投影也须保留重复行
+percona-030-1,726.052000,开源慢日志夹具,COL.001,https://github.com/XiaoMi/soar/blob/c12ae96ca63adac5eda38ca07b6d0fdf33a8552b/advisor/rules.go,资料不足待评估,未提供原表列清单、可见性和消费端列契约，不能据此生成或推荐裁列,消费端按列序读取 SELECT *；随意裁列或改序会改变结果

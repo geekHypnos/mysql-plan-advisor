@@ -1,0 +1,593 @@
+{
+  "mysql": "8.0.44",
+  "fixture": "synthetic; stable read-only fixture",
+  "jarSha256": "9014af4d3773e4138fcb52067a192a07295a8795c5d2f0e4a43a291d625fc132",
+  "cases": [
+    {
+      "line": 218,
+      "rule": "having",
+      "originalErrno": 0,
+      "fixedErrno": 0,
+      "diagnosis": "STATIC_FINDINGS",
+      "verification": "REWRITE_METADATA_ONLY",
+      "fixedVsOriginal": "SAME_LABELS_TYPES_AND_ROWS",
+      "rows": 2,
+      "candidate": "SELECT state, COUNT(*) FROM Drivers WHERE (state IN ('GA', 'TX')) GROUP BY state ORDER BY state",
+      "outcome": "SAME_LABELS_TYPES_AND_ROWS",
+      "ordered": true
+    },
+    {
+      "line": 222,
+      "rule": "having",
+      "originalErrno": 0,
+      "fixedErrno": 0,
+      "diagnosis": "STATIC_FINDINGS",
+      "verification": "REWRITE_METADATA_ONLY",
+      "fixedVsOriginal": "SAME_LABELS_TYPES_AND_ROWS",
+      "rows": 1,
+      "candidate": "SELECT state, COUNT(*) FROM Drivers WHERE (col =1) AND (state IN ('GA', 'TX')) GROUP BY state ORDER BY state",
+      "outcome": "SAME_LABELS_TYPES_AND_ROWS",
+      "ordered": true
+    },
+    {
+      "line": 226,
+      "rule": "having",
+      "originalErrno": 0,
+      "fixedErrno": 0,
+      "diagnosis": "STATIC_FINDINGS",
+      "verification": "REWRITE_METADATA_ONLY",
+      "fixedVsOriginal": "SAME_LABELS_TYPES_AND_ROWS",
+      "rows": 2,
+      "candidate": "SELECT state, COUNT(*) FROM Drivers WHERE (col =1 or col1 =2) AND (state IN ('GA', 'TX')) GROUP BY state ORDER BY state",
+      "outcome": "SAME_LABELS_TYPES_AND_ROWS",
+      "ordered": true
+    },
+    {
+      "line": 329,
+      "rule": "countstar",
+      "originalErrno": 1056,
+      "fixedErrno": 1056,
+      "diagnosis": "STATIC_FINDINGS",
+      "verification": "AGGREGATE_GROUP_ORDINAL",
+      "outcome": "ORIGINAL_REJECTED_NO_EQUIVALENCE"
+    },
+    {
+      "line": 333,
+      "rule": "countstar",
+      "originalErrno": 1054,
+      "fixedErrno": 1064,
+      "diagnosis": "STATIC_FINDINGS",
+      "verification": "UNRESOLVED_COUNT_QUALIFIER",
+      "outcome": "ORIGINAL_REJECTED_NO_EQUIVALENCE"
+    },
+    {
+      "line": 594,
+      "rule": "distinctstar",
+      "originalErrno": 0,
+      "fixedErrno": 0,
+      "diagnosis": "STATIC_FINDINGS",
+      "verification": "REWRITE_METADATA_ONLY",
+      "fixedVsOriginal": "SAME_LABELS_TYPES_AND_ROWS",
+      "rows": 3,
+      "candidate": "SELECT  * FROM film;",
+      "outcome": "SAME_LABELS_TYPES_AND_ROWS",
+      "ordered": false
+    },
+    {
+      "line": 602,
+      "rule": "distinctstar",
+      "originalErrno": 0,
+      "fixedErrno": 0,
+      "diagnosis": "STATIC_FINDINGS",
+      "verification": "REWRITE_METADATA_ONLY",
+      "fixedVsOriginal": "SAME_LABELS_TYPES_AND_ROWS",
+      "rows": 3,
+      "candidate": "SELECT  film.* FROM film;",
+      "outcome": "SAME_LABELS_TYPES_AND_ROWS",
+      "ordered": false
+    },
+    {
+      "line": 720,
+      "rule": "or2in",
+      "originalErrno": 0,
+      "fixedErrno": 0,
+      "diagnosis": "ESTIMATED_PLAN",
+      "verification": "MEASURED",
+      "fixedVsOriginal": "SAME_LABELS_TYPES_AND_ROWS",
+      "rows": 4,
+      "counterSource": "performance_schema.events_statements_history",
+      "measuredPairs": 8,
+      "before": {
+        "accessPlan": [
+          {
+            "path": "root/table",
+            "table": "city",
+            "access": "ALL",
+            "key": "无",
+            "estimatedRows": "7"
+          }
+        ],
+        "rowsExaminedMedian": 7.0,
+        "serverMsMedian": 0.17792249999999998
+      },
+      "after": {
+        "accessPlan": [
+          {
+            "path": "root/table",
+            "table": "city",
+            "access": "ALL",
+            "key": "无",
+            "estimatedRows": "7"
+          }
+        ],
+        "rowsExaminedMedian": 7.0,
+        "serverMsMedian": 0.140308
+      },
+      "candidate": "select country_id from city where country_id IN (1, 2, 3)",
+      "outcome": "SAME_LABELS_TYPES_AND_ROWS",
+      "ordered": false
+    },
+    {
+      "line": 734,
+      "rule": "or2in",
+      "originalErrno": 0,
+      "fixedErrno": 0,
+      "diagnosis": "ESTIMATED_PLAN",
+      "verification": "MEASURED",
+      "fixedVsOriginal": "SAME_LABELS_TYPES_AND_ROWS",
+      "rows": 5,
+      "counterSource": "performance_schema.events_statements_history",
+      "measuredPairs": 8,
+      "before": {
+        "accessPlan": [
+          {
+            "path": "root/table",
+            "table": "city",
+            "access": "ALL",
+            "key": "无",
+            "estimatedRows": "7"
+          }
+        ],
+        "rowsExaminedMedian": 7.0,
+        "serverMsMedian": 0.127309
+      },
+      "after": {
+        "accessPlan": [
+          {
+            "path": "root/table",
+            "table": "city",
+            "access": "ALL",
+            "key": "无",
+            "estimatedRows": "7"
+          }
+        ],
+        "rowsExaminedMedian": 7.0,
+        "serverMsMedian": 0.114969
+      },
+      "candidate": "select country_id from city where col1 = 1 OR col2 IN (1, 2)",
+      "outcome": "SAME_LABELS_TYPES_AND_ROWS",
+      "ordered": false
+    },
+    {
+      "line": 738,
+      "rule": "or2in",
+      "originalErrno": 0,
+      "fixedErrno": 0,
+      "diagnosis": "ESTIMATED_PLAN",
+      "verification": "MEASURED",
+      "fixedVsOriginal": "SAME_LABELS_TYPES_AND_ROWS",
+      "rows": 6,
+      "counterSource": "performance_schema.events_statements_history",
+      "measuredPairs": 8,
+      "before": {
+        "accessPlan": [
+          {
+            "path": "root/table",
+            "table": "city",
+            "access": "ALL",
+            "key": "无",
+            "estimatedRows": "7"
+          }
+        ],
+        "rowsExaminedMedian": 7.0,
+        "serverMsMedian": 0.11174100000000001
+      },
+      "after": {
+        "accessPlan": [
+          {
+            "path": "root/table",
+            "table": "city",
+            "access": "ALL",
+            "key": "无",
+            "estimatedRows": "7"
+          }
+        ],
+        "rowsExaminedMedian": 7.0,
+        "serverMsMedian": 0.10951050000000001
+      },
+      "candidate": "select country_id from city where col1 IN (1, 3) OR col2 IN (1, 2)",
+      "outcome": "SAME_LABELS_TYPES_AND_ROWS",
+      "ordered": false
+    },
+    {
+      "line": 742,
+      "rule": "or2in",
+      "originalErrno": 0,
+      "fixedErrno": 0,
+      "diagnosis": "ESTIMATED_PLAN",
+      "verification": "MEASURED",
+      "fixedVsOriginal": "SAME_LABELS_TYPES_AND_ROWS",
+      "rows": 6,
+      "counterSource": "performance_schema.events_statements_history",
+      "measuredPairs": 8,
+      "before": {
+        "accessPlan": [
+          {
+            "path": "root/table",
+            "table": "city",
+            "access": "ALL",
+            "key": "无",
+            "estimatedRows": "7"
+          }
+        ],
+        "rowsExaminedMedian": 7.0,
+        "serverMsMedian": 0.1413585
+      },
+      "after": {
+        "accessPlan": [
+          {
+            "path": "root/table",
+            "table": "city",
+            "access": "ALL",
+            "key": "无",
+            "estimatedRows": "7"
+          }
+        ],
+        "rowsExaminedMedian": 7.0,
+        "serverMsMedian": 0.1191085
+      },
+      "candidate": "select country_id from city where col1 IN (1, 3) OR col2 IN (1, 2)",
+      "outcome": "SAME_LABELS_TYPES_AND_ROWS",
+      "ordered": false
+    },
+    {
+      "line": 746,
+      "rule": "or2in",
+      "originalErrno": 0,
+      "fixedErrno": 0,
+      "diagnosis": "ESTIMATED_PLAN",
+      "verification": "MEASURED",
+      "fixedVsOriginal": "SAME_LABELS_TYPES_AND_ROWS",
+      "rows": 6,
+      "counterSource": "performance_schema.events_statements_history",
+      "measuredPairs": 8,
+      "before": {
+        "accessPlan": [
+          {
+            "path": "root/table",
+            "table": "city",
+            "access": "ALL",
+            "key": "无",
+            "estimatedRows": "7"
+          }
+        ],
+        "rowsExaminedMedian": 7.0,
+        "serverMsMedian": 0.3100305
+      },
+      "after": {
+        "accessPlan": [
+          {
+            "path": "root/table",
+            "table": "city",
+            "access": "ALL",
+            "key": "无",
+            "estimatedRows": "7"
+          }
+        ],
+        "rowsExaminedMedian": 7.0,
+        "serverMsMedian": 0.304203
+      },
+      "candidate": "select country_id from city where col1 IN (1, 3) OR col2 IN (1, 2)",
+      "outcome": "SAME_LABELS_TYPES_AND_ROWS",
+      "ordered": false
+    }
+  ],
+  "independentControls": [
+    {
+      "line": 901,
+      "rule": "countstar",
+      "originalErrno": 0,
+      "contrastErrno": 0,
+      "diagnosis": "STATIC_FINDINGS",
+      "verification": "REWRITE_METADATA_ONLY",
+      "outcome": "PROVEN_NON_NULL_CANDIDATE",
+      "count": 3
+    },
+    {
+      "line": 902,
+      "rule": "countstar",
+      "originalErrno": 0,
+      "contrastErrno": 0,
+      "diagnosis": "STATIC_FINDINGS",
+      "verification": "REWRITE_METADATA_ONLY",
+      "outcome": "CORRECTLY_WITHHELD_NON_EQUIVALENT_CANDIDATE",
+      "publicReason": "无法证明基础列非空，按列计数与按行计数可能不同。",
+      "originalCount": 1,
+      "contrastCount": 3
+    },
+    {
+      "line": 903,
+      "rule": "distinctstar",
+      "originalErrno": 0,
+      "contrastErrno": 0,
+      "diagnosis": "STATIC_FINDINGS",
+      "verification": "REWRITE_METADATA_ONLY",
+      "outcome": "CORRECTLY_WITHHELD_NON_EQUIVALENT_CANDIDATE",
+      "publicReason": "未找到能证明投影无重复的非空唯一键，保留去重操作。",
+      "originalCount": 2,
+      "contrastCount": 3
+    }
+  ],
+  "localMetadataRoutes": [
+    {
+      "line": 906,
+      "rule": "countstar",
+      "verification": "REWRITE_METADATA_ONLY",
+      "fragments": [
+        "k",
+        "k IS NOT NULL"
+      ],
+      "outcome": "SAME_LABELS_TYPES_AND_ROWS",
+      "resultRows": 1
+    },
+    {
+      "line": 904,
+      "rule": "sub2join",
+      "verification": "REWRITE_METADATA_ONLY",
+      "fragments": [
+        "o.id IN (SELECT i.id FROM nullable_rows i)"
+      ],
+      "outcome": "SAME_LABELS_TYPES_AND_ROWS",
+      "resultRows": 2
+    },
+    {
+      "line": 905,
+      "rule": "star2columns",
+      "verification": "REWRITE_METADATA_ONLY",
+      "fragments": [
+        "x.*"
+      ],
+      "outcome": "SAME_LABELS_TYPES_AND_ROWS",
+      "resultRows": 2
+    },
+    {
+      "line": 907,
+      "rule": "insertcolumns",
+      "verification": "REWRITE_METADATA_ONLY",
+      "fragments": [
+        "nullable_rows"
+      ],
+      "outcome": "EXACT_WRITE_PREVIEW_ONLY"
+    },
+    {
+      "line": 908,
+      "rule": "insertcolumns",
+      "verification": "REWRITE_METADATA_ONLY",
+      "fragments": [
+        "nullable_rows"
+      ],
+      "outcome": "EXACT_WRITE_PREVIEW_ONLY"
+    },
+    {
+      "line": 909,
+      "rule": "insertcolumns",
+      "verification": "REWRITE_METADATA_ONLY",
+      "affected": 2,
+      "rows": 3,
+      "outcome": "SAME_AFFECTED_AND_STORED_ROWS",
+      "rollbackChecked": true,
+      "invisibleDefaultChecked": true,
+      "candidate": "INSERT INTO write_target (`id`, `v`) VALUES (2,NULL),(3,30)"
+    },
+    {
+      "line": 910,
+      "rule": "insertcolumns",
+      "verification": "REWRITE_METADATA_ONLY",
+      "affected": 3,
+      "rows": 2,
+      "outcome": "SAME_AFFECTED_AND_STORED_ROWS",
+      "rollbackChecked": true,
+      "invisibleDefaultChecked": true,
+      "candidate": "REPLACE INTO write_target (`id`, `v`) SELECT id,v FROM write_source"
+    },
+    {
+      "line": 911,
+      "rule": "insertcolumns",
+      "verification": "REWRITE_METADATA_ONLY",
+      "affected": 2,
+      "rows": 2,
+      "outcome": "SAME_AFFECTED_AND_STORED_ROWS",
+      "rollbackChecked": true,
+      "invisibleDefaultChecked": false,
+      "candidate": "INSERT INTO derived_target (`id`, `v`, `d`) VALUES (1,7,DEFAULT),(2,NULL,DEFAULT)"
+    },
+    {
+      "line": 912,
+      "rule": "insertcolumns",
+      "verification": "REWRITE_METADATA_ONLY",
+      "outcome": "WIDTH_MISMATCH_REFUSED",
+      "originalErrno": 1136
+    },
+    {
+      "line": 913,
+      "rule": "insertcolumns",
+      "verification": "REWRITE_METADATA_ONLY",
+      "affected": 3,
+      "rows": 2,
+      "outcome": "SAME_AFFECTED_AND_STORED_ROWS",
+      "rollbackChecked": true,
+      "invisibleDefaultChecked": true,
+      "candidate": "REPLACE INTO write_target (`id`, `v`) SELECT 1,20 UNION ALL SELECT 2,NULL"
+    }
+  ],
+  "writeProjectionRoutes": [
+    {
+      "line": 914,
+      "rule": "star2columns,insertcolumns",
+      "verification": "REWRITE_METADATA_ONLY",
+      "original": "REPLACE INTO write_target SELECT w.* FROM write_source w WHERE w.id=1 UNION ALL SELECT 2,NULL",
+      "steps": [
+        {
+          "rule": "star2columns",
+          "inputVersion": 0,
+          "inputSource": "example.query",
+          "spanConvention": "UTF16_HALF_OPEN",
+          "reasonCode": "CANDIDATE_GENERATED",
+          "outputVersion": 1,
+          "locations": [
+            {
+              "start": 33,
+              "end": 36
+            }
+          ]
+        },
+        {
+          "rule": "insertcolumns",
+          "inputVersion": 1,
+          "inputSource": "/rewriteVersions/0",
+          "spanConvention": "UTF16_HALF_OPEN",
+          "reasonCode": "CANDIDATE_GENERATED",
+          "outputVersion": 2,
+          "locations": [
+            {
+              "start": 13,
+              "end": 25
+            }
+          ]
+        }
+      ],
+      "expanded": "REPLACE INTO write_target SELECT `w`.`id`, `w`.`v` FROM write_source w WHERE w.id=1 UNION ALL SELECT 2,NULL",
+      "affected": 3,
+      "rows": 2,
+      "outcome": "SAME_AFFECTED_AND_STORED_ROWS",
+      "rollbackChecked": true,
+      "invisibleDefaultChecked": true,
+      "candidate": "REPLACE INTO write_target (`id`, `v`) SELECT `w`.`id`, `w`.`v` FROM write_source w WHERE w.id=1 UNION ALL SELECT 2,NULL"
+    },
+    {
+      "line": 915,
+      "rule": "star2columns,insertcolumns",
+      "verification": "REWRITE_METADATA_ONLY",
+      "original": "INSERT INTO write_target SELECT w.* FROM write_source w WHERE w.id=2",
+      "steps": [
+        {
+          "rule": "star2columns",
+          "inputVersion": 0,
+          "inputSource": "example.query",
+          "spanConvention": "UTF16_HALF_OPEN",
+          "reasonCode": "CANDIDATE_GENERATED",
+          "outputVersion": 1,
+          "locations": [
+            {
+              "start": 32,
+              "end": 35
+            }
+          ]
+        },
+        {
+          "rule": "insertcolumns",
+          "inputVersion": 1,
+          "inputSource": "/rewriteVersions/0",
+          "spanConvention": "UTF16_HALF_OPEN",
+          "reasonCode": "CANDIDATE_GENERATED",
+          "outputVersion": 2,
+          "locations": [
+            {
+              "start": 12,
+              "end": 24
+            }
+          ]
+        }
+      ],
+      "expanded": "INSERT INTO write_target SELECT `w`.`id`, `w`.`v` FROM write_source w WHERE w.id=2",
+      "affected": 1,
+      "rows": 2,
+      "outcome": "SAME_AFFECTED_AND_STORED_ROWS",
+      "rollbackChecked": true,
+      "invisibleDefaultChecked": true,
+      "candidate": "INSERT INTO write_target (`id`, `v`) SELECT `w`.`id`, `w`.`v` FROM write_source w WHERE w.id=2"
+    },
+    {
+      "line": 916,
+      "rule": "star2columns,insertcolumns",
+      "verification": "REWRITE_METADATA_ONLY",
+      "original": "INSERT INTO derived_target SELECT * FROM write_source",
+      "steps": [
+        {
+          "rule": "star2columns",
+          "inputVersion": 0,
+          "inputSource": "example.query",
+          "spanConvention": "UTF16_HALF_OPEN",
+          "reasonCode": "RULE_PRECONDITION_NOT_MET",
+          "explanation": "来源列数与当前会话可见的目标列数不一致。"
+        },
+        {
+          "rule": "insertcolumns",
+          "inputVersion": 0,
+          "inputSource": "example.query",
+          "spanConvention": "UTF16_HALF_OPEN",
+          "reasonCode": "RULE_PRECONDITION_NOT_MET",
+          "explanation": "来源列数与当前会话可见的目标列数不一致。"
+        }
+      ],
+      "outcome": "WIDTH_MISMATCH_REFUSED",
+      "originalErrno": 1136
+    },
+    {
+      "line": 917,
+      "rule": "star2columns,insertcolumns",
+      "verification": "REWRITE_METADATA_ONLY",
+      "original": "REPLACE INTO write_target(id,v) SELECT * FROM write_source",
+      "steps": [
+        {
+          "rule": "star2columns",
+          "inputVersion": 0,
+          "inputSource": "example.query",
+          "spanConvention": "UTF16_HALF_OPEN",
+          "reasonCode": "CANDIDATE_GENERATED",
+          "outputVersion": 1,
+          "locations": [
+            {
+              "start": 39,
+              "end": 40
+            }
+          ]
+        },
+        {
+          "rule": "insertcolumns",
+          "inputVersion": 1,
+          "inputSource": "/rewriteVersions/0",
+          "spanConvention": "UTF16_HALF_OPEN",
+          "reasonCode": "RULE_PRECONDITION_NOT_MET",
+          "explanation": "已显式指定目标列清单。"
+        }
+      ],
+      "expanded": "REPLACE INTO write_target(id,v) SELECT `write_source`.`id`, `write_source`.`v` FROM write_source",
+      "affected": 3,
+      "rows": 2,
+      "outcome": "SAME_AFFECTED_AND_STORED_ROWS",
+      "rollbackChecked": true,
+      "invisibleDefaultChecked": true,
+      "candidate": "REPLACE INTO write_target(id,v) SELECT `write_source`.`id`, `write_source`.`v` FROM write_source"
+    }
+  ],
+  "sqlMode": "ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION",
+  "connectionCharset": "utf8mb4",
+  "connectionCollation": "utf8mb4_0900_ai_ci",
+  "writeProjectionReads": {
+    "definitions": 8,
+    "zeroRowProbes": 7,
+    "sampleExecutions": 0,
+    "explains": 0
+  }
+}

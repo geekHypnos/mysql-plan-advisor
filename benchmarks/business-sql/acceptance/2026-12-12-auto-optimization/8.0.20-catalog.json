@@ -1,0 +1,378 @@
+{
+  "mysql": "8.0.20",
+  "jarSha256": "864d9ea6b4a6e4491312d33a24d88a3d12222d1b9f111e001f639a99e9bd08f3",
+  "schemaIndexReview": {
+    "schema": "fixture",
+    "executedDdl": false,
+    "scope": "VISIBLE_BASE_TABLES_PAGE",
+    "pageSize": 1,
+    "after": "tasks",
+    "nextAfter": null,
+    "tables": [
+      {
+        "table": "fixture.zz_overlap",
+        "reasonCode": "COMPLETE",
+        "overlaps": [
+          {
+            "shorter": "idx_a",
+            "other": "idx_ab",
+            "kind": "LEFT_PREFIX",
+            "shorterParts": [
+              {
+                "column": "a",
+                "direction": "A",
+                "prefixLength": null
+              }
+            ],
+            "otherParts": [
+              {
+                "column": "a",
+                "direction": "A",
+                "prefixLength": null
+              },
+              {
+                "column": "b",
+                "direction": "D",
+                "prefixLength": null
+              }
+            ]
+          }
+        ],
+        "constraintOverlaps": [],
+        "upstreamDisplayCode": "IDX.001",
+        "upstreamLevel": "L2",
+        "warningCount": 0
+      }
+    ],
+    "dropPreview": {
+      "executed": false,
+      "reasonCode": "REVIEWED_INSTALLED_COVER",
+      "table": "fixture.zz_overlap",
+      "oldIndex": "idx_a",
+      "retainedIndex": "idx_ab",
+      "ddlPreview": "ALTER TABLE `fixture`.`zz_overlap` DROP INDEX `idx_a`"
+    },
+    "reasonCode": "PAGE_INSPECTED",
+    "inspectedTableCount": 1,
+    "completeTableCount": 1,
+    "partialTableCount": 0,
+    "unconfirmedTableCount": 0,
+    "failedTableCount": 0,
+    "hasReadErrors": false,
+    "proposedReplacements": [
+      {
+        "table": "fixture.zz_overlap",
+        "oldIndex": "idx_a",
+        "reasonCode": "REPLACEMENT_NOT_INSTALLED",
+        "executed": false,
+        "addEvidencePath": "$.items[3].catalogIndexAdvice.tables[0].actions[0]",
+        "steps": [
+          "REVIEW_ADD_PREVIEW",
+          "CONFIRM_INSTALLED_DEFINITION",
+          "RECHECK_DEPENDENCIES_AND_WORKLOAD",
+          "REQUEST_SEPARATE_DROP_PREVIEW"
+        ]
+      }
+    ]
+  },
+  "nameHistory": {
+    "basis": "DECLARED_DDL_IF_PRIOR_STEPS_SUCCEED",
+    "executed": false,
+    "steps": [
+      {
+        "statementIndex": 0,
+        "reasonCode": "DECLARED_TABLE",
+        "table": "replay_names"
+      },
+      {
+        "statementIndex": 1,
+        "reasonCode": "INDEX_ADDED",
+        "table": "replay_names",
+        "indexName": "idx_also_b"
+      },
+      {
+        "statementIndex": 2,
+        "reasonCode": "INDEX_DROPPED",
+        "table": "replay_names",
+        "indexName": "idx_b"
+      },
+      {
+        "statementIndex": 3,
+        "reasonCode": "INDEX_ADDED",
+        "table": "replay_names",
+        "indexName": "idx_b"
+      },
+      {
+        "statementIndex": 4,
+        "reasonCode": "INDEX_RENAMED",
+        "table": "replay_names",
+        "indexName": "idx_new"
+      },
+      {
+        "statementIndex": 5,
+        "reasonCode": "DUPLICATE_INDEX_NAME",
+        "table": "replay_names",
+        "indexName": "IDX_NEW",
+        "upstreamCode": "IDX.001",
+        "upstreamLevel": "L2",
+        "correspondingMysqlErrno": 1061,
+        "location": {
+          "source": "ordered-ddl",
+          "statementIndex": 5,
+          "span": {
+            "start": 13,
+            "end": 20
+          }
+        }
+      }
+    ]
+  },
+  "nameConflict": {
+    "code": "IDX.001",
+    "advice": "使用未占用的名字，或核对既有索引是否已满足需求；这是字典诊断，不是执行 DDL 得到的 1061。",
+    "reasonCode": "EXISTING_INDEX_NAME",
+    "basis": "CURRENT_PERSISTENT_TABLE",
+    "upstreamLevel": "L2",
+    "correspondingMysqlErrno": 1061,
+    "executedDdl": false,
+    "locations": [
+      {
+        "source": "example.query",
+        "metric": "duplicate_index_name",
+        "span": {
+          "start": 13,
+          "end": 21
+        }
+      }
+    ]
+  },
+  "installedByFixtureAdmin": {
+    "basis": "CURRENT_PERSISTENT_TABLE",
+    "tables": [
+      {
+        "table": "fixture.tasks",
+        "upstreamDisplayCode": "IDX.001",
+        "actions": [
+          {
+            "type": "ADD_INDEX",
+            "executed": false,
+            "columns": [
+              "flag"
+            ],
+            "prefixLengths": {},
+            "sources": [
+              {
+                "queryBlock": 0,
+                "alias": "tasks"
+              }
+            ],
+            "ddlPreview": "ALTER TABLE `fixture`.`tasks` ADD INDEX `idx_flag_2` (`flag`)",
+            "reasonCode": "CATALOG_CHECKED"
+          }
+        ],
+        "combinedDdlPreview": "ALTER TABLE `fixture`.`tasks` ADD INDEX `idx_flag_2` (`flag`)"
+      }
+    ],
+    "reasonCode": "CATALOG_CHECKED"
+  },
+  "trace": {
+    "upstreamCode": "TRA.001",
+    "reasonCode": "CAPTURED",
+    "missingBytes": 0,
+    "complete": true
+  },
+  "traditionalPlan": {
+    "upstreamCode": "EXP.000",
+    "format": "TRADITIONAL",
+    "reasonCode": "CAPTURED",
+    "rowCount": 1,
+    "rows": [
+      {
+        "path": "rows[0]",
+        "id": 1,
+        "rows": 1,
+        "filtered": 100.0
+      }
+    ],
+    "findings": [
+      {
+        "code": "SELECT_TYPE",
+        "message": "查询块类型命中筛查配置。",
+        "locations": [
+          {
+            "source": "traditionalPlan",
+            "path": "rows[0]",
+            "metric": "select_type",
+            "unit": "enum"
+          }
+        ]
+      },
+      {
+        "code": "HIGH_FILTERED",
+        "message": "预计保留比例达到筛查阈值，不代表独立的性能问题。",
+        "locations": [
+          {
+            "source": "traditionalPlan",
+            "path": "rows[0]",
+            "metric": "filtered",
+            "unit": "percent",
+            "value": 100.0
+          }
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "field": "select_type",
+        "term": "SIMPLE",
+        "meaning": "单个查询块，没有子查询或 UNION。",
+        "highlighted": true,
+        "paths": [
+          "rows[0]"
+        ]
+      },
+      {
+        "field": "type",
+        "term": "ref",
+        "meaning": "按索引键等值查找，可以匹配多行。",
+        "highlighted": false,
+        "paths": [
+          "rows[0]"
+        ]
+      },
+      {
+        "field": "extra",
+        "term": "Using index",
+        "meaning": "可以从覆盖索引获取所需列，无需另行读取完整行。",
+        "highlighted": false,
+        "paths": [
+          "rows[0]"
+        ]
+      }
+    ],
+    "session": {
+      "unavailable": [],
+      "lastQueryCost": 0.349,
+      "lastQueryCostUnit": "cost units",
+      "warnings": [
+        {
+          "code": 1003
+        }
+      ]
+    }
+  },
+  "intCheckpoints": [
+    {
+      "afterStatement": 1,
+      "reasonCode": "CANDIDATE_GENERATED",
+      "basis": "CONDITIONAL_DECLARED_SCHEMA",
+      "executed": false,
+      "candidates": [
+        {
+          "table": "ordered_tasks",
+          "columns": [
+            "state"
+          ],
+          "reason": "state：等值条件",
+          "validation": "在隔离库验证候选，比较变更前后的 EXPLAIN、实测耗时与写入开销；不保证免排序。行格式或页大小未确认，按保守预算预览，需复核实际引擎限制。",
+          "prefixLengths": {},
+          "sources": [
+            {
+              "queryBlock": 0,
+              "alias": "ordered_tasks"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "afterStatement": 2,
+      "reasonCode": "NO_NEW_CANDIDATE",
+      "basis": "CONDITIONAL_DECLARED_SCHEMA",
+      "executed": false,
+      "candidates": []
+    },
+    {
+      "afterStatement": 3,
+      "reasonCode": "CANDIDATE_GENERATED",
+      "basis": "CONDITIONAL_DECLARED_SCHEMA",
+      "executed": false,
+      "candidates": [
+        {
+          "table": "ordered_tasks",
+          "columns": [
+            "state"
+          ],
+          "reason": "state：等值条件",
+          "validation": "在隔离库验证候选，比较变更前后的 EXPLAIN、实测耗时与写入开销；不保证免排序。行格式或页大小未确认，按保守预算预览，需复核实际引擎限制。",
+          "prefixLengths": {},
+          "sources": [
+            {
+              "queryBlock": 0,
+              "alias": "ordered_tasks"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "textCheckpoints": [
+    {
+      "afterStatement": 1,
+      "reasonCode": "CANDIDATE_GENERATED",
+      "basis": "CONDITIONAL_DECLARED_SCHEMA",
+      "executed": false,
+      "candidates": [
+        {
+          "table": "ordered_text",
+          "columns": [
+            "state"
+          ],
+          "reason": "state：等值条件",
+          "validation": "在隔离库验证候选，比较变更前后的 EXPLAIN、实测耗时与写入开销；不保证免排序。行格式或页大小未确认，按保守预算预览，需复核实际引擎限制。前缀按列类型计字符或字节；验证前缀选择性、实际引擎限制，不能代替完整列覆盖。",
+          "prefixLengths": {
+            "state": 191
+          },
+          "sources": [
+            {
+              "queryBlock": 0,
+              "alias": "ordered_text"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "afterStatement": 2,
+      "reasonCode": "NO_NEW_CANDIDATE",
+      "basis": "CONDITIONAL_DECLARED_SCHEMA",
+      "executed": false,
+      "candidates": []
+    },
+    {
+      "afterStatement": 3,
+      "reasonCode": "CANDIDATE_GENERATED",
+      "basis": "CONDITIONAL_DECLARED_SCHEMA",
+      "executed": false,
+      "candidates": [
+        {
+          "table": "ordered_text",
+          "columns": [
+            "state"
+          ],
+          "reason": "state：等值条件",
+          "validation": "在隔离库验证候选，比较变更前后的 EXPLAIN、实测耗时与写入开销；不保证免排序。行格式或页大小未确认，按保守预算预览，需复核实际引擎限制。前缀按列类型计字符或字节；验证前缀选择性、实际引擎限制，不能代替完整列覆盖。",
+          "prefixLengths": {
+            "state": 191
+          },
+          "sources": [
+            {
+              "queryBlock": 0,
+              "alias": "ordered_text"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

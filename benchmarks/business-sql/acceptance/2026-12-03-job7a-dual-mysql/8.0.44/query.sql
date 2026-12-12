@@ -1,0 +1,1 @@
+SELECT * FROM items WHERE YEAR(created)=1900

@@ -62,6 +62,107 @@ final class AlterMerger {
     }
     private static IllegalArgumentException conflict(String name){return new IllegalArgumentException("列、位置或索引存在重复或依赖："+name);}
     private static IllegalArgumentException syntax(){return new IllegalArgumentException("不支持该 DDL 形态，整批未合并。");}
+    static OrderedDdlReview ordered(List<String> statements,boolean merge,boolean consent){
+        return ordered(statements,merge,consent,null);
+    }
+    interface Observer{void accept(int ordinal,String sql,net.sf.jsqlparser.statement.Statement statement);}
+    static OrderedDdlReview ordered(List<String> statements,boolean merge,boolean consent,Observer probe){
+        if(statements==null||statements.isEmpty()||statements.size()>128)throw syntax();
+        var tables=new LinkedHashMap<String,List<OrderedDdlReview.Location>>();
+        var fixedTables=new LinkedHashMap<String,List<OrderedDdlReview.Location>>();
+        var history=new IndexNameHistory.Projection();
+        boolean containsView=false;
+        var batch=new StringJoiner(";\n");
+        for(int i=0;i<statements.size();i++){
+            String sql=statements.get(i);
+            try{
+                if(sql==null||sql.length()>10000)throw syntax();
+                var in=new Input(sql);
+                boolean alter=in.take("ALTER"),view=false;
+                boolean standaloneRename=!alter && in.take("RENAME");
+                if(alter || standaloneRename)in.need("TABLE");
+                else if(in.take("CREATE")){
+                    if(in.take("OR")){in.need("REPLACE");in.need("VIEW");view=true;}
+                    else if(in.take("VIEW"))view=true;
+                    else if(in.take("TABLE")){if(in.take("IF")){in.need("NOT");in.need("EXISTS");}}
+                    else{in.take("UNIQUE");in.need("INDEX");in.id();in.need("ON");}
+                }else{in.need("DROP");in.need("INDEX");in.id();in.need("ON");}
+                int begin=in.pos;
+                String target=bare(in.id()),name=target;
+                if(in.take(".")){name=bare(in.id());target+="."+name;}
+                var first=in.tokens.get(begin);var last=in.tokens.get(in.pos-1);
+                if(standaloneRename){
+                    in.need("TO");in.id();if(in.take("."))in.id();
+                    in.take(";");if(!in.end())throw syntax(); // never review only the first pair
+                }
+                // Preserve literal identifiers for merge authorization. The pinned rewrite
+                // counter folds names and omits table renames and standalone DROP INDEX.
+                boolean fixedTarget=!standaloneRename && !in.tokens.getFirst().image.equalsIgnoreCase("DROP");
+                if(alter && in.pos+1<in.tokens.size() && in.tokens.get(in.pos).image.equalsIgnoreCase("RENAME"))
+                    fixedTarget=Set.of("INDEX","KEY","COLUMN").contains(in.tokens.get(in.pos+1).image.toUpperCase(Locale.ROOT));
+                var ast=orderedStatement(in,alter);
+                if(view && !(ast instanceof net.sf.jsqlparser.statement.create.view.CreateView))throw syntax();
+                containsView|=view;
+                if(!name.equalsIgnoreCase("dual")){
+                    var location=new OrderedDdlReview.Location(i,new Evidence.Span(first.absoluteBegin-1,last.absoluteEnd-1));
+                    if(!view)tables.computeIfAbsent(target,k->new ArrayList<>()).add(location);
+                    if(fixedTarget)fixedTables.computeIfAbsent(target.toLowerCase(Locale.ROOT),k->new ArrayList<>()).add(location);
+                }
+                history.accept(sql,ast,in.tokens);
+                if(probe!=null)probe.accept(i,sql,ast);
+                var end=in.tokens.getLast();
+                batch.add(sql.substring(0,end.image.equals(";")?end.absoluteBegin-1:end.absoluteEnd-1));
+            }catch(IllegalArgumentException|net.sf.jsqlparser.parser.TokenMgrException unsupported){
+                throw new OrderedDdlReview.UnsupportedStatement(i);
+            }
+        }
+        var hits=tables.entrySet().stream().filter(e->e.getValue().size()>1)
+                .map(e->new OrderedDdlReview.RepeatedTarget(e.getKey(),e.getValue())).toList();
+        String reason="NOT_REQUESTED";Optional<AlterMergeCandidate> candidate=Optional.empty();
+        if(merge){
+            if(containsView)reason="VIEW_DDL_NOT_MERGEABLE";
+            else if(hits.isEmpty())reason="NO_REPEATED_TARGET";
+            else if(!consent)reason="SEMANTIC_CONSENT_REQUIRED";
+            else if(tables.size()!=1)reason="MULTIPLE_TARGETS_NOT_REGROUPED";
+            else try{candidate=Optional.of(merge(batch.toString(),true));reason="CANDIDATE_GENERATED";}
+                catch(IllegalArgumentException refused){
+                    String msg=Objects.toString(refused.getMessage(),"");
+                    reason=msg.contains("重复")||msg.contains("依赖")?"DDL_DEPENDENCY_OR_CONFLICT":"DDL_FORM_OR_POLICY_NOT_MERGEABLE";
+                }
+        }
+        var fixedHits=fixedTables.entrySet().stream().filter(e->e.getValue().size()>1)
+                .map(e->new OrderedDdlReview.RepeatedTarget(e.getKey(),e.getValue())).toList();
+        return new OrderedDdlReview(hits,reason,candidate,history.steps(),fixedHits);
+    }
+    private static net.sf.jsqlparser.statement.Statement orderedStatement(Input in,boolean alter){
+        try{return OfflineInput.mutation(in.sql);}
+        catch(IllegalArgumentException original){
+            // MySQL allows RENAME [TO | AS] target. The validation rendering is
+            // never returned: observers and candidate generation see original SQL.
+            // JSqlParser rejects DROP INDEX ix ON db.t. The complete token shape here is
+            // already validated through the target. Never discard trailing clauses or SQL.
+            if(in.tokens.getFirst().image.equalsIgnoreCase("DROP")){
+                int end=in.pos;in.take(";");if(!in.end())throw original;
+                var t=in.tokens;return OfflineInput.single("ALTER TABLE "+
+                        in.sql.substring(t.get(4).absoluteBegin-1,t.get(end-1).absoluteEnd-1)+" DROP INDEX "+t.get(2).image);
+            }
+            int rename=in.pos;
+            if(!alter || !in.take("RENAME"))throw original;
+            if(!in.take("TO"))in.take("AS");
+            int at=in.pos;
+            in.id();if(in.take("."))in.id();
+            String dest=in.text(at);
+            in.take(";");if(!in.end())throw original;
+            if(dest.contains(".")){
+                String source=in.sql.substring(in.tokens.get(2).absoluteBegin-1,in.tokens.get(rename-1).absoluteEnd-1);
+                return OfflineInput.single("RENAME TABLE "+source+" TO "+dest);
+            }
+            String normalized=in.sql.substring(0,in.tokens.get(rename).absoluteBegin-1)+"RENAME TO "+dest;
+            var parsed=OfflineInput.single(normalized);
+            if(!(parsed instanceof Alter))throw original;
+            return parsed;
+        }
+    }
     static AlterMergeCandidate merge(String sql){return groups(sql,false).getFirst();}
     static AlterMergeCandidate merge(String sql,boolean acceptTerminalRename){return groups(sql,false,acceptTerminalRename).getFirst();}
     static List<AlterMergeCandidate> groups(String sql,boolean independentTables){return groups(sql,independentTables,false);}
@@ -75,7 +176,8 @@ final class AlterMerger {
             int start=in.pos;
             boolean alter=in.take("ALTER"),create=false,unique=false;
             String index=null;
-            if(alter)in.need("TABLE");
+            boolean standaloneRename=!alter && acceptTerminalRename && in.take("RENAME");
+            if(alter||standaloneRename)in.need("TABLE");
             else{
                 if(in.take("CREATE")){create=true;unique=in.take("UNIQUE");}else in.need("DROP");
                 in.need("INDEX");index=in.id();in.need("ON");
@@ -95,7 +197,10 @@ final class AlterMerger {
             var g=groups.computeIfAbsent(target,k->new Group(spelling));
             var options=new TreeMap<String,String>();
             int before=g.clauses.size();
-            if(alter){
+            if(standaloneRename){
+                in.need("TO");String clause=terminalRename(in,g,target);
+                g.clauses.add(new Clause(clause,clause));g.evidence.add(in.evidence(start));
+            }else if(alter){
                 do{
                     int at=in.pos;
                     if(option(in,options)){g.evidence.add(in.evidence(at));continue;}
@@ -122,6 +227,18 @@ final class AlterMerger {
         }
         if(count<2)throw new IllegalArgumentException("至少需要两条 DDL。");
         return groups.values().stream().map(g->g.finish(groups.size()>1)).toList();
+    }
+    private static String terminalRename(Input in,Group g,Target target){
+        int at=in.pos;
+        String name=bare(in.id());
+        var dest=in.take(".")?new Target(name,bare(in.id())):new Target(null,name);
+        // A bare name cannot prove the schema of an explicitly qualified source.
+        if(!Objects.equals(target.schema(),dest.schema()) || target.name().equalsIgnoreCase(dest.name()))
+            throw new IllegalArgumentException("重命名须在同一明确作用域内，不能仅改变名字大小写。");
+        if(!in.end() && !(in.pos+1==in.tokens.size() && ";".equals(in.tokens.get(in.pos).image)))
+            throw new IllegalArgumentException("表重命名必须是整批最后一个操作。");
+        g.renamed=true;
+        return "RENAME TO "+in.text(at);
     }
     private static boolean option(Input in,Map<String,String> policy){
         String key;
@@ -156,16 +273,7 @@ final class AlterMerger {
             if(!col && !in.take("INDEX") && !in.take("KEY")){
                 if(!acceptTerminalRename)throw syntax();
                 if(!in.take("TO"))in.take("AS");
-                int at=in.pos;
-                String name=bare(in.id());
-                var dest=in.take(".")?new Target(name,bare(in.id())):new Target(null,name);
-                // A bare name cannot prove the schema of an explicitly qualified source.
-                if(!Objects.equals(target.schema(),dest.schema()) || target.name().equalsIgnoreCase(dest.name()))
-                    throw new IllegalArgumentException("重命名须在同一明确作用域内，不能仅改变名字大小写。");
-                if(!in.end() && !(in.pos+1==in.tokens.size() && ";".equals(in.tokens.get(in.pos).image)))
-                    throw new IllegalArgumentException("表重命名必须是整批最后一个操作。");
-                g.renamed=true;
-                return "RENAME TO "+in.text(at);
+                return terminalRename(in,g,target);
             }
             String old=bare(in.id());in.need("TO");String next=bare(in.id());
             if(col){g.column(old);g.column(next);}else{g.existingIndex(old);g.index(next);}

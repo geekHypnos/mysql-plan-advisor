@@ -9,6 +9,45 @@ import static org.junit.jupiter.api.Assertions.*;
 class OfflineIndexHintsTest {
     final MysqlAdvisor sdk=new MysqlAdvisor();
     List<String> keys(String sql){return sdk.inspectIndexHints(sql).stream().map(h->h.table()+"."+h.column()).toList();}
+    @ParameterizedTest @ValueSource(strings={"IS TRUE","IS FALSE","IS NOT TRUE","IS NOT FALSE"})
+    void booleanTruthTestUsesOnlyBoundColumn(String op){
+        String sql="SELECT * FROM a LEFT JOIN b ON b.active "+op;
+        var hint=sdk.inspectIndexHints(sql).getFirst();
+        assertEquals("b.active",hint.table()+"."+hint.column());
+        assertEquals("join_truth_test",hint.evidence().getFirst().metric());
+        assertTrue(keys("SELECT * FROM a,b WHERE active "+op).isEmpty());
+        assertTrue(keys("SELECT * FROM a WHERE active "+op+" OR id=0").isEmpty());
+    }
+    @ParameterizedTest @ValueSource(strings={"'_abc'","'_'","''"})
+    void patternWithoutLiteralPrefixIsOnlyAHeuristic(String pattern){
+        var hint=sdk.inspectIndexHints("SELECT * FROM t WHERE name LIKE "+pattern).getFirst();
+        assertEquals("where_like_heuristic",hint.evidence().getFirst().metric());
+        assertTrue(hint.validation().contains("启发式"));
+    }
+    @Test void selfJoinRetainsTwoFixedSpellingsWithoutDuplicatingTheSourceSuggestion(){
+        String sql="SELECT * FROM t x JOIN t y ON x.a=y.a WHERE y.a=7";
+        var hints=sdk.inspectFixedNoEnvIndexHints(sql,false);
+        assertEquals(1,hints.size());var h=hints.getFirst();
+        assertEquals("ALTER TABLE `t` ADD INDEX `qa_a` (`a`)",h.previewWithPrefix("qa_"));
+        assertEquals(Set.of("x","y"),Set.copyOf(h.fixedReferenceTargets()));
+        assertEquals("ALTER TABLE `y` ADD INDEX `qa_a` (`a`)",h.fixedReferencePreview("y","qa_"));
+        assertThrows(IllegalArgumentException.class,()->h.fixedReferencePreview("unrelated","qa_"));
+        assertTrue(sdk.inspectIndexHints(sql).getFirst().fixedReferenceTargets().isEmpty());
+    }
+    @Test void nullTupleAndDescendingRangeUseFixedSyntaxOnlyOnExplicitRequest(){
+        String prefix="SELECT * FROM biz.t WHERE ";
+        for(String pred:List.of("a IN (1,NULL)","a BETWEEN 4 AND 1","a NOT BETWEEN 4 AND 1")){
+            String sql=prefix+pred+" AND b>0";
+            var fixed=sdk.inspectFixedNoEnvIndexHints(sql,false);
+            assertEquals(List.of("a"),fixed.stream().map(OfflineIndexHint::column).toList(),sql);
+            var e=fixed.getFirst().evidence().getFirst();assertEquals("a",sql.substring(e.span().start(),e.span().end()));
+            assertTrue(fixed.getFirst().validation().contains("启发式"));
+            assertTrue(keys(sql).contains("biz.t.b"));
+        }
+        assertTrue(keys(prefix+"a IN (NULL)").isEmpty());
+        assertEquals(List.of("a","b"),sdk.inspectFixedNoEnvIndexHints(prefix+"a IN (NULL) AND b>0",false)
+                .stream().map(OfflineIndexHint::column).toList());
+    }
     @Test void singleColumnsAndOriginalSpansWithoutMetadata(){
         String sql="SELECT '🐱',id FROM sakila.film f WHERE f.length=? AND release_year>=2005 AND f.length=80 ORDER BY f.title";
         var hints=sdk.inspectIndexHints(sql);
@@ -17,6 +56,11 @@ class OfflineIndexHintsTest {
         assertEquals("SCHEMA_UNVERIFIED",hints.getFirst().status());
         assertEquals("ALTER TABLE `sakila`.`film` ADD INDEX (`length`)",hints.getFirst().ddlPreview());
         assertFalse(hints.getFirst().validation().isBlank());
+    }
+    @Test void mysqlNullSafePredicateBindsBothSidesButNotAnAmbiguousReference(){
+        assertEquals(List.of("a.id","b.id","b.k"),keys("SELECT * FROM a JOIN b ON a.id <=> b.id WHERE ? <=> b.k"));
+        assertTrue(keys("SELECT * FROM a,b WHERE id <=> NULL").isEmpty());
+        assertEquals(List.of("a.id"),keys("SELECT * FROM a WHERE NULL <=> id"));
     }
     @Test void joinUsesBothVisibleInstancesButNotAmbiguousOrMergedBareColumns(){
         assertEquals(List.of("a.id","b.id","b.state"),keys("SELECT * FROM a x JOIN b y ON x.id=y.id WHERE y.state='open' AND shared=?"));
