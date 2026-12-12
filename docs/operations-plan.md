@@ -26,7 +26,7 @@
     advisor workload --digest "$d/input.json" --top 10 --control-facts --format json > "$d/report.json"
     advisor watch --baseline "$d/base.json" --current "$d/current.json" --state "$d/state.json" --once
 
-- slowlog 可重复 --file，可选 --schema 和 --user。按 [from,until) 过滤。complete 仅代表未发现拒收记录，不能证明日志未丢失或采集阈值相同。缺筛选维度不猜测；无明确库名不会从上一条继承。未知库下不要混合多实例。仅接受 UTF-8、分号及换行结束的子集，不支持 general log、抓包、压缩包或 SQL 模式推断。
+- slowlog 可重复 --file，可选 --schema 和 --user。按 [from,until) 过滤。complete 仅代表未发现拒收记录，不能证明日志未丢失或采集阈值相同。缺筛选维度不猜测。MySQL FILE 可能只在切换库时记录 USE。mysql-file-v2 仅在同文件、相邻记录具有同一完整 User@Host 和连接 Id、均含 SET timestamp 时沿用最近的库名；显式库名覆盖，换连接、缺 Id、退出、拒收或轮转均清空上下文。inferredSchema 统计沿用次数，administrative 单列正常 Quit，不进入 SQL 耗时。请重新生成旧版基线，不跨版本比较。未知库下不要混合多实例。仅接受 UTF-8、分号及换行结束的子集，不支持 general log、抓包、压缩包或 SQL 模式推断。
 - 单条上限 65536 字节，最多 10000 组、保留指纹与样本文本合计 200 万 Java 字符。精确最近秩分位数仅取完整组；全局超过 25 万次后受影响组置空，仍统计调用量和总耗时。公开 JSON 只给不透明指纹；哈希不是加密。私有文件含首个实值示例，只能新建，权限 0600；占位符无实值示例。指纹不是 SQL，亦不保证与 Percona checksum 相同。
 - 趋势默认两边各至少 10 次，均值变化达到 20% 判变动。累计耗时变化 = (新次数 − 旧次数) × 旧均值 + 新次数 × (新均值 − 旧均值)。零基线、模板消失和低样本单列。不写回基线，回退时重新指定旧文件。巡检可去掉 --once 并指定 --interval-seconds 300；--mute-until 用 UTC 时间，--ack 用已发告警 checksum 并加 --once。停进程即停巡检。告警写 stdout，非持久消息队列。
 - 审核与比较分离。需要实测时按 [自动比较](../README.md) 为授权副本生成匹配的样本清单；不要把原始慢日志直接送到在线入口。未推荐时保留原因和指标缺失，不填零。
@@ -74,3 +74,9 @@ ALL 会阻断所有新增命中，包括本地提示；按指定编号阻断时�
     python3 benchmarks/business-sql/operations/verify_ui.py --measured 8.0.44
 
 带 --measured 时只使用同一构建的合成真库报告。evidence.py 另回放公开七天指纹，核对原始分母与不可测原因，按版本校验 23 条自动比较控制和四项安全反例。8.0 两版额外复核各 14 个索引实验；8.4.4 兼容性测试不含该实验，不能外推。
+
+### 真实 FILE 日志验收
+
+    python3 benchmarks/business-sql/operations/live_slowlog.py 8.0.20 8.0.44
+
+仅在专用外盘 mysqlqa 环境运行。脚本使用已缓存的指定镜像、无外网的临时容器与 tmpfs，不接收连接地址；只移除本次创建的容器。读取服务器实际日志，核对切库、三次同模板查询、退出、次数和累计秒数。原始内容不归档。8.4.4 需单独运行，不能用 8.0 输出代替。

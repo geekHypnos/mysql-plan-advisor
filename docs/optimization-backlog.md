@@ -22,7 +22,7 @@
 
 |编号|工作区证据|仍缺 / 发布条件|
 |---|---|---|
-|B01–03|SlowLogTest：轮转、坏记录、大小写、参数、分位数、私有 digest 回读|仅支持 FILE 子集；未覆盖 general log、抓包和全部 Percona 指纹语法|
+|B01–03|SlowLogTest 及[双版本真实 FILE](../benchmarks/business-sql/acceptance/2026-12-12-operations/live-file.json)：相邻同连接省略 USE、退出、轮转、坏记录、大小写、参数、分位数、私有 digest 回读|仅支持 FILE 子集；未覆盖 general log、抓包和全部 Percona 指纹语法|
 |B04|TrendTest：等长窗口、完整性、调用量和单次耗时拆分|不能自行证明采集连续或改写导致收益；缺授权业务样本|
 |B05、C05|AuditGateTest、AuditPolicyTest、verify_ci.py 通过|提供 CI 入口，未替仓库启用强制检查；无可执行插件|
 |B06|[8.0 两版 34 项回归通过](../benchmarks/business-sql/acceptance/2026-12-12-operations/README.md)，CompatibilityIT 已编写|8.4.4 镜像下载中，未验收；不视为全版本支持|

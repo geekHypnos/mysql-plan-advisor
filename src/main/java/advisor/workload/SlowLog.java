@@ -13,13 +13,14 @@ import net.sf.jsqlparser.parser.CCJSqlParserUtil;
 
 /** Bounded ingestion of MySQL FILE slow logs. Files are independent rotation segments. */
 public final class SlowLog {
-    public static final String VERSION="mysql-file-v1";
+    public static final String VERSION="mysql-file-v2";
     private static final int MAX_BYTES=65536, MAX_GROUPS=10000, MAX_VALUES=250000, MAX_RETAINED=2_000_000;
     // Do not case-fold ordinary identifiers: lower_case_table_names may be 0.
     private static final Set<String> RESERVED=Set.of("select","from","where","and","or","not","in",
             "is","null","order","by","group","having","limit","join","inner","outer","left","right",
             "as","on","union","all","distinct","between","like","update","delete","insert","into","set");
     private static final Pattern USER=Pattern.compile("^# User@Host:\\s*([^\\[\\s]+)\\[");
+    private static final Pattern CONNECTION=Pattern.compile("\\sId:\\s*[1-9][0-9]{0,19}$");
     private static final Pattern DB=Pattern.compile("(?i)^use\\s+`?([a-z0-9_$]+)`?;$");
     private static final Pattern SCHEMA=Pattern.compile("(?:^|\\s)Schema:\\s*([a-zA-Z0-9_$]+)(?:\\s|$)");
     private static final Pattern DURATION=Pattern.compile("^# Query_time:\\s*([0-9]{1,10}(?:\\.[0-9]{1,6})?)(?:\\s|$)");
@@ -32,12 +33,12 @@ public final class SlowLog {
         public String scope(){return hash(Objects.toString(user,"")+"\0"+Objects.toString(schema,""));}
     }
     private static final class Event {
-        String user,db,error;
+        String user,db,error,connection;
         Instant time;
         Long micros;
         final StringBuilder sql=new StringBuilder();
         int bytes;
-        boolean userSeen,querySeen;
+        boolean userSeen,querySeen,stamped,quit;
     }
     private static final class Group {
         String id,fp,sample;
@@ -76,7 +77,7 @@ public final class SlowLog {
     private final Map<String,Long> rejected=new TreeMap<>();
     private final Filter filter;
     private int retained;
-    private long filtered,accepted;
+    private long filtered,accepted,administrative,inferredSchema;
     public SlowLog(Filter filter){this.filter=filter;}
     public static String hash(String value){
         try{return HexFormat.of().withUpperCase().formatHex(MessageDigest.getInstance("SHA-256").digest(value.getBytes(StandardCharsets.UTF_8)));}
@@ -86,6 +87,7 @@ public final class SlowLog {
     public void read(Path path)throws IOException{
         try(var in=new BufferedInputStream(Files.newInputStream(path))){
             byte[] buf=new byte[MAX_BYTES];int n=0;
+            Context previous=null;
             Event e=null;boolean oversized=false,orphan=false;
             var decoder=StandardCharsets.UTF_8.newDecoder();
             for(int b;(b=in.read())>=0;){
@@ -99,7 +101,7 @@ public final class SlowLog {
                 catch(CharacterCodingException malformed){line="";invalid=true;}
                 if(line.startsWith("# Time:") || line.startsWith("# User@Host:") && (e==null||e.userSeen||e.querySeen)
                         || line.startsWith("# Query_time:") && (e==null||e.querySeen)){
-                    if(e!=null)finish(e);
+                    if(e!=null)previous=finish(e,previous);
                     e=new Event();orphan=false;
                 }
                 if(e==null){
@@ -116,7 +118,7 @@ public final class SlowLog {
                 n=0;oversized=false;
             }
             if(n!=0||oversized)reject(oversized?"OVERSIZE":"TRUNCATED");
-            else if(e!=null)finish(e);
+            else if(e!=null)finish(e,previous);
         }
     }
     private static void line(Event e,String line){
@@ -125,30 +127,50 @@ public final class SlowLog {
             catch(DateTimeException bad){e.error="INVALID_TIME";}
         }else if(line.startsWith("# User@Host:")){
             var m=USER.matcher(line);if(m.find())e.user=m.group(1);
+            if(e.user!=null && CONNECTION.matcher(line).find())e.connection=line;
         }else if(line.startsWith("# Query_time:")){
             var m=DURATION.matcher(line);
             if(!m.find())e.error="INVALID_DURATION";
             else e.micros=new BigDecimal(m.group(1)).movePointRight(6).longValueExact();
         }else if(e.sql.isEmpty() && line.startsWith("#")){
-            var m=SCHEMA.matcher(line);if(m.find())e.db=m.group(1);
+            if(line.equals("# administrator command: Quit;"))e.quit=true;
+            else if(!e.stamped){
+                var m=SCHEMA.matcher(line);if(m.find())e.db=m.group(1);
+            }
         }else if(e.sql.isEmpty() && line.isBlank())return;
         else{
             var db=DB.matcher(line.strip());var stamp=SET.matcher(line.strip());
-            if(e.sql.isEmpty()&&db.matches())e.db=db.group(1);
-            else if(e.sql.isEmpty()&&stamp.matches()){
+            if(!e.stamped&&e.sql.isEmpty()&&db.matches())e.db=db.group(1);
+            else if(!e.stamped&&e.sql.isEmpty()&&stamp.matches()){
+                e.stamped=true;
                 if(e.time==null)e.time=Instant.ofEpochSecond(Long.parseLong(stamp.group(1)));
             }else e.sql.append(line).append('\n');
         }
     }
-    private void finish(Event e){
+    // MySQL FILE suppresses repeated USE lines. Keep only one contiguous, identified
+    // session within this physical file. A rejected record must break the chain.
+    private record Context(String connection,String db){}
+    private Context finish(Event e,Context previous){
+        if(e.quit && e.error==null && e.micros!=null && e.stamped && e.sql.isEmpty()){
+            administrative++;
+            return null;
+        }
+        boolean inherit=e.db==null && e.stamped && previous!=null && previous.connection.equals(e.connection);
+        if(inherit)e.db=previous.db;
+        long before=accepted+filtered;
+        process(e);
+        if(before==accepted+filtered)return null;
+        if(inherit)inferredSchema++;
+        return e.db!=null && e.stamped && e.connection!=null ? new Context(e.connection,e.db) : null;
+    }
+    private void process(Event e){
+        if(e.quit){reject("MIXED_ADMIN_RECORD");return;}
         if(e.error!=null){reject(e.error);return;}
         if(e.micros==null){reject("INVALID_DURATION");return;}
         String sql=e.sql.toString().strip();
         if(!sql.endsWith(";")){reject("TRUNCATED");return;}
         if(filter.user!=null&&e.user==null || filter.schema!=null&&e.db==null ||
                 (filter.from!=null||filter.until!=null)&&e.time==null){reject("MISSING_DIMENSION");return;}
-        if(filter.user!=null&&!filter.user.equals(e.user)||filter.schema!=null&&!filter.schema.equals(e.db)
-                ||filter.from!=null&&e.time.isBefore(filter.from)||filter.until!=null&&!e.time.isBefore(filter.until)){filtered++;return;}
         if(sql.contains("/*!")||sql.contains("/*+")){reject("UNSUPPORTED_COMMENT");return;}
         var tokens=new StringJoiner(" ");
         boolean parameter=false,ended=false;
@@ -157,6 +179,7 @@ public final class SlowLog {
             for(var t=parser.getNextToken();t.kind!=0;t=parser.getNextToken()){
                 String w=t.image;
                 if(ended){reject("MULTIPLE_STATEMENTS");return;}
+                if(tokens.length()==0 && w.equalsIgnoreCase("use")){reject("AMBIGUOUS_USE");return;}
                 if(w.equals(";")){ended=true;continue;}
                 if(w.equals("?"))parameter=true;
                 if(w.startsWith("'")||w.startsWith("\"")||NUMBER.matcher(w).matches()||
@@ -166,6 +189,8 @@ public final class SlowLog {
             }
         }catch(net.sf.jsqlparser.parser.TokenMgrException|IllegalArgumentException ex){reject("LEXICAL_ERROR");return;}
         if(!ended||tokens.length()==0){reject("LEXICAL_ERROR");return;}
+        if(filter.user!=null&&!filter.user.equals(e.user)||filter.schema!=null&&!filter.schema.equals(e.db)
+                ||filter.from!=null&&e.time.isBefore(filter.from)||filter.until!=null&&!e.time.isBefore(filter.until)){filtered++;return;}
         String fp=tokens.toString();
         String id=hash(VERSION+"\0"+Objects.toString(e.db,"")+"\0"+parameter+"\0"+fp);
         var g=groups.get(id);
@@ -180,6 +205,7 @@ public final class SlowLog {
     }
     public ObjectNode report(boolean include){
         var root=JsonNodeFactory.instance.objectNode().put("version",VERSION).put("scope",filter.scope())
+            .put("administrative",administrative).put("inferredSchema",inferredSchema)
             .put("accepted",accepted).put("filtered",filtered).put("complete",rejected.isEmpty());
         if(filter.from!=null)root.put("from",filter.from.toString());
         if(filter.until!=null)root.put("until",filter.until.toString());

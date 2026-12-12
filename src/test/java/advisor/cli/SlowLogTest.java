@@ -51,7 +51,7 @@ class SlowLogTest {
     }
     @Test void filterUsesClosedOpenTimeAndDistinctUnknownDimensions()throws Exception{
         String log=event(1,"1","select 1;")+event(2,"2","select 2;")+event(3,"3","select 3;")+
-                event(2,"3","select 4;").replace("use shop;\n","")+event(2,"4","select 5;").replace("demo","other");
+                event(2,"3","select 4;").replace("Id: 1","Id: 2").replace("use shop;\n","")+event(2,"4","select 5;").replace("demo","other");
         var report=run(log,0,"--from","2026-12-01T00:00:02Z","--until","2026-12-01T00:00:03Z","--user","demo","--schema","shop");
         assertEquals(1,report.path("accepted").asInt());
         assertEquals(3,report.path("filtered").asInt());
@@ -91,5 +91,49 @@ class SlowLogTest {
                 event(2,"3","select 2;").replace("# Time: 2026-12-01T00:00:02Z\n",""),0);
         assertEquals(1,report.path("accepted").asInt());
         assertEquals(1,report.at("/rejected/INVALID_TIME").asInt());
+    }
+
+    private static String withoutDb(int i,String sql){
+        return event(i,"0.2",sql).replace("use shop;\n","");
+    }
+    @Test void fileOmitsRepeatedUseAndEmitsQuit()throws Exception{
+        var log=event(1,"0.3","SET SESSION long_query_time=0;")+
+                withoutDb(2,"select * from customer where id=1;")+
+                withoutDb(3,"select * from customer where id=2;")+
+                withoutDb(4,"# administrator command: Quit;");
+        var r=run(log,0,"--schema","shop","--from","2026-12-01T00:00:02Z");
+        assertTrue(r.path("complete").asBoolean(),r::toString);
+        assertEquals(2,r.path("accepted").asInt());
+        assertEquals(1,r.path("filtered").asInt());
+        assertEquals(1,r.path("administrative").asInt());
+        assertEquals(2,r.path("inferredSchema").asInt());
+        assertEquals(1,r.path("classes").size());
+        assertEquals("0.400000",r.at("/classes/0/metrics/Query_time/sum").asText());
+    }
+    @Test void neverPropagateSchemaAcrossBoundaries()throws Exception{
+        String first=event(1,"1","select 1;"),last=withoutDb(3,"select 3;");
+        for(String broken:List.of(withoutDb(2,"# administrator command: Quit;"),
+                withoutDb(2,"select 2;").replace("Id: 1","Id: 2"),
+                withoutDb(2,"select 2;").replace("demo","other"),
+                withoutDb(2,"select 2;").replace("Id: 1",""),
+                withoutDb(2,"select 2;").replace("Query_time: 0.2","Query_time: bad"),
+                withoutDb(2,"use other;"),withoutDb(2,"select 2"),withoutDb(2,"select 2;select 3;"))){
+            var r=run(first+broken+last,0,"--schema","shop");
+            assertEquals(1,r.path("accepted").asInt(),broken);
+            assertTrue(r.at("/rejected/MISSING_DIMENSION").asInt()>0,broken);
+        }
+        var next=Files.writeString(dir.resolve("next.slow"),last);
+        var rotated=run(first,0,"--file",next.toString(),"--schema","shop");
+        assertEquals(1,rotated.at("/rejected/MISSING_DIMENSION").asInt());
+    }
+    @Test void explicitSchemaOverridesEarlierContextAndSeparatesFingerprints()throws Exception{
+        var log=event(1,"1","select 1;")+event(2,"1","select 2;").replace("use shop;","use other;")+
+                withoutDb(3,"select 3;");
+        var r=run(log,0);
+        assertEquals(2,r.path("classes").size());
+        assertEquals(2,r.at("/classes/0/query_count").asInt());
+        var only=run(log,0,"--schema","shop");
+        assertEquals(1,only.path("accepted").asInt());
+        assertEquals(2,only.path("filtered").asInt());
     }
 }
