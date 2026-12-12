@@ -13,13 +13,13 @@ import net.sf.jsqlparser.parser.CCJSqlParserUtil;
 
 /** Bounded ingestion of MySQL FILE slow logs. Files are independent rotation segments. */
 public final class SlowLog {
-    public static final String VERSION="mysql-file-v2";
+    public static final String VERSION="mysql-file-v3";
     private static final int MAX_BYTES=65536, MAX_GROUPS=10000, MAX_VALUES=250000, MAX_RETAINED=2_000_000;
     // Do not case-fold ordinary identifiers: lower_case_table_names may be 0.
     private static final Set<String> RESERVED=Set.of("select","from","where","and","or","not","in",
             "is","null","order","by","group","having","limit","join","inner","outer","left","right",
             "as","on","union","all","distinct","between","like","update","delete","insert","into","set");
-    private static final Pattern USER=Pattern.compile("^# User@Host:\\s*([^\\[\\s]+)\\[");
+    private static final Pattern USER=Pattern.compile("^# User(?:@Host)?:\\s*([^\\[\\s]+)\\[");
     private static final Pattern CONNECTION=Pattern.compile("\\sId:\\s*[1-9][0-9]{0,19}$");
     private static final Pattern DB=Pattern.compile("(?i)^use\\s+`?([a-z0-9_$]+)`?;$");
     private static final Pattern SCHEMA=Pattern.compile("(?:^|\\s)Schema:\\s*([a-zA-Z0-9_$]+)(?:\\s|$)");
@@ -84,6 +84,16 @@ public final class SlowLog {
         catch(NoSuchAlgorithmException impossible){throw new IllegalStateException(impossible);}
     }
     private void reject(String code){rejected.merge(code,1L,Long::sum);}
+    private static boolean userHeader(String line){
+        return line.startsWith("# User@Host:") || line.startsWith("# User:");
+    }
+    private static boolean boundary(String line,Event e){
+        // Thread_id may precede Query_time (Percona) or follow it (extra metadata).
+        return line.startsWith("# Time:")
+                || userHeader(line) && (e==null||e.userSeen||e.querySeen)
+                || line.startsWith("# Thread_id:") && (e==null||!e.sql.isEmpty()||e.quit)
+                || line.startsWith("# Query_time:") && (e==null||e.querySeen);
+    }
     public void read(Path path)throws IOException{
         try(var in=new BufferedInputStream(Files.newInputStream(path))){
             byte[] buf=new byte[MAX_BYTES];int n=0;
@@ -99,8 +109,7 @@ public final class SlowLog {
                 boolean invalid=false;
                 try{line=decoder.decode(java.nio.ByteBuffer.wrap(buf,0,n)).toString().stripTrailing();}
                 catch(CharacterCodingException malformed){line="";invalid=true;}
-                if(line.startsWith("# Time:") || line.startsWith("# User@Host:") && (e==null||e.userSeen||e.querySeen)
-                        || line.startsWith("# Query_time:") && (e==null||e.querySeen)){
+                if(boundary(line,e)){
                     if(e!=null)previous=finish(e,previous);
                     e=new Event();orphan=false;
                 }
@@ -112,7 +121,7 @@ public final class SlowLog {
                 else if(invalid)e.error="INVALID_UTF8";
                 else if(e.error==null)line(e,line);
                 if(e!=null){
-                    e.userSeen|=line.startsWith("# User@Host:");
+                    e.userSeen|=userHeader(line);
                     e.querySeen|=line.startsWith("# Query_time:");
                 }
                 n=0;oversized=false;
@@ -125,7 +134,7 @@ public final class SlowLog {
         if(line.startsWith("# Time:")){
             try{e.time=Instant.parse(line.substring(7).strip());}
             catch(DateTimeException bad){e.error="INVALID_TIME";}
-        }else if(line.startsWith("# User@Host:")){
+        }else if(userHeader(line)){
             var m=USER.matcher(line);if(m.find())e.user=m.group(1);
             if(e.user!=null && CONNECTION.matcher(line).find())e.connection=line;
         }else if(line.startsWith("# Query_time:")){

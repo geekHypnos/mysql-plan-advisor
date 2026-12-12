@@ -136,4 +136,23 @@ class SlowLogTest {
         assertEquals(1,only.path("accepted").asInt());
         assertEquals(2,only.path("filtered").asInt());
     }
+
+    @Test void perconaHeadersStartANewRecordWithoutTimeOrHost()throws Exception{
+        String header="# User: demo[demo]\n# Thread_id: 1 Schema: shop\n"+
+                "# Query_time: 0.000899 Lock_time: 0 Rows_sent: 0 Rows_examined: 0\n"+
+                "# No InnoDB statistics available for this query\n";
+        var r=run(header+"SELECT 1 FROM customer;\n"+header.replace("id: 1","id: 2")+
+                "SELECT 2 FROM customer;\n",0,"--schema","shop","--user","demo");
+        assertTrue(r.path("complete").asBoolean(),r::toString);
+        assertEquals(2,r.path("accepted").asInt());
+        assertEquals("0.001798",r.at("/classes/0/metrics/Query_time/sum").asText());
+        assertEquals(0,r.path("inferredSchema").asInt(-1));
+    }
+    @Test void threadHeaderDoesNotSplitExtraMetadataFromItsOwnQuery()throws Exception{
+        var r=run("# Query_time: 1\n# Thread_id: 1 Schema: shop\nSELECT 1;\n"+
+                "# Thread_id: 2 Schema: other\n# Query_time: 2\nSELECT 2;\n",0,"--schema","shop");
+        assertTrue(r.path("complete").asBoolean(),r::toString);
+        assertEquals(1,r.path("accepted").asInt());
+        assertEquals(1,r.path("filtered").asInt());
+    }
 }
