@@ -49,7 +49,7 @@ final class BusinessShapeControls {
             var all=Files.readAllLines(cases).stream().skip(1).map(l->l.split("\t")).toList();
             assertEquals(all.size(),all.stream().map(x->x[0]).distinct().count());
             try(var con=DriverManager.getConnection(url,"businessreader","fixture-pass");var reader=con.createStatement()){
-                for(String kind:List.of("join3","self")){
+                for(String kind:List.of("join3","self","outer")){
                     var group=all.stream().filter(x->kind.equals(x[1])).toList();
                     var input=M.createObjectNode();var rows=input.putArray("classes");
                     var profile=M.createObjectNode().put("url",url).put("user","businessreader").put("sourceSchema","business04");
@@ -94,6 +94,16 @@ final class BusinessShapeControls {
                     }
                 }
             }
+            admin.execute("ALTER TABLE tags ADD created_at DATETIME");
+            admin.execute("SET SESSION sql_mode=''");
+            admin.execute("INSERT INTO orders VALUES (7,10,'0000-00-00')");
+            var right=all.stream().filter(v->v[0].equals("right")).findFirst().orElseThrow();
+            var source=run.resolve("invalid.sql");Files.writeString(source,right[2]);
+            var rejected=cli(run,"invalid",0,"compare","--isolated-readonly","--password-stdin","--user","businessreader",
+                    "--url",url,"--auto-shape","outer","--sql-file",source.toString());
+            assertEquals("DATE_INTEGRITY_UNKNOWN",rejected.at("/verification/reasonCode").asText());
+            assertFalse(rejected.path("optimization").has("order"));
+            meta.put("invalidDateRejected",true);
             var self=all.stream().filter(v->v[0].equals("manager")).findFirst().orElseThrow();
             var shape=new advisor.core.MysqlAdvisor().prepareAutomatic(self[2],advisor.core.AnalyzeOptions.DEFAULT,
                     advisor.core.AutomaticShape.Kind.self).extension();

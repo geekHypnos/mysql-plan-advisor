@@ -76,9 +76,9 @@
 
 ### T4 LEFT 与 RIGHT 保留侧（A05）
 
-- [ ] BusinessShapeTest.outerUsesPreservedDateOwner()：SELECT a.id,b.k FROM orders a LEFT JOIN tags b ON a.state=b.k WHERE DATE(a.created_at)='2024-02-29' 以及交换表顺序后的 RIGHT JOIN。两例均保留 6 行，含 (4,NULL)，assertEquals("orders", shape.dateTable())。
-- [ ] 增加 Kind.outer、private void outer(PlainSelect q)。确认唯一外连接和保留侧，只替换该侧 WHERE 日期等值。补 NULL 侧条件、日期在 ON、OR、混合方向、多重外连接、USING/NATURAL 全部拒绝；不得把 LEFT 改 INNER 或把 RIGHT 重排为 LEFT。
-- [ ] 在测试中让两边都有同名日期列，仅保留侧含异常日期时必须拒绝；SQL 模式不允许构造非法日期时用 JDBC 替身验证探测 SQL 的物理表并断言没有执行候选。执行 ./mvnw -o -Dtest=BusinessShapeTest,AutomaticShapeTest,AutoOptimizeCliTest test。
+- [x] BusinessShapeTest.outerUsesPreservedDateOwner()：SELECT a.id,b.k FROM orders a LEFT JOIN tags b ON a.state=b.k WHERE DATE(a.created_at)='2024-02-29' 以及交换表顺序后的 RIGHT JOIN。两例均保留 6 行，含 (4,NULL)，assertEquals("orders", shape.dateTable())。
+- [x] 增加 Kind.outer、private void outer(PlainSelect q)。确认唯一外连接和保留侧，只替换该侧 WHERE 日期等值。补 NULL 侧条件、日期在 ON、OR、混合方向、多重外连接、USING/NATURAL 全部拒绝；不得把 LEFT 改 INNER 或把 RIGHT 重排为 LEFT。
+- [x] 在测试中让两边都有同名日期列，仅保留侧含异常日期时必须拒绝；SQL 模式不允许构造非法日期时用 JDBC 替身验证探测 SQL 的物理表并断言没有执行候选。执行 ./mvnw -o -Dtest=BusinessShapeTest,AutomaticShapeTest,AutoOptimizeCliTest test。
 
 ### T5 相关 EXISTS（A06）
 

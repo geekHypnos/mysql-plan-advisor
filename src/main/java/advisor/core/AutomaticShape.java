@@ -11,7 +11,7 @@ import static advisor.core.SelectGuard.*;
 
 /** Opt-in families. Source tokens must match the guard rendering before any connection is opened. */
 public final class AutomaticShape {
-    public enum Kind { rows,group,join,semi,page,join3,self }
+    public enum Kind { rows,group,join,semi,page,join3,self,outer }
     private record Edge(QueryFacts.Ref from,QueryFacts.Ref to){}
     private final List<Edge> edges=new ArrayList<>();
     private Map<Column,QueryFacts.Ref> bindings;
@@ -27,7 +27,7 @@ public final class AutomaticShape {
     private AutomaticShape(Kind kind,ParsedQuery query){
         this.kind=kind;this.query=query;
         var q=query.ast();
-        boolean businessJoin=kind==Kind.join3 || kind==Kind.self;
+        boolean businessJoin=kind==Kind.join3 || kind==Kind.self || kind==Kind.outer;
         left=table(q,kind==Kind.join||kind==Kind.semi||businessJoin);
         require(q.getSelectItems().size()<=8 && q.getOffset()==null);
         if(kind!=Kind.group)require(q.getGroupBy()==null && q.getHaving()==null);
@@ -36,7 +36,7 @@ public final class AutomaticShape {
         switch(kind){
             case group -> group(q);
             case join -> join(q);
-            case join3,self -> businessJoin(q);
+            case join3,self,outer -> businessJoin(q);
             case semi -> semi(q);
             case page -> page(q);
             default -> throw unsupported();
@@ -89,7 +89,7 @@ public final class AutomaticShape {
         require(year?kind==Kind.group && e.getRightExpression() instanceof LongValue:
                 "DATE".equalsIgnoreCase(f.getName()) && e.getRightExpression() instanceof StringValue);
         require(f.getParameters()!=null && f.getParameters().size()==1);
-        dateOwner=left;
+        if(dateOwner==null)dateOwner=left;
         date=column(f.getParameters().getFirst(),dateOwner);
     }
     private void group(PlainSelect q){
@@ -155,12 +155,14 @@ public final class AutomaticShape {
         for(var j:q.getJoins()){
             require(!j.isNatural() && !j.isCross() && !j.isSimple() && j.getRightItem() instanceof Table &&
                     list(j.getUsingColumns()).isEmpty() && j.getOnExpressions().size()==1);
-            require(j.isInner() && !j.isLeft() && !j.isRight() && !j.isOuter());
+            if(kind==Kind.outer)require(j.isLeft()!=j.isRight() && !j.isInner());
+            else require(j.isInner() && !j.isLeft() && !j.isRight() && !j.isOuter());
             var added=(Table)j.getRightItem();
             if(kind==Kind.self){
                 require(added.getSchemaName()==null && table().equals(added.getName()) && added.getAlias()!=null
                         && !id(alias(added)).equalsIgnoreCase("mpa_keys"));
             }else register(added,true);
+            if(j.isRight())dateOwner=added;
             require(names.add(alias(added)));
             edges.add(edge(j.getOnExpressions().iterator().next(),added));
         }
@@ -252,7 +254,7 @@ public final class AutomaticShape {
     }
     public String proofFailure(){
         return switch(kind){
-            case join3,self -> "请核对持久 InnoDB 表、限定列、同类型同符号整数连接键和 DATETIME 日期列。";
+            case join3,self,outer -> "请核对持久 InnoDB 表、限定列、同类型同符号整数连接键和 DATETIME 日期列。";
             case page -> "未确认有界投影及非空整数单列唯一排序键；游标方案需客户端传入上页键。";
             case group -> "未确认持久表、整数分组键、COUNT 列非空或日期列类型。";
             default -> "未确认两张持久 InnoDB 表、有界投影、两侧整数连接键或日期类型。";

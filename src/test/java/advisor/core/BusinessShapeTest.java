@@ -67,4 +67,18 @@ class BusinessShapeTest {
         assertThrows(IllegalArgumentException.class,()->parse("self",sql.replace("staff m","tags m")));
         rejects("self");
     }
+    @Test void outerUsesPreservedDateOwner()throws Exception{
+        String left=AutomaticShapeTest.JOIN.replace("INNER","LEFT");
+        String right=left.replace("orders a LEFT JOIN tags b","tags b RIGHT JOIN orders a");
+        for(var sql:List.of(left,right)){
+            var shape=parse("outer",sql);
+            assertEquals("orders",shape.dateTable());
+            date(shape,"a");
+            var other=TAG.replace("k INT","created_at DATETIME,k INT");
+            assertTrue(shape.proven(Map.of("orders",AutomaticShapeTest.DDL,"tags",other)));
+            assertFalse(shape.proven(Map.of("orders",AutomaticShapeTest.DDL.replace("DATETIME","TIMESTAMP"),"tags",other)));
+            assertThrows(IllegalArgumentException.class,()->parse("outer",sql.replace("DATE(a","DATE(b")));
+        }
+        rejects("outer");
+    }
 }
