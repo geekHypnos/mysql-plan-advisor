@@ -91,11 +91,11 @@
 
 ### T6 两入口与错误边界（A01–04）
 
-- [ ] 每增加一个 Kind 同步 Main、WorkloadCommand 帮助及分发，检查 WorkloadOnline 不会把未识别类型降级为 rows。SDK 调用保持 prepareAutomatic(String, AnalyzeOptions, AutomaticShape.Kind) 不变。
-- [ ] BusinessShapeCliTest.sameEvidenceAcrossEntrances() 向单条和批量注入相同元数据、结果及计量，核对候选、规则、证据位置、决策和原因一致。独立真库计时只要求各自符合门槛，不强求耗时或 winner 相同。
-- [ ] 复用现有 SOURCE_OUTSIDE_COMPARE_SHAPE、SHAPE_PROOF_MISSING 等主码，增加稳定的可选 detailCode，区分 ALIAS_NOT_VISIBLE、COLUMN_NOT_BOUND、KEY_DOMAIN_MISMATCH、DATE_OWNER_UNPROVEN、CORRELATION_UNSUPPORTED；文本解释具体改进条件，不能回显私有 SQL。旧消费者仍可只看主码。
-- [ ] 覆盖含 ?、注释、多分号、锁和未授权目标。对语法拒绝用会抛断言的连接工厂，验证零 JDBC；对缺元数据验证零业务执行。对缺计数、结果超限、超时取消阻塞、部分批次失败，验证无错误推荐、无重试、保留其他条目和原分母。公开文本、JSON、异常和私有文件覆盖失败都不得泄露原文或参数。
-- [ ] 执行 ./mvnw -o -Dtest=BusinessShapeCliTest,AutoOptimizeCliTest,AutomaticTrialsTest,VerifyLifecycleTest,WorkloadDeadlineTest,OptimizationDecisionTest test。
+- [x] 每增加一个 Kind 同步 Main、WorkloadCommand 帮助及分发，检查 WorkloadOnline 不会把未识别类型降级为 rows。SDK 调用保持 prepareAutomatic(String, AnalyzeOptions, AutomaticShape.Kind) 不变。
+- [x] BusinessShapeCliTest.sameEvidenceAcrossEntrances() 向单条和批量注入相同元数据、结果及计量，核对候选、规则、证据位置、决策和原因一致。独立真库计时只要求各自符合门槛，不强求耗时或 winner 相同。
+- [x] 复用现有 SOURCE_OUTSIDE_COMPARE_SHAPE、SHAPE_PROOF_MISSING 等主码，增加稳定的可选 detailCode，区分 ALIAS_NOT_VISIBLE、COLUMN_NOT_BOUND、KEY_DOMAIN_MISMATCH、DATE_OWNER_UNPROVEN、CORRELATION_UNSUPPORTED；文本解释具体改进条件，不能回显私有 SQL。旧消费者仍可只看主码。
+- [x] 覆盖含 ?、注释、多分号、锁和未授权目标。对语法拒绝用会抛断言的连接工厂，验证零 JDBC；对缺元数据验证零业务执行。对缺计数、结果超限、超时取消阻塞、部分批次失败，验证无错误推荐、无重试、保留其他条目和原分母。公开文本、JSON、异常和私有文件覆盖失败都不得泄露原文或参数。
+- [x] 执行 ./mvnw -o -Dtest=BusinessShapeCliTest,AutoOptimizeCliTest,AutomaticTrialsTest,VerifyLifecycleTest,WorkloadDeadlineTest,OptimizationDecisionTest test。
 
 ### T7 真库与验收（A10）
 

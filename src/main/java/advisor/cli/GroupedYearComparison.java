@@ -125,7 +125,9 @@ final class GroupedYearComparison {
     }
     static final class Rejected extends Exception{
         final String code;
-        Rejected(String code,String detail){super(detail);this.code=code;}
+        final String detailCode;
+        Rejected(String code,String detail){this(code,detail,null);}
+        Rejected(String code,String detail,String detailCode){super(detail);this.code=code;this.detailCode=detailCode;}
     }
     static Report compare(Connection c,String sql,MysqlAdvisor.PreparedAnalysis prepared,
                           java.util.function.Consumer<MysqlAdvisor.PlannedAnalysis> diagnosed)throws Exception{

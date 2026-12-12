@@ -94,7 +94,8 @@ final class AutomaticReport {
                 d.status().equals("INCONCLUSIVE")?d.reasonCode():"MEASURED";
         item.set("verification",stage("COMPLETED",code,d.explanation()));
     }
-    static void finish(ObjectNode result,PtDigestReader.Digest digest){
+    static void finish(ObjectNode result,PtDigestReader.Digest digest,boolean business){
+        var located=new HashSet<String>();
         var outcomes=new ArrayList<OptimizationCoverage.Outcome>();
         var samples=new HashMap<String,String>();
         for(var t:digest.classes())samples.put(t.checksum(),t.sample());
@@ -120,17 +121,23 @@ final class AutomaticReport {
             for(var c:opt.path("candidates")){
                 admitted|=c.path("admitted").asBoolean();
                 equal|=c.path("equalResults").asBoolean();
-                measured|=complete(c)&&complete(opt.path("baseline"));
+                measured|=c.path("equalResults").asBoolean() && complete(c)&&complete(opt.path("baseline"));
             }
-            outcomes.add(new OptimizationCoverage.Outcome(item.path("checksum").asText(),!item.path("findings").isEmpty(),
+            String checksum=item.path("checksum").asText();
+            boolean diagnosed=business?"COMPLETED".equals(item.at("/diagnosis/status").asText()):!item.path("findings").isEmpty();
+            if(business && diagnosed)for(var hit:item.path("findings"))
+                if(!hit.path("locations").isEmpty())located.add(checksum);
+            outcomes.add(new OptimizationCoverage.Outcome(checksum,diagnosed,
                     !opt.path("candidates").isEmpty(),admitted,equal,measured,
                     "RECOMMENDED".equals(decision.path("status").asText()),decision.path("reasonCode").asText()));
         }
-        result.set("optimizationCoverage",JSON.valueToTree(OptimizationCoverage.summarize(digest,outcomes)));
+        result.set("optimizationCoverage",JSON.valueToTree(OptimizationCoverage.summarize(digest,outcomes,business?located:null)));
     }
     private static boolean complete(JsonNode n){return n.hasNonNull("serverMsMedian")&&n.hasNonNull("rowsExaminedMedian");}
     static void print(JsonNode item,PrintWriter out,boolean direct){
         var opt=item.path("optimization");var decision=opt.path("decision");
+        var detail=item.at("/verification/detailCode");
+        if(detail.isTextual())out.printf("准入条件 [%s] %s%n",detail.asText(),item.at("/verification/explanation").asText());
         out.printf("自动优化 [%s/%s] %s %s%n",decision.path("status").asText(),decision.path("reasonCode").asText(),decision.path("winner").asText(""),decision.path("explanation").asText());
         if(opt.has("counterSource"))out.printf("仅当前快照；%s，预热 1 轮，正式至多 8 轮。计数来源 %s。%n",
                 opt.path("comparison").asText(),opt.path("counterSource").asText());

@@ -22,6 +22,9 @@ public final class OptimizationCoverage {
                           Map<String,Integer> reasons,List<Gap> uncovered) {}
 
     public static Summary summarize(PtDigestReader.Digest digest,List<Outcome> outcomes) {
+        return summarize(digest,outcomes,null);
+    }
+    public static Summary summarize(PtDigestReader.Digest digest,List<Outcome> outcomes,Set<String> located) {
         var inputs=new HashMap<String,BigDecimal>();
         BigDecimal total=BigDecimal.ZERO;
         for (var t:digest.classes()) {
@@ -43,6 +46,7 @@ public final class OptimizationCoverage {
         for(var gap:gaps)reasons.merge(gap.reasonCode(),1,Integer::sum);
         Map<String,Predicate<Outcome>> tests=new LinkedHashMap<>();
         tests.put("diagnosed",Outcome::diagnosed);
+        if(located!=null)tests.put("located",o->located.contains(o.checksum()));
         tests.put("generated",Outcome::generated);
         tests.put("admitted",Outcome::admitted);
         tests.put("equalResults",Outcome::equalResults);

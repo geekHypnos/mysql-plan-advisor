@@ -1,6 +1,5 @@
 package advisor.mysql;
 
-import com.fasterxml.jackson.databind.JsonNode;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.*;
 import java.security.MessageDigest;
@@ -68,6 +67,10 @@ final class BusinessShapeControls {
                     full.addAll(List.of("--include-sql","--private-report",priv.toString()));
                     var report=cli(run,kind,0,full.toArray(String[]::new));
                     assertEquals(group.size(),report.path("items").size());
+                    assertEquals(group.size(),report.at("/optimizationCoverage/importedTemplates").asInt());
+                    long positives=group.stream().filter(v->!v[3].equals("SOURCE_OUTSIDE_COMPARE_SHAPE")).count();
+                    assertEquals(positives,report.at("/optimizationCoverage/stages/measured/templates").asInt());
+                    assertTrue(report.at("/optimizationCoverage/stages/located/templates").asInt()>=positives);
                     assertFalse(report.toString().contains("_private")||report.toString().contains("2024-02-29"));
                     var details=M.readTree(priv.toFile()).path("items");
                     if(old!=null){
@@ -81,13 +84,25 @@ final class BusinessShapeControls {
                         assertEquals(Integer.toHexString(160+i).toUpperCase(Locale.ROOT),item.path("checksum").asText());
                         if(test[3].equals("SOURCE_OUTSIDE_COMPARE_SHAPE")){
                             assertFalse(opt.has("order"),test[0]);
-                            assertTrue(Set.of(test[3],"UNSUPPORTED_ONLINE_SHAPE").contains(opt.at("/decision/reasonCode").asText()),()->test[0]+opt);
+                            assertEquals(test[3],opt.at("/decision/reasonCode").asText(),()->test[0]+opt);
                             continue;
                         }
                         var expected=Arrays.stream(test[3].split(";")).sorted().toList();
                         assertEquals(expected.size(),opt.path("resultRows").asInt(-1),()->test[0]+opt);
                         assertTrue(opt.at("/candidates/0/equalResults").asBoolean());
                         var candidate=details.get(i).at("/_private/candidateSql/0").asText();
+                        var source=run.resolve(test[0]+".sql");Files.writeString(source,test[2]);
+                        var saved=run.resolve(test[0]+"-single-private.json");
+                        var one=cli(run,test[0]+"-single",0,"compare","--isolated-readonly","--password-stdin","--user","businessreader",
+                                "--url",url,"--auto-shape",kind,"--sql-file",source.toString(),"--save-json",saved.toString());
+                        assertFalse(one.has("sql") || one.has("_private") || one.toString().contains("2024-02-29"));
+                        if(kind.equals("exists")){
+                            var hit=one.path("findings").findValues("code");
+                            assertTrue(hit.stream().anyMatch(c->c.asText().equals("POSITIVE_EXISTS_SEMIJOIN")));
+                        }
+                        assertEquals(candidate,M.readTree(saved.toFile()).at("/_private/candidateSql/0").asText());
+                        assertEquals(opt.at("/candidates/0/edits"),one.at("/optimization/candidates/0/edits"));
+                        assertTrue(one.at("/optimization/candidates/0/equalResults").asBoolean());
                         assertEquals(expected,bag(reader,test[2]));
                         assertEquals(expected,bag(reader,candidate));
                         if(test[0].equals("correlated"))advisor.cli.BusinessMismatch.check(reader,test[2],candidate);
@@ -113,6 +128,12 @@ final class BusinessShapeControls {
             assertEquals("DATE_INTEGRITY_UNKNOWN",rejected.at("/verification/reasonCode").asText());
             assertFalse(rejected.path("optimization").has("order"));
             meta.put("invalidDateRejected",true);
+            admin.execute("ALTER TABLE tags MODIFY k INT UNSIGNED");
+            var mismatch=cli(run,"key-domain",1,"compare","--isolated-readonly","--password-stdin","--user","businessreader",
+                    "--url",url,"--auto-shape","outer","--sql-file",source.toString());
+            assertEquals("KEY_DOMAIN_MISMATCH",mismatch.at("/verification/detailCode").asText());
+            assertFalse(mismatch.has("originalPlan"));
+            meta.put("keyMismatchRejected",true);
             var self=all.stream().filter(v->v[0].equals("manager")).findFirst().orElseThrow();
             var shape=new advisor.core.MysqlAdvisor().prepareAutomatic(self[2],advisor.core.AnalyzeOptions.DEFAULT,
                     advisor.core.AutomaticShape.Kind.self).extension();

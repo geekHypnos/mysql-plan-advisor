@@ -20,7 +20,9 @@ record WorkloadTarget(String url,String user,String sourceSchema,Map<String,Atte
     record Attestation(String schema,String sha256,DoubleQuotes doubleQuotes){
         Attestation(String schema,String sha256){this(schema,sha256,null);}
     }
-    record Rejection(String code,String message){}
+    record Rejection(String code,String message,String detailCode){
+        Rejection(String code,String message){this(code,message,null);}
+    }
     record Admission(MysqlAdvisor.PreparedAnalysis prepared,MysqlAdvisor.PreparedMetadataAudit metadata,MysqlAdvisor.PreparedIndexRead indexes,Rejection rejection,MysqlAdvisor.PreparedLocalSteps metadataRewrite,boolean queryIndexOnly){
         boolean rewriteMetadataOnly(){return metadataRewrite!=null;}
         Admission(MysqlAdvisor.PreparedAnalysis p,MysqlAdvisor.PreparedMetadataAudit m,MysqlAdvisor.PreparedIndexRead i,Rejection r){this(p,m,i,r,null,false);}
@@ -128,6 +130,9 @@ record WorkloadTarget(String url,String user,String sourceSchema,Map<String,Atte
                     ?denied("QUOTED_IDENTIFIER_NOT_SUPPORTED","来源会话将双引号解释为标识符；此索引审核入口不绑定该形式。")
                     :denied("SOURCE_QUOTE_MODE_NOT_CONFIRMED","不能从 SQL 猜测双引号的含义；请在独立样本证明中确认来源会话的模式。");
         }catch(advisor.core.InvalidCountGrouping invalid){return denied(invalid.code(),invalid.getMessage());}
+        catch(AutomaticShape.Invalid e){
+            return new Admission(null,null,null,new Rejection("SOURCE_OUTSIDE_COMPARE_SHAPE",e.getMessage(),e.detailCode()));
+        }
         catch(UnboundParameterException e){return denied("UNBOUND_PARAMETER",e.getMessage());}
         catch(IllegalArgumentException | net.sf.jsqlparser.parser.TokenMgrException e){return denied("UNSUPPORTED_ONLINE_SHAPE","不是允许在线分析的单条只读查询；保留离线审核结果。");}
     }

@@ -5,18 +5,23 @@ import java.nio.file.*;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
-class BusinessShapeTest {
+public class BusinessShapeTest {
     static final String DT="DATE(a.created_at)='2024-02-29'";
     static final String THREE="SELECT a.id,c.id FROM orders a INNER JOIN tags b ON a.state=b.k INNER JOIN regions c ON b.region_id=c.id WHERE "+DT;
     static final String TAG="CREATE TABLE tags(k INT,region_id INT) ENGINE=InnoDB";
     static final String REGION="CREATE TABLE regions(id INT) ENGINE=InnoDB";
     static AutomaticShape parse(String kind,String sql){return AutomaticShape.parse(AutomaticShape.Kind.valueOf(kind),sql);}
     static OptimizationCandidates options(AutomaticShape shape,boolean valid){
+        return analysis(shape,valid).alternatives();
+    }
+    public static MysqlAdvisor.AutomaticAnalysis control(){return analysis(parse("join3",THREE),true);}
+    static MysqlAdvisor.AutomaticAnalysis analysis(AutomaticShape shape,boolean valid){
         var md=new MetadataReader(Map.of("orders",Map.of("id","int","created_at","datetime","state","int"),
                 "staff",Map.of("id","int","manager_id","int","created_at","datetime"),
                 "tags",Map.of("k","int","region_id","int"),"regions",Map.of("id","int")),Map.of(),List.of());
         var a=MysqlAdvisor.assess(shape.query(),JsonPlanParser.parse("{\"query_block\":{\"message\":\"test\"}}"),AnalyzeOptions.DEFAULT,md);
-        return shape.alternatives(a.matches(),md,valid);
+        return new MysqlAdvisor.AutomaticAnalysis(new MysqlAdvisor.PlannedAnalysis(a.report(),"{\"query_block\":{\"message\":\"test\"}}",0),
+                shape.alternatives(a.matches(),md,valid));
     }
     static void rejects(String kind)throws Exception{
         for(var line:Files.readAllLines(Path.of("benchmarks/business-sql/auto-optimize/business-v04.tsv"))){
@@ -47,6 +52,7 @@ class BusinessShapeTest {
         for(var bad:List.of("INT UNSIGNED","BIGINT","VARCHAR(5)")){
             ddl.put("regions",REGION.replace("INT",bad));
             assertFalse(shape.proven(ddl),bad);
+            assertEquals(AutomaticShape.Issue.KEY_DOMAIN_MISMATCH,shape.definitionIssue(ddl));
         }
         ddl.put("regions","CREATE VIEW regions AS SELECT 1 AS id");
         assertFalse(shape.proven(ddl));

@@ -11,7 +11,26 @@ import static advisor.core.SelectGuard.*;
 
 /** Opt-in families. Source tokens must match the guard rendering before any connection is opened. */
 public final class AutomaticShape {
-    public enum Kind { rows,group,join,semi,page,join3,self,outer,exists }
+    public enum Kind { rows,group,join,semi,page,join3,self,outer,exists;
+        public boolean business(){return this==join3 || this==self || this==outer || this==exists;}
+    }
+    public enum Issue {
+        ALIAS_NOT_VISIBLE("ON 只能引用当前可见且不冲突的表别名。"),
+        COLUMN_NOT_BOUND("请用明确表别名限定直接列，并核对列名和有界类型。"),
+        KEY_DOMAIN_MISMATCH("每条连接边的两列必须为同类型、同符号的整数。"),
+        DATE_OWNER_UNPROVEN("WHERE 只接受指定侧的 DATETIME 日期等值；外连接须使用保留侧。"),
+        CORRELATION_UNSUPPORTED("仅支持单个正向 EXISTS，内层 SELECT 1 且只有一个跨块整数等值条件。"),
+        TABLE_UNPROVEN("不能确认持久 InnoDB 表身份，请核对表定义、遮蔽及只读授权。"),
+        SHAPE_UNSUPPORTED("请核对显式连接数量、别名、直接投影和过滤条件。");
+        private final String advice;
+        Issue(String advice){this.advice=advice;}
+        public String advice(){return advice;}
+    }
+    public static final class Invalid extends IllegalArgumentException {
+        private final Issue issue;
+        private Invalid(Issue issue){super(issue.advice());this.issue=issue;}
+        public String detailCode(){return issue.name();}
+    }
     private record Edge(QueryFacts.Ref from,QueryFacts.Ref to){}
     private final List<Edge> edges=new ArrayList<>();
     private Map<Column,QueryFacts.Ref> bindings;
@@ -45,7 +64,12 @@ public final class AutomaticShape {
     }
     static AutomaticShape parse(Kind kind,String sql){
         require(sql!=null && sql.length()<=10000 && tokens(sql).size()<=512);
-        return new AutomaticShape(kind,parseAutomaticSource(sql));
+        try{return new AutomaticShape(kind,parseAutomaticSource(sql));}
+        catch(Invalid | UnboundParameterException direct){throw direct;}
+        catch(IllegalArgumentException outside){
+            if(!kind.business())throw outside;
+            throw new Invalid(kind==Kind.exists?Issue.CORRELATION_UNSUPPORTED:Issue.SHAPE_UNSUPPORTED);
+        }
     }
     ParsedQuery query(){return query;}
     public String table(){return left.getName();}
@@ -91,7 +115,10 @@ public final class AutomaticShape {
                 "DATE".equalsIgnoreCase(f.getName()) && e.getRightExpression() instanceof StringValue);
         require(f.getParameters()!=null && f.getParameters().size()==1);
         if(dateOwner==null)dateOwner=left;
-        date=column(f.getParameters().getFirst(),dateOwner);
+        var arg=f.getParameters().getFirst();
+        if(kind.business() && (!(arg instanceof Column c) || c.getTable()==null ||
+                !alias(dateOwner).equals(c.getTable().getFullyQualifiedName())))throw new Invalid(Issue.DATE_OWNER_UNPROVEN);
+        date=column(arg,dateOwner);
     }
     private void group(PlainSelect q){
         require(q.getSelectItems().size()==2 && q.getGroupBy()!=null && q.getSelectItem(0).getAlias()==null);
@@ -134,8 +161,9 @@ public final class AutomaticShape {
         require(value instanceof Column);
         var c=(Column)value;
         var ref=bindings.get(c);
-        require(c.getTable()!=null && ref!=null && ref.owner()!=null &&
-                ref.owner().alias().equals(c.getTable().getFullyQualifiedName()));
+        if(c.getTable()==null)throw new Invalid(Issue.COLUMN_NOT_BOUND);
+        if(ref==null || ref.owner()==null || !ref.owner().alias().equals(c.getTable().getFullyQualifiedName()))
+            throw new Invalid(Issue.ALIAS_NOT_VISIBLE);
         refs.get(ref.owner().table()).add(id(c.getColumnName()));
         return ref;
     }
@@ -164,7 +192,7 @@ public final class AutomaticShape {
                         && !id(alias(added)).equalsIgnoreCase("mpa_keys"));
             }else register(added,true);
             if(j.isRight())dateOwner=added;
-            require(names.add(alias(added)));
+            if(!names.add(alias(added)))throw new Invalid(Issue.ALIAS_NOT_VISIBLE);
             edges.add(edge(j.getOnExpressions().iterator().next(),added));
         }
         for(var item:q.getSelectItems()){
@@ -253,42 +281,45 @@ public final class AutomaticShape {
         }
         generated=sql;
     }
-    boolean proven(Map<String,String> ddl){
+    boolean proven(Map<String,String> ddl){return definitionIssue(ddl)==null;}
+    Issue definitionIssue(Map<String,String> ddl){
         var tables=new HashMap<String,CreateTable>();
         for(var entry:refs.entrySet()){
             String name=entry.getKey(),text=ddl.get(name);
-            if(text==null || !new CheckedRowQuery(name,entry.getValue(),null).definition(text))return false;
+            if(text==null || !new CheckedRowQuery(name,entry.getValue(),null).definition(text))return Issue.COLUMN_NOT_BOUND;
             tables.put(name,(CreateTable)OfflineInput.mutation(text));
         }
         var main=tables.get(table());
         for(var edge:edges){
             var domain=domain(tables,edge.from());
-            if(domain==null || !domain.equals(domain(tables,edge.to())))return false;
+            if(domain==null || !domain.equals(domain(tables,edge.to())))return Issue.KEY_DOMAIN_MISMATCH;
         }
-        if(edges.isEmpty() && !TableUniqueness.integer(main,key,ordered()))return false;
-        if(edges.isEmpty() && right!=null && !TableUniqueness.integer(tables.get(right.getName()),innerKey,false))return false;
-        if(count!=null && !TableUniqueness.integer(main,count,true))return false;
+        if(edges.isEmpty() && !TableUniqueness.integer(main,key,ordered()))return Issue.TABLE_UNPROVEN;
+        if(edges.isEmpty() && right!=null && !TableUniqueness.integer(tables.get(right.getName()),innerKey,false))return Issue.TABLE_UNPROVEN;
+        if(count!=null && !TableUniqueness.integer(main,count,true))return Issue.TABLE_UNPROVEN;
         if(date!=null){
             var domain=TableUniqueness.membershipDomain(tables.get(dateTable()),date);
-            if(domain==null || !(domain.family().startsWith("DATETIME") || year && domain.family().equals("DATE")))return false;
+            if(domain==null || !(domain.family().startsWith("DATETIME") || year && domain.family().equals("DATE")))return Issue.DATE_OWNER_UNPROVEN;
         }
-        return !ordered() || TableUniqueness.keys(main).stream().anyMatch(k->k.columns().size()==1 && key.equalsIgnoreCase(k.columns().getFirst()));
+        return !ordered() || TableUniqueness.keys(main).stream().anyMatch(k->k.columns().size()==1 && key.equalsIgnoreCase(k.columns().getFirst()))?null:Issue.COLUMN_NOT_BOUND;
     }
-    public boolean confirm(Connection c)throws SQLException{
+    public boolean confirm(Connection c)throws SQLException{return confirmationIssue(c)==null;}
+    public Issue confirmationIssue(Connection c)throws SQLException{
         var ddl=new LinkedHashMap<String,String>();
         for(String name:refs.keySet()){
             var text=MetadataReader.persistentDefinition(c,new String[]{name});
-            if(text.isEmpty())return false;
+            if(text.isEmpty())return Issue.TABLE_UNPROVEN;
             ddl.put(name,text.get());
         }
-        if(!proven(ddl))return false;
+        var issue=definitionIssue(ddl);
+        if(issue!=null)return issue;
         for(String name:refs.keySet()){
             try(var s=c.createStatement();var r=s.executeQuery("SELECT 1 FROM "+VisibleColumns.quote(name)+" LIMIT 0")){
-                if(r.next())return false;
+                if(r.next())return Issue.TABLE_UNPROVEN;
             }
         }
-        for(String name:refs.keySet())if(!Optional.of(ddl.get(name)).equals(MetadataReader.persistentDefinition(c,new String[]{name})))return false;
-        return true;
+        for(String name:refs.keySet())if(!Optional.of(ddl.get(name)).equals(MetadataReader.persistentDefinition(c,new String[]{name})))return Issue.TABLE_UNPROVEN;
+        return null;
     }
     public String proofFailure(){
         return switch(kind){

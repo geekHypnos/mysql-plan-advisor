@@ -402,9 +402,19 @@ public final class MysqlAdvisor {
             String json=ExplainReader.read(c,parsed);
             var md=MetadataReader.read(c,parsed.physicalTables(),parsed.ast().getGroupBy()!=null);
             var result=assess(parsed,parseExplain(json),options,md);
-            return new AutomaticAnalysis(new PlannedAnalysis(result.report(),json,md.warnings().size()),
-                    extension!=null?extension.alternatives(result.matches(),md,validDates):
-                    OptimizationCandidates.generate(parsed,result.report(),result.matches(),md,validDates));
+            var report=result.report();
+            var alternatives=extension!=null?extension.alternatives(result.matches(),md,validDates):
+                    OptimizationCandidates.generate(parsed,report,result.matches(),md,validDates);
+            for(var choice:alternatives.choices())for(var edit:choice.edits()){
+                if(!edit.rule().equals("POSITIVE_EXISTS_SEMIJOIN"))continue;
+                var findings=new ArrayList<>(report.findings());
+                findings.add(new Finding(edit.rule(),Finding.Severity.INFO,"单键相关 EXISTS 可比较内键去重连接。",
+                        List.of(Evidence.sql(edit.span(),"correlated_equality",true,"predicate")),
+                        "只在内表去重，保留外表重复行；以实测判断是否优于原生半连接。"));
+                report=new AnalysisReport(findings,report.indexCandidates(),report.rewriteCandidates(),report.warnings(),
+                        report.indexSuffixOmissions(),report.comparisonOnlyIndexReferences());
+            }
+            return new AutomaticAnalysis(new PlannedAnalysis(report,json,md.warnings().size()),alternatives);
         }
         public PlannedAnalysis inspect(Connection c) throws SQLException{return analyzeWithPlan(c,parsed,options);}
     }

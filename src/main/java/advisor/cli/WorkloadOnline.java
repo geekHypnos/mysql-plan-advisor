@@ -152,6 +152,7 @@ final class WorkloadOnline {
             if(end-System.nanoTime()<=0){skip(base,"BATCH_BUDGET_EXHAUSTED","整批时限已到，不再建立连接。");exit=1;continue;}
             var admission=profile.admit(t,!compare&&!automatic,indexAdvice,settings,rewrites,fixedPolicy,family);
             if(admission.rejection()!=null){var why=admission.rejection();skip(base,why.code(),why.message());
+                if(why.detailCode()!=null)base.withObjectProperty("verification").put("detailCode",why.detailCode());
                 // A rejected COUNT can still explain null extension offline. No
                 // dictionary, SQL candidate or connection is authorized by this fallback.
                 if(rewrites!=null && ((compare && Set.of("OFFLINE_AUDIT_ONLY","UNSUPPORTED_ONLINE_SHAPE").contains(why.code()))
@@ -281,7 +282,9 @@ final class WorkloadOnline {
             }catch(TargetRejected e){
                 var item=base.deepCopy();skip(item,e.code,e.getMessage());items.set(i,item);exit=1;
             }catch(GroupedYearComparison.Rejected e){
-                var item=checkpoint.get().deepCopy();item.set("verification",stage("NOT_ATTEMPTED",e.code,e.getMessage()));items.set(i,item);
+                var item=checkpoint.get().deepCopy();item.set("verification",stage("NOT_ATTEMPTED",e.code,e.getMessage()));
+                if(e.detailCode!=null)item.withObjectProperty("verification").put("detailCode",e.detailCode);
+                items.set(i,item);
             }catch(ExplainRejectedException e){
                 var item=checkpoint.get().deepCopy();
                 String code=e.permissionDenied()?"EXPLAIN_PERMISSION_DENIED":"EXPLAIN_SERVER_REJECTED";

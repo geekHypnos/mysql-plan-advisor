@@ -41,10 +41,12 @@ final class AutomaticComparison {
                     failure instanceof BudgetExceeded?"RESULT_BUDGET_EXCEEDED":
                     failure instanceof UnboundParameterException?"UNBOUND_PARAMETER":
                     failure instanceof IllegalArgumentException?"SOURCE_OUTSIDE_COMPARE_SHAPE":"ONLINE_FAILURE";
-            String detail=failure instanceof Rejected || failure instanceof WorkloadOnline.TargetRejected?
+            String detail=failure instanceof Rejected || failure instanceof WorkloadOnline.TargetRejected || failure instanceof AutomaticShape.Invalid?
                     failure.getMessage():"无法验证；请核对只读授权、输入列投影、完整参数和执行预算。";
             AutomaticReport.decline(item,code,detail);
             item.set("verification",WorkloadOnline.stage("FAILED",code,detail));
+            String why=failure instanceof AutomaticShape.Invalid bad?bad.detailCode():failure instanceof Rejected r?r.detailCode:null;
+            if(why!=null)item.withObjectProperty("verification").put("detailCode",why);
         }
         item.put("sql",sql);
         if(save!=null){
@@ -55,10 +57,11 @@ final class AutomaticComparison {
                 JSON.writerWithDefaultPrettyPrinter().writeValue(writer,item);
             }
         }
+        if(family.business())item.remove(List.of("sql","_private"));
         if(format==Main.Format.json)out.println(JSON.writeValueAsString(item));
         else{
-            AutomaticReport.print(item,out,true);
-            out.println("原 SQL："+sql);
+            AutomaticReport.print(item,out,!family.business());
+            if(!family.business())out.println("原 SQL："+sql);
             for(var f:item.path("findings"))out.println(f.path("code").asText()+" "+f.path("advice").asText()+" "+f.path("locations"));
             for(var index:item.path("indexSuggestions"))out.println("索引建议（未执行）："+index);
         }
@@ -74,7 +77,10 @@ final class AutomaticComparison {
             s.execute("START TRANSACTION WITH CONSISTENT SNAPSHOT, READ ONLY");
             try{
                 var extension=prepared.extension();
-                if(extension!=null && !extension.confirm(c))throw new Rejected("SHAPE_PROOF_MISSING",extension.proofFailure());
+                if(extension!=null){
+                    var issue=extension.confirmationIssue(c);
+                    if(issue!=null)throw new Rejected("SHAPE_PROOF_MISSING",issue.advice(),issue.name());
+                }
                 if(extension==null && !source.confirm(c))throw new Rejected("BOUNDED_TABLE_NOT_CONFIRMED","未确认有界列类型、DATETIME 或持久 InnoDB 表。");
                 String date=extension!=null?extension.dateColumn():source.dateColumn();
                 boolean ordered=extension!=null && extension.ordered();

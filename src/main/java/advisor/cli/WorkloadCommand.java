@@ -211,7 +211,7 @@ final class WorkloadCommand implements Callable<Integer>{
                 }
             }
             applyPolicy(result,ranking,prefixes);
-            if(automatic)AutomaticReport.finish(result,digest);
+            if(automatic)AutomaticReport.finish(result,digest,family!=null && family.business());
             if(include){
                 annotateCounts(result);
                 try(var writer=Channels.newWriter(channel,StandardCharsets.UTF_8)){json.writeValue(writer,result);}
