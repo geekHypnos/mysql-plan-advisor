@@ -1,0 +1,27 @@
+{
+  "jarSha256": "2983803bf94992644d27bde25cab50cee135a2dcd0ff56a81668f2bcfca27e57",
+  "servers": [
+    {
+      "version": "8.0.20",
+      "events": 5,
+      "accepted": 4,
+      "inferredSchema": 3,
+      "administrative": 1,
+      "selectCalls": 3,
+      "selectSeconds": "0.005286",
+      "durationMatched": true,
+      "complete": true
+    },
+    {
+      "version": "8.0.44",
+      "events": 5,
+      "accepted": 4,
+      "inferredSchema": 3,
+      "administrative": 1,
+      "selectCalls": 3,
+      "selectSeconds": "0.000179",
+      "durationMatched": true,
+      "complete": true
+    }
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "publicSample": {
+    "imported": 29,
+    "seconds": "21656.188422",
+    "topCalls": 226331714,
+    "reasons": {
+      "NOT_SELECTED": 9,
+      "NO_SAMPLE": 20
+    },
+    "weeklySavings": null
+  },
+  "jarSha256": "30e0bdde2258317a133bd98c72a125e673b0a70e80f2ae55f86408b4287a23f5",
+  "javaSourceSha256": "fe129fa4f8b0c16ae07fbaa55116813af1d9ea42b96d7e1b47de3ab4b839ff70",
+  "integrationTests": 34,
+  "gates": {
+    "8.0.20": {
+      "syntheticControls": 23,
+      "measured": 16,
+      "verdicts": {
+        "RECOMMENDED": 5,
+        "NO_GAIN": 11
+      },
+      "unavailable": {
+        "indexed": "NO_MATCH",
+        "placeholder": "UNBOUND_PARAMETER",
+        "overflow": "RESULT_BUDGET_EXCEEDED",
+        "unknown": "METADATA_REQUIRED",
+        "counters": "COUNTERS_PERMISSION_DENIED",
+        "group:nullable": "SHAPE_PROOF_MISSING",
+        "page:tied": "SHAPE_PROOF_MISSING"
+      },
+      "safety": [
+        "RESULT_MISMATCH",
+        "ORDER_DIFFERENCE",
+        "TIMEOUT",
+        "TEMPORARY_SHADOW"
+      ],
+      "indexTrials": 14
+    },
+    "8.0.44": {
+      "syntheticControls": 23,
+      "measured": 16,
+      "verdicts": {
+        "NO_GAIN": 14,
+        "RECOMMENDED": 2
+      },
+      "unavailable": {
+        "indexed": "NO_MATCH",
+        "placeholder": "UNBOUND_PARAMETER",
+        "overflow": "RESULT_BUDGET_EXCEEDED",
+        "unknown": "METADATA_REQUIRED",
+        "counters": "COUNTERS_PERMISSION_DENIED",
+        "group:nullable": "SHAPE_PROOF_MISSING",
+        "page:tied": "SHAPE_PROOF_MISSING"
+      },
+      "safety": [
+        "RESULT_MISMATCH",
+        "ORDER_DIFFERENCE",
+        "TIMEOUT",
+        "TEMPORARY_SHADOW"
+      ],
+      "indexTrials": 14
+    }
+  },
+  "compatibility844": "NOT_ASSESSED",
+  "syntheticDate": {
+    "8.0.20": {
+      "before": {
+        "access": "index",
+        "index": "ix_created_at",
+        "path": "root/table",
+        "rowsExaminedMedian": 12000.0,
+        "serverMsMedian": 1.5445795
+      },
+      "after": {
+        "access": "range",
+        "index": "ix_created_at",
+        "path": "root/table",
+        "rowsExaminedMedian": 2.0,
+        "serverMsMedian": 0.2600885
+      },
+      "equalResults": true,
+      "pairedRounds": 8,
+      "decision": "RECOMMENDED"
+    },
+    "8.0.44": {
+      "before": {
+        "access": "index",
+        "index": "ix_created_at",
+        "path": "root/table",
+        "rowsExaminedMedian": 12000.0,
+        "serverMsMedian": 0.984882
+      },
+      "after": {
+        "access": "range",
+        "index": "ix_created_at",
+        "path": "root/table",
+        "rowsExaminedMedian": 2.0,
+        "serverMsMedian": 0.100293
+      },
+      "equalResults": true,
+      "pairedRounds": 8,
+      "decision": "NO_GAIN"
+    }
+  }
+}
