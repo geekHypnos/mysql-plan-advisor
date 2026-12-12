@@ -8,10 +8,13 @@ final class RuntimeVerifier {
     private static final Pattern MYSQL_80=Pattern.compile("8\\.0\\.([0-9]{1,4})(?:-commercial)?");
 
     static String prefix(String version,String comment)throws SQLException {
+        // 8.4 is enabled only for the exact distribution and patch exercised by CompatibilityIT.
+        if("8.4.4".equals(version) && "MySQL Community Server - GPL".equals(comment))
+            return "EXPLAIN ANALYZE FORMAT=TREE ";
         var m=MYSQL_80.matcher(version==null?"":version);
         if(!m.matches() || comment==null || !(comment.equals("MySQL Community Server - GPL") ||
                 comment.startsWith("MySQL Enterprise Server - ")))
-            throw new SQLFeatureNotSupportedException("Unconfirmed official MySQL 8.0 server");
+            throw new SQLFeatureNotSupportedException("Unconfirmed or unsupported MySQL server");
         int patch=Integer.parseInt(m.group(1));
         if(patch<18)throw new SQLFeatureNotSupportedException("MySQL 8.0.18+ required");
         return patch<21?"EXPLAIN ANALYZE ":"EXPLAIN ANALYZE FORMAT=TREE ";

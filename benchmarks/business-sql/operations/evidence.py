@@ -70,6 +70,38 @@ def control(version, jar):
                 pairedRounds=8, decision=status)
 
 
+def cli_control(version):
+    """Only export stable result codes and coordinates, never SQL, stderr or fixture credentials."""
+    folder = TARGET / "release-evidence" / version
+
+    def current(name):
+        path = folder / name
+        require(path.stat().st_mtime_ns >= JAR.stat().st_mtime_ns, "stale " + name)
+        return path.read_text()
+
+    exits = {cmd: int(current(cmd + ".exit")) for cmd in ("inspect", "analyze", "verify", "timeout")}
+    require(exits == dict(inspect=0, analyze=0, verify=0, timeout=1), "CLI exits")
+    require(not current("timeout.json") and "超时" in current("timeout.stderr"), "missing timeout evidence")
+    sql = current("query.sql")
+    for cmd in ("inspect", "analyze"):
+        data = json.loads(current(cmd + ".json"))
+        hit, = [f for f in data["findings"] if f["code"] == "NON_SARGABLE_PREDICATE"]
+        pred, = [e for e in hit["evidence"] if e["metric"] == "predicate"]
+        span = pred["span"]
+        require(span == {"start": 26, "end": 44} and
+                sql[span["start"]:span["end"]] == pred["value"] == "YEAR(created)=1900", "predicate offset")
+        require(len(data["rewriteCandidates"]) == int(cmd == "analyze"), "unexpected rewrite count")
+    data = json.loads(current("verify.json"))
+    root = data["plan"]["root"]
+    hit, = [f for f in data["findings"] if f["code"] == "ESTIMATE_ACTUAL_DIVERGENCE"]
+    values = {e["metric"]: e["value"] for e in hit["evidence"] if e["path"] == "root"}
+    require(root["path"] == "root" and values["estimated_rows_per_loop"] == root["estimatedRowsPerLoop"]
+            and values["actual_rows_per_loop"] == root["actualRowsPerLoop"] == 0
+            and values["loops"] == root["loops"] == 1, "runtime evidence mismatch")
+    return dict(exits=exits, predicateSpan=span, runtimePath="root",
+                estimatedRowsPerLoop=root["estimatedRowsPerLoop"], actualRowsPerLoop=0, loops=1)
+
+
 def public_sample(jar):
     # Run against this packaged JAR without replacing the frozen historical after.json.
     import sys
@@ -107,6 +139,7 @@ def main():
     results = {v: control(v, jar) for v in versions}
     print(json.dumps(dict(publicSample=public_sample(jar), jarSha256=jar, javaSourceSha256=auto.source_hash(JAR), integrationTests=sum(suites.values()),
                           gates={v: r[0] for v, r in results.items()},
+                          cli={v: cli_control(v) for v in versions},
                           compatibility844="NOT_ASSESSED" if args.controls_only else "PASSED",
                           syntheticDate={v: r[1] for v, r in results.items()}), indent=2))
 
