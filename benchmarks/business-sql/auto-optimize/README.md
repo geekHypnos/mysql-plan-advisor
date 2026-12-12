@@ -10,7 +10,7 @@ OptimizationCoverage 的分母始终是导入类，按 checksum 一类一次，�
 
 ## 使用范围
 
-命令见[项目入口](../../../README.md)。--auto-optimize 默认 rows。与手选改写、语义授权、独立索引审计和会话观测互斥；不改变旧 compare、verify、inspect。离线报告不连接数据库；analyze 允许元数据和普通 EXPLAIN，不运行样本，不会仅凭当前 sql_mode 证明日期完整。只在 compare 模式显式选择扩展形态，一个命令不混开多种形态。完整 SQL 只在单条输出、或批量 --include-sql --private-report 指定的新文件。不得把来自不可信报告的 example、as_select、指纹直接当作执行授权。
+命令见[项目入口](../../../README.md)。--auto-optimize 默认 rows。与手选改写、语义授权、独立索引审计和会话观测互斥；不改变旧 compare、verify、inspect。离线报告不连接数据库；analyze 允许元数据和普通 EXPLAIN，不运行样本，不会仅凭当前 sql_mode 证明日期完整。只在 compare 模式显式选择扩展形态，一个命令不混开多种形态。旧形态单条输出含 SQL；v0.4 新形态单条需 --save-json，批量需 --include-sql --private-report。私有文件均不得覆盖。不得把来自不可信报告的 example、as_select、指纹直接当作执行授权。
 
     {
       "url":"jdbc:mysql://localhost:3306/app",
@@ -28,6 +28,12 @@ checksum 关联模板。哈希包括原始空白和分号；这个配置由副�
 |join|两张不同表、显式别名和限定列、整数键 INNER JOIN、左表 WHERE DATE|自连接、隐式 JOIN、USING/NATURAL、外连接、改动 ON 条件|
 |semi|正向 IN、内外表均显式别名、单整数键子查询，先分组去重|NOT IN、相关引用、子查询过滤或 LIMIT、异构域|
 |page|非空单列整数唯一全序；LIMIT offset,size，offset 1000–10000000，size 1–10000，延迟回表后恢复顺序|非唯一键、表达式、多键、非确定顺序、无法证明等价的游标翻页|
+|join3|三张不同表，两个显式 INNER JOIN，新表与先前可见实例等值，WHERE DATE 在首表|前向引用、断边、逗号连接、第四表|
+|self|两个不同别名的同表 INNER JOIN，左别名 WHERE DATE|同别名、右侧日期、外自连接|
+|outer|不同表 LEFT/RIGHT JOIN，保留侧 WHERE DATE|补 NULL 侧日期、ON 过滤、混合方向|
+|exists|单个正向相关 EXISTS (SELECT 1 FROM 单表 WHERE 内键=外键)，只在内侧分组去重|别名遮蔽、额外过滤、嵌套、非等值、NOT EXISTS|
+
+后四类只接受 1–8 个限定的直接列投影、显式别名、同类型同符号整数键，不跨库，不接受 USING、NATURAL、排序、分页或未绑定参数。日期需有效 DATETIME。单条私有文件中的 sql 是原文，_private.candidateSql 保存候选；公开输出不含两者。批量按原排名保留未准入项，optimizationCoverage.stages 区分 diagnosed（诊断完成）和 located（有位置证据）。verification.detailCode 对别名、列、日期归属、关联条件和整数域等给出细分原因；不以拒绝条目减少分母。
 
 扩展样本见 [extended.tsv](extended.tsv)。[实现记录](IMPLEMENTATION.md)解释每项约束。候选生成后还要重新通过校验与普通计划读取。每侧每轮最多 10,000 行、8 列、每格 256 字节、总 2 MiB，超限拒绝，不裁掉末尾再比较。比较标签、JDBC 类型、原始值、NULL 与重复次数；分页额外比较顺序。日期完整性探测可能扫描全表，不含在样本计时内。耗时是本次语句的服务器时间，不是端到端响应时间。
 

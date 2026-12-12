@@ -2,9 +2,9 @@
 
 基线：[双版本验收](../benchmarks/business-sql/acceptance/2026-12-12-ddl-locations/README.md) · [逐项对照](../benchmarks/business-sql/acceptance/2026-12-12-ddl-locations/evidence-index.json)。下表保留原始差距，最新状态以本页进度表为准。P0 为自动优化主线，P1 为独立数据与发布能力，P2 为按需平台化。编号稳定，后续每项用“状态、提交、通过的测试、报告、剩余限制”更新，未验收不划掉。
 
-## 下一阶段（提案，尚未实施）
+## 业务查询扩展（v0.4.0）
 
-[业务 SQL 优化方案及版本路线图](superpowers/specs/2026-12-13-business-sql-optimization.md) · [v0.4.0 详细实施计划](superpowers/plans/2026-12-13-business-sql-optimization.md)。先做三表内连接、自连接、外连接保留侧和相关 EXISTS 的受限验证；以下仍按 v0.3.0 已验收范围统计。
+[业务 SQL 优化方案及版本路线图](superpowers/specs/2026-12-13-business-sql-optimization.md) · [v0.4.0 详细实施计划](superpowers/plans/2026-12-13-business-sql-optimization.md)。v0.4.0 扩展受限实测；后续路线图不计为已交付。
 
 ## 当前进度（自动优化与运维扩展分开验收）
 
@@ -13,8 +13,8 @@
 |任务|已实现|仍缺 / 有意不做|
 |---|---|---|
 |A01–04|命令行直接生成、诊断和比较至多三个方案；单条与批量共用同一结果和推荐门槛|不执行任意 AST、外部候选、未知参数或仅用于展示的改写；只支持一个快照，不推断其他参数或环境|
-|A05|显式 join：有别名的两表整数等值内连接，改写主表日期过滤|自连接、多表、外连接、USING/NATURAL 不自动执行|
-|A06|显式 semi：简单正向 IN，内键去重，允许重复和 NULL|相关子查询、NOT IN、嵌套过滤及 LIMIT 仍未开放|
+|A05|join 两表内连接；join3 三表内连接；self 两实例内连接；outer 左右外连接保留侧。只改日期谓词|任意连接重排、四表、混合外连接、USING/NATURAL 不自动执行|
+|A06|semi 简单正向 IN；exists 单键正向相关 EXISTS；内键去重，保留外层重复|其他相关子查询、NOT IN、嵌套过滤及 LIMIT 仍未开放|
 |A07|显式 group：整数键、YEAR/DATE 等值过滤、非空 COUNT 与简单 HAVING|不支持任意聚合、按日期表达式分组、无稳定标签的 COUNT 改写、外连接空值传播|
 |A08|显式 page：单非空整数唯一键全序、深分页延迟关联、按顺序验结果|复合排序键及需业务上页游标的分页不自动生成|
 |A09|隔离实验工具：固定日期四格、12 条别名连接、已有键覆盖对照，实测键选择、空间和耗时|仅限重建的合成数据，未测写入成本，不接受业务连接或任意索引 DDL|

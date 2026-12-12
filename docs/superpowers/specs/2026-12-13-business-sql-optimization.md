@@ -1,6 +1,6 @@
 # 业务 SQL 自动优化方案：v0.4.0 至 v1.0.0
 
-状态：提案，未实施。基线为 [v0.3.0 三版本验收](../../../benchmarks/business-sql/acceptance/2026-12-13-operations/README.md)。[缺口台账](../../optimization-backlog.md)保留历史范围；[实施计划](../plans/2026-12-13-business-sql-optimization.md)定义下一步。
+状态：v0.4.0 已实现，v0.5.0 至 v1.0.0 仍为路线图。基线为 [v0.3.0 三版本验收](../../../benchmarks/business-sql/acceptance/2026-12-13-operations/README.md)。[缺口台账](../../optimization-backlog.md)保留历史范围；[实施计划](../plans/2026-12-13-business-sql-optimization.md)定义下一步。
 
 ## 1. 产品目标与衡量方式
 

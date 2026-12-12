@@ -24,9 +24,24 @@
       --mode compare --isolated-readonly --target-profile isolated.json --password-stdin \
       --include-sql --private-report private-new.json --format json
 
-程序分别尝试 DATE 半开区间、同列 OR 转 IN、两者组合。读取 optimization.decision：RECOMMENDED 才有唯一 winner；TIE、NO_GAIN、INCONCLUSIVE、RESULT_MISMATCH、NO_ELIGIBLE_CANDIDATE 均不指定赢家。批量报告不展示 SQL 正文；按同条私有报告内 _private.candidatePaths[winner] 对 **_private 对象** 解析 JSON Pointer。单条报告直接含 SQL，按敏感文件保存。不要公开上传这些原始报告。
+程序分别尝试 DATE 半开区间、同列 OR 转 IN、两者组合。读取 optimization.decision：RECOMMENDED 才有唯一 winner；TIE、NO_GAIN、INCONCLUSIVE、RESULT_MISMATCH、NO_ELIGIBLE_CANDIDATE 均不指定赢家。批量报告不展示 SQL 正文；按同条私有报告内 _private.candidatePaths[winner] 对 **_private 对象** 解析 JSON Pointer。旧形态单条报告直接含 SQL；下列新形态只把原文和完整候选写入 --save-json 指定的私有新文件。不要公开上传这些原始报告。
 
-分组、连接、子查询或分页需额外选一个 --auto-shape group、join、semi 或 page。详见[准入、指标与复现](benchmarks/business-sql/auto-optimize/README.md)、[自动优化验收](benchmarks/business-sql/acceptance/2026-12-12-auto-optimization/README.md)及[未覆盖项](docs/optimization-backlog.md)。不带 --auto-optimize 时沿用下面的原有行为。
+**v0.4.0 新形态**：以下两条命令均需显式选择一种形态；不指定仍是 rows。旧的 group、join、semi、page 准入不变。
+
+- `join3`：三个不同表、两条显式 INNER JOIN，改写首表日期等值。
+- `self`：同表两个别名的 INNER JOIN，只改写左侧日期等值。
+- `outer`：两个不同表的 LEFT 或 RIGHT JOIN，只改写保留侧 WHERE 日期等值，不移动 ON 条件。
+- `exists`：单个正向相关 EXISTS，内层 SELECT 1 且只有内外键等值。只对内键分组去重，保留外层重复行。
+
+例如将 `SELECT a.id FROM orders a WHERE EXISTS (SELECT 1 FROM tags b WHERE b.k=a.state)` 存为 exists.sql。仅在隔离只读副本执行，两侧键须为同类型同符号整数。实测可能返回 NO_GAIN，而非强行推荐。
+
+    java -jar target/mysql-plan-advisor-0.1-SNAPSHOT.jar compare --auto-optimize --auto-shape exists --isolated-readonly \
+      --sql-file exists.sql --url jdbc:mysql://localhost:3306/app --user reader --password-stdin --save-json exists-private.json
+    java -jar target/mysql-plan-advisor-0.1-SNAPSHOT.jar workload --mode compare --auto-optimize --auto-shape exists \
+      --digest digest.json --isolated-readonly --target-profile isolated.json --password-stdin --format json \
+      --include-sql --private-report batch-private.json
+
+读取 verification.reasonCode 和可选的 detailCode 定位拒绝条件。详见[准入、指标与复现](benchmarks/business-sql/auto-optimize/README.md)、[自动优化验收](benchmarks/business-sql/acceptance/2026-12-12-auto-optimization/README.md)及[未覆盖项](docs/optimization-backlog.md)。不带 --auto-optimize 时沿用下面的原有行为。
 
 ## 原有单条分组 YEAR 对照
 
