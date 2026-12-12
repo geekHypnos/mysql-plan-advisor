@@ -1,0 +1,106 @@
+{
+  "jarSha256": "2983803bf94992644d27bde25cab50cee135a2dcd0ff56a81668f2bcfca27e57",
+  "soarCommit": "c12ae96ca63adac5eda38ca07b6d0fdf33a8552b",
+  "reference": "v0.2.0",
+  "sameReleaseRows": 188,
+  "entries": {
+    "workload": 183,
+    "上游未启用": 2,
+    "上游空操作": 3
+  },
+  "diagnosticReview": {
+    "SINGLE_EDIT_FINAL_CLI_PAIR": 114,
+    "SPECIAL_ROUTE_PAIR": 7,
+    "CONFIGURED_FINAL_CLI_PAIR": 2,
+    "UPSTREAM_INACTIVE_OR_NOOP": 2
+  },
+  "observations": 103,
+  "types": {
+    "WORKLOAD": 77,
+    "WORKLOAD_CONTROL_POLICY_VERIFIED": 5
+  },
+  "terminalProbes": 13,
+  "diagnosticExamples": 349,
+  "rewriteExamples": {
+    "CLI_ERROR": 2,
+    "DIFFERENT": 4,
+    "EXACT": 4,
+    "LEXICAL": 41,
+    "NO_LOCAL_CANDIDATE": 31,
+    "NO_OUTPUT": 8
+  },
+  "offlineReplaySha256": {
+    "rewrites.json": [
+      "03b8254f1ef5819ea34f14721b15e37c38185be4b66f54b43679bdacdf2f69ba",
+      "03b8254f1ef5819ea34f14721b15e37c38185be4b66f54b43679bdacdf2f69ba"
+    ],
+    "diagnostics.json": [
+      "b517220d910dc79d512b617b9060e75bc96ddf93a1dd94eb5b30aa5db398a190",
+      "b517220d910dc79d512b617b9060e75bc96ddf93a1dd94eb5b30aa5db398a190"
+    ],
+    "acceptance-balance.json": [
+      "be3b991c3016728acf011cdc2e10bbd1c07965190f8c7dc34fa797c7bd21b404",
+      "be3b991c3016728acf011cdc2e10bbd1c07965190f8c7dc34fa797c7bd21b404"
+    ],
+    "release-rows.json": [
+      "54c733165defa2a819c6becf41a335765fa9a45b9cf592baae535aba59547ccf",
+      "54c733165defa2a819c6becf41a335765fa9a45b9cf592baae535aba59547ccf"
+    ],
+    "balance-controls/statement-diagnostics.json": [
+      "79def46fb1c368bcca5c8c539809f0c41371b8f5c2d040a353f08cf4eb280bd2",
+      "79def46fb1c368bcca5c8c539809f0c41371b8f5c2d040a353f08cf4eb280bd2"
+    ],
+    "balance-controls/rewrite-input-diagnostics.json": [
+      "4618a8b063e6dcfc9044a64203da8c718ff91fd1fb24ef7c032224e67c3ab051",
+      "4618a8b063e6dcfc9044a64203da8c718ff91fd1fb24ef7c032224e67c3ab051"
+    ],
+    "balance-controls/rewrite-lifecycle.json": [
+      "4906cb15ea85fb5d8beeae76903fe8784ca49fab99feef9d8b7a267abfe41497",
+      "4906cb15ea85fb5d8beeae76903fe8784ca49fab99feef9d8b7a267abfe41497"
+    ],
+    "balance-controls/unmasked.json": [
+      "c07d6f90c592a25105aa14063a3fa9c55e1c64135050877a4481f0db14165890",
+      "c07d6f90c592a25105aa14063a3fa9c55e1c64135050877a4481f0db14165890"
+    ],
+    "balance-controls/literal-callbacks.json": [
+      "68ada82a71cdc0935d7711403ea5bda5adedc89f39bde63f61797500412f688b",
+      "68ada82a71cdc0935d7711403ea5bda5adedc89f39bde63f61797500412f688b"
+    ],
+    "balance-controls/diagnostic-pairs.json": [
+      "76265091f6d6154924e4f7778190ee1a59bc9858bab3446d043c218211030146",
+      "76265091f6d6154924e4f7778190ee1a59bc9858bab3446d043c218211030146"
+    ],
+    "balance-controls/index-input-diagnostics.json": [
+      "bf3da6113f31decde315a7d456ca116e17133af4d2678bdd619fb4f55a573066",
+      "bf3da6113f31decde315a7d456ca116e17133af4d2678bdd619fb4f55a573066"
+    ],
+    "balance-controls/projection-8.0.44.json": [
+      "c1d553d5620f6a7c1e2736ead7ec1d1929183252a7ecf2f6995865b415dd25c2",
+      "c1d553d5620f6a7c1e2736ead7ec1d1929183252a7ecf2f6995865b415dd25c2"
+    ],
+    "balance-controls/name-history.json": [
+      "0b61c8b1a4c13242077704991b63e2f764b3c5c516054d9ba58c56b260ce527a",
+      "0b61c8b1a4c13242077704991b63e2f764b3c5c516054d9ba58c56b260ce527a"
+    ],
+    "balance-controls/rewrite-residuals.json": [
+      "e6b8ad3eaa6ecc92610b9ee3e21eeb378bbaf91e7aab75e1dd3550c5cf5eac0b",
+      "e6b8ad3eaa6ecc92610b9ee3e21eeb378bbaf91e7aab75e1dd3550c5cf5eac0b"
+    ],
+    "balance-controls/thresholds.json": [
+      "cb29fa9d9ede3dd54a64899b186673bd60fbe303a267d758014ea79f212b39d5",
+      "cb29fa9d9ede3dd54a64899b186673bd60fbe303a267d758014ea79f212b39d5"
+    ],
+    "balance-controls/projection-8.0.20.json": [
+      "101be7fcfcfffc559bcaddb7186d7af67c803c2aa0124a0635693b9c9dd46c19",
+      "101be7fcfcfffc559bcaddb7186d7af67c803c2aa0124a0635693b9c9dd46c19"
+    ],
+    "balance-controls/index-common-ddl.json": [
+      "7129cc860e31d7e35a5761312f3de3f7b71344e6451bcfc8bbf403c3906e6eb7",
+      "7129cc860e31d7e35a5761312f3de3f7b71344e6451bcfc8bbf403c3906e6eb7"
+    ],
+    "balance-controls/single-rewrites.json": [
+      "5bf04ace4004e6ddbc7bf894e46d01fc83cb9d21f1305574a579bebbe355d1b3",
+      "5bf04ace4004e6ddbc7bf894e46d01fc83cb9d21f1305574a579bebbe355d1b3"
+    ]
+  }
+}

@@ -41,3 +41,18 @@
 [真实 FILE 核对](v3-file.json)：8.0.20 与 8.0.44 各 3 次同指纹 SELECT，计数与 Query_time 求和均匹配，Quit 单列。v3 候选另跑 1965 项 Java、119 项 Python、打包 CI 和导入管道验证。各构建以对应 JSON 的 jarSha256 区分，不能混用。
 
 [2026-12-13 v3 双版本回归](v3-controls.json)：与 v3-file 和 v3-percona 使用相同构建。17 个套件 34 项通过、无跳过，浏览器核对两版报告通过。每版 16 例完成计量、7 例不可比；8.0.20 推荐 5 例，8.0.44 推荐 2 例。DATE 样本均从 12000 行降至 2 行，8.0.20 中位耗时 1.510201 → 0.202606 ms（推荐），8.0.44 为 0.978934 → 0.126291 ms（低于绝对收益门槛）。本文件不含 8.4.4 验收。
+
+### 固定版 SOAR 回归
+
+[本次构建的独立回放摘要](v3-parity.json)：两次从已校验的固定版源码包、可执行文件与 v3 候选 JAR 重新生成 18 份离线产物，逐件字节一致。188 个入口的逐项记录与 v0.2.0 相同（183 项有 workload 入口、2 项上游未启用、3 项空操作）。103 条观测归并为 82 类语句，其中 77 类有定位审核，5 类验证策略。另跑 13 个控制语句探针。349 个诊断输入和 90 个改写输入的回放不代表物理索引或改写行为完全等价。既有差异不按通过计。
+
+复核命令（每个输出目录必须不存在，输入为固定版，详见 [parity](../../parity/README.md)）：
+
+    b=benchmarks/business-sql
+    jar=target/mysql-plan-advisor-0.1-SNAPSHOT.jar
+    python3 "$b/parity/check.py" "$ARCHIVE"
+    python3 "$b/parity/replay_balance.py" "$ARCHIVE" "$MPA_SOAR_ORACLE" "$jar" target/repeat-1
+    python3 "$b/parity/replay_balance.py" "$ARCHIVE" "$MPA_SOAR_ORACLE" "$jar" target/repeat-2
+    diff -qr target/repeat-1 target/repeat-2
+    python3 "$b/replay_workload_types.py" "$ARCHIVE" --soar "$MPA_SOAR_ORACLE" --jar "$jar" --output target/type-observations.csv
+    python3 "$b/replay_terminal_shapes.py" --soar "$MPA_SOAR_ORACLE" --java "$JAVA_HOME/bin/java" --jar "$jar" --output target/terminal.csv
