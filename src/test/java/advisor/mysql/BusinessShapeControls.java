@@ -49,7 +49,7 @@ final class BusinessShapeControls {
             var all=Files.readAllLines(cases).stream().skip(1).map(l->l.split("\t")).toList();
             assertEquals(all.size(),all.stream().map(x->x[0]).distinct().count());
             try(var con=DriverManager.getConnection(url,"businessreader","fixture-pass");var reader=con.createStatement()){
-                for(String kind:List.of("join3")){
+                for(String kind:List.of("join3","self")){
                     var group=all.stream().filter(x->kind.equals(x[1])).toList();
                     var input=M.createObjectNode();var rows=input.putArray("classes");
                     var profile=M.createObjectNode().put("url",url).put("user","businessreader").put("sourceSchema","business04");
@@ -94,6 +94,14 @@ final class BusinessShapeControls {
                     }
                 }
             }
+            var self=all.stream().filter(v->v[0].equals("manager")).findFirst().orElseThrow();
+            var shape=new advisor.core.MysqlAdvisor().prepareAutomatic(self[2],advisor.core.AnalyzeOptions.DEFAULT,
+                    advisor.core.AutomaticShape.Kind.self).extension();
+            assertTrue(shape.confirm(admin.getConnection()));
+            admin.execute("CREATE TEMPORARY TABLE staff LIKE business04.staff");
+            try{assertFalse(shape.confirm(admin.getConnection()));}
+            finally{admin.execute("DROP TEMPORARY TABLE staff");}
+            meta.put("shadowRejected",true);
             M.writeValue(run.resolve("meta.json").toFile(),meta);
         }finally{admin.execute("USE fixture");}
     }

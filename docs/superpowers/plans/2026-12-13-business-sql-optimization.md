@@ -70,9 +70,9 @@
 
 ### T3 内自连接（A05）
 
-- [ ] BusinessShapeTest.selfKeepsBothRoles()：SELECT e.id,m.id FROM staff e INNER JOIN staff m ON e.manager_id=m.id WHERE DATE(e.created_at)='2024-02-29'。期望 (2,1)、(3,1)；assertEquals("staff", shape.dateTable())。
-- [ ] 增加 Kind.self、private void self(PlainSelect q)。仅这一分支容许同物理表重复引用，不删除现有 register 的全局保护；两实例独立绑定、合并取列证明。原文/候选比较实例和边，不只比较 physicalTables()。
-- [ ] 测别名被合并、引用错角色、生成 SQL 丢 JOIN、临时同名表遮蔽、manager_id 为 NULL。不合规原文离线拒绝，表身份不确定拒绝实测。执行 ./mvnw -o -Dtest=BusinessShapeTest,AutomaticShapeTest,ColumnResolverTest test。
+- [x] BusinessShapeTest.selfKeepsBothRoles()：SELECT e.id,m.id FROM staff e INNER JOIN staff m ON e.manager_id=m.id WHERE DATE(e.created_at)='2024-02-29'。期望 (2,1)、(3,1)；assertEquals("staff", shape.dateTable())。
+- [x] 增加 Kind.self、private void self(PlainSelect q)。仅这一分支容许同物理表重复引用，不删除现有 register 的全局保护；两实例独立绑定、合并取列证明。原文/候选比较实例和边，不只比较 physicalTables()。
+- [x] 测别名被合并、引用错角色、生成 SQL 丢 JOIN、临时同名表遮蔽、manager_id 为 NULL。不合规原文离线拒绝，表身份不确定拒绝实测。执行 ./mvnw -o -Dtest=BusinessShapeTest,AutomaticShapeTest,ColumnResolverTest test。
 
 ### T4 LEFT 与 RIGHT 保留侧（A05）
 

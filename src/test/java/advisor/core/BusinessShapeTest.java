@@ -54,4 +54,17 @@ class BusinessShapeTest {
         assertFalse(shape.proven(ddl));
         rejects("join3");
     }
+    @Test void selfKeepsBothRoles()throws Exception{
+        String sql="SELECT e.id,m.id FROM staff e INNER JOIN staff m ON e.manager_id=m.id WHERE "+DT.replace("a.","e.");
+        assertThrows(IllegalArgumentException.class,()->parse("join",sql));
+        var shape=parse("self",sql);
+        assertEquals("staff",shape.dateTable());
+        String ddl="CREATE TABLE staff(id INT,manager_id INT,created_at DATETIME(6)) ENGINE=InnoDB";
+        assertTrue(shape.proven(Map.of("staff",ddl)));
+        assertFalse(shape.proven(Map.of("staff",ddl.replace("manager_id","missing"))));
+        date(shape,"e");
+        assertThrows(IllegalArgumentException.class,()->parse("self",sql.replace(" INNER JOIN staff m ON e.manager_id=m.id","")));
+        assertThrows(IllegalArgumentException.class,()->parse("self",sql.replace("staff m","tags m")));
+        rejects("self");
+    }
 }

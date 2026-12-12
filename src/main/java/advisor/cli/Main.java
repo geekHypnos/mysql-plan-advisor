@@ -63,7 +63,7 @@ public final class Main {
     @Command(name="compare",mixinStandardHelpOptions=true,description="在隔离 InnoDB 上自动诊断、改写和对照实测单表按年分组计数。")
     static class Compare extends Online implements Callable<Integer> {
         @Option(names="--isolated-readonly",required=true,description="确认目标是隔离副本并使用只读账号") boolean confirmed;
-        @Option(names="--auto-shape",description="隔离比较的可选形态：rows/group/join/semi/page/join3") AutomaticShape.Kind family;
+        @Option(names="--auto-shape",description="隔离比较的可选形态：rows/group/join/semi/page/join3/self") AutomaticShape.Kind family;
         @Option(names="--auto-optimize",description="比较自动生成的有界单表候选。") boolean automatic;
         @Option(names="--save-json",description="将本次完整证据保存到新文件（不覆盖）") Path save;
         Compare(Reader in,PrintWriter out,Connector connector){super(in,out,connector);}
