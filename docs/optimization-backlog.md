@@ -1,5 +1,7 @@
 # MySQL Plan Advisor 缺口清单 · 2026-12-12
 
+[v0.4.0 三版本验收](../benchmarks/business-sql/acceptance/2026-12-13-business-v04/README.md)：受限形态已通过本地验收，尚未公开发布。
+
 基线：[双版本验收](../benchmarks/business-sql/acceptance/2026-12-12-ddl-locations/README.md) · [逐项对照](../benchmarks/business-sql/acceptance/2026-12-12-ddl-locations/evidence-index.json)。下表保留原始差距，最新状态以本页进度表为准。P0 为自动优化主线，P1 为独立数据与发布能力，P2 为按需平台化。编号稳定，后续每项用“状态、提交、通过的测试、报告、剩余限制”更新，未验收不划掉。
 
 ## 业务查询扩展（v0.4.0）

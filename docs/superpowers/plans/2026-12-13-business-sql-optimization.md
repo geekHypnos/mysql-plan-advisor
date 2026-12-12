@@ -1,5 +1,7 @@
 # 业务 SQL 自动优化 v0.4.0 Implementation Plan
 
+[v0.4.0 三版本验收](../../../benchmarks/business-sql/acceptance/2026-12-13-business-v04/README.md)：受限形态已通过本地验收，尚未公开发布。
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** 让三表内连接、自连接、外连接保留侧日期过滤和简单相关 EXISTS 从只诊断进入受限实测，程序自行解释结果。
@@ -99,11 +101,11 @@
 
 ### T7 真库与验收（A10）
 
-- [ ] 扩展 AutoOptimizeIT.packagedAutomatic(String version) 内的独立夹具步骤，复用 CompatibilityIT 对同一方法的调用。新增结果放独立子目录，不修改旧 extended.tsv、collect.py 的 23 例断言。新增表与旧夹具同名时用单独临时 schema 和独立只读授权，不能复用旧表或扩大到全库权限。
-- [ ] 先跑 ./mvnw -o package，分别运行 python3 -m unittest discover -s benchmarks/business-sql 和 python3 -m unittest discover -s benchmarks/business-sql/parity。确认外盘挂载、虚拟磁盘、Docker socket、三版镜像和固定 SOAR 参照；失败停止，不回退默认实例。
-- [ ] 运行 ./mvnw -o -Pit test-compile failsafe:integration-test failsafe:verify，接着 python3 benchmarks/business-sql/operations/evidence.py。保留 18 套件 36 项及旧对照；新用例另按 TSV id 核对，不能只看 Maven 测试总数。若另建套件，同步扩展证据脚本的套件与用例清单，不能删除原检查。
-- [ ] collect_business.py 增加命令行 --runs target/business-v04 --output target/business-v04-summary.json。逐版本核对同一 JAR 哈希、夹具摘要、所有 id、两侧计划与路径、8 对实际指标、结果多重集及决策重算。至少 5 个正例 × 3 版本均能比较，所有反例按预期拒绝；至少一条已知收益对照和一条无收益对照，不能要求新形态一定变快。缺任一版本、错结果、误推荐、跳过或私密字段泄露均失败。
-- [ ] 发布前更新缺口台账、README 和新日期验收目录，保留失败原因和未实现项。仅提交脱敏源码、测试、文档及报告，记录提交号和 JAR SHA-256，禁止上传 JAR。发布需单独确认。
+- [x] 扩展 AutoOptimizeIT.packagedAutomatic(String version) 内的独立夹具步骤，复用 CompatibilityIT 对同一方法的调用。新增结果放独立子目录，不修改旧 extended.tsv、collect.py 的 23 例断言。新增表与旧夹具同名时用单独临时 schema 和独立只读授权，不能复用旧表或扩大到全库权限。
+- [x] 先跑 ./mvnw -o package，分别运行 python3 -m unittest discover -s benchmarks/business-sql 和 python3 -m unittest discover -s benchmarks/business-sql/parity。确认外盘挂载、虚拟磁盘、Docker socket、三版镜像和固定 SOAR 参照；失败停止，不回退默认实例。
+- [x] 运行 ./mvnw -o -Pit test-compile failsafe:integration-test failsafe:verify，接着 python3 benchmarks/business-sql/operations/evidence.py。保留 18 套件 36 项及旧对照；新用例另按 TSV id 核对，不能只看 Maven 测试总数。若另建套件，同步扩展证据脚本的套件与用例清单，不能删除原检查。
+- [x] collect_business.py 增加命令行 --runs target/business-v04 --output target/business-v04-summary.json。逐版本核对同一 JAR 哈希、夹具摘要、所有 id、两侧计划与路径、8 对实际指标、结果多重集及决策重算。至少 5 个正例 × 3 版本均能比较，所有反例按预期拒绝；至少一条已知收益对照和一条无收益对照，不能要求新形态一定变快。缺任一版本、错结果、误推荐、跳过或私密字段泄露均失败。
+- [x] 发布前更新缺口台账、README 和新日期验收目录，保留失败原因和未实现项。仅提交脱敏源码、测试、文档及报告，记录提交号和 JAR SHA-256，禁止上传 JAR。发布需单独确认。
 
 ## 后续排期，不与 v0.4.0 捆绑
 

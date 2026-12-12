@@ -1,4 +1,6 @@
 # MySQL Plan Advisor
+
+[v0.4.0 三版本验收](benchmarks/business-sql/acceptance/2026-12-13-business-v04/README.md)：受限形态已通过本地验收，尚未公开发布。
 [实施方案与操作指南](docs/operations-plan.md) · [已完成和仍缺的能力](docs/optimization-backlog.md)
 
 [v0.3.0 三版本验收](benchmarks/business-sql/acceptance/2026-12-13-operations/README.md) · 新增 slowlog 原始日志聚合、audit 离线门禁、watch 本地趋势巡检和 serve 回环报告服务。verify 在原有 8.0 版本范围之外仅增加官方 MySQL Community 8.4.4，不代表所有 8.4 补丁均已验证。
