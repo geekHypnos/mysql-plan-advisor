@@ -1,0 +1,14 @@
+CREATE TABLE g_orders(tenant_id INT,state INT,active INT,amount INT) ENGINE=InnoDB;
+INSERT INTO g_orders VALUES (7,1,1,10),(7,1,1,NULL),(7,1,0,99),(7,NULL,1,NULL),(7,NULL,1,NULL),(8,1,1,8),(NULL,1,1,20);
+CREATE TABLE p_orders(tenant_id INT NOT NULL,id INT NOT NULL,created_seq INT NOT NULL,payload VARCHAR(32),PRIMARY KEY(tenant_id,id)) ENGINE=InnoDB;
+CREATE TABLE digits(n INT PRIMARY KEY) ENGINE=InnoDB;
+INSERT INTO digits VALUES(0),(1),(2),(3),(4),(5),(6),(7),(8),(9);
+CREATE VIEW seq AS SELECT a.n+10*b.n+100*c.n+1000*d.n+10000*e.n+100000*f.n AS n FROM digits a CROSS JOIN digits b CROSS JOIN digits c CROSS JOIN digits d CROSS JOIN digits e CROSS JOIN digits f;
+INSERT INTO p_orders SELECT n%2,n DIV 2,n DIV 10,CONCAT('v',n%3) FROM seq WHERE n<1025;
+CREATE TABLE g_scale LIKE g_orders;
+ALTER TABLE g_scale ADD KEY lookup_tenant(tenant_id);
+INSERT INTO g_scale SELECT IF(n<90000,1,n),n%10,1,n%100 FROM seq WHERE n<100000;
+CREATE TABLE p_scale LIKE p_orders;
+ALTER TABLE p_scale ADD KEY sorted_keys(created_seq,tenant_id,id);
+INSERT INTO p_scale SELECT n%2,n DIV 2,n DIV 10,RPAD(n,32,'a') FROM seq WHERE n<500000;
+ANALYZE TABLE p_scale,g_scale;
