@@ -1,6 +1,6 @@
 # MySQL Plan Advisor
 
-[v0.6.0 本地验收](benchmarks/business-sql/acceptance/2026-12-15-index-v06/README.md)：跨模板索引归并、隔离四格读对照与单连接写成本。未发布。
+[v0.6.0 本地验收](benchmarks/business-sql/acceptance/2026-12-15-index-v06/README.md)：跨模板索引归并、隔离四格读对照与单连接写成本。[GitHub Release](https://github.com/geekHypnos/mysql-plan-advisor/releases/tag/v0.6.0)。
 
 [v0.4.0 三版本验收](benchmarks/business-sql/acceptance/2026-12-13-business-v04/README.md)：受限形态已通过本地验收，[GitHub Release](https://github.com/geekHypnos/mysql-plan-advisor/releases/tag/v0.4.0)。
 [实施方案与操作指南](docs/operations-plan.md) · [已完成和仍缺的能力](docs/optimization-backlog.md)
