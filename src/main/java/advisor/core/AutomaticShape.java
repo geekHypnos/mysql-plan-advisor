@@ -11,10 +11,16 @@ import static advisor.core.SelectGuard.*;
 
 /** Opt-in families. Source tokens must match the guard rendering before any connection is opened. */
 public final class AutomaticShape {
-    public enum Kind { rows,group,join,semi,page,join3,self,outer,exists;
-        public boolean business(){return this==join3 || this==self || this==outer || this==exists;}
+    public enum Kind { rows,group,join,semi,page,join3,self,outer,exists,group2;
+        public boolean business(){return this==join3 || this==self || this==outer || this==exists || this==group2;}
     }
     public enum Issue {
+        NO_MOVABLE_GROUP_KEY("只移动直接分组键，聚合条件保留在 HAVING。"),
+        HAVING_SCOPE_UNSAFE("仅支持限定整数分组键等值及已投影 COUNT(*) 下限的合取。"),
+        AGGREGATE_UNSUPPORTED("请按分组顺序投影直接键及独立 AS 标签的 COUNT 或 SUM。"),
+        GROUP_DOMAIN_UNPROVEN("请核对整数列域、非负整数范围及标签与输入列的冲突。"),
+        GROUP_FILTER_CONFLICT("同一整数列出现不同等值条件；请先核对过滤条件。"),
+        GROUP_FILTER_REDUNDANT("WHERE 已有相同键条件，不为清理重复条件启动试验。"),
         ALIAS_NOT_VISIBLE("ON 只能引用当前可见且不冲突的表别名。"),
         COLUMN_NOT_BOUND("请用明确表别名限定直接列，并核对列名和有界类型。"),
         KEY_DOMAIN_MISMATCH("每条连接边的两列必须为同类型、同符号的整数。"),
@@ -28,7 +34,7 @@ public final class AutomaticShape {
     }
     public static final class Invalid extends IllegalArgumentException {
         private final Issue issue;
-        private Invalid(Issue issue){super(issue.advice());this.issue=issue;}
+        Invalid(Issue issue){super(issue.advice());this.issue=issue;}
         public String detailCode(){return issue.name();}
     }
     private record Edge(QueryFacts.Ref from,QueryFacts.Ref to){}
@@ -41,19 +47,21 @@ public final class AutomaticShape {
     private Table right,dateOwner;
     private String key,innerKey,date,count;
     private boolean year;
+    private GroupPush groupPush;
     private final List<String> projection=new ArrayList<>();
     private String generated,rule,requirement;
     private AutomaticShape(Kind kind,ParsedQuery query){
         this.kind=kind;this.query=query;
         var q=query.ast();
         boolean businessJoin=kind==Kind.join3 || kind==Kind.self || kind==Kind.outer;
-        left=table(q,kind==Kind.join||kind==Kind.semi||businessJoin||kind==Kind.exists);
+        left=table(q,kind==Kind.join||kind==Kind.semi||businessJoin||kind==Kind.exists||kind==Kind.group2);
         require(q.getSelectItems().size()<=8 && q.getOffset()==null);
-        if(kind!=Kind.group)require(q.getGroupBy()==null && q.getHaving()==null);
+        if(kind!=Kind.group && kind!=Kind.group2)require(q.getGroupBy()==null && q.getHaving()==null);
         if(kind!=Kind.join && !businessJoin)require(list(q.getJoins()).isEmpty());
         if(kind!=Kind.page)require(q.getLimit()==null && q.getOrderByElements()==null);
         switch(kind){
             case group -> group(q);
+            case group2 -> groupPush=GroupPush.match(query);
             case join -> join(q);
             case join3,self,outer -> businessJoin(q);
             case semi -> semi(q);
@@ -65,10 +73,11 @@ public final class AutomaticShape {
     static AutomaticShape parse(Kind kind,String sql){
         try{
             require(sql!=null && sql.length()<=10000 && tokens(sql).size()<=512);
-            return new AutomaticShape(kind,parseAutomaticSource(sql));
+            return new AutomaticShape(kind,kind==Kind.group2?parseGroupPush(sql):parseAutomaticSource(sql));
         }
         catch(Invalid | UnboundParameterException direct){throw direct;}
         catch(IllegalArgumentException outside){
+            if(kind==Kind.group2)throw new Invalid(Issue.HAVING_SCOPE_UNSAFE);
             if(!kind.business())throw outside;
             throw new Invalid(kind==Kind.exists?Issue.CORRELATION_UNSUPPORTED:Issue.SHAPE_UNSUPPORTED);
         }
@@ -293,6 +302,7 @@ public final class AutomaticShape {
             tables.put(name,(CreateTable)OfflineInput.mutation(text));
         }
         var main=tables.get(table());
+        if(groupPush!=null)return groupPush.prove(main);
         for(var edge:edges){
             var domain=domain(tables,edge.from());
             if(domain==null || !domain.equals(domain(tables,edge.to())))return Issue.KEY_DOMAIN_MISMATCH;
@@ -328,11 +338,16 @@ public final class AutomaticShape {
         return switch(kind){
             case join3,self,outer,exists -> "请核对持久 InnoDB 表、限定列、同类型同符号整数连接键和 DATETIME 日期列。";
             case page -> "未确认有界投影及非空整数单列唯一排序键；游标方案需客户端传入上页键。";
+            case group2 -> Issue.GROUP_DOMAIN_UNPROVEN.advice();
             case group -> "未确认持久表、整数分组键、COUNT 列非空或日期列类型。";
             default -> "未确认两张持久 InnoDB 表、有界投影、两侧整数连接键或日期类型。";
         };
     }
     OptimizationCandidates alternatives(SqlRules.Matches matches,MetadataReader md,boolean validDates){
+        if(groupPush!=null){
+            var issue=definitionIssue(md.definitions());
+            return issue==null?groupPush.build():GroupPush.skip(issue);
+        }
         if(kind==Kind.exists)return choice(rule,generated,query.extent(query.ast().getWhere()),edges.getFirst().from().owner().block(),requirement);
         if(generated!=null)return choice(rule,generated,new Evidence.Span(0,query.sql().length()),0,requirement);
         var warnings=new ArrayList<String>();

@@ -99,7 +99,7 @@ final class GroupedHaving {
         if(e instanceof Between b)return typed.test(b.getBetweenExpressionStart()) && typed.test(b.getBetweenExpressionEnd());
         return typed.test(((BinaryExpression)e).getRightExpression());
     }
-    private static void conjuncts(Expression e,List<Expression> out){
+    static void conjuncts(Expression e,List<Expression> out){
         if(e instanceof AndExpression b){conjuncts(b.getLeftExpression(),out);conjuncts(b.getRightExpression(),out);}
         else if(child(e) instanceof AndExpression b)conjuncts(b,out);
         else out.add(e);
@@ -144,17 +144,8 @@ final class GroupedHaving {
 
         // Locate clause boundaries in original UTF-16 text. Only the supported HAVING
         // is removed for the existing whole-token guard; every other clause must pass it.
-        int group=-1,having=-1,afterHaving=-1,end=sql.length(),depth=0;
-        for(var t=p.getASTNode().jjtGetFirstToken();t!=null && t.kind!=0;t=t.next){
-            if("(".equals(t.image))depth++;
-            if(depth==0){
-                if("GROUP".equalsIgnoreCase(t.image) && t.next!=null && "BY".equalsIgnoreCase(t.next.image))group=t.absoluteBegin-1;
-                if("HAVING".equalsIgnoreCase(t.image)){having=t.absoluteBegin-1;afterHaving=t.absoluteEnd-1;}
-                if(having>=0 && ("ORDER".equalsIgnoreCase(t.image) && t.next!=null && "BY".equalsIgnoreCase(t.next.image)
-                        || ";".equals(t.image))){end=t.absoluteBegin-1;break;}
-            }
-            if(")".equals(t.image))depth--;
-        }
+        var bounds=boundaries(sql,p);
+        int group=bounds.group(),having=bounds.having(),afterHaving=bounds.afterHaving(),end=bounds.end();
         if(group<0 || having<=group || !SelectGuard.tokens(sql.substring(afterHaving,end)).equals(SelectGuard.tokens(checkedHaving)))throw unsupported();
         SelectGuard.parseForGroupedHaving(sql.substring(0,having)+sql.substring(end));
         final int groupAt=group,havingAt=having,endAt=end;
@@ -219,7 +210,7 @@ final class GroupedHaving {
         return new OfflineSqlCandidate("having",splice(sql,p,group,having,end,moved,kept),"PENDING_VALIDATION",evidence,
                 List.of("仅前移直接分组键的同类型比较、区间、常量列表或 NULL 检验；文本需证明逐值相同，聚合条件保留。"));
     }
-    private static String splice(String sql,PlainSelect p,int group,int having,int end,List<String> moved,List<String> kept){
+    static String splice(String sql,PlainSelect p,int group,int having,int end,List<String> moved,List<String> kept){
         String head=sql.substring(0,group);
         if(p.getWhere()==null)head+="WHERE ";
         else{
@@ -232,5 +223,20 @@ final class GroupedHaving {
         var suffix=sql.substring(end);
         if(!suffix.isEmpty() && !suffix.startsWith(";"))candidate+=" ";
         return candidate+suffix;
+    }
+    record Boundaries(int group,int having,int afterHaving,int end){}
+    static Boundaries boundaries(String sql,PlainSelect p){
+        int group=-1,having=-1,afterHaving=-1,end=sql.length(),depth=0;
+        for(var t=p.getASTNode().jjtGetFirstToken();t!=null && t.kind!=0;t=t.next){
+            if("(".equals(t.image))depth++;
+            if(depth==0){
+                if("GROUP".equalsIgnoreCase(t.image) && t.next!=null && "BY".equalsIgnoreCase(t.next.image))group=t.absoluteBegin-1;
+                if("HAVING".equalsIgnoreCase(t.image)){having=t.absoluteBegin-1;afterHaving=t.absoluteEnd-1;}
+                if(having>=0 && ("ORDER".equalsIgnoreCase(t.image) && t.next!=null && "BY".equalsIgnoreCase(t.next.image)
+                        || ";".equals(t.image))){end=t.absoluteBegin-1;break;}
+            }
+            if(")".equals(t.image))depth--;
+        }
+        return new Boundaries(group,having,afterHaving,end);
     }
 }
