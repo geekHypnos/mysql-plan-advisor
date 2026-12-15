@@ -31,3 +31,9 @@ class IndexLab(unittest.TestCase):
                 with self.assertRaises(RuntimeError):
                     lab.verify_engine()
                 run.assert_called_once_with('docker','image','inspect','--format','{{.Id}}','mysql:8.0.20')
+
+    def test_forbid_jdbc_host_override_before_engine_checks(self):
+        with patch.dict('os.environ',dict(COLIMA_HOME='/tmp', DOCKER_HOST='unix:///tmp/mysqlqa/docker.sock',
+                                         TESTCONTAINERS_HOST_OVERRIDE='remote.invalid'),clear=True):
+            with self.assertRaisesRegex(ValueError,'host override'):
+                lab.verify_engine()

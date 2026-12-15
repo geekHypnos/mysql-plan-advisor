@@ -26,7 +26,7 @@ final class WorkloadIndexSummary {
     }
     /** Populated on the JDBC worker, consumed only after its successful return. */
     static final class Capture {
-        final List<IndexEvidence> facts=new ArrayList<>();
+        final IndexEvidence.Batch facts=new IndexEvidence.Batch();
         final Map<Key,String> actions=new HashMap<>();
         void action(IndexCandidate candidate,int table,int action){
             actions.put(key(candidate.table(),candidate.columns(),candidate.prefixLengths()),
@@ -35,13 +35,17 @@ final class WorkloadIndexSummary {
     }
     void gap(String checksum,String code){reasons.put(checksum,code);}
     void accept(String checksum,List<IndexEvidence> facts){accept(checksum,facts,null);}
+    private void remember(String name,String signature){
+        if(signature==null)return;
+        String table=name.contains(".")?name:db+"."+name;
+        String old=definitions.putIfAbsent(table,signature);
+        if(old!=null&&!old.equals(signature))changed.add(table);
+    }
     void accept(String checksum,List<IndexEvidence> facts,Capture capture){
+        if(facts instanceof IndexEvidence.Batch batch)batch.definitions.forEach(this::remember);
         for(var e:facts){
             String table=e.table().contains(".")?e.table():db+"."+e.table();
-            if(e.definition()!=null){
-                String old=definitions.putIfAbsent(table,e.definition());
-                if(old!=null && !old.equals(e.definition()))changed.add(table);
-            }
+            remember(table,e.definition());
             var key=key(table,e.columns(),e.prefixes());
             String ref=capture==null?null:capture.actions.get(key);
             String status=e.status();

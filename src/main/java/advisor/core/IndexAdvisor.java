@@ -308,6 +308,8 @@ final class IndexAdvisor {
     List<IndexCandidate> candidates(AnalyzeOptions options,Map<String,Map<String,Double>> scores,double minPercent,
                                     List<IndexEvidence> evidence){
         if(options.maxIndexColumns()==0)return List.of();
+        if(evidence instanceof IndexEvidence.Batch batch)
+            metadata.definitions().forEach((table,ddl)->batch.definitions.put(table,definitionHash(ddl)));
         var observed=evidence==null?null:new ArrayList<IndexEvidence>();
         record Definition(String table,List<String> columns,Map<String,Integer> prefixLengths){}
         var definitions=new LinkedHashMap<Definition,IndexCandidate>();

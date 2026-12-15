@@ -23,7 +23,9 @@ class IndexLabTest {
         var fixture=IndexLabFixture.cases().get(212);
         assertEquals("peers.c",fixture.selected("p","idx_c"));
         assertEquals("tickets.c",fixture.selected("x","idx_c"));
-        assertNull(fixture.selected("x","idx_b"));
+        assertEquals("tickets.b",fixture.selected("x","idx_b"));
+        assertNull(fixture.selected("p","idx_b"));
+        assertEquals("tickets.a",IndexLabFixture.cases().get(205).selected("x","idx_a"));
         assertNull(fixture.selected("<derived2>","idx_c"));
         assertNull(fixture.selected("p",null));
         assertNull(IndexLabFixture.cases().get(213).selected("covered","idx_ab"));

@@ -224,7 +224,10 @@ def read_cell(cell, slot, roles, case_id):
               and access in ('ALL','index','ref','range','const','eq_ref'), 'plan node')
         check(node['schema']=='fixture' and node['queryBlock']==0, 'query block')
         index=node.get('index')
-        key=next((k for k,v in roles.items() if v==node['alias'] and 'idx_'+k.split('.')[1]==index),None)
+        physical={0:'orders',211:'covered',213:'covered',214:'g_scale'}.get(case_id,'tickets')
+        if node['alias']=='p':
+            physical='peers'
+        key=next((k for k in roles if k.split('.')[0]==physical and 'idx_'+k.split('.')[1]==index),None)
         check(node.get('selectedDefinition')==key and (not key or
               (slot in 'CD' and node['physicalTable']==key.split('.')[0])), 'chosen key attribution')
         if case_id==213:

@@ -36,7 +36,9 @@ class IndexExperimentIT {
     }
     @ParameterizedTest @ValueSource(strings={"8.0.20","8.0.44"})
     void experiments(String version)throws Exception{
-        var image=MysqlTestFixture.container("mysql:"+version).withDatabaseName("fixture").withPassword("local-fixture");
+        IndexLabFixture.engine();
+        var image=MysqlTestFixture.container(IndexLabFixture.version(version)).withDatabaseName("fixture")
+            .withPassword("local-fixture").withImagePullPolicy(img->false);
         if(version.endsWith(".20"))image.withCreateContainerCmdModifier(c->c.withPlatform("linux/amd64"));
         try(image){
             image.start();

@@ -14,12 +14,14 @@ record IndexLabFixture(int id,String sql,List<String> tables,SortedMap<String,St
         return "mysql:"+v;
     }
     static void engine()throws Exception{
+        assertTrue(Objects.toString(System.getenv("TESTCONTAINERS_HOST_OVERRIDE"),"").isEmpty());
         assertEquals("true",System.getenv("MYSQL_ADVISOR_IT_TMPFS"));
         var p=new ProcessBuilder("python3","-I","-c","import sys;sys.path.insert(0,'benchmarks/business-sql/auto-optimize');"+
             "from index_lab import verify_engine;print(verify_engine())").start();
         String id=preflight(p,45,TimeUnit.SECONDS);
         var docker=DockerClientFactory.instance();
         assertEquals(java.net.URI.create(System.getenv("DOCKER_HOST")),docker.getTransportConfig().getDockerHost());
+        assertTrue(Set.of("localhost","127.0.0.1","::1").contains(docker.dockerHostIpAddress()));
         assertEquals(id,docker.client().infoCmd().exec().getId());
     }
     static String preflight(Process p,long limit,TimeUnit unit)throws Exception{
@@ -76,8 +78,17 @@ record IndexLabFixture(int id,String sql,List<String> tables,SortedMap<String,St
         return roles.keySet().equals(new TreeSet<>(actual))?null:"KEY_PART_MISMATCH";
     }
     String selected(String alias,String index){
-        for(var e:roles.entrySet())if(e.getValue().equals(alias)&&("idx_"+e.getKey().split("[.]")[1]).equals(index))return e.getKey();
-        return null;
+        // Proposal ownership is narrower than plan usage: both self-join aliases see the same keys.
+        String physical=switch(alias){
+            case "p"->id==212?"peers":null;
+            case "orders"->id==0?"orders":null;
+            case "o"->id==214?"g_scale":null;
+            case "x","y"->id>=201&&id<=212?tables.getFirst():null;
+            default->null;
+        };
+        if(physical==null||index==null||!index.startsWith("idx_"))return null;
+        String key=physical+"."+index.substring(4);
+        return roles.containsKey(key)?key:null;
     }
     static void storage(Statement s,ObjectNode side)throws SQLException{
         try{

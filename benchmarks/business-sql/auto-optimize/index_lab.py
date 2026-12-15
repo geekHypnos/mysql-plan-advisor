@@ -10,6 +10,8 @@ ROOT=HERE.parents[2]
 
 
 def verify_engine():
+    if os.environ.get('TESTCONTAINERS_HOST_OVERRIDE'):
+        raise ValueError("JDBC host override forbidden")
     if not os.environ.get("COLIMA_HOME") or not os.environ.get("DOCKER_HOST"):
         raise ValueError("dedicated mysqlqa engine required")
     sys.path.insert(0,str(HERE.parent/'public-cases/percona/live-year'))

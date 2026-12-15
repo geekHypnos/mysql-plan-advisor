@@ -77,4 +77,19 @@ class WorkloadIndexSummaryTest {
         batch.accept("B",List.of(need("x","a")));
         assertEquals(new BigDecimal("0.300000001"),batch.report(small,WorkloadRanking.top(small,2)).at("/groups/0/totalSeconds").decimalValue());
     }
+    @Test void laterReadWithoutAKeyInvalidatesStaleHeat()throws Exception{
+        var batch=new WorkloadIndexSummary("db");
+        batch.accept("A",List.of(need("x","id")));
+        var second=new WorkloadIndexSummary.Capture();
+        var f=new advisor.mysql.BorrowedConnectionTest.Fake();
+        f.expectedSql="SELECT id FROM t";
+        f.tableDefinition="CREATE TABLE t (id INT) ENGINE=InnoDB";
+        new advisor.core.MysqlAdvisor().prepareAnalysis(f.expectedSql,advisor.core.AnalyzeOptions.DEFAULT)
+            .inspect(f.connection(),second.facts);
+        assertTrue(second.facts.isEmpty());
+        batch.accept("B",second.facts,second);
+        var doc=batch.report(digest,WorkloadRanking.top(digest,2));
+        assertTrue(doc.toString().contains("DEFINITION_CHANGED"));
+        assertEquals(0,doc.at("/needsTestCoverage/seconds").asInt());
+    }
 }
