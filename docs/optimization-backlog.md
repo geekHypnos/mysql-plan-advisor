@@ -4,6 +4,14 @@
 
 基线：[双版本验收](../benchmarks/business-sql/acceptance/2026-12-12-ddl-locations/README.md) · [逐项对照](../benchmarks/business-sql/acceptance/2026-12-12-ddl-locations/evidence-index.json)。下表保留原始差距，最新状态以本页进度表为准。P0 为自动优化主线，P1 为独立数据与发布能力，P2 为按需平台化。编号稳定，后续每项用“状态、提交、通过的测试、报告、剩余限制”更新，未验收不划掉。
 
+## v0.6.0 设计与计划（审核后修订，未实施）
+
+[详细设计](superpowers/specs/2026-12-15-workload-index-lab.md) · [实施计划](superpowers/plans/2026-12-15-workload-index-lab.md)。A09/B06：跨模板归并只读索引建议；复用现有 14 个固定实验，补 8.4.4、四格增量归因、建键与写入成本。复用核心覆盖结论，单连接写测仅限代表性场景，P99 仅供观察。业务连接不执行 DDL，合成实验不外推生产收益。
+
+## v0.6.1 独立规划（未实施）
+
+用户自行准备两个只读测试库。独立校验两侧授权、数据、结构差异、版本与会话；无法证明可比时只展示观测值。不引入管理员权限，不阻塞 v0.6.0。
+
 ## v0.5.0 实施状态（未正式发布）
 
 [详细设计](superpowers/specs/2026-12-15-group-page-replay.md) · [分步实施与验收](superpowers/plans/2026-12-15-group-page-replay.md)。T8 多键分组与条件去重/冲突检查、T9 复合全序分页与覆盖跳过、T10 最小双样本回放（最多 5 个模板）。[验收记录与剩余限制](../benchmarks/business-sql/acceptance/2026-12-15-group-page-v05/README.md)。A07 不支持任意 HAVING；A08 不替用户补排序列或自动改成游标；A10 只覆盖已授权同结构的两条实值。不计入 v0.4.0 已交付范围。冷热、选择性分层和权重推迟至 v0.8.0；旧路线图有冲突时以本次修订为准。
