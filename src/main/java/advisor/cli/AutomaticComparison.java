@@ -61,11 +61,12 @@ final class AutomaticComparison {
                 JSON.writerWithDefaultPrettyPrinter().writeValue(writer,item);
             }
         }
-        if(family.business())item.remove(List.of("sql","_private"));
+        if(restricted(family))item=AutomaticReport.publicSample(item);
+        else if(family.business())item.remove(List.of("sql","_private"));
         if(format==Main.Format.json)out.println(JSON.writeValueAsString(item));
         else{
-            AutomaticReport.print(item,out,!family.business());
-            if(!family.business())out.println("原 SQL："+sql);
+            AutomaticReport.print(item,out,!family.business() && !restricted(family));
+            if(!family.business() && !restricted(family))out.println("原 SQL："+sql);
             for(var f:item.path("findings"))out.println(f.path("code").asText()+" "+f.path("advice").asText()+" "+f.path("locations"));
             for(var index:item.path("indexSuggestions"))out.println("索引建议（未执行）："+index);
         }

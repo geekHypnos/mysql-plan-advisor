@@ -25,6 +25,13 @@ public final class OptimizationCoverage {
         return summarize(digest,outcomes,null);
     }
     public static Summary summarize(PtDigestReader.Digest digest,List<Outcome> outcomes,Set<String> located) {
+        return summarize(digest,outcomes,located,false);
+    }
+    public static Summary replay(PtDigestReader.Digest digest,List<Outcome> outcomes,Set<String> located){
+        return summarize(digest,outcomes,located,true);
+    }
+    private static Summary summarize(PtDigestReader.Digest digest,List<Outcome> outcomes,Set<String> located,boolean replay){
+        Predicate<Outcome> gain=o->o.measured() && o.equalResults() && o.reasonCode().equals("ALL_SAMPLED_GAIN");
         var inputs=new HashMap<String,BigDecimal>();
         BigDecimal total=BigDecimal.ZERO;
         for (var t:digest.classes()) {
@@ -36,7 +43,7 @@ public final class OptimizationCoverage {
         for(var o:outcomes) {
             if(!inputs.containsKey(o.checksum()) || !seen.add(o.checksum()))
                 throw new IllegalArgumentException("未知或重复的模板结果");
-            if(!o.recommended())gaps.add(new Gap(o.checksum(),inputs.get(o.checksum()),o.reasonCode()));
+            if(replay?!gain.test(o):!o.recommended())gaps.add(new Gap(o.checksum(),inputs.get(o.checksum()),o.reasonCode()));
         }
         inputs.forEach((key,seconds)->{
             if(!seen.contains(key))gaps.add(new Gap(key,seconds,"NOT_SELECTED"));
@@ -51,7 +58,8 @@ public final class OptimizationCoverage {
         tests.put("admitted",Outcome::admitted);
         tests.put("equalResults",Outcome::equalResults);
         tests.put("measured",Outcome::measured);
-        tests.put("recommended",Outcome::recommended);
+        tests.put("recommended",replay?o->false:Outcome::recommended);
+        if(replay)tests.put("allSampledGain",gain);
         var stages=new LinkedHashMap<String,Count>();
         for(var entry:tests.entrySet()){
             var selected=outcomes.stream().filter(entry.getValue()).toList();

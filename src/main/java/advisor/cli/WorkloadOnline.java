@@ -309,11 +309,13 @@ final class WorkloadOnline {
         long end=System.nanoTime()+TimeUnit.SECONDS.toNanos(120);
         int remaining=WorkloadDeadline.Budget.BATCH,requests=0,exit=0;
         for(var row:ranking.rows()){
-            var group=items.addObject().put("checksum",row.template().checksum()).putObject("replay");
+            var group=items.addObject().put("checksum",row.template().checksum()).put("rank",row.rank())
+                    .put("totalSeconds",row.template().seconds()).putObject("replay");
             var samples=group.putArray("samples");
             var budget=new WorkloadDeadline.Budget(end,System.nanoTime(),remaining);
             var pair=input.admit(row,target,settings,family);
             String reason=pair.rejection();
+            if(reason==null && end-System.nanoTime()<=0){reason="BATCH_BUDGET_EXHAUSTED";exit=1;}
             if(reason==null){
                 var checkpoints=List.of(checkpoint("S1"),checkpoint("S2"));
                 var active=new java.util.concurrent.atomic.AtomicInteger();

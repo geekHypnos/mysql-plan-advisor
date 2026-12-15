@@ -182,9 +182,12 @@ final class WorkloadCommand implements Callable<Integer>{
             if(replay!=null){
                 exit=WorkloadOnline.replay(result,ranking,target,()->connector.open(target.url(),target.user(),password),
                         include,settings,family,replay);
+                result.put("mode","compare").put("importedCount",ranking.importedCount());
+                AutomaticReport.finishReplay(result,digest);
                 if(include)try(var writer=Channels.newWriter(channel,StandardCharsets.UTF_8)){json.writeValue(writer,result);}
-                for(var item:result.path("items"))((ObjectNode)item.get("replay")).remove("samples");
-                out.println(format==Main.Format.json?json.writeValueAsString(result):json.writerWithDefaultPrettyPrinter().writeValueAsString(result));
+                var view=AutomaticReport.publicBatch(result);
+                if(format==Main.Format.json)out.println(json.writeValueAsString(view));
+                else AutomaticReport.printReplay(view,out);
                 return exit;
             }
             if(online){
@@ -238,8 +241,9 @@ final class WorkloadCommand implements Callable<Integer>{
             }
         }catch(FileAlreadyExistsException exists){err.println("私有报告已存在，不覆盖");return 2;}
         annotateCounts(result);
-        if(format==Main.Format.json)out.println(json.writeValueAsString(result));
-        else print(result,out);
+        var view=AutomaticComparison.restricted(family)?AutomaticReport.publicBatch(result):result;
+        if(format==Main.Format.json)out.println(json.writeValueAsString(view));
+        else print(view,out);
         return exit;
     }
     static boolean excluded(JsonNode item){return item.at("/diagnosis/reasonCode").asText().startsWith("BLACKLISTED_");}
