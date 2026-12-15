@@ -25,14 +25,18 @@ final class JsonPlanParser {
     // A non-null collector opts into comparison: preserve opaque branches rather
     // than treating the projected tree as proof that all operations were seen.
     static ExplainPlan parse(String json,List<String> opaque) {
-        try {
-            var doc=JSON.readTree(json);
-            if(doc==null || !doc.has("query_block")) throw invalid("query_block");
-            if(opaque!=null)doc.fields().forEachRemaining(f->{
-                if(!f.getKey().equals("query_block") && f.getValue().isContainerNode()) opaque.add("/"+f.getKey());
-            });
-            return new ExplainPlan(node(doc.get("query_block"),"root",QUERY_BLOCK,opaque));
-        } catch(JsonProcessingException ex) { throw new IllegalArgumentException("Invalid EXPLAIN JSON",ex); }
+        return fromDocument(document(json),opaque);
+    }
+    static JsonNode document(String json){
+        try{return JSON.readTree(json);}
+        catch(JsonProcessingException ex){throw new IllegalArgumentException("Invalid EXPLAIN JSON",ex);}
+    }
+    static ExplainPlan fromDocument(JsonNode doc,List<String> opaque){
+        if(doc==null || !doc.has("query_block")) throw invalid("query_block");
+        if(opaque!=null)doc.fields().forEachRemaining(f->{
+            if(!f.getKey().equals("query_block") && f.getValue().isContainerNode()) opaque.add("/"+f.getKey());
+        });
+        return new ExplainPlan(node(doc.get("query_block"),"root",QUERY_BLOCK,opaque));
     }
     private static ExplainPlan.Node node(JsonNode body,String path,ExplainPlan.Operator op,List<String> opaque) {
         int before=opaque==null?0:opaque.size();
@@ -69,6 +73,15 @@ final class JsonPlanParser {
         return result;
     }
     private static final Set<String> METADATA=Set.of("cost_info","used_columns","used_key_parts","possible_keys","ref","partitions");
+    /** A coverage shortcut requires one unambiguous path, including no opaque siblings. */
+    static boolean onlyChild(JsonNode parent,String expected){
+        if(expected!=null && !parent.path(expected).isObject())return false;
+        for(var it=parent.fields();it.hasNext();){
+            var field=it.next();
+            if(field.getValue().isContainerNode() && !field.getKey().equals(expected) && !METADATA.contains(field.getKey()))return false;
+        }
+        return true;
+    }
     private static int children(JsonNode obj,String path,List<ExplainPlan.Node> out,List<String> opaque) {
         if(!obj.isObject()) throw invalid(path);
         int before=out.size(), unknown=opaque==null?0:opaque.size();

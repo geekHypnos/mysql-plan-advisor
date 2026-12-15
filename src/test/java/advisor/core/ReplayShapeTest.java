@@ -18,4 +18,15 @@ class ReplayShapeTest {
         assertFalse(q.sameReplayShape(prepare(sql+" ;","outer")));
         assertFalse(q.sameReplayShape(prepare(next.replace("03-01","02-31"),"outer")));
     }
+    @Test void groupAndPageOnlyReplacePermittedLiterals(){
+        var g=GroupPushTest.BASE;
+        var p="SELECT o.id FROM orders o ORDER BY o.state,o.id LIMIT 1000,20";
+        var group=prepare(g,"group2");var page=prepare(p,"page2");
+        assertTrue(group.sameReplayShape(prepare(g.replace("=7","=8"),"group2")));
+        assertFalse(group.sameReplayShape(prepare(g.replace(">=2",">=3"),"group2")));
+        assertFalse(group.sameReplayShape(prepare(g.replace("=7","=07"),"group2")));
+        assertTrue(page.sameReplayShape(prepare(p.replace("1000","2000"),"page2")));
+        assertFalse(page.sameReplayShape(prepare(p.replace(",20",",25"),"page2")));
+        assertFalse(page.sameReplayShape(prepare(p.replace("o.state","o.state DESC"),"page2")));
+    }
 }

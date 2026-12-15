@@ -109,8 +109,8 @@ public final class AutomaticShape {
                 var day=java.time.LocalDate.parse(text.substring(1,text.length()-1));
                 if(day.getYear()<1000 || day.getYear()>9999)throw unsupported();
                 values.add(day);shape.add("<date>");
-            }else if((kind.name().equals("group2") && "=".equals(prior) ||
-                    kind.name().equals("page2") && prior.equalsIgnoreCase("LIMIT")) && text.matches("[0-9]+")){
+            }else if((kind==Kind.group2 && "=".equals(prior) ||
+                    kind==Kind.page2 && prior.equalsIgnoreCase("LIMIT")) && text.matches("[0-9]+")){
                 values.add(new java.math.BigInteger(text));shape.add("<integer>");
             }else shape.add(text);
             prior=text;
@@ -339,6 +339,7 @@ public final class AutomaticShape {
     }
     boolean proven(Map<String,String> ddl){return definitionIssue(ddl)==null;}
     Issue definitionIssue(Map<String,String> ddl){
+        pageProof=null;
         var tables=new HashMap<String,CreateTable>();
         for(var entry:refs.entrySet()){
             String name=entry.getKey(),text=ddl.get(name);
@@ -393,6 +394,11 @@ public final class AutomaticShape {
         };
     }
     OptimizationCandidates alternatives(SqlRules.Matches matches,MetadataReader md,boolean validDates){
+        return alternatives(matches,md,validDates,null);
+    }
+    OptimizationCandidates alternatives(SqlRules.Matches matches,MetadataReader md,boolean validDates,
+                                        com.fasterxml.jackson.databind.JsonNode plan){
+        if(compositePage!=null)return compositePage.alternatives(pageProof,plan);
         if(groupPush!=null){
             var issue=definitionIssue(md.definitions());
             return issue==null?groupPush.build():GroupPush.skip(issue);
