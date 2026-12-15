@@ -143,6 +143,219 @@ final class AutomaticReport {
         result.set("optimizationCoverage",JSON.valueToTree(OptimizationCoverage.summarize(digest,outcomes,business?located:null)));
     }
     private static boolean complete(JsonNode n){return n.hasNonNull("serverMsMedian")&&n.hasNonNull("rowsExaminedMedian");}
+    // The public report is constructed from scalar fields only; SQL, dictionary identifiers,
+    // upstream prose, and unrecognized nested properties are never copied into it.
+    private static ObjectNode fields(JsonNode source,String... names){
+        var result=JSON.createObjectNode();
+        for(String key:names)if(source.path(key).isValueNode())result.set(key,source.get(key));
+        return result;
+    }
+    private static ObjectNode located(JsonNode source,String... names){
+        var result=fields(source,names);
+        if(source.hasNonNull("span"))result.set("span",fields(source.get("span"),"start","end"));
+        return result;
+    }
+    private static void accesses(JsonNode source,ObjectNode result,String key){
+        if(!source.has(key))return;
+        var plan=result.putArray(key);
+        for(var access:source.path(key)){
+            var entry=plan.addObject();
+            String path=access.path("path").asText();
+            if(path.matches("root[/a-z_0-9\\[\\]]+"))entry.put("path",path);
+            String type=access.path("access").asText();
+            if(Set.of("system","const","eq_ref","ref","fulltext","ref_or_null","index_merge","unique_subquery",
+                    "index_subquery","range","index","ALL").contains(type))entry.put("access",type);
+        }
+    }
+    private static ObjectNode side(JsonNode source){
+        var result=fields(source,"id","admitted","status","reasonCode","equalResults","rowsExaminedMedian","serverMsMedian","pairing");
+        accesses(source,result,"accessPlan");
+        if(source.has("rounds")){
+            var rounds=result.putArray("rounds");
+            for(var r:source.path("rounds"))rounds.add(fields(r,"rowsExamined","serverMs","reasonCode"));
+        }
+        if(source.has("edits")){
+            var edits=result.putArray("edits");
+            for(var e:source.path("edits"))edits.add(located(e,"rule","blockId"));
+        }
+        return result;
+    }
+    private static ObjectNode publicStage(JsonNode source){
+        var result=fields(source,"status","reasonCode","detailCode");
+        var detail=result.path("detailCode").asText();
+        for(var issue:AutomaticShape.Issue.values())if(issue.name().equals(detail))
+            return result.put("explanation",issue.advice());
+        return result.put("explanation",switch(source.path("reasonCode").asText()){
+            case "MEASURED"->"当前快照下结果一致，计数完整。";
+            case "EMPTY_RESULT"->"两侧结果均为空，不推断收益。";
+            case "RESULT_MISMATCH"->"候选改变结果，不可采用。";
+            case "TIMEOUT"->"验证超过时限，已停止。";
+            case "RECOMMENDED"->"仅当前样本达到推荐门槛。";
+            case "NO_GAIN"->"当前样本未达到推荐门槛。";
+            case "CANDIDATE_GENERATED"->"已生成候选，收益以实测为准。";
+            case "ESTIMATED_PLAN"->"普通执行计划，非实测。";
+            default->"请核对阶段、原因码和证据。";
+        });
+    }
+    static ObjectNode publicSample(JsonNode source){
+        var sample=fields(source,"id","rank","checksum","calls","totalSeconds","meanMs","sharePct");
+        for(String stage:List.of("diagnosis","rewrite","verification"))if(source.has(stage))
+            sample.set(stage,publicStage(source.get(stage)));
+        accesses(source,sample,"originalPlan");
+        var hits=sample.putArray("findings");
+        for(var hit:source.path("findings")){
+            var row=fields(hit,"code","reasonCode");hits.add(row);
+            var locations=row.putArray("locations");
+            for(var point:hit.path("locations"))locations.add(located(point,"source","metric","path"));
+        }
+        var raw=source.path("optimization");
+        var opt=fields(raw,"comparison","dateIntegrity","counterSource","counterScope","warmupRounds","resultRows","orderConvention");
+        sample.set("optimization",opt);
+        opt.set("baseline",side(raw.path("baseline")));
+        var candidates=opt.putArray("candidates");
+        for(var c:raw.path("candidates"))candidates.add(side(c));
+        var skips=opt.putArray("skips");
+        for(var skip:raw.path("skips"))skips.add(located(skip,"rule","reasonCode"));
+        if(raw.has("order")){
+            var order=opt.putArray("order");
+            for(var round:raw.get("order")){
+                var slots=order.addArray();
+                for(var slot:round)if(slot.isInt())slots.add(slot.intValue());
+            }
+            opt.set("metrics",JSON.valueToTree(GroupedYearComparison.METRICS));
+        }
+        var d=raw.path("decision");
+        var decision=publicStage(d);
+        if(d.has("winner") && d.get("winner").isValueNode())decision.set("winner",d.get("winner"));
+        opt.set("decision",decision);
+        if(d.has("thresholds"))decision.set("thresholds",JSON.valueToTree(OptimizationDecision.POLICY));
+        var leaders=decision.putArray("leaders");
+        for(var leader:d.path("leaders"))if(leader.asText().matches("C[1-3]"))leaders.add(leader.asText());
+        var scores=decision.putArray("scores");
+        for(var score:d.path("scores"))scores.add(fields(score,"id","reasonCode","wins","serverMsDelta","rowsDelta"));
+        return sample;
+    }
+    static ObjectNode publicBatch(ObjectNode raw){
+        var result=fields(raw,"schemaVersion","mode","importedCount","selectedCount","denominatorSeconds","denominatorScope");
+        var items=result.putArray("items");
+        for(var item:raw.path("items")){
+            if(!item.has("replay")){items.add(publicSample(item));continue;}
+            var row=fields(item,"checksum","rank","totalSeconds");items.add(row);
+            var g=item.get("replay");
+            var group=fields(g,"status","reasonCode","businessExecutions","remainingExecutions","jdbcRequests",
+                    "counterRequests","explainRequests","dateChecks","metadataAndSessionRequests");
+            row.set("replay",group);
+            var samples=group.putArray("samples");
+            for(var sample:g.path("samples"))samples.add(publicSample(sample));
+        }
+        if(raw.has("replayBudget"))result.set("replayBudget",fields(raw.get("replayBudget"),"businessExecutions","remainingExecutions",
+                "jdbcRequests","completedSamples","selectedSamples","completionPct"));
+        if(raw.has("coverage"))result.set("coverage",fields(raw.get("coverage"),"selectedDenominator","withFinding","withCandidate",
+                "resultCompared","equalWithCompleteCounters"));
+        var summary=raw.path("optimizationCoverage");
+        var coverage=fields(summary,"importedTemplates","importedSeconds");
+        result.set("optimizationCoverage",coverage);
+        var stages=coverage.putObject("stages");
+        for(String stage:List.of("diagnosed","located","generated","admitted","equalResults","measured","recommended","allSampledGain"))
+            if(summary.path("stages").has(stage))stages.set(stage,fields(summary.path("stages").get(stage),
+                    "templates","seconds","templatePct","secondsPct"));
+        var reasons=coverage.putObject("reasons");
+        summary.path("reasons").properties().forEach(e->{if(e.getValue().isInt())reasons.put(e.getKey(),e.getValue().intValue());});
+        var gaps=coverage.putArray("uncovered");
+        for(var gap:summary.path("uncovered"))gaps.add(fields(gap,"checksum","seconds","reasonCode"));
+        return result;
+    }
+    private static boolean measuredSample(JsonNode sample){
+        var c=sample.at("/optimization/candidates/0");
+        return c.path("equalResults").asBoolean() && complete(c) && complete(sample.at("/optimization/baseline"));
+    }
+    private static boolean regression(JsonNode sample){
+        if(!measuredSample(sample))return false;
+        var original=sample.at("/optimization/baseline/rounds");
+        var candidate=sample.at("/optimization/candidates/0/rounds");
+        if(original.size()!=8 || candidate.size()!=8)return false;
+        var before=new ArrayList<java.math.BigDecimal>();
+        var after=new ArrayList<java.math.BigDecimal>();
+        int slower=0;
+        for(int i=0;i<8;i++){
+            before.add(original.get(i).get("serverMs").decimalValue());
+            after.add(candidate.get(i).get("serverMs").decimalValue());
+            if(after.get(i).compareTo(before.get(i))>0)slower++;
+        }
+        before.sort(null);after.sort(null);
+        // Twice the medians: no rounded percentages or binary subtraction at the boundary.
+        var base=before.get(3).add(before.get(4));
+        var delta=after.get(3).add(after.get(4)).subtract(base);
+        return slower>=6 && delta.compareTo(java.math.BigDecimal.TWO)>=0 && delta.movePointRight(1).compareTo(base)>=0;
+    }
+    static void replayDecision(ObjectNode group){
+        var samples=group.path("samples");
+        boolean mismatch=false,regression=false,gain=true;
+        boolean full=samples.size()==2 && sameEdits(samples.get(0),samples.get(1));
+        String reason=group.path("reasonCode").asText();
+        for(var sample:samples){
+            mismatch|="RESULT_MISMATCH".equals(sample.at("/verification/reasonCode").asText());
+            regression|=regression(sample);
+            if(!measuredSample(sample)){
+                full=false;
+                if("COMPLETED".equals(reason))reason=sample.at("/verification/reasonCode").asText("INCOMPLETE_COUNTERS");
+            }
+            gain&="RECOMMENDED".equals(sample.at("/optimization/decision/status").asText())
+                    && sample.at("/optimization/resultRows").asInt()>0;
+        }
+        boolean completed="COMPLETED".equals(reason);
+        String status=mismatch?"RESULT_MISMATCH":regression?"REGRESSION":!full || !completed?"INCONCLUSIVE":
+                gain?"ALL_SAMPLED_GAIN":"NO_UNIFORM_GAIN";
+        group.put("status",status).put("reasonCode",completed?status:reason);
+    }
+    private static boolean located(JsonNode sample){
+        for(var hit:sample.path("findings"))if(!hit.path("locations").isEmpty())return true;
+        for(var edit:sample.at("/optimization/candidates/0/edits"))if(edit.hasNonNull("span"))return true;
+        return false;
+    }
+    static void finishReplay(ObjectNode result,PtDigestReader.Digest digest){
+        var outcomes=new ArrayList<OptimizationCoverage.Outcome>();
+        var located=new HashSet<String>();
+        int completed=0;
+        for(var item:result.path("items")){
+            var group=(ObjectNode)item.get("replay");
+            replayDecision(group);
+            var samples=group.path("samples");
+            String checksum=item.get("checksum").asText();
+            boolean pair=samples.size()==2;
+            boolean diagnosed=pair,positions=pair,generated=pair && sameEdits(samples.get(0),samples.get(1));
+            boolean admitted=generated,equal=generated,measured=generated;
+            for(var sample:samples){
+                diagnosed&="COMPLETED".equals(sample.at("/diagnosis/status").asText());
+                positions&=located(sample);
+                admitted&=sample.at("/optimization/candidates/0/admitted").asBoolean();
+                equal&=sample.at("/optimization/candidates/0/equalResults").asBoolean();
+                measured&=measuredSample(sample);
+                if(measuredSample(sample))completed++;
+            }
+            if(positions)located.add(checksum);
+            outcomes.add(new OptimizationCoverage.Outcome(checksum,diagnosed,generated,admitted,equal,measured,false,
+                    group.get("reasonCode").asText()));
+        }
+        int selected=2*outcomes.size();
+        var budget=result.withObjectProperty("replayBudget").put("completedSamples",completed).put("selectedSamples",selected);
+        if(selected==0)budget.putNull("completionPct");else budget.put("completionPct",100.0*completed/selected);
+        result.set("optimizationCoverage",JSON.valueToTree(OptimizationCoverage.replay(digest,outcomes,located)));
+    }
+    static void printReplay(JsonNode report,PrintWriter out){
+        for(var row:report.path("items")){
+            var group=row.path("replay");
+            out.printf("%s [%s/%s] 业务执行 %d 次；剩余 %d 次；JDBC %d 次。%n",row.path("checksum").asText(),
+                    group.path("status").asText(),group.path("reasonCode").asText(),group.path("businessExecutions").asInt(),
+                    group.path("remainingExecutions").asInt(),group.path("jdbcRequests").asInt());
+            for(var sample:group.path("samples")){
+                out.print(sample.path("id").asText()+" ");
+                print(sample,out,false);
+            }
+        }
+        out.println("回放预算："+report.get("replayBudget"));
+        out.println("导入模板覆盖："+report.get("optimizationCoverage"));
+    }
     static void print(JsonNode item,PrintWriter out,boolean direct){
         var opt=item.path("optimization");var decision=opt.path("decision");
         var detail=item.at("/verification/detailCode");

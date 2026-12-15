@@ -95,7 +95,26 @@ class ReplayComparisonTest {
         for(var sql:executions)assertEquals(9,Collections.frequency(executions,sql));
         assertTrue(executions.getFirst().contains("02-29") && executions.get(18).contains("02-28"));
         assertEquals(requests.size(),report.at("/replayBudget/jdbcRequests").asInt());
+        assertEquals("ALL_SAMPLED_GAIN",report.at("/items/0/replay/status").asText(),report.toString());
+        assertEquals(1,report.at("/optimizationCoverage/stages/allSampledGain/templates").asInt());
+        assertEquals(0,report.at("/optimizationCoverage/stages/recommended/templates").asInt(-1));
+        assertEquals("root/table",report.at("/items/0/replay/samples/0/optimization/baseline/accessPlan/0/path").asText());
         assertEquals(144,report.at("/replayBudget/remainingExecutions").asInt());
+    }
+    @Test void privateReportIsExclusiveAndPublicTextDoesNotExposeIt()throws Exception{
+        var cli=cli();
+        var path=dir.resolve("saved");
+        String[] flags={"--auto-optimize","--auto-shape","join3","--include-sql","--private-report",path.toString()};
+        cli.run(0,file(second),flags);
+        assertTrue(cli.output.contains("ALL_SAMPLED_GAIN"));
+        assertFalse(cli.output.contains("_private"));
+        var samples=WorkloadOnline.JSON.readTree(path.toFile()).at("/items/0/replay/samples");
+        assertEquals(first,samples.at("/0/_private/sourceSql").asText());
+        assertEquals(second,samples.at("/1/_private/sourceSql").asText());
+        assertNotEquals(samples.at("/0/_private/candidateSql/0"),samples.at("/1/_private/candidateSql/0"));
+        assertEquals("rw-------",java.nio.file.attribute.PosixFilePermissions.toString(java.nio.file.Files.getPosixFilePermissions(path)));
+        cli.run(2,file(second),flags);
+        assertEquals(1,opens);
     }
     @Test void failuresDebitAndStopWithoutRetry()throws Exception{
         for(var reason:List.of("exception","warning","overflow","mismatch","missing")){

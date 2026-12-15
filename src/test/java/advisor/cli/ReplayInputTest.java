@@ -49,6 +49,21 @@ class ReplayInputTest {
         run(2,s,"--auto-optimize");run(2,s,"--auto-shape","join3");
         run(2,s,"--auto-optimize","--auto-shape","exists");
     }
+    @Test void sixKnownKeysAreRejectedEvenOutsideTopN()throws Exception{
+        var path=dir.resolve("six");
+        var document=JSON.createObjectNode().put("version",1);
+        var templates=document.putObject("templates");
+        var ids=Set.of("A","B","C","D","E","F");
+        ids.forEach(id->templates.putObject(id).put("sql",second));
+        JSON.writeValue(path.toFile(),document);
+        assertThrows(IOException.class,()->ReplayInput.read(path,ids));
+        templates.remove("A");
+        JSON.writeValue(path.toFile(),document);
+        var input=ReplayInput.read(path,ids);
+        var t=new advisor.workload.PtDigestReader.Template("F","select ?",1,java.math.BigDecimal.ONE,first,null,null);
+        var row=new advisor.workload.WorkloadRanking.Row(6,t,null,null);
+        assertEquals("REPLAY_LIMIT",input.admit(row,null,null,null).rejection());
+    }
     @Test void noFallbackToOriginal()throws Exception{
         assertEquals("REPLAY_MISSING",run(0,"{\"version\":1,\"templates\":{}}").at("/items/0/replay/reasonCode").asText());
         for(String other:List.of(first+" ",second.replace("orders","Orders"),second.replace("'2024-02-28'","?"))){

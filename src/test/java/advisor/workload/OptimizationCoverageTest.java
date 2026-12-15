@@ -22,6 +22,20 @@ class OptimizationCoverageTest {
         assertEquals(List.of("A","C"),report.uncovered().stream().map(OptimizationCoverage.Gap::checksum).toList());
         assertEquals(Map.of("NO_MATCH",1,"NOT_SELECTED",1),report.reasons());
     }
+    @Test void replayCountsOneTemplateAndNeverIncreasesRecommended()throws Exception{
+        var digest=read(report(row("A","70"),row("B","20"),row("C","10")));
+        for(boolean complete:List.of(false,true)){
+            var outcomes=List.of(new OptimizationCoverage.Outcome("A",true,true,true,true,complete,false,
+                            complete?"ALL_SAMPLED_GAIN":"INCOMPLETE_COUNTERS"),
+                    new OptimizationCoverage.Outcome("B",false,false,false,false,false,false,"REPLAY_MISSING"));
+            var report=OptimizationCoverage.replay(digest,outcomes,Set.of("A"));
+            assertEquals(3,report.importedTemplates());
+            assertEquals(0,report.stages().get("recommended").templates());
+            assertEquals(complete?1:0,report.stages().get("measured").templates());
+            assertEquals(complete?"70.00":"0.00",report.stages().get("allSampledGain").secondsPct().toString());
+            assertEquals(1,report.reasons().get("NOT_SELECTED"));
+        }
+    }
     @Test void emptyZeroAndAnonymousInputs()throws Exception{
         var empty=OptimizationCoverage.summarize(read(report()),List.of());
         assertNull(empty.stages().get("measured").templatePct());
