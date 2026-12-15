@@ -4,9 +4,9 @@
 
 基线：[双版本验收](../benchmarks/business-sql/acceptance/2026-12-12-ddl-locations/README.md) · [逐项对照](../benchmarks/business-sql/acceptance/2026-12-12-ddl-locations/evidence-index.json)。下表保留原始差距，最新状态以本页进度表为准。P0 为自动优化主线，P1 为独立数据与发布能力，P2 为按需平台化。编号稳定，后续每项用“状态、提交、通过的测试、报告、剩余限制”更新，未验收不划掉。
 
-## v0.6.0 实施中（T11–T13a 已完成）
+## v0.6.0 本地验收通过（T11–T14）
 
-[详细设计](superpowers/specs/2026-12-15-workload-index-lab.md) · [实施计划](superpowers/plans/2026-12-15-workload-index-lab.md)。A09/B06：已接入 --index-summary，跨模板归并只读索引建议，已验证 8.0.20、8.0.44。三版（含 8.4.4）各 15 例已完成四格读对照、建键时间与分配空间核对。待 T13b 写入成本与 T14 独立验收。复用核心覆盖结论，单连接写测仅限代表性场景，P99 仅供观察。业务连接不执行 DDL，合成实验不外推生产收益。
+[详细设计](superpowers/specs/2026-12-15-workload-index-lab.md) · [实施计划](superpowers/plans/2026-12-15-workload-index-lab.md)。A09/B06：已接入 --index-summary，跨模板归并只读索引建议，已验证 8.0.20、8.0.44。三版（含 8.4.4）各 15 例已完成四格读对照、建键时间与分配空间核对。五条单连接写入轨迹与独立重算已通过，见[验收报告](../benchmarks/business-sql/acceptance/2026-12-15-index-v06/README.md)。复用核心覆盖结论，单连接写测仅限代表性场景，P99 仅供观察。业务连接不执行 DDL，合成实验不外推生产收益。
 
 ## v0.6.1 独立规划（未实施）
 
@@ -31,7 +31,7 @@
 |A06|semi 简单正向 IN；exists 单键正向相关 EXISTS；内键去重，保留外层重复|其他相关子查询、NOT IN、嵌套过滤及 LIMIT 仍未开放|
 |A07|显式 group：整数键、YEAR/DATE 等值过滤、非空 COUNT 与简单 HAVING|不支持任意聚合、按日期表达式分组、无稳定标签的 COUNT 改写、外连接空值传播|
 |A08|显式 page：单非空整数唯一键全序、深分页延迟关联、按顺序验结果|复合排序键及需业务上页游标的分页不自动生成|
-|A09|隔离实验工具：固定日期四格、12 条别名连接、已有键覆盖对照，实测键选择、空间和耗时|仅限重建的合成数据，未测写入成本，不接受业务连接或任意索引 DDL|
+|A09|隔离实验工具：日期与分组四格、12 条别名连接、已有键覆盖对照，实测键选择、空间和耗时|只在合成数据测两例写入代价，不接受业务连接或任意索引 DDL|
 |A10|公开七天指纹与合成夹具分开统计，保留 Top N 以外及不可测的分母|缺少可授权的真实绑定样本和同源快照，不能给出一周真实节省量|
 
 ### 后续工作进度（不计入上一版验收）
@@ -43,7 +43,7 @@
 |B01–03|SlowLogTest 及[三版本真实 FILE](../benchmarks/business-sql/acceptance/2026-12-13-operations/live-file.json)：相邻同连接省略 USE、退出、轮转、坏记录、大小写、参数、分位数、私有 digest 回读|仅支持 FILE 子集；未覆盖 general log、抓包和全部 Percona 指纹语法|
 |B04|TrendTest：等长窗口、完整性、调用量和单次耗时拆分|不能自行证明采集连续或改写导致收益；缺授权业务样本|
 |B05、C05|AuditGateTest、AuditPolicyTest、verify_ci.py 通过|提供 CI 入口，未替仓库启用强制检查；无可执行插件|
-|B06|[三版本共 36 项回归通过](../benchmarks/business-sql/acceptance/2026-12-13-operations/README.md)，包括 8.4.4 的打包命令与自动比较|8.4 仅验证 Community 8.4.4，未覆盖该版实建索引实验|
+|B06|[三版本共 39 项回归通过](../benchmarks/business-sql/acceptance/2026-12-15-index-v06/README.md)，包括 8.4.4 的打包命令与自动比较|8.4 仅验证 Community 8.4.4，含该版合成实建索引实验|
 |B07|[v0.2.0 已发布](https://github.com/geekHypnos/mysql-plan-advisor/releases/tag/v0.2.0)，提交 c7c1a3d，远端 1636 个文件对象逐项一致，无 JAR|运维扩展见 [v0.3.0](https://github.com/geekHypnos/mysql-plan-advisor/releases/tag/v0.3.0)，同样仅发布源码和脱敏证据|
 |B08|五类命令可给出意图和位置，workload 显式 --control-facts；未伪造 SOAR 命中|新增语法必须附真实反例和期望语义|
 |C01–03|AdvisorServiceTest 和本地 Chromium verify_ui.py 通过|仅本机授权；无公网服务、组织角色和集中密钥托管|

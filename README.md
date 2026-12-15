@@ -1,5 +1,7 @@
 # MySQL Plan Advisor
 
+[v0.6.0 本地验收](benchmarks/business-sql/acceptance/2026-12-15-index-v06/README.md)：跨模板索引归并、隔离四格读对照与单连接写成本。未发布。
+
 [v0.4.0 三版本验收](benchmarks/business-sql/acceptance/2026-12-13-business-v04/README.md)：受限形态已通过本地验收，[GitHub Release](https://github.com/geekHypnos/mysql-plan-advisor/releases/tag/v0.4.0)。
 [实施方案与操作指南](docs/operations-plan.md) · [已完成和仍缺的能力](docs/optimization-backlog.md)
 
@@ -28,7 +30,7 @@
 
 程序分别尝试 DATE 半开区间、同列 OR 转 IN、两者组合。读取 optimization.decision：RECOMMENDED 才有唯一 winner；TIE、NO_GAIN、INCONCLUSIVE、RESULT_MISMATCH、NO_ELIGIBLE_CANDIDATE 均不指定赢家。批量报告不展示 SQL 正文；按同条私有报告内 _private.candidatePaths[winner] 对 **_private 对象** 解析 JSON Pointer。旧形态单条报告直接含 SQL；下列新形态只把原文和完整候选写入 --save-json 指定的私有新文件。不要公开上传这些原始报告。
 
-### 跨模板索引汇总（v0.6.0 开发中）
+### 跨模板索引汇总（v0.6.0）
 
 只读分析同一目标库时，使用以下命令查看哪些模板需要验证相同的索引。复用已授权的样本和本次字典读取，不执行索引 DDL。
 
