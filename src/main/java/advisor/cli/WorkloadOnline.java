@@ -303,6 +303,16 @@ final class WorkloadOnline {
         }
         return exit;
     }
+    static int replay(ObjectNode result,WorkloadRanking.Ranking ranking,WorkloadTarget target,VerificationConnectionFactory factory,
+                      boolean include,WorkloadSettings settings,AutomaticShape.Kind family,ReplayInput input){
+        var items=result.putArray("items");
+        for(var row:ranking.rows()){
+            var group=items.addObject().put("checksum",row.template().checksum()).putObject("replay");
+            var pair=input.admit(row,target,settings,family);
+            group.put("status","INCONCLUSIVE").put("reasonCode",pair.rejection()==null?"NOT_STARTED":pair.rejection());
+        }
+        return 0;
+    }
     // Shared public rendering for findings that depend on confirmed table definitions.
     static void appendMetadataFinding(ArrayNode hits,Finding f,ReviewLimits limits){
         var h=hits.addObject().put("code",f.code()).put("advice",f.recommendation());

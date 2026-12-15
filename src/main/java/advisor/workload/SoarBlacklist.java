@@ -27,9 +27,10 @@ public final class SoarBlacklist {
         if(src.size()>256)throw new IllegalArgumentException("too many blacklist entries");
         return src.stream().map(Entry::compile).toList();
     }
-    String skipReason(PtDigestReader.Template t){
+    public boolean excludedSample(String sql){return sql!=null && samples.stream().anyMatch(e->e.matches(sql));}
+    public String skipReason(PtDigestReader.Template t){
         if(fingerprints.stream().anyMatch(e->e.matches(t.fingerprint())))return "BLACKLISTED_FINGERPRINT";
-        if(t.sample()!=null&&samples.stream().anyMatch(e->e.matches(t.sample())))return "BLACKLISTED_SAMPLE";
+        if(excludedSample(t.sample()))return "BLACKLISTED_SAMPLE";
         return null;
     }
 }
