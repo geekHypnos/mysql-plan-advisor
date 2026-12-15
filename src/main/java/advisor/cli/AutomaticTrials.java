@@ -21,7 +21,7 @@ record AutomaticTrials(List<List<Integer>> order,List<List<Run>> runs,Map<Intege
         AutomaticTrials snapshot=null;
         for(int round=0;round<=8 && failures.size()<count;round++){
             var slots=new ArrayList<Integer>();
-            for(int position=0;position<4;position++){
+            for(int position=0;position<4 && failures.size()<count;position++){
                 int slot=round==0?position:((round-1)+(round>4?3-position:position))%4;
                 if(slot>count||failures.containsKey(slot))continue;
                 slots.add(slot);

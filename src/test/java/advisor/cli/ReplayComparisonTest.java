@@ -45,7 +45,7 @@ class ReplayComparisonTest {
         boolean business=sql.startsWith("SELECT a.id");
         if(business){
             executions.add(sql);previous=sql;
-            if(fault.equals("exception"))throw new SQLException("private_sentinel");
+            if(fault.equals("exception") || fault.equals("reverse") && executions.size()==6)throw new SQLException("private_sentinel");
         }
         var md=proxy(ResultSetMetaData.class,(o,m,a)->switch(m.getName()){
             case "getColumnCount"->1;
@@ -60,7 +60,7 @@ class ReplayComparisonTest {
             case "getWarnings"->business && fault.equals("warning")?new SQLWarning("private_sentinel"):null;
             case "close"->null;
             case "getMetaData"->md;
-            case "getBytes"->fault.equals("overflow")?new byte[257]:new byte[]{(byte)(fault.equals("mismatch")?executions.size():1)};
+            case "getBytes"->fault.equals("overflow")?new byte[257]:new byte[]{(byte)((fault.equals("mismatch") || fault.equals("reverse") && executions.size()==5)?executions.size():1)};
             default->throw new AssertionError(m+" "+sql);
         });
     }
@@ -115,6 +115,13 @@ class ReplayComparisonTest {
         assertEquals("rw-------",java.nio.file.attribute.PosixFilePermissions.toString(java.nio.file.Files.getPosixFilePermissions(path)));
         cli.run(2,file(second),flags);
         assertEquals(1,opens);
+    }
+    @Test void reversedRoundStopsImmediatelyOnMismatch()throws Exception{
+        fault="reverse";
+        var report=cli().run(1,file(second));
+        assertEquals(5,executions.size());
+        assertEquals("RESULT_MISMATCH",report.at("/items/0/replay/status").asText());
+        assertEquals(5,report.at("/replayBudget/businessExecutions").asInt());
     }
     @Test void failuresDebitAndStopWithoutRetry()throws Exception{
         for(var reason:List.of("exception","warning","overflow","mismatch","missing")){
