@@ -108,6 +108,7 @@ class AutoOptimizeIT {
                 assertTrue(items.get(names.indexOf("overflow")).toString().contains("RESULT_BUDGET_EXCEEDED"));
                 extensions(s,run,url);
                 BusinessShapeControls.check(s,version,url);
+                GroupPageControls.check(s,version,url);
                 var negative=M.createObjectNode();
                 advisor.cli.ExperimentReader.controls(url,negative);
                 s.execute("CREATE TEMPORARY TABLE orders LIKE empty_set");
