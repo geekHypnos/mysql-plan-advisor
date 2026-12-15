@@ -18,7 +18,11 @@ import static org.junit.jupiter.api.Assertions.*;
 @EnabledIfEnvironmentVariable(named="MPA_SOAR_ORACLE",matches=".+")
 class PinnedSoarVirtualOracleIT {
     final ObjectMapper json=new ObjectMapper();
-    static final String SHA="a07b4750e2b5f9a650b8876f98eaa4787ebd4bfabdc60e520124ec157bc1469c";
+    // Explicit opt-in only: deterministic rebuild of the identical pinned source archive.
+    // See benchmarks/business-sql/parity/rebuild-oracle.sh. Never accept a caller-provided hash.
+    static final String SHA="archive-c12ae96-go1266".equals(System.getenv("MPA_SOAR_BUILD"))
+            ?"2efbeb651897daae038f73f126c28c5a128c5eb1905b6799b3ea3ecc35891d5d"
+            :"a07b4750e2b5f9a650b8876f98eaa4787ebd4bfabdc60e520124ec157bc1469c";
     MySQLContainer<?> db(String version){
         var c=MysqlTestFixture.container("mysql:"+version).withDatabaseName("fixture").withPassword("local-fixture");
         if(version.equals("8.0.20"))c.withCreateContainerCmdModifier(cmd->cmd.withPlatform("linux/amd64"));return c;
