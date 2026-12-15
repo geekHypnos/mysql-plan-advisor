@@ -183,6 +183,7 @@ final class WorkloadCommand implements Callable<Integer>{
                 exit=WorkloadOnline.replay(result,ranking,target,()->connector.open(target.url(),target.user(),password),
                         include,settings,family,replay);
                 if(include)try(var writer=Channels.newWriter(channel,StandardCharsets.UTF_8)){json.writeValue(writer,result);}
+                for(var item:result.path("items"))((ObjectNode)item.get("replay")).remove("samples");
                 out.println(format==Main.Format.json?json.writeValueAsString(result):json.writerWithDefaultPrettyPrinter().writeValueAsString(result));
                 return exit;
             }
