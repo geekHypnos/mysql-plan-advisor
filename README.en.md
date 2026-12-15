@@ -1,0 +1,91 @@
+# MySQL Plan Advisor
+
+[简体中文](README.md) · **English** · [v0.6.0](https://github.com/geekHypnos/mysql-plan-advisor/releases/tag/v0.6.0) · [CLI & SDK](REFERENCE.md)
+
+Find the MySQL queries worth optimizing first. This Java CLI and SDK ranks query templates by total time and uses the SQL syntax tree and execution plan to diagnose problems. For supported queries, it generates rewrites, compares results, rows examined and timings on an isolated server, and explains why it recommends or skips a candidate.
+
+## Quick start without a database
+
+Run these commands from the repository root with JDK 21 or later and the included Maven Wrapper. The bundled synthetic sample needs no MySQL server, Docker or Percona Toolkit installation.
+
+```sh
+./mvnw package
+JAR=target/mysql-plan-advisor-0.1-SNAPSHOT.jar
+java -jar "$JAR" workload --digest src/test/resources/workload/json.fixture.json --top 2
+```
+
+Expect two templates. The first ran twice and accounted for 10.000003 seconds, or 55.56% of total reported time. This is historical time, not projected savings. Offline review does not execute SQL.
+
+For your own workload, use a pt-query-digest JSON report grouped by fingerprint. Add `--format json` for machine-readable output. CLI messages and some report descriptions are in Chinese.
+
+## Choose a command
+
+| Task | Command | Database access |
+|---|---|---|
+| Aggregate MySQL FILE slow logs | `slowlog` | Offline |
+| Rank and review query templates | `workload` | Offline by default |
+| Review a statement or enforce a CI policy | `audit` | Offline |
+| Inspect SQL and a saved JSON plan | `inspect` | Offline |
+| Get an estimated plan and index advice | `analyze` | Metadata and EXPLAIN, no query execution |
+| Inspect a runtime plan | `verify` | **Executes the SELECT** |
+| Compare the original and generated SQL | `compare --auto-optimize` | **Executes the original and eligible candidates** |
+
+Run `java -jar "$JAR" <command> --help` for options. See the [operations guide](docs/operations-plan.md) for trend monitoring with `watch` and local reports with `serve`.
+
+## Compare a slow query
+
+Assume the isolated test database `app` contains an InnoDB table `orders` with an integer primary key `id` and a DATETIME column `created_at`. Save this query as `query.sql`:
+
+```sql
+SELECT id FROM orders WHERE DATE(created_at) = '2024-02-29';
+```
+
+Use a dedicated read-only account and supply one password line on standard input for each command. The first command only analyzes the query. The second executes it. Save the private report to a new file and keep it out of Git.
+
+```sh
+java -jar "$JAR" analyze --sql-file query.sql --format json \
+  --url jdbc:mysql://localhost:3306/app --user reader --password-stdin
+
+java -jar "$JAR" compare --auto-optimize --isolated-readonly \
+  --url jdbc:mysql://localhost:3306/app --user reader --password-stdin \
+  --sql-file query.sql --save-json evidence.json
+```
+
+When the column type and date values pass validation, the advisor can replace the date function with a half-open interval that allows an index range scan:
+
+```sql
+SELECT id FROM orders
+WHERE created_at >= '2024-02-29' AND created_at < '2024-03-01';
+```
+
+Read `optimization.decision`. Only `RECOMMENDED` identifies a single winner. The report explains mismatched results, missing counters or insufficient gains. Matching results on one snapshot do not prove equivalence for all data.
+
+## v0.6.0: Which queries could share an index?
+
+Prepare `digest.json` and an independently verified target profile, `isolated.json`. The profile identifies the source schema, read-only account and SHA-256 hashes of approved samples. See the [profile example](REFERENCE.md#workload-profile).
+
+```sh
+java -jar "$JAR" workload --mode analyze --digest digest.json --top 20 \
+  --target-profile isolated.json --password-stdin --isolated-readonly \
+  --soar-index-advice --index-summary --format json
+```
+
+- `indexSummary.groups` merges identical physical index definitions and ranks them by total time and call count for templates that still need testing. It never applies index DDL.
+- `needsTestCoverage` counts each template once. If A took 70 seconds and B took 20, the total remains 90 seconds even when A also needs another index.
+- The separate [index lab](benchmarks/business-sql/auto-optimize/README.md) uses fixed synthetic data only. It measures the original, rewrite alone, index alone and both together, and reports build time, space and write costs separately. It does not accept application database connections.
+
+## Java SDK
+
+```java
+var sdk = new advisor.core.MysqlAdvisor();
+var report = sdk.analyze(connection, sql, advisor.core.AnalyzeOptions.DEFAULT);
+String plan = sdk.explain(connection, sql);
+```
+
+## Validation and reference
+
+v0.6.0 was tested against MySQL 8.0.20, 8.0.44 and 8.4.4. Synthetic measurements are not production forecasts. GitHub releases provide source code, not prebuilt JARs.
+
+- [Full CLI and SDK reference (Chinese and English)](REFERENCE.md)
+- [Validation report (Chinese)](benchmarks/business-sql/acceptance/2026-12-15-index-v06/README.md) · [JSON](benchmarks/business-sql/acceptance/2026-12-15-index-v06/index-v06-summary.json)
+- [Capabilities and limitations (Chinese)](docs/optimization-backlog.md)
