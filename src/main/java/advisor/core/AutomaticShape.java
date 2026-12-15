@@ -73,6 +73,36 @@ public final class AutomaticShape {
             throw new Invalid(kind==Kind.exists?Issue.CORRELATION_UNSUPPORTED:Issue.SHAPE_UNSUPPORTED);
         }
     }
+    // Within each admitted grammar only these literal positions can vary. AST token images
+    // preserve case, qualification, order directions, operators and the complete join topology.
+    private record Signature(List<String> structure,List<Object> values){}
+    private Signature replaySignature(){
+        var shape=new ArrayList<String>();var values=new ArrayList<Object>();
+        var root=query.ast().getASTNode();
+        String prior="";
+        for(var token=root.jjtGetFirstToken();token!=null;token=token.next){
+            String text=token.image;
+            if(token.kind==0 || ";".equals(text))break;
+            if(date!=null && text.startsWith("'") && "=".equals(prior)){
+                var day=java.time.LocalDate.parse(text.substring(1,text.length()-1));
+                if(day.getYear()<1000 || day.getYear()>9999)throw unsupported();
+                values.add(day);shape.add("<date>");
+            }else if((kind.name().equals("group2") && "=".equals(prior) ||
+                    kind.name().equals("page2") && prior.equalsIgnoreCase("LIMIT")) && text.matches("[0-9]+")){
+                values.add(new java.math.BigInteger(text));shape.add("<integer>");
+            }else shape.add(text);
+            prior=text;
+            if(token==root.jjtGetLastToken())break;
+        }
+        return new Signature(shape,values);
+    }
+    boolean sameReplayShape(AutomaticShape other){
+        if(other==null || kind!=other.kind || !kind.business())return false;
+        try{
+            var a=replaySignature();var b=other.replaySignature();
+            return !a.values.isEmpty() && a.structure.equals(b.structure) && !a.values.equals(b.values);
+        }catch(java.time.DateTimeException | IllegalArgumentException invalid){return false;}
+    }
     ParsedQuery query(){return query;}
     public String table(){return left.getName();}
     public String dateTable(){return dateOwner==null?null:dateOwner.getName();}

@@ -66,6 +66,15 @@ final class AutomaticReport {
     static void measured(ObjectNode item,AutomaticTrials trials){
         observations(item,trials,true);
     }
+    static void measured(ObjectNode item,AutomaticTrials trials,boolean suppressEmpty){
+        measured(item,trials);
+        if(!suppressEmpty || trials.rowCount()!=0 || !trials.failures().isEmpty())return;
+        var decision=(ObjectNode)item.at("/optimization/decision");
+        if("INCONCLUSIVE".equals(decision.path("status").asText()))return;
+        decision.put("status","NO_GAIN").put("reasonCode","EMPTY_RESULT").putNull("winner")
+                .put("explanation","结果均为空，保留实测但不推荐。").putArray("leaders");
+        item.set("verification",stage("COMPLETED","EMPTY_RESULT","结果均为空，不推断收益。"));
+    }
     private static void observations(ObjectNode item,AutomaticTrials trials,boolean finished){
         var opt=(ObjectNode)item.path("optimization");
         opt.put("counterSource",GroupedYearComparison.SOURCE).put("counterScope","STATEMENT")

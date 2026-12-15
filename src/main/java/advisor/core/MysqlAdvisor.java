@@ -379,6 +379,10 @@ public final class MysqlAdvisor {
         private final AutomaticShape extension;
         // One fixed business target per source. Physical table equality alone loses roles and join edges.
         private volatile String issuedBusinessSql;
+        /** Both handles have already passed the online source guard. Never compare folded identifiers. */
+        public boolean sameReplayShape(PreparedAnalysis peer){
+            return extension!=null && peer!=null && extension.sameReplayShape(peer.extension);
+        }
         public AutomaticShape extension(){return extension;}
         private PreparedAnalysis(ParsedQuery parsed,AnalyzeOptions options){this(parsed,options,null);}
         private PreparedAnalysis(ParsedQuery parsed,AnalyzeOptions options,AutomaticShape extension){
