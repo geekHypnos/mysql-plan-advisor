@@ -17,7 +17,8 @@ import java.util.*;
  * is attested against the independently confirmed complete example text and source schema. */
 record WorkloadTarget(String url,String user,String sourceSchema,Map<String,Attestation> samples) {
     enum DoubleQuotes { STRING_LITERAL, IDENTIFIER }
-    record Attestation(String schema,String sha256,DoubleQuotes doubleQuotes){
+    record Attestation(String schema,String sha256,DoubleQuotes doubleQuotes,String secondSha256){
+        Attestation(String schema,String sha256,DoubleQuotes mode){this(schema,sha256,mode,null);}
         Attestation(String schema,String sha256){this(schema,sha256,null);}
     }
     record Rejection(String code,String message,String detailCode){
@@ -33,14 +34,20 @@ record WorkloadTarget(String url,String user,String sourceSchema,Map<String,Atte
             throw new IllegalArgumentException("目标配置无效");
         samples=Map.copyOf(samples);
         for(var e:samples.entrySet())if(!e.getKey().matches("[0-9A-F]{1,64}") || e.getValue().sha256()==null
-                || !e.getValue().sha256().matches("[a-f0-9]{64}") || e.getValue().schema()==null)
+                || !e.getValue().sha256().matches("[a-f0-9]{64}") || e.getValue().schema()==null
+                || e.getValue().secondSha256()!=null && !e.getValue().secondSha256().matches("[a-f0-9]{64}"))
             throw new IllegalArgumentException("无效的完整样本证明");
     }
     static WorkloadTarget read(Path path)throws IOException{
+        WorkloadTarget target;try(var parser=strict(path)){target=parser.readValueAs(WorkloadTarget.class);}
+        if(target==null)throw new IOException("目标配置无效");
+        return target;
+    }
+    static com.fasterxml.jackson.core.JsonParser strict(Path path)throws IOException{
         byte[] bytes;try(var in=Files.newInputStream(path)){bytes=in.readNBytes(1024*1024+1);}
         if(bytes.length>1024*1024)throw new IOException("目标配置过大");
         return new ObjectMapper(JsonFactory.builder().enable(StreamReadFeature.STRICT_DUPLICATE_DETECTION).build())
-            .enable(DeserializationFeature.FAIL_ON_TRAILING_TOKENS,DeserializationFeature.FAIL_ON_NUMBERS_FOR_ENUMS).readValue(bytes,WorkloadTarget.class);
+            .enable(DeserializationFeature.FAIL_ON_TRAILING_TOKENS,DeserializationFeature.FAIL_ON_NUMBERS_FOR_ENUMS).createParser(bytes);
     }
     static String sha(String sql){
         try{return HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(sql.getBytes(StandardCharsets.UTF_8)));}
@@ -59,7 +66,11 @@ record WorkloadTarget(String url,String user,String sourceSchema,Map<String,Atte
         return admit(t,allowMetadata,writeIndexes,settings,rewrites,fixedPolicy,AutomaticShape.Kind.rows);
     }
     Admission admit(Template t,boolean allowMetadata,boolean writeIndexes,WorkloadSettings settings,WorkloadRewrites rewrites,boolean fixedPolicy,AutomaticShape.Kind family){
-        String sql=t.sample();
+        return admitSample(t.checksum(),t.sample(),false,allowMetadata,writeIndexes,settings,rewrites,fixedPolicy,family);
+    }
+    Admission admitSample(String checksum,String sql,boolean second,boolean allowMetadata,boolean writeIndexes,
+                          WorkloadSettings settings,WorkloadRewrites rewrites,boolean fixedPolicy,AutomaticShape.Kind family){
+        if(sql!=null && !StandardCharsets.UTF_8.newEncoder().canEncode(sql))return denied("SAMPLE_NOT_CONFIRMED","无效 UTF-8");
         if(sql==null)return denied("NO_SAMPLE","没有完整代表 SQL。");
         if(sql.codePointCount(0,sql.length())>=10000)return denied("POSSIBLY_TRUNCATED","代表 SQL 达到固定版导出上限。");
         String first;
@@ -76,8 +87,8 @@ record WorkloadTarget(String url,String user,String sourceSchema,Map<String,Atte
         boolean writeRewrite=allowMetadata && rewrites!=null && rewrites.writeProjectionOnly() && Set.of("INSERT","REPLACE").contains(first);
         if(!indexOnly && !writeRewrite && !Set.of("SELECT","WITH","(").contains(first) && !(allowMetadata && Set.of("UPDATE","ALTER","CREATE").contains(first)))
             return denied("OFFLINE_AUDIT_ONLY","已保留原排名和离线审核；该语句不进入此模式的在线路径，也不执行报告附带的替代查询。");
-        var confirmed=samples.get(t.checksum());
-        if(confirmed==null || !sha(sql).equals(confirmed.sha256()))return denied("SAMPLE_NOT_CONFIRMED","请用独立来源确认该模板的完整代表 SQL，不要从这份聚合报告反推签名。");
+        var confirmed=samples.get(checksum);
+        if(confirmed==null || !sha(sql).equals(second?confirmed.secondSha256():confirmed.sha256()))return denied("SAMPLE_NOT_CONFIRMED","请用独立来源确认该模板的完整代表 SQL，不要从这份聚合报告反推签名。");
         if(!sourceSchema.equals(confirmed.schema()))return denied("SCHEMA_AMBIGUOUS","独立样本的来源库与目标映射不符。");
         try{
             var sdk=new MysqlAdvisor();

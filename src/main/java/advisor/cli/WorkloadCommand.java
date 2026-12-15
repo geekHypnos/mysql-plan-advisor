@@ -18,6 +18,7 @@ final class WorkloadCommand implements Callable<Integer>{
     @Option(names="--control-facts",description="显示固定控制语句的意图和位置，不执行。") boolean controlFacts;
     @Option(names="--auto-shape",description="仅限自动 compare：rows/group/join/semi/page/join3/self/outer/exists/group2/page2") advisor.core.AutomaticShape.Kind family;
     @Option(names="--auto-optimize",description="自动选择受限 SQL 候选；仅 compare 在隔离只读库实测。") boolean automatic;
+    @Option(names="--replay-file",description="自动 compare：每个入选模板另给一条独立授权样本，最多前五组。") Path replayFile;
     @Option(names="--digest",required=true) Path input;
     @Option(names="--top",defaultValue="10") int top;
     @Option(names="--format",defaultValue="text") Main.Format format;
@@ -57,6 +58,10 @@ final class WorkloadCommand implements Callable<Integer>{
     @Option(names="--direct-groupbyconst",description="仅离线展示固定版未注册的删除常量分组函数；可能改变结果。") boolean directGroup;
     WorkloadCommand(Reader in,PrintWriter out,PrintWriter err,Main.Connector connector){this.in=in;this.out=out;this.err=err;this.connector=connector;}
     public Integer call() throws Exception{
+        if(replayFile!=null && (family==null || !Set.of("join3","self","outer","group2","page2").contains(family.name())
+                || soarAdapter!=null || controlFacts || soarPolicy)){
+            err.println("--replay-file 仅用于显式自动双样本比较，需支持的 --auto-shape。");return 2;
+        }
         if(family!=null && (!automatic || mode!=Mode.compare)){
             err.println("--auto-shape 仅用于 --mode compare --auto-optimize");return 2;
         }
@@ -121,12 +126,17 @@ final class WorkloadCommand implements Callable<Integer>{
         try(var stream=Files.newInputStream(input)){digest=PtDigestReader.read(stream);}
         catch(IOException e){err.println(e.getMessage()!=null && e.getMessage().startsWith("无效的 pt-query-digest")?e.getMessage():"无法读取指定报告");return 2;}
         var ranking=WorkloadRanking.top(digest,top);var json=new ObjectMapper();
-        ObjectNode result=json.valueToTree(new WorkloadAnalyzer(settings.limits(),settings.ddl(),settings.blacklist(),soarPolicy,clientDelimiter==null?";":clientDelimiter).offline(ranking));
+        ObjectNode result=replayFile!=null?json.createObjectNode():json.valueToTree(new WorkloadAnalyzer(settings.limits(),settings.ddl(),settings.blacklist(),soarPolicy,clientDelimiter==null?";":clientDelimiter).offline(ranking));
         result.put("selectedCount",ranking.rows().size()).put("sourceFormat","pt-query-digest JSON (fingerprint)");
         var classIndex=new java.util.HashMap<String,Integer>();
         for(int i=0;i<digest.classes().size();i++)classIndex.put(digest.classes().get(i).checksum(),i);
+        ReplayInput replay=null;
+        if(replayFile!=null){
+            try{replay=ReplayInput.read(replayFile,classIndex.keySet());}
+            catch(IOException|IllegalArgumentException bad){err.println("无效的双样本回放文件");return 2;}
+        }
         int exit=0;
-        for(int i=0;i<ranking.rows().size();i++){
+        if(replay==null)for(int i=0;i<ranking.rows().size();i++){
             var row=ranking.rows().get(i).template();ObjectNode item=(ObjectNode)result.path("items").get(i);
             if(indexAdvice){
                 if(excluded(item))item.putObject("indexAdvice").put("reasonCode",item.at("/diagnosis/reasonCode").asText());
@@ -169,6 +179,14 @@ final class WorkloadCommand implements Callable<Integer>{
         }else{target=null;password=null;}
         try(var channel=include?Files.newByteChannel(privatePath,Set.of(StandardOpenOption.CREATE_NEW,StandardOpenOption.WRITE),
                 PosixFilePermissions.asFileAttribute(PosixFilePermissions.fromString("rw-------"))):null){
+            if(replay!=null){
+                exit=WorkloadOnline.replay(result,ranking,target,()->connector.open(target.url(),target.user(),password),
+                        include,settings,family,replay);
+                if(include)try(var writer=Channels.newWriter(channel,StandardCharsets.UTF_8)){json.writeValue(writer,result);}
+                for(var item:result.path("items"))((ObjectNode)item.get("replay")).remove("samples");
+                out.println(format==Main.Format.json?json.writeValueAsString(result):json.writerWithDefaultPrettyPrinter().writeValueAsString(result));
+                return exit;
+            }
             if(online){
                 long end=System.nanoTime()+TimeUnit.SECONDS.toNanos(120);
                 exit=WorkloadOnline.run(result,ranking,target,()->connector.open(target.url(),target.user(),password),mode==Mode.compare,include,end,single.isEmpty()?null:engine,indexAdvice,settings,traditional,trace,profiling,sampling,soarPolicy,automatic,family==null?advisor.core.AutomaticShape.Kind.rows:family);

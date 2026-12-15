@@ -13,7 +13,44 @@ final class WorkloadDeadline {
     private volatile boolean expired;
     private final AtomicReference<Connection> owned=new AtomicReference<>();
     private volatile Statement active;
-    private WorkloadDeadline(long end){this.end=end;}
+    private final Budget budget;
+    private WorkloadDeadline(long end,Budget budget){this.end=end;this.budget=budget;}
+
+    /** Serial reservation test; actual debits happen only at executeQuery, including failed attempts. */
+    static final class Budget {
+        static final int TEMPLATE=36,BATCH=180;
+        final long deadline;
+        private final int available;
+        private java.util.List<String> business=java.util.List.of();
+        private int slot;
+        private volatile int executions,requests,counters,plans,dateChecks;
+        Budget(long end,long now,int remaining){
+            deadline=now+Math.min(TimeUnit.SECONDS.toNanos(24),end-now);
+            available=Math.min(TEMPLATE,remaining);
+        }
+        int remaining(){return available-executions;}
+        int executions(){return executions;}
+        int requests(){return requests;}
+        String blocked(long now){
+            if(remaining()<18)return "EXECUTION_LIMIT";
+            return deadline-now<TimeUnit.SECONDS.toNanos(5)?"INSUFFICIENT_TIME":null;
+        }
+        void start(java.util.List<String> statements){business=statements;slot=0;}
+        void submit(String sql)throws SQLException{
+            if(sql!=null && business.contains(sql)){
+                if(remaining()<=0 || slot>=18)throw new SQLException("Execution limit");
+                executions++;slot++;
+            }else if(sql!=null && sql.contains("events_statements_history"))counters++;
+            else if(sql!=null && sql.startsWith("EXPLAIN "))plans++;
+            else if(sql!=null && sql.startsWith("SELECT 1 FROM ") && sql.contains("LAST_DAY("))dateChecks++;
+            requests++;
+        }
+        void report(com.fasterxml.jackson.databind.node.ObjectNode group){
+            group.put("businessExecutions",executions).put("remainingExecutions",remaining()).put("jdbcRequests",requests)
+                 .put("counterRequests",counters).put("explainRequests",plans).put("dateChecks",dateChecks)
+                 .put("metadataAndSessionRequests",requests-executions-counters-plans-dateChecks);
+        }
+    }
     private static SQLTimeoutException timeout(){return new SQLTimeoutException("Workload deadline reached");}
     private void check()throws SQLTimeoutException{if(expired || end-System.nanoTime()<=0)throw timeout();}
     private void discard(){
@@ -35,6 +72,16 @@ final class WorkloadDeadline {
                 Class<?> iface=stmt instanceof PreparedStatement?PreparedStatement.class:Statement.class;
                 return Proxy.newProxyInstance(iface.getClassLoader(),new Class<?>[]{iface},(proxy,method,args)->{
                     active=stmt;check(); // publish before admission; cancellation never waits for this driver's return
+                    if(budget!=null && method.getName().startsWith("execute")){
+                        String sql=args!=null && args.length>0 && args[0] instanceof String text?text:
+                                a!=null && a.length>0 && a[0] instanceof String prepared?prepared:null;
+                        budget.submit(sql);
+                        try{return invoke(stmt,method,args);}
+                        catch(SQLException e){
+                            if(e instanceof SQLTimeoutException || e.getErrorCode()==3024)discard();
+                            throw e;
+                        }
+                    }
                     return invoke(stmt,method,args);
                 });
             }
@@ -42,7 +89,10 @@ final class WorkloadDeadline {
         });
     }
     static <T>T run(long end,VerificationConnectionFactory factory,Action<T> action)throws Exception{
-        var gate=new WorkloadDeadline(end);gate.check();
+        return run(end,factory,action,null);
+    }
+    static <T>T run(long end,VerificationConnectionFactory factory,Action<T> action,Budget budget)throws Exception{
+        var gate=new WorkloadDeadline(end,budget);gate.check();
         var job=new FutureTask<T>(()->{
             gate.check();Connection c=factory.open();gate.owned.set(c);
             try{gate.check();return action.apply(gate.gated(c));}

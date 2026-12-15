@@ -181,7 +181,7 @@ final class WorkloadOnline {
                 ObjectNode measured=WorkloadDeadline.run(end,factory,c->{
                     target(c,profile);
                     if(automatic)return AutomaticComparison.run(c,source,t.sample().stripTrailing().replaceFirst(";$",""),
-                            admission.prepared(),compare,include,checkpoint);
+                            admission.prepared(),compare,include,checkpoint,family);
                     if(admission.rewriteMetadataOnly() && admission.indexes()==null){
                         var item=base.deepCopy();
                         rewrites.preview(item,t.sample(),include,c,admission.metadataRewrite());
@@ -302,6 +302,112 @@ final class WorkloadOnline {
             }
         }
         return exit;
+    }
+    static int replay(ObjectNode result,WorkloadRanking.Ranking ranking,WorkloadTarget target,VerificationConnectionFactory factory,
+                      boolean include,WorkloadSettings settings,AutomaticShape.Kind family,ReplayInput input){
+        var items=result.putArray("items");
+        long end=System.nanoTime()+TimeUnit.SECONDS.toNanos(120);
+        int remaining=WorkloadDeadline.Budget.BATCH,requests=0,exit=0;
+        for(var row:ranking.rows()){
+            var group=items.addObject().put("checksum",row.template().checksum()).putObject("replay");
+            var samples=group.putArray("samples");
+            var budget=new WorkloadDeadline.Budget(end,System.nanoTime(),remaining);
+            var pair=input.admit(row,target,settings,family);
+            String reason=pair.rejection();
+            if(reason==null){
+                var checkpoints=List.of(checkpoint("S1"),checkpoint("S2"));
+                var active=new java.util.concurrent.atomic.AtomicInteger();
+                try{
+                    reason=budget.blocked(System.nanoTime());
+                    if(reason==null)reason=WorkloadDeadline.run(budget.deadline,factory,c->{
+                        target(c,target);
+                        return comparePair(c,pair.samples(),checkpoints,active,include,budget);
+                    },budget);
+                    if(Set.of("RESULT_MISMATCH","RESULT_WARNING","RESULT_BUDGET_EXCEEDED","INSUFFICIENT_TIME").contains(reason))exit=1;
+                }catch(Exception e){
+                    reason=e instanceof TargetRejected t?t.code:
+                            e instanceof SQLTimeoutException || e instanceof SQLException se && se.getErrorCode()==3024?"TIMEOUT":
+                            e instanceof ExplainRejectedException ex?ex.permissionDenied()?"EXPLAIN_PERMISSION_DENIED":"EXPLAIN_SERVER_REJECTED":
+                            e instanceof SQLWarning?"RESULT_WARNING":
+                            e instanceof GroupedYearComparison.BudgetExceeded?"RESULT_BUDGET_EXCEEDED":"ONLINE_FAILURE";
+                    exit=1;
+                    if(Thread.currentThread().isInterrupted())end=System.nanoTime();
+                }
+                for(int i=0;i<2;i++){
+                    var sample=checkpoints.get(i).get().deepCopy();
+                    if(!sample.at("/optimization/decision").isObject()){
+                        String code=i==active.get()?reason:"PEER_NOT_READY";
+                        decline(sample,code,null);
+                    }
+                    if(include)sample.withObjectProperty("_private").put("sourceSql",pair.samples().get(i).sql());
+                    samples.add(sample);
+                }
+            }
+            group.put("status","INCONCLUSIVE").put("reasonCode",reason);
+            budget.report(group);
+            remaining-=budget.executions();requests+=budget.requests();
+        }
+        result.putObject("replayBudget").put("businessExecutions",WorkloadDeadline.Budget.BATCH-remaining)
+                .put("remainingExecutions",remaining).put("jdbcRequests",requests);
+        return exit;
+    }
+    private static AtomicReference<ObjectNode> checkpoint(String id){
+        var sample=JSON.createObjectNode().put("id",id);
+        sample.putArray("findings");
+        return new AtomicReference<>(sample);
+    }
+    private static void decline(ObjectNode sample,String code,String detail){
+        AutomaticReport.decline(sample,code,"未完成双样本验证。");
+        var stage=stage("NOT_COMPLETED",code,"未完成双样本验证。");
+        if(detail!=null)stage.put("detailCode",detail);
+        sample.set("verification",stage);
+    }
+    private static String comparePair(Connection c,List<ReplayInput.Sample> pair,List<AtomicReference<ObjectNode>> checkpoints,
+            java.util.concurrent.atomic.AtomicInteger active,boolean include,WorkloadDeadline.Budget budget)throws Exception{
+        try(var s=c.createStatement()){
+            s.setQueryTimeout(5);
+            s.execute("SET SESSION TRANSACTION ISOLATION LEVEL REPEATABLE READ");
+            s.execute("START TRANSACTION WITH CONSISTENT SNAPSHOT, READ ONLY");
+            try{
+                var plans=new ArrayList<AutomaticComparison.Plan>();
+                String skip=null;
+                for(int i=0;i<2;i++){
+                    active.set(i);
+                    var source=pair.get(i);var checkpoint=checkpoints.get(i);
+                    try{
+                        var plan=AutomaticComparison.planInSnapshot(c,s,null,source.sql(),source.prepared(),include,checkpoint);
+                        if(plan==null)skip=checkpoint.get().at("/verification/reasonCode").asText();
+                        else if(plan.queries().size()!=2)skip="REPLAY_SHAPE_MISMATCH";
+                        else plans.add(plan);
+                    }catch(GroupedYearComparison.Rejected e){
+                        var copy=checkpoint.get().deepCopy();decline(copy,e.code,e.detailCode);checkpoint.set(copy);
+                        skip=e.code;
+                    }
+                }
+                if(skip!=null)return skip;
+                if(!sameEdits(plans.getFirst().item(),plans.getLast().item()))return "REPLAY_SHAPE_MISMATCH";
+                for(int i=0;i<2;i++){
+                    active.set(i);
+                    var plan=plans.get(i);var checkpoint=checkpoints.get(i);
+                    String blocked=budget.blocked(System.nanoTime());
+                    if(blocked!=null)return blocked;
+                    budget.start(plan.queries());
+                    var measured=AutomaticComparison.compareInSnapshot(s,plan,checkpoint,true);
+                    checkpoint.set(measured);
+                    String status=measured.at("/optimization/candidates/0/status").asText();
+                    if(!"COMPARED".equals(status))return status;
+                }
+                return "COMPLETED";
+            }finally{s.execute("ROLLBACK");}
+        }
+    }
+    static boolean sameEdits(JsonNode a,JsonNode b){
+        String path="/optimization/candidates/0/edits";
+        var left=a.at(path);var right=b.at(path);
+        if(left.isEmpty() || left.size()!=right.size())return false;
+        for(int i=0;i<left.size();i++)for(String key:List.of("rule","blockId"))
+            if(!left.get(i).path(key).equals(right.get(i).path(key)))return false;
+        return true;
     }
     // Shared public rendering for findings that depend on confirmed table definitions.
     static void appendMetadataFinding(ArrayNode hits,Finding f,ReviewLimits limits){

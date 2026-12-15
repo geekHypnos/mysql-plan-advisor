@@ -29,7 +29,7 @@ final class AutomaticComparison {
             var target=new WorkloadTarget(url,user,url.substring(url.lastIndexOf('/')+1),Map.of());
             item=WorkloadDeadline.run(System.nanoTime()+TimeUnit.SECONDS.toNanos(120),factory,c->{
                 WorkloadOnline.target(c,target);
-                return run(c,source,sql,prepared,true,true,checkpoint);
+                return run(c,source,sql,prepared,true,true,checkpoint,family);
             });
             if(item.at("/verification/reasonCode").asText().equals("RESULT_MISMATCH"))exit=1;
         }catch(Exception failure){
@@ -73,69 +73,84 @@ final class AutomaticComparison {
     }
 
     static ObjectNode run(Connection c,CheckedRowQuery source,String sql,MysqlAdvisor.PreparedAnalysis prepared,
-                          boolean compare,boolean include,AtomicReference<ObjectNode> checkpoint)throws Exception{
+                          boolean compare,boolean include,AtomicReference<ObjectNode> checkpoint,AutomaticShape.Kind family)throws Exception{
         if(!compare)return AutomaticReport.planned(checkpoint.get(),prepared.inspectAutomatic(c,false),include);
         try(var s=c.createStatement()){
             s.setQueryTimeout(6);
             s.execute("SET SESSION TRANSACTION ISOLATION LEVEL REPEATABLE READ");
             s.execute("START TRANSACTION WITH CONSISTENT SNAPSHOT, READ ONLY");
             try{
-                var extension=prepared.extension();
-                if(extension!=null){
-                    var issue=extension.confirmationIssue(c);
-                    if(issue!=null)throw new Rejected("SHAPE_PROOF_MISSING",issue.advice(),issue.name());
-                }
-                if(extension==null && !source.confirm(c))throw new Rejected("BOUNDED_TABLE_NOT_CONFIRMED","未确认有界列类型、DATETIME 或持久 InnoDB 表。");
-                String date=extension!=null?extension.dateColumn():source.dateColumn();
-                boolean ordered=extension!=null && extension.ordered();
-                boolean valid=date!=null && validDates(s,extension!=null?extension.dateTable():source.table(),date);
-                var analysis=prepared.inspectAutomatic(c,valid);
-                var item=AutomaticReport.planned(checkpoint.get(),analysis,include);
-                var opt=(ObjectNode)item.get("optimization");
-                if(ordered)opt.put("comparison","TYPED_ORDERED_ROWS");
-                if(date!=null)opt.put("dateIntegrity",valid?"SNAPSHOT_CHECKED":"INVALID_OR_UNPROVEN");
-                checkpoint.set(item.deepCopy());
-                var choices=analysis.alternatives().choices();
-                if(choices.isEmpty())return item;
-                var queries=new ArrayList<String>();
-                queries.add(statement(sql));
-                for(var choice:choices){
-                    if(extension!=null){
-                        queries.add(statement(choice.sql()));
-                        continue;
-                    }
-                    CheckedRowQuery checked;
-                    try{checked=CheckedRowQuery.parseAutomatic(choice.sql());}
-                    catch(IllegalArgumentException bad){throw new Rejected("CANDIDATE_OUTSIDE_COMPARE_SHAPE","生成物未通过独立准入，不运行样本或候选。");}
-                    if(!source.table().equals(checked.table()) || !checked.confirm(c))
-                        throw new Rejected("CANDIDATE_TABLE_NOT_CONFIRMED","未确认候选所属表和类型。");
-                    queries.add(statement(choice.sql()));
-                }
-                String before=analysis.baseline().originalPlanJson();
-                for(int i=1;i<queries.size();i++){
-                    String after=prepared.explainGenerated(c,queries.get(i));
-                    var diff=new MysqlAdvisor().comparePlans(before,after);
-                    var row=(ObjectNode)opt.path("candidates").get(i-1);
-                    row.put("admitted",true).put("pairing",diff.mode().name()).put("pairingReason",diff.reason());
-                    row.set("accessPlan",WorkloadOnline.accesses(after));
-                    if(include)item.withObjectProperty("_private").withArray("optimizedPlans").add(JSON.readTree(after));
-                }
-                checkpoint.set(item.deepCopy());
-                // One extra row detects overflow. Never compare a truncated 10,000-row result.
-                s.execute("SET SESSION sql_select_limit=10001");
-                var trials=AutomaticTrials.run(choices.size(),i->GroupedYearComparison.run(s,queries.get(i),r->{
-                    var rows=projectedRows(r,ordered);
-                    if(r.getWarnings()!=null || s.getWarnings()!=null)throw new SQLWarning("校验查询产生警告");
-                    return rows;
-                }),progress->{
-                    var snapshot=item.deepCopy();
-                    AutomaticReport.partial(snapshot,progress);
-                    checkpoint.set(snapshot);
-                });
-                AutomaticReport.measured(item,trials);
-                return item;
+                var plan=planInSnapshot(c,s,source,sql,prepared,include,checkpoint);
+                return plan==null?checkpoint.get():compareInSnapshot(s,plan,checkpoint,restricted(family));
             }finally{s.execute("ROLLBACK");}
         }
+    }
+
+    static boolean restricted(AutomaticShape.Kind family){
+        return family!=null && Set.of("group2","page2").contains(family.name());
+    }
+    record Plan(ObjectNode item,List<String> queries,boolean ordered){}
+    static Plan planInSnapshot(Connection c,Statement s,CheckedRowQuery source,String sql,MysqlAdvisor.PreparedAnalysis prepared,
+                               boolean include,AtomicReference<ObjectNode> checkpoint)throws Exception{
+        var extension=prepared.extension();
+        if(extension!=null){
+            var issue=extension.confirmationIssue(c);
+            if(issue!=null)throw new Rejected("SHAPE_PROOF_MISSING",issue.advice(),issue.name());
+        }
+        if(extension==null && !source.confirm(c))throw new Rejected("BOUNDED_TABLE_NOT_CONFIRMED","未确认有界列类型、DATETIME 或持久 InnoDB 表。");
+        String date=extension!=null?extension.dateColumn():source.dateColumn();
+        boolean ordered=extension!=null && extension.ordered();
+        boolean valid=date!=null && validDates(s,extension!=null?extension.dateTable():source.table(),date);
+        var analysis=prepared.inspectAutomatic(c,valid);
+        var item=AutomaticReport.planned(checkpoint.get(),analysis,include);
+        var opt=(ObjectNode)item.get("optimization");
+        if(ordered)opt.put("comparison","TYPED_ORDERED_ROWS");
+        if(date!=null)opt.put("dateIntegrity",valid?"SNAPSHOT_CHECKED":"INVALID_OR_UNPROVEN");
+        checkpoint.set(item.deepCopy());
+        var choices=analysis.alternatives().choices();
+        if(choices.isEmpty())return null;
+        var queries=new ArrayList<String>();
+        queries.add(statement(sql));
+        for(var choice:choices){
+            if(extension!=null){
+                queries.add(statement(choice.sql()));
+                continue;
+            }
+            CheckedRowQuery checked;
+            try{checked=CheckedRowQuery.parseAutomatic(choice.sql());}
+            catch(IllegalArgumentException bad){throw new Rejected("CANDIDATE_OUTSIDE_COMPARE_SHAPE","生成物未通过独立准入，不运行样本或候选。");}
+            if(!source.table().equals(checked.table()) || !checked.confirm(c))
+                throw new Rejected("CANDIDATE_TABLE_NOT_CONFIRMED","未确认候选所属表和类型。");
+            queries.add(statement(choice.sql()));
+        }
+        String before=analysis.baseline().originalPlanJson();
+        for(int i=1;i<queries.size();i++){
+            String after=prepared.explainGenerated(c,queries.get(i));
+            var diff=new MysqlAdvisor().comparePlans(before,after);
+            var row=(ObjectNode)opt.path("candidates").get(i-1);
+            row.put("admitted",true).put("pairing",diff.mode().name()).put("pairingReason",diff.reason());
+            row.set("accessPlan",WorkloadOnline.accesses(after));
+            if(include)item.withObjectProperty("_private").withArray("optimizedPlans").add(JSON.readTree(after));
+        }
+        checkpoint.set(item.deepCopy());
+        return new Plan(item,List.copyOf(queries),ordered);
+    }
+    static ObjectNode compareInSnapshot(Statement s,Plan plan,AtomicReference<ObjectNode> checkpoint,
+                                        boolean suppressEmpty)throws SQLException{
+        var queries=plan.queries();var item=plan.item();boolean ordered=plan.ordered();
+        // One extra row detects overflow. Never compare a truncated 10,000-row result.
+        s.execute("SET SESSION sql_select_limit=10001");
+        var trials=AutomaticTrials.run(queries.size()-1,i->GroupedYearComparison.run(s,queries.get(i),r->{
+            var rows=projectedRows(r,ordered);
+            if(r.getWarnings()!=null || s.getWarnings()!=null)throw new SQLWarning("校验查询产生警告");
+            return rows;
+        }),progress->{
+            var snapshot=item.deepCopy();
+            AutomaticReport.partial(snapshot,progress);
+            checkpoint.set(snapshot);
+        });
+        AutomaticReport.measured(item,trials,suppressEmpty);
+        return item;
     }
 
     // Preserve source positions during diagnosis; normalize only after full input admission.
