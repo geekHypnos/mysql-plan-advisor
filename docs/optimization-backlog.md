@@ -4,6 +4,10 @@
 
 基线：[双版本验收](../benchmarks/business-sql/acceptance/2026-12-12-ddl-locations/README.md) · [逐项对照](../benchmarks/business-sql/acceptance/2026-12-12-ddl-locations/evidence-index.json)。下表保留原始差距，最新状态以本页进度表为准。P0 为自动优化主线，P1 为独立数据与发布能力，P2 为按需平台化。编号稳定，后续每项用“状态、提交、通过的测试、报告、剩余限制”更新，未验收不划掉。
 
+## v0.5.0 计划（审核后修订，未实施）
+
+[详细设计](superpowers/specs/2026-12-15-group-page-replay.md) · [分步实施与验收](superpowers/plans/2026-12-15-group-page-replay.md)。T8 多键分组与条件去重/冲突检查、T9 复合全序分页与覆盖跳过、T10 最小双样本回放（最多 5 个模板）。按规则验收实际收益与工具开销，不计入 v0.4.0 已交付范围。冷热、选择性分层和权重推迟至 v0.8.0；旧路线图有冲突时以本次修订为准。
+
 ## 业务查询扩展（v0.4.0）
 
 [业务 SQL 优化方案及版本路线图](superpowers/specs/2026-12-13-business-sql-optimization.md) · [v0.4.0 详细实施计划](superpowers/plans/2026-12-13-business-sql-optimization.md)。v0.4.0 扩展受限实测；后续路线图不计为已交付。
