@@ -27,13 +27,15 @@ T11a 本地验证：IndexCoverageEvidenceTest、IndexGroupNamingTest、WorkloadS
 
 ### T11b 纯归并、排名与 CLI（P0）
 
-- [ ] 新建 cli/WorkloadIndexSummaryTest.java，构造 A/B/C=70/20/10 秒、Top 2。断言同键跨别名共三个来源但只计两模板，键热度 90/70 秒、全局并集 90 秒；一键已覆盖后待验证 70 秒。再测零分母、精确小数、并列稳定排序、同名异库、表名大小写、异序列、重复键名、跨块同别名、部分失败、排除项和未选中项。 加同键部分来源已覆盖、部分待测，断言待测热度只计后者。
-- [ ] 在 cli/WorkloadIndexSummary.java 实现一个包内纯归并器。输入排名与本批已确认事实，使用不可变定义及来源、按 checksum 去重、按键前缀查找重叠；排序后生成 K1…，不拼接列、不读 SQL、不保存连接。按设计 §2 输出分组、并集覆盖和缺口。
+- [x] 新建 cli/WorkloadIndexSummaryTest.java，构造 A/B/C=70/20/10 秒、Top 2。断言同键跨别名共三个来源但只计两模板，键热度 90/70 秒、全局并集 90 秒；一键已覆盖后待验证 70 秒。再测零分母、精确小数、并列稳定排序、同名异库、表名大小写、异序列、重复键名、跨块同别名、部分失败、排除项和未选中项。 加同键部分来源已覆盖、部分待测，断言待测热度只计后者。
+- [x] 在 cli/WorkloadIndexSummary.java 实现一个包内纯归并器。输入排名与本批已确认事实，使用不可变定义及来源、按 checksum 去重、按键前缀查找重叠；排序后生成 K1…，不拼接列、不读 SQL、不保存连接。按设计 §2 输出分组、并集覆盖和缺口。
 
-- [ ] 扩展 WorkloadSchemaIndexesTest、WorkloadOnlineCliTest 和上述汇总测试。已有 (a,b,c) 对 (a,b) 为已覆盖；反序、候选之间的长短关系不得误删。前缀截断、不可见、函数键、方向未知、权限不足、同名临时表、同表定义漂移不能标为可建。comparisonOnly、fixedReferenceView、additionalFixedReferences 不能计入分子。
-- [ ] cli/WorkloadOnline.java 只收集核心确认的事实，WorkloadIndexAdvice 保留单条展示，WorkloadCommand 接开关及文本/JSON。归并器不做第二次覆盖判断、不遍历报告 JSON、不从预览提取定义。缺证据不猜测；同表定义漂移撤销该表结论。用唯一哨兵核对各输出和失败路径。
-- [ ] 参数组合非法退出 2、零连接；不带开关旧版快照不变；带开关与仅 --soar-index-advice 的连接及 JDBC 请求逐条一致，DDL/DML 执行数 0。以实际打包 workload 输入验证组顺序与来源引用，不只测纯函数。
-- [ ] 验证：./mvnw -o -Dtest=WorkloadIndexSummaryTest,WorkloadSchemaIndexesTest,WorkloadOnlineCliTest,IndexGroupNamingTest test。提交 T11b。若元数据缺口导致所有键均不可确认，先定位原证据链，禁止用“已检查索引名”替代覆盖证明。
+- [x] 扩展 WorkloadSchemaIndexesTest、WorkloadOnlineCliTest 和上述汇总测试。已有 (a,b,c) 对 (a,b) 为已覆盖；反序、候选之间的长短关系不得误删。前缀截断、不可见、函数键、方向未知、权限不足、同名临时表、同表定义漂移不能标为可建。comparisonOnly、fixedReferenceView、additionalFixedReferences 不能计入分子。
+- [x] cli/WorkloadOnline.java 只收集核心确认的事实，WorkloadIndexAdvice 保留单条展示，WorkloadCommand 接开关及文本/JSON。归并器不做第二次覆盖判断、不遍历报告 JSON、不从预览提取定义。缺证据不猜测；同表定义漂移撤销该表结论。用唯一哨兵核对各输出和失败路径。
+- [x] 参数组合非法退出 2、零连接；不带开关旧版快照不变；带开关与仅 --soar-index-advice 的连接及 JDBC 请求逐条一致，DDL/DML 执行数 0。以实际打包 workload 输入验证组顺序与来源引用，不只测纯函数。
+- [x] 验证：./mvnw -o -Dtest=WorkloadIndexSummaryTest,WorkloadSchemaIndexesTest,WorkloadOnlineCliTest,IndexGroupNamingTest test。提交 T11b。若元数据缺口导致所有键均不可确认，先定位原证据链，禁止用“已检查索引名”替代覆盖证明。
+
+T11b 本地验证（2026-12-15）：72 项聚焦测试、2022 项 Java 单测通过。WorkloadReleaseIT 在独立 mysqlqa 的 MySQL 8.0.20、8.0.44 上运行打包 CLI，两个版本均验证 JSON 和文本：F0、F1 共用 K1，待验证热度 90/100 秒，F2 的 K2 已有覆盖；模板所有来源统计与待验证统计分开。JDBC 请求序列使用测试替身逐条对比。首次沙箱内打包有 3 项回环监听权限错误，允许本机监听后全量通过。此处不代表 T12–T14 或 8.4.4 已验收。
 
 ## T12 三版本受控读实验（P0）
 

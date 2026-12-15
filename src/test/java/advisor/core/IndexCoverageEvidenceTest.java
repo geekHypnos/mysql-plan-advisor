@@ -33,6 +33,37 @@ class IndexCoverageEvidenceTest {
         assertEquals("COVERAGE_UNPROVEN",review(sql,"t",new MetadataReader.KeyPart("a",2,"A"),b,c).getFirst().status());
         assertTrue(review("select id from t where missing=1","t",a).isEmpty());
     }
+    @Test void distinguishStructuralChangeFromCounters(){
+        String sql="SELECT id FROM t WHERE id=1";
+        var handle=new MysqlAdvisor().prepareAnalysis(sql,AnalyzeOptions.DEFAULT);
+        var f=new advisor.mysql.BorrowedConnectionTest.Fake();
+        f.expectedSql=sql;
+        var signatures=new ArrayList<String>();
+        for(String suffix:List.of(" AUTO_INCREMENT=1"," AUTO_INCREMENT=22"," AUTO_INCREMENT=33 ROW_FORMAT=DYNAMIC","")){
+            f.tableDefinition="CREATE TABLE t (id INT AUTO_INCREMENT) ENGINE=InnoDB"+suffix;
+            var facts=new ArrayList<IndexEvidence>();
+            assertDoesNotThrow(()->handle.inspect(f.connection(),facts));
+            signatures.add(facts.getFirst().definition());
+        }
+        assertEquals(signatures.getFirst(),signatures.get(1));
+        assertEquals(signatures.getFirst(),signatures.get(3));
+        assertNotEquals(signatures.getFirst(),signatures.get(2));
+        assertFalse(signatures.getFirst().contains("CREATE"));
+    }
+    @Test void defaultPolicyRecognizesJoinAndIgnoresDisplayViews(){
+        var cols=Map.of("id","int","a","int");
+        var meta=new MetadataReader(Map.of("t",cols,"u",cols),Map.of("t",List.of(),"u",List.of()),List.of());
+        var facts=ColumnResolver.resolve(SelectGuard.parseForIndexHints("select t.id from t left join u on t.a=u.a"),meta.columns());
+        for(var options:List.of(AnalyzeOptions.DEFAULT,AnalyzeOptions.DEFAULT.withFixedSortPolicy())){
+            var evidence=new ArrayList<IndexEvidence>();
+            var advisor=IndexAdvisor.prepare(facts,meta,options,true);
+            var physical=advisor.candidates(options,Map.of(),0,evidence);
+            advisor.fixedReferences(options,physical);
+            assertEquals(1,evidence.size());
+            assertEquals("u",evidence.getFirst().table());
+            assertTrue(evidence.getFirst().uses().contains("JOIN"));
+        }
+    }
     @Test void derivedLookupKeepsRealOwner(){
         String sql="select l.id from (select a as k from t where b=1 order by c limit 5) d join u l on d.k=l.a join v on v.id=l.id";
         var e=review(sql,"u",part("a","A")).stream().filter(k->k.columns().equals(List.of("a"))).findFirst().orElseThrow();

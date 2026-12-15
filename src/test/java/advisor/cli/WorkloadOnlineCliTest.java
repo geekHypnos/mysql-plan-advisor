@@ -674,4 +674,40 @@ class WorkloadOnlineCliTest {
         run("compare",new Fake(),sql,true,sent,null,"--soar-rewrite","countstar,star2columns");
         assertTrue(sent.isEmpty(),sent::toString);
     }
+    @Test void indexSummaryOnlyAggregatesExistingPhysicalRequests()throws Exception{
+        for(String sql:List.of("SELECT id FROM t WHERE id=314","SELECT * FROM t WHERE id=314 UNION ALL SELECT * FROM t WHERE id=315")){
+            var base=new Fake();base.expectedSql=sql;
+            var extra=new Fake();extra.expectedSql=sql;
+            var before=new ArrayList<String>();var after=new ArrayList<String>();
+            var one=run("analyze",base,sql,true,before,null,"--soar-index-advice");
+            var two=run("analyze",extra,sql,true,after,null,"--soar-index-advice","--index-summary");
+            assertEquals(0,two.exit(),two.err());
+            assertEquals(before,after);
+            assertEquals(base.queries,extra.queries);
+            assertEquals(one.report().get("items"),two.report().get("items"));
+            assertFalse(one.report().has("indexSummary"));
+            var group=two.report().at("/indexSummary/groups/0");
+            assertEquals("K1",group.path("id").asText(),two.report()::toString);
+            assertEquals("NEEDS_TEST",group.path("status").asText());
+            assertEquals(1,group.path("calls").asInt());
+            var ref=group.at("/sources/0/evidenceRef").asText();
+            assertEquals("ADD_INDEX",two.report().at(ref).path("type").asText());
+            assertFalse(group.toString().contains("314") || group.toString().contains("idx_"));
+            assertFalse(after.stream().anyMatch(q->q.startsWith("ALTER ")||q.startsWith("CREATE ")||q.equals(sql)));
+        }
+    }
+    @Test void indexSummaryCannotOpenNewPaths()throws Exception{
+        String sql="SELECT id FROM t WHERE id=314";
+        var sent=new ArrayList<String>();
+        assertEquals(2,run("analyze",new Fake(),sql,true,sent,null,"--index-summary").exit());
+        for(String mode:List.of("offline","compare"))
+            assertEquals(2,run(mode,new Fake(),sql,true,sent,null,"--index-summary","--soar-index-advice").exit());
+        assertEquals(2,run("analyze",new Fake(),sql,true,sent,null,"--index-summary","--soar-index-advice","--soar-index-sample-rows","2").exit());
+        var excluded=run("analyze",new Fake(),sql,false,sent,null,"--index-summary","--soar-index-advice");
+        assertEquals("SAMPLE_NOT_CONFIRMED",excluded.report().at("/indexSummary/gaps/0/reasonCode").asText());
+        assertTrue(sent.isEmpty());
+        var f=new Fake();f.expectedSql=sql;f.tableDefinition="CREATE TEMPORARY TABLE t(id INT)";
+        var report=run("analyze",f,sql,true,sent,null,"--index-summary","--soar-index-advice").report();
+        assertEquals(0,report.at("/indexSummary/needsTestCoverage/templates").asInt(-1));
+    }
 }

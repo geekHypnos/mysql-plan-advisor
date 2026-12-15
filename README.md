@@ -28,6 +28,18 @@
 
 程序分别尝试 DATE 半开区间、同列 OR 转 IN、两者组合。读取 optimization.decision：RECOMMENDED 才有唯一 winner；TIE、NO_GAIN、INCONCLUSIVE、RESULT_MISMATCH、NO_ELIGIBLE_CANDIDATE 均不指定赢家。批量报告不展示 SQL 正文；按同条私有报告内 _private.candidatePaths[winner] 对 **_private 对象** 解析 JSON Pointer。旧形态单条报告直接含 SQL；下列新形态只把原文和完整候选写入 --save-json 指定的私有新文件。不要公开上传这些原始报告。
 
+### 跨模板索引汇总（v0.6.0 开发中）
+
+只读分析同一目标库时，使用以下命令查看哪些模板需要验证相同的索引。复用已授权的样本和本次字典读取，不执行索引 DDL。
+
+    java -jar target/mysql-plan-advisor-0.1-SNAPSHOT.jar workload --mode analyze \
+      --digest digest.json --top 20 --target-profile isolated.json --password-stdin \
+      --isolated-readonly --soar-index-advice --index-summary --format json
+
+- `indexSummary.groups` 中 K1、K2 按待验证来源的累计秒数、调用次数降序排列。只合并相同物理定义，前缀重叠只提示。来源中的 `roleId` 是批内表角色，`evidenceRef` 是指向本报告的 JSON Pointer；已覆盖的来源可能只有模板引用。
+- `totalSeconds`、`calls`、`checksums` 只统计 NEEDS_TEST 来源；`sourceTotals` 包含已覆盖及证据不足的来源。MIXED 表示同一键在不同来源下的判断不同。定义漂移时标 DEFINITION_CHANGED，不计入待验证热度。
+- `needsTestCoverage` 对 checksum 求并集，分母为全部有效导入模板及其累计秒数，含未入选模板。**这是涉及的查询耗时，不是预计节省的时间。** 例如 A、B 共用一键，分别耗时 70、20 秒，即使 A 还需要另一键，整体仍只计 90 秒。详见[设计与范围](docs/superpowers/specs/2026-12-15-workload-index-lab.md)。
+
 ### v0.5.0：分组、深分页与双样本回放
 
 [本地验收记录](benchmarks/business-sql/acceptance/2026-12-15-group-page-v05/README.md) · [语义与限制](docs/superpowers/specs/2026-12-15-group-page-replay.md)。这些开关不改变原有形态。程序只生成和比较候选，不替换业务 SQL。

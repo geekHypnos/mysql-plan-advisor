@@ -57,7 +57,11 @@ final class WorkloadIndexAdvice {
     }
     /** Generated DDL only; identifiers and prefix lengths come from a previously bound candidate. */
     static void catalog(ObjectNode item,Connection c,String db,AnalysisReport report,String indexPrefix)throws SQLException{
-        catalog(item,c,db,report.indexCandidates(),indexPrefix);
+        catalog(item,c,db,report,indexPrefix,null);
+    }
+    static void catalog(ObjectNode item,Connection c,String db,AnalysisReport report,String indexPrefix,
+                        WorkloadIndexSummary.Capture capture)throws SQLException{
+        catalog(item,c,db,report.indexCandidates(),indexPrefix,capture);
         var view=report.comparisonOnlyIndexReferences();
         if(view==null || !report.warnings().isEmpty())return;
         var holder=JSON.createObjectNode();
@@ -77,6 +81,10 @@ final class WorkloadIndexAdvice {
         ((ObjectNode)item.get("catalogIndexAdvice")).set(view.supplemental()?"additionalFixedReferences":"fixedReferenceView",reference);
     }
     static void catalog(ObjectNode item,Connection c,String db,List<IndexCandidate> candidates,String indexPrefix)throws SQLException{
+        catalog(item,c,db,candidates,indexPrefix,null);
+    }
+    private static void catalog(ObjectNode item,Connection c,String db,List<IndexCandidate> candidates,String indexPrefix,
+                                WorkloadIndexSummary.Capture capture)throws SQLException{
         var stage=item.putObject("catalogIndexAdvice").put("basis","CURRENT_PERSISTENT_TABLE");
         var tables=stage.putArray("tables");var byTable=new TreeMap<String,List<IndexCandidate>>();
         for(var k:candidates){
@@ -108,6 +116,7 @@ final class WorkloadIndexAdvice {
                 action.set("sources",JSON.valueToTree(sources.get(new Definition(k.columns(),k.prefixLengths()))));
                 if(names.isEmpty()){action.put("reasonCode","CATALOG_OR_NAME_NOT_CONFIRMED");continue;}
                 String name=names.get(i),ddl=k.previewAddIndex(name);
+                if(capture!=null)capture.action(k,n-1,i);
                 action.put("ddlPreview",ddl).put("reasonCode","CATALOG_CHECKED");
                 if(i==0)combined.append(ddl);else combined.append(", ").append(k.previewAddClause(name));
             }

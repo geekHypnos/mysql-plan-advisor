@@ -137,10 +137,10 @@ final class WorkloadOnline {
     }
     static int run(ObjectNode result,WorkloadRanking.Ranking ranking,WorkloadTarget profile,VerificationConnectionFactory factory,
                    boolean compare,boolean include,long end){
-        return run(result,ranking,profile,factory,compare,include,end,null,false,WorkloadSettings.DEFAULT,false,false,false,null,false,false,AutomaticShape.Kind.rows);
+        return run(result,ranking,profile,factory,compare,include,end,null,false,WorkloadSettings.DEFAULT,false,false,false,null,false,false,AutomaticShape.Kind.rows,null);
     }
     static int run(ObjectNode result,WorkloadRanking.Ranking ranking,WorkloadTarget profile,VerificationConnectionFactory factory,
-                   boolean compare,boolean include,long end,WorkloadRewrites rewrites,boolean indexAdvice,WorkloadSettings settings,boolean traditional,boolean trace,boolean profiling,WorkloadSampling sampling,boolean fixedPolicy,boolean automatic,AutomaticShape.Kind family){
+                   boolean compare,boolean include,long end,WorkloadRewrites rewrites,boolean indexAdvice,WorkloadSettings settings,boolean traditional,boolean trace,boolean profiling,WorkloadSampling sampling,boolean fixedPolicy,boolean automatic,AutomaticShape.Kind family,WorkloadIndexSummary summary){
         result.put("mode",compare?"compare":"analyze");var items=(ArrayNode)result.get("items");int exit=0;
         for(int i=0;i<items.size();i++){
             ObjectNode base=(ObjectNode)items.get(i);var t=ranking.rows().get(i).template();
@@ -176,6 +176,7 @@ final class WorkloadOnline {
             }
             final CheckedRowQuery source=autoSource;
             final int itemIndex=i;
+            var capture=summary==null?null:new WorkloadIndexSummary.Capture();
             var checkpoint=new AtomicReference<>(base);
             try{
                 ObjectNode measured=WorkloadDeadline.run(end,factory,c->{
@@ -204,7 +205,7 @@ final class WorkloadOnline {
                         if(admission.queryIndexOnly())skip(item,"INDEX_METADATA_ONLY","仅按当前表定义审核比较和索引；不对样本做 EXPLAIN，不执行样本或建议。");
                         else skip(item,"METADATA_ONLY","该审核只检查目标表定义，不生成或执行写语句。");
                         if(admission.indexes()!=null){
-                            var report=admission.indexes().inspectForWorkload(c);
+                            var report=admission.indexes().inspectForWorkload(c,capture==null?null:capture.facts);
                             if(admission.queryIndexOnly())for(var f:report.findings()){
                                 var hit=item.withArray("findings").addObject().put("code",f.code()).put("advice",f.recommendation())
                                         .put("basis","CURRENT_PERSISTENT_TABLE");
@@ -214,7 +215,7 @@ final class WorkloadOnline {
                                     loc.set("span",JSON.valueToTree(e.span()));comparisonDomain(loc,e);
                                 }
                             }
-                            WorkloadIndexAdvice.catalog(item,c,profile.url().substring(profile.url().lastIndexOf('/')+1),report,settings.ddl().indexPrefix());
+                            WorkloadIndexAdvice.catalog(item,c,profile.url().substring(profile.url().lastIndexOf('/')+1),report,settings.ddl().indexPrefix(),capture);
                             if(!report.indexSuffixOmissions().isEmpty())item.set("indexSuffixOmissions",JSON.valueToTree(report.indexSuffixOmissions()));
                             if(!report.warnings().isEmpty()){
                                 ((ObjectNode)item.get("catalogIndexAdvice")).put("metadataWarningCount",report.warnings().size())
@@ -245,7 +246,7 @@ final class WorkloadOnline {
                         return measure(checkpoint.get().deepCopy(),r,include);
                     }
                     MysqlAdvisor.PlannedAnalysis inspected;
-                    try{inspected=admission.prepared().inspect(c);}
+                    try{inspected=admission.prepared().inspect(c,capture==null?null:capture.facts);}
                     catch(SQLException failure){
                         if(compare || !(failure instanceof ExplainRejectedException) || failure.getErrorCode()!=1267 ||
                                 Thread.currentThread().isInterrupted())throw failure;
@@ -265,7 +266,7 @@ final class WorkloadOnline {
                     if(trace)WorkloadTrace.capture(c,admission.prepared(),item,include);
                     if(sampling!=null)sampling.capture(item,c,t.sample(),false,profile.url().substring(profile.url().lastIndexOf('/')+1),settings);
                     if(indexAdvice&&!compare){
-                        WorkloadIndexAdvice.catalog(item,c,profile.url().substring(profile.url().lastIndexOf('/')+1),inspected.report(),settings.ddl().indexPrefix());
+                        WorkloadIndexAdvice.catalog(item,c,profile.url().substring(profile.url().lastIndexOf('/')+1),inspected.report(),settings.ddl().indexPrefix(),capture);
                         if(inspected.metadataWarningCount()>0)((ObjectNode)item.get("catalogIndexAdvice"))
                                 .put("metadataWarningCount",inspected.metadataWarningCount()).put("reasonCode","PARTIAL_METADATA");
                     }
@@ -275,6 +276,7 @@ final class WorkloadOnline {
                     return item;
                 });
                 items.set(i,measured);
+                if(summary!=null)summary.accept(t.checksum(),capture.facts,capture);
                 if("RESULT_MISMATCH".equals(measured.at("/verification/reasonCode").asText()) ||
                         "EXPLAIN_COLLATION_CONFLICT".equals(measured.at("/diagnosis/reasonCode").asText()))exit=1;
             }catch(GroupedYearComparison.BudgetExceeded budget){
@@ -300,6 +302,13 @@ final class WorkloadOnline {
                 items.set(i,item);exit=1;
                 if(Thread.currentThread().isInterrupted())end=System.nanoTime();
             }
+        }
+        if(summary!=null)for(var item:items){
+            String code=item.at("/catalogIndexAdvice/reasonCode").asText();
+            if(code.isEmpty())code=item.at("/verification/reasonCode").asText();
+            if(WorkloadCommand.excluded(item))code=item.at("/diagnosis/reasonCode").asText();
+            if(!Set.of("","ANALYZE_ONLY","CATALOG_CHECKED","NO_CATALOG_CANDIDATE").contains(code))
+                summary.gap(item.path("checksum").asText(),code);
         }
         return exit;
     }

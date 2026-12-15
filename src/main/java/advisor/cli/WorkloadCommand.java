@@ -42,6 +42,7 @@ final class WorkloadCommand implements Callable<Integer>{
     @Option(names="--ordered-scratch-mysql",description="仅对有序 DDL 在新建的无网络临时 Docker 容器中实测建表错误；指定 8.0.20 或 8.0.44。") String scratchVersion;
     @Option(names="--independent-ddl-targets",description="确认各表无跨表迁移依赖；仅离线按表预览 mergealter。") boolean independentDdlTargets;
     @Option(names="--ordered-index-probe",description="对有序 DDL 的指定检查点，用 JSON 中的 SELECT 审核投影索引；不执行查询。") Path orderedProbe;
+    @Option(names="--index-summary",description="analyze：与 --soar-index-advice 合用，按累计耗时归并跨模板物理索引需求，不执行 DDL。") boolean indexSummary;
     @Option(names="--soar-index-advice",description="显示读侧索引提示；analyze 对准入的查询另给持久表 DDL 预览。") boolean indexAdvice;
     @Option(names="--soar-explain",description="在准入的 analyze 查询上采集普通 TRADITIONAL 计划及固定版解读。") boolean traditional;
     @Option(names="--soar-trace",description="仅在专用 analyze 会话捕获普通 EXPLAIN 的优化器 trace。") boolean trace;
@@ -58,6 +59,12 @@ final class WorkloadCommand implements Callable<Integer>{
     @Option(names="--direct-groupbyconst",description="仅离线展示固定版未注册的删除常量分组函数；可能改变结果。") boolean directGroup;
     WorkloadCommand(Reader in,PrintWriter out,PrintWriter err,Main.Connector connector){this.in=in;this.out=out;this.err=err;this.connector=connector;}
     public Integer call() throws Exception{
+        if(indexSummary && (mode!=Mode.analyze || !indexAdvice || replayFile!=null || automatic || orderedDdl!=null ||
+                indexPage!=null || maxSampleRows!=null || trace || profiling || traditional || soarAdapter!=null ||
+                !rewrites.isEmpty() || directGroup || controlFacts)){
+            err.println("--index-summary 仅用于 --mode analyze --soar-index-advice，不与采样、改写或其他独立模式组合。");
+            return 2;
+        }
         if(replayFile!=null && (family==null || !Set.of("join3","self","outer","group2","page2").contains(family.name())
                 || soarAdapter!=null || controlFacts || soarPolicy)){
             err.println("--replay-file 仅用于显式自动双样本比较，需支持的 --auto-shape。");return 2;
@@ -192,7 +199,9 @@ final class WorkloadCommand implements Callable<Integer>{
             }
             if(online){
                 long end=System.nanoTime()+TimeUnit.SECONDS.toNanos(120);
-                exit=WorkloadOnline.run(result,ranking,target,()->connector.open(target.url(),target.user(),password),mode==Mode.compare,include,end,single.isEmpty()?null:engine,indexAdvice,settings,traditional,trace,profiling,sampling,soarPolicy,automatic,family==null?advisor.core.AutomaticShape.Kind.rows:family);
+                var summary=indexSummary?new WorkloadIndexSummary(target.url().substring(target.url().lastIndexOf('/')+1)):null;
+                exit=WorkloadOnline.run(result,ranking,target,()->connector.open(target.url(),target.user(),password),mode==Mode.compare,include,end,single.isEmpty()?null:engine,indexAdvice,settings,traditional,trace,profiling,sampling,soarPolicy,automatic,family==null?advisor.core.AutomaticShape.Kind.rows:family,summary);
+                if(summary!=null)result.set("indexSummary",summary.report(digest,ranking));
                 if(schemaReview!=null)exit=Math.max(exit,schemaReview.run(result,target,()->connector.open(target.url(),target.user(),password),end));
             }else if(!single.isEmpty()){
                 for(int i=0;i<ranking.rows().size();i++)if(!excluded(result.path("items").get(i)))engine.preview((ObjectNode)result.path("items").get(i),ranking.rows().get(i).template().sample(),include,null);
@@ -275,6 +284,16 @@ final class WorkloadCommand implements Callable<Integer>{
     static void print(JsonNode r,PrintWriter out){
         out.printf("已导入 %d 类，按累计耗时列前 %d；占比分母 %s 秒（%s）。%n",r.path("importedCount").asInt(),r.path("items").size(),
                 r.path("denominatorSeconds").asText(),"REPORT".equals(r.path("denominatorScope").asText())?"报告总量":"已导入类之和");
+        if(r.has("indexSummary")){
+            var summary=r.get("indexSummary");
+            var union=summary.path("needsTestCoverage");
+            out.printf("待验证索引涉及 %s/%s 个模板，累计 %s/%s 秒（模板去重，非节省时间；未执行 DDL）。%n",
+                    union.path("templates"),summary.path("importedTemplates"),union.path("seconds"),summary.path("importedSeconds"));
+            for(var group:summary.path("groups"))
+                out.printf("  %s [%s] 待验证 %s 次，%s 秒 %s 来源 %s%n",group.path("id").asText(),group.path("status").asText(),
+                        group.path("calls"),group.path("totalSeconds"),group.path("relation").asText(),group.path("sources"));
+            for(var gap:summary.path("gaps"))out.printf("  %s [%s]%n",gap.path("checksum").asText(),gap.path("reasonCode").asText());
+        }
         if(r.has("schemaIndexReview"))out.printf("已有索引审核（独立于排名）：%s%n",r.path("schemaIndexReview"));
         if(r.has("orderedDdl"))out.printf("有序 DDL（独立于排名）：%s%n",r.path("orderedDdl"));
         var coverage=r.path("coverage");

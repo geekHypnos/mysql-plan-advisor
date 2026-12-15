@@ -21,6 +21,7 @@ final class IndexAdvisor {
     // The fixed advisor builds a separate composite key per join edge, then filters.
     // Preserve physical binding, query block and alias even for a self join.
     private record Access(QueryFacts.Owner owner,int joinId){}
+    private Map<Access,Set<String>> joinColumns;
     private final Map<Access,EnumMap<Role,List<String>>> buckets=new LinkedHashMap<>();
     private final Map<Column,Bound> derivedPeers=new IdentityHashMap<>();
     private final Set<Bound> derivedLookups=new LinkedHashSet<>();
@@ -59,7 +60,11 @@ final class IndexAdvisor {
         return prepare(facts,metadata,options).candidates(options,Map.of(),0);
     }
     static IndexAdvisor prepare(QueryFacts facts,MetadataReader metadata,AnalyzeOptions options){
+        return prepare(facts,metadata,options,false);
+    }
+    static IndexAdvisor prepare(QueryFacts facts,MetadataReader metadata,AnalyzeOptions options,boolean capture){
         var advisor=new IndexAdvisor(facts,metadata);
+        if(capture)advisor.joinColumns=new HashMap<>();
         if(options.fixedSortPolicy())advisor.displayOperands=new ArrayList<>();
         if(options.fixedSortPolicy())facts.derivedPeers().forEach((node,ref)->advisor.derivedPeers.put(node,advisor.resolve(ref)));
         for(var k:facts.usingKeys()){
@@ -225,7 +230,9 @@ final class IndexAdvisor {
         return new AnalysisReport.FixedIndexView(false,display.candidates(options,Map.of(),0),List.copyOf(bindings));
     }
     private boolean peer(Bound col,Bound right,Role role,int edge){
-        return compatible(col,right) && add(col,role,edge);
+        if(!compatible(col,right) || !add(col,role,edge))return false;
+        if(joinColumns!=null)joinColumns.computeIfAbsent(new Access(col.owner,edge),k->new HashSet<>()).add(col.name);
+        return true;
     }
     private static boolean compatible(Bound col,Bound right){
         if(right==null || col.owner.equals(right.owner) || col.text.conflicts(right.text))return false;
@@ -331,12 +338,12 @@ final class IndexAdvisor {
             boolean covered=metadata.indexes().get(owner.table()).stream().anyMatch(k->covers(k,candidate,ordering));
             if(evidence!=null){
                 var uses=new TreeSet<String>();
-                if(access.joinId!=0)uses.add("JOIN");
+                if(joinColumns!=null && !Collections.disjoint(candidate.columns(),joinColumns.getOrDefault(access,Set.of())))uses.add("JOIN");
                 for(String col:candidate.columns()){
                     var role=ordered.get(col);
                     if(role==Role.GROUP_OR_ORDER)
                         uses.add(sortKeys.getOrDefault(owner,Set.of()).contains(col)?"ORDER":"GROUP");
-                    else if(access.joinId==0 || selfKeys.containsKey(access))uses.add(role.name());
+                    else uses.add(role.name());
                 }
                 observe(observed,candidate,owner,uses,covered);
             }
@@ -385,7 +392,16 @@ final class IndexAdvisor {
                     && key.stream().anyMatch(p->p.name()==null || p.prefix()!=null || !("A".equals(p.direction()) || "D".equals(p.direction())))));
         String status=uncertain?"COVERAGE_UNPROVEN":covered?"EXISTING_PREFIX_COVERS":"NEEDS_TEST";
         out.add(new IndexEvidence(table,candidate.columns(),candidate.prefixLengths(),
-                new IndexCandidate.Source(owner.block(),owner.alias()),uses,status,ddl));
+                new IndexCandidate.Source(owner.block(),owner.alias()),uses,status,definitionHash(ddl)));
+    }
+    private static String definitionHash(String ddl){
+        if(ddl==null)return null;
+        // Ignore only SHOW CREATE's changing table option, never a column attribute.
+        String stable=ddl.replaceFirst("([)] ENGINE=[A-Za-z0-9_]+) AUTO_INCREMENT=[0-9]+(?= |$)","$1");
+        try{
+            byte[] bytes=stable.getBytes(java.nio.charset.StandardCharsets.UTF_8);
+            return HexFormat.of().formatHex(java.security.MessageDigest.getInstance("SHA-256").digest(bytes));
+        }catch(java.security.NoSuchAlgorithmException impossible){throw new IllegalStateException(impossible);}
     }
     // Stable ties; an unmeasured column keeps its original slot, never a made-up score.
     private static List<String> ranked(List<String> cols,Role role,Map<String,Double> counts){

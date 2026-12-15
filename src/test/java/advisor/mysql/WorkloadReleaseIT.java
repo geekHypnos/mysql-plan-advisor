@@ -112,6 +112,7 @@ class WorkloadReleaseIT {
                     M.writeValue(run.resolve("independent-counters.json").toFile(),observed);
                 }
                 try(var r=s.executeQuery("SELECT flag FROM tasks")){assertTrue(r.next());assertEquals(0,r.getInt(1));}
+                indexSummary(run,profile.deepCopy());
                 explicitCompare(run,profile,s,old);
                 directGroupControl(run,s);
                 collationFailure(run,profile,s);
@@ -122,6 +123,49 @@ class WorkloadReleaseIT {
             }
         }
     }
+    private static void indexSummary(Path run,ObjectNode profile)throws Exception{
+        var samples=profile.putObject("samples");
+        var input=M.createObjectNode();
+        var rows=input.putArray("classes");
+        var queries=List.of("SELECT x.id FROM trips x WHERE x.route_code='A'",
+                "SELECT y.trip_day FROM trips y WHERE y.route_code='B'",
+                "SELECT id FROM trips WHERE trip_day='2021-01-01'");
+        for(int i=0;i<queries.size();i++){
+            String id="F"+i,sql=queries.get(i);
+            add(rows,id,"select field"+i+" from trips where col=?",List.of("70","20","10").get(i),1,sql);
+            samples.putObject(id).put("schema","fixture").put("sha256",HexFormat.of().formatHex(
+                    MessageDigest.getInstance("SHA-256").digest(sql.getBytes(StandardCharsets.UTF_8))));
+        }
+        var cfg=run.resolve("summary-target.json");var file=run.resolve("summary-input.json");
+        M.writeValue(cfg.toFile(),profile);M.writeValue(file.toFile(),input);
+        for(String format:List.of("json","text")){
+            var out=run.resolve("summary."+format);
+            var proc=new ProcessBuilder(Path.of(System.getProperty("java.home"),"bin","java").toString(),"-jar",
+                    "target/mysql-plan-advisor-0.1-SNAPSHOT.jar","workload","--mode","analyze","--soar-index-advice",
+                    "--index-summary","--isolated-readonly","--password-stdin","--target-profile",cfg.toString(),
+                    "--digest",file.toString(),"--format",format).redirectOutput(out.toFile())
+                    .redirectError(run.resolve("summary-"+format+".err").toFile()).start();
+            try{
+                try(var in=proc.getOutputStream()){in.write("fixture-pass\n".getBytes(StandardCharsets.UTF_8));}
+                assertTrue(proc.waitFor(60,TimeUnit.SECONDS));assertEquals(0,proc.exitValue());
+            }finally{if(proc.isAlive())proc.destroyForcibly();}
+            String text=Files.readString(out);
+            assertFalse(text.contains("fixture-pass") || text.contains("2021-01-01"));
+            if(format.equals("text")){
+                assertTrue(text.contains("K1 [NEEDS_TEST]") && text.contains("K2 [EXISTING_PREFIX_COVERS]"));
+                continue;
+            }
+            var report=M.readTree(text);var summary=report.path("indexSummary");
+            assertEquals(2,summary.path("groups").size(),summary::toString);
+            assertEquals(90,summary.at("/groups/0/totalSeconds").asInt());
+            assertEquals(90,summary.at("/needsTestCoverage/secondsPct").asInt());
+            assertEquals(2,summary.at("/groups/0/sources").size());
+            for(var src:summary.at("/groups/0/sources"))
+                assertEquals("ADD_INDEX",report.at(src.path("evidenceRef").asText()).path("type").asText());
+            assertEquals("EXISTING_PREFIX_COVERS",summary.at("/groups/1/status").asText());
+        }
+    }
+
     private static void counterFields(JsonNode m){
         assertEquals("performance_schema.events_statements_history",m.required("counterSource").asText());
         assertEquals("STATEMENT",m.required("counterScope").asText());

@@ -141,7 +141,7 @@ public final class MysqlAdvisor {
                     return boundIndexReview(c,branches,options,evidence);
                 var metadata=MetadataReader.read(c,readTables(branches),evidence!=null);
                 var facts=ColumnResolver.resolve(branches,metadata.columns());
-                var advisor=IndexAdvisor.prepare(facts,metadata,options);
+                var advisor=IndexAdvisor.prepare(facts,metadata,options,evidence!=null);
                 var display=advisor.unionDisplay(c,facts,options);
                 return boundIndexReview(branches,options,metadata,facts,advisor,display,evidence);
             }
@@ -174,7 +174,7 @@ public final class MysqlAdvisor {
         if(options.maxIndexColumns()==0)return new AnalysisReport(List.of(),List.of(),List.of(),List.of("maxIndexColumns=0：未请求索引候选。"));
         var metadata=MetadataReader.read(borrowed,readTables(branches),evidence!=null);
         var facts=ColumnResolver.resolve(branches,metadata.columns());
-        return boundIndexReview(branches,options,metadata,facts,IndexAdvisor.prepare(facts,metadata,options),null,evidence);
+        return boundIndexReview(branches,options,metadata,facts,IndexAdvisor.prepare(facts,metadata,options,evidence!=null),null,evidence);
     }
     private static AnalysisReport boundIndexReview(List<ParsedQuery> branches,AnalyzeOptions options,MetadataReader metadata,
             QueryFacts facts,IndexAdvisor advisor,AnalysisReport.FixedIndexView display,List<IndexEvidence> evidence){
@@ -539,7 +539,7 @@ public final class MysqlAdvisor {
         var warnings=new ArrayList<>(metadata.warnings());
         var candidates=new ArrayList<>(SqlRewriter.candidates(q,facts.blockCount(),matches.ranges(),metadata,warnings));
         for(var m:matches.orToIn())m.candidate(q,metadata,warnings).ifPresent(candidates::add);
-        var advisor=IndexAdvisor.prepare(facts,metadata,options);
+        var advisor=IndexAdvisor.prepare(facts,metadata,options,evidence!=null);
         var physical=advisor.candidates(options,Map.of(),0,evidence);
         return new Assessment(new AnalysisReport(findings,physical,candidates,warnings,advisor.omissions(),advisor.fixedReferences(options,physical)),matches);
     }
