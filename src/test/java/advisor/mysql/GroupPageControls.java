@@ -54,7 +54,7 @@ final class GroupPageControls {
                 var shape=advisor.core.AutomaticShape.Kind.valueOf(test[1]);
                 var prep=new advisor.core.MysqlAdvisor().prepareAutomatic(test[2],advisor.core.AnalyzeOptions.DEFAULT,shape);
                 String name=shape.name().equals("group2")?"g_orders":"p_orders";
-                admin.execute("CREATE TEMPORARY TABLE "+name+" LIKE "+name);
+                admin.execute("CREATE TEMPORARY TABLE "+name+" LIKE "+(name.equals("g_orders")?"g_scale":"p_scale"));
                 assertFalse(prep.extension().confirm(admin.getConnection()));
                 admin.execute("DROP TEMPORARY TABLE "+name);
             }

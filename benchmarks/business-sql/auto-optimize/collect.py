@@ -42,7 +42,7 @@ def check_metrics(side):
         require(median(samples)==side[name+'Median'],name)
 
 
-def verify(opt):
+def verify(opt, *, suppress_empty=False):
     before=opt['baseline']
     check_metrics(before)
     require(opt['counterScope']=='STATEMENT' and opt['warmupRounds']==1,'scope')
@@ -61,7 +61,7 @@ def verify(opt):
         check_metrics(candidate)
         after=candidate['serverMsMedian']
         wins=sum(a['serverMs']<b['serverMs'] for a,b in zip(candidate['rounds'],before['rounds'],strict=True))
-        if (wins>=6 and base-after>=1 and after<=base*.9 and
+        if (not (suppress_empty and opt["resultRows"]==0) and wins>=6 and base-after>=1 and after<=base*.9 and
                 candidate['rowsExaminedMedian']<=before['rowsExaminedMedian']):
             eligible.append((after,candidate['id']))
     eligible.sort()
