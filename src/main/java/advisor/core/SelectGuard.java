@@ -23,7 +23,7 @@ final class SelectGuard {
     private static final String QUOTED_ID="`[A-Za-z_][A-Za-z_0-9]*`";
     private static final Pattern REWRITE_TOKEN=Pattern.compile(QUOTED_ID+"|"+TOKEN.pattern());
     private static final Pattern EXPANDED_COLUMN=Pattern.compile("(?:"+QUOTED_ID+"\\.){1,2}"+QUOTED_ID);
-    private enum Mode { AUTO_SOURCE, STANDARD, INSPECT, NAMED_PROJECTION, STAR, PREDICATE_REWRITE, COMPARISON, GROUP_ALIAS, GROUPED_HAVING, INDEX_HINTS, PARENS }
+    private enum Mode { GROUP_PUSH, AUTO_SOURCE, STANDARD, INSPECT, NAMED_PROJECTION, STAR, PREDICATE_REWRITE, COMPARISON, GROUP_ALIAS, GROUPED_HAVING, INDEX_HINTS, PARENS }
     static List<String> tokens(String s) {return tokens(s,TOKEN);}
     private static List<String> tokens(String s,Pattern tokenizer) {
         var out=new ArrayList<String>(); var m=tokenizer.matcher(s);
@@ -91,6 +91,7 @@ final class SelectGuard {
             throw unsupported();
         return q;
     }
+    static ParsedQuery parseGroupPush(String sql){return parse(sql,true,Mode.GROUP_PUSH);}
     static ParsedQuery parseAutomaticSource(String sql){return parse(sql,true,Mode.AUTO_SOURCE);}
     static ParsedQuery parseOnline(String sql){return parse(sql,true,Mode.STANDARD);}
     // Mixed literal lists are admitted only for this metadata-only review, never execution.
@@ -149,7 +150,7 @@ final class SelectGuard {
                 if(f.getParameters() instanceof ParenthesedExpressionList<?>)operand="("+operand+")";
                 return f.getName()+"("+(f.isDistinct()?"DISTINCT ":"")+operand+")"+alias(i.getAlias());
             }
-            if(mode==Mode.GROUPED_HAVING || requested==Mode.PARENS && p.getHaving()!=null && !(e instanceof Function f && "COUNT".equalsIgnoreCase(f.getName()))){
+            if(mode==Mode.GROUP_PUSH || mode==Mode.GROUPED_HAVING || requested==Mode.PARENS && p.getHaving()!=null && !(e instanceof Function f && "COUNT".equalsIgnoreCase(f.getName()))){
                 String aggregate=GroupedHaving.aggregateProjection(e);
                 if(aggregate!=null)return aggregate+alias(i.getAlias());
             }
@@ -208,7 +209,7 @@ final class SelectGuard {
         if(p.getWhere()!=null){
             var predicateMode=mode==Mode.INSPECT?Mode.STANDARD:mode;
             boolean guarded=mode==Mode.AUTO_SOURCE || mode==Mode.NAMED_PROJECTION || predicateMode==Mode.STANDARD || mode==Mode.INDEX_HINTS || mode==Mode.PREDICATE_REWRITE || mode==Mode.STAR;
-            s+=" WHERE "+(guarded?where(p.getWhere(),requested==Mode.PARENS?requested:predicateMode):expr(p.getWhere(),nested));
+            s+=" WHERE "+(mode==Mode.GROUP_PUSH?expr(p.getWhere(),mode):guarded?where(p.getWhere(),requested==Mode.PARENS?requested:predicateMode):expr(p.getWhere(),nested));
         }
         if(p.getGroupBy()!=null){
             var expressions=p.getGroupBy().getGroupByExpressionList();
@@ -221,7 +222,7 @@ final class SelectGuard {
             }
             s+=" GROUP BY "+String.join(",",names);
         }
-        if((mode==Mode.AUTO_SOURCE || mode==Mode.INDEX_HINTS) && p.getHaving()!=null)s+=" HAVING "+expr(p.getHaving(),mode);
+        if((mode==Mode.GROUP_PUSH || mode==Mode.AUTO_SOURCE || mode==Mode.INDEX_HINTS) && p.getHaving()!=null)s+=" HAVING "+expr(p.getHaving(),mode);
         if(requested==Mode.PARENS && p.getHaving()!=null)s+=" HAVING "+expr(p.getHaving(),Mode.PARENS);
         return s+tail(p,mode);
     }
@@ -369,7 +370,8 @@ final class SelectGuard {
         }
         if(nested==Mode.PARENS && e instanceof NotExpression n && n.getExpression() instanceof ExistsExpression x)
             return "NOT "+expr(x,nested);
-        if(nested==Mode.PARENS && e instanceof Function){
+        if(nested==Mode.GROUP_PUSH && e instanceof LongValue n)return n.getStringValue();
+        if((nested==Mode.GROUP_PUSH || nested==Mode.PARENS) && e instanceof Function){
             String agg=GroupedHaving.aggregateProjection(e);
             if(agg!=null)return agg;
         }

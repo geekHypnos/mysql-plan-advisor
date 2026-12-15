@@ -23,6 +23,12 @@ final class ColumnResolver {
     private final List<QueryFacts.Ref> derivedGroups=new ArrayList<>();
     private final Map<QueryFacts.Owner,Map<String,QueryFacts.Ref>> projected=new IdentityHashMap<>();
     private final Map<QueryFacts.Owner,TableInstance> transparent=new IdentityHashMap<>();
+    private boolean bindHaving;
+    static Map<Column,QueryFacts.Ref> groupBindings(ParsedQuery query){
+        var resolver=new ColumnResolver(Map.of(),true);
+        resolver.bindHaving=true;
+        return resolver.facts(List.of(query)).bindings();
+    }
     private int nextBlock,nextJoin;
     private ColumnResolver(Map<String,Set<String>> schema,boolean sourceOnly){this.schema=schema;this.sourceOnly=sourceOnly;}
     static QueryFacts resolve(ParsedQuery q, Map<String,Set<String>> schema){
@@ -63,6 +69,7 @@ final class ColumnResolver {
         // infer lineage for it; nor for duplicate aliases or expression projections.
         if(star)directAliases.clear();else duplicates.forEach(directAliases::remove);
         predicate(p.getWhere(),scope,true,0,null);
+        if(bindHaving)walk(p.getHaving(),scope);
         if(p.getLimit()!=null){
             Expression offset=p.getOffset()!=null?p.getOffset().getOffset():p.getLimit().getOffset();
             if(offset instanceof LongValue value)pages.add(new QueryFacts.Page(id,value));
