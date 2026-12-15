@@ -385,11 +385,16 @@ public final class MysqlAdvisor {
             this.parsed=parsed;this.options=Objects.requireNonNull(options);this.extension=extension;
         }
         public String explainGenerated(Connection c,String sql)throws SQLException{
-            if(extension!=null && extension.business() && (issuedBusinessSql==null ||
-                    !statement(sql).equals(issuedBusinessSql)))throw SelectGuard.unsupported();
-            var target=SelectGuard.parseForAnalysis(sql);
-            if(!parsed.physicalTables().equals(target.physicalTables()))throw SelectGuard.unsupported();
-            return ExplainReader.read(c,target);
+            try{
+                if(extension!=null && extension.business() && (issuedBusinessSql==null ||
+                        !statement(sql).equals(issuedBusinessSql)))throw SelectGuard.unsupported();
+                var target=SelectGuard.parseForAnalysis(sql);
+                if(!parsed.physicalTables().equals(target.physicalTables()))throw SelectGuard.unsupported();
+                return ExplainReader.read(c,target);
+            }catch(SQLException | RuntimeException failure){
+                issuedBusinessSql=null;
+                throw failure;
+            }
         }
         private static String statement(String sql){return sql.strip().replaceFirst(";$","").stripTrailing();}
         public boolean hasQualifiedTable(){
@@ -407,9 +412,10 @@ public final class MysqlAdvisor {
             if(extension!=null && !extension.confirm(c))throw new IllegalArgumentException(extension.proofFailure());
             String json=ExplainReader.read(c,parsed);
             var md=MetadataReader.read(c,parsed.physicalTables(),parsed.ast().getGroupBy()!=null);
-            var result=assess(parsed,parseExplain(json),options,md);
+            var document=JsonPlanParser.document(json);
+            var result=assess(parsed,JsonPlanParser.fromDocument(document,null),options,md);
             var report=result.report();
-            var alternatives=extension!=null?extension.alternatives(result.matches(),md,validDates):
+            var alternatives=extension!=null?extension.alternatives(result.matches(),md,validDates,document):
                     OptimizationCandidates.generate(parsed,report,result.matches(),md,validDates);
             for(var choice:alternatives.choices())for(var edit:choice.edits()){
                 if(!edit.rule().equals("POSITIVE_EXISTS_SEMIJOIN"))continue;
@@ -424,7 +430,10 @@ public final class MysqlAdvisor {
                 issuedBusinessSql=statement(alternatives.choices().getFirst().sql());
             return new AutomaticAnalysis(new PlannedAnalysis(report,json,md.warnings().size()),alternatives);
         }
-        public PlannedAnalysis inspect(Connection c) throws SQLException{return analyzeWithPlan(c,parsed,options);}
+        public PlannedAnalysis inspect(Connection c) throws SQLException{
+            issuedBusinessSql=null;
+            return analyzeWithPlan(c,parsed,options);
+        }
     }
     public PreparedAnalysis prepareAutomatic(String sql,AnalyzeOptions options,AutomaticShape.Kind family){
         if(family==AutomaticShape.Kind.rows)return prepareAnalysis(sql,options);

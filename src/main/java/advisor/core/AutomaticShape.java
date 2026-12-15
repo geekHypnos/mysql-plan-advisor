@@ -299,6 +299,7 @@ public final class AutomaticShape {
     }
     boolean proven(Map<String,String> ddl){return definitionIssue(ddl)==null;}
     Issue definitionIssue(Map<String,String> ddl){
+        pageProof=null;
         var tables=new HashMap<String,CreateTable>();
         for(var entry:refs.entrySet()){
             String name=entry.getKey(),text=ddl.get(name);
@@ -351,6 +352,11 @@ public final class AutomaticShape {
         };
     }
     OptimizationCandidates alternatives(SqlRules.Matches matches,MetadataReader md,boolean validDates){
+        return alternatives(matches,md,validDates,null);
+    }
+    OptimizationCandidates alternatives(SqlRules.Matches matches,MetadataReader md,boolean validDates,
+                                        com.fasterxml.jackson.databind.JsonNode plan){
+        if(compositePage!=null)return compositePage.alternatives(pageProof,plan);
         if(kind==Kind.exists)return choice(rule,generated,query.extent(query.ast().getWhere()),edges.getFirst().from().owner().block(),requirement);
         if(generated!=null)return choice(rule,generated,new Evidence.Span(0,query.sql().length()),0,requirement);
         var warnings=new ArrayList<String>();
