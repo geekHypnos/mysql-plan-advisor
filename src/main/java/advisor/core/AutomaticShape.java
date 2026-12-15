@@ -11,10 +11,14 @@ import static advisor.core.SelectGuard.*;
 
 /** Opt-in families. Source tokens must match the guard rendering before any connection is opened. */
 public final class AutomaticShape {
-    public enum Kind { rows,group,join,semi,page,join3,self,outer,exists;
-        public boolean business(){return this==join3 || this==self || this==outer || this==exists;}
+    public enum Kind { rows,group,join,semi,page,join3,self,outer,exists,page2;
+        public boolean business(){return this==join3 || this==self || this==outer || this==exists || this==page2;}
     }
     public enum Issue {
+        PAGE_LIMIT_OUT_OF_RANGE("只比较 LIMIT offset,size，偏移量 1000–10000000，页长 1–10000。"),
+        PAGE_FILTER_UNSUPPORTED("复合分页暂不支持过滤条件。"),
+        ORDER_NOT_TOTAL("请用 2–4 个不同的排序列覆盖一个完整的主键或唯一键。"),
+        ORDER_DOMAIN_UNPROVEN("排序列须为已确认非空的整数。"),
         ALIAS_NOT_VISIBLE("ON 只能引用当前可见且不冲突的表别名。"),
         COLUMN_NOT_BOUND("请用明确表别名限定直接列，并核对列名和有界类型。"),
         KEY_DOMAIN_MISMATCH("每条连接边的两列必须为同类型、同符号的整数。"),
@@ -28,7 +32,7 @@ public final class AutomaticShape {
     }
     public static final class Invalid extends IllegalArgumentException {
         private final Issue issue;
-        private Invalid(Issue issue){super(issue.advice());this.issue=issue;}
+        Invalid(Issue issue){super(issue.advice());this.issue=issue;}
         public String detailCode(){return issue.name();}
     }
     private record Edge(QueryFacts.Ref from,QueryFacts.Ref to){}
@@ -38,6 +42,9 @@ public final class AutomaticShape {
     private final Kind kind;
     private final Map<String,Set<String>> refs=new LinkedHashMap<>();
     private final Table left;
+    private final CompositePage compositePage;
+    private CompositePage.Proof pageProof;
+    CompositePage compositePage(){return compositePage;}
     private Table right,dateOwner;
     private String key,innerKey,date,count;
     private boolean year;
@@ -46,6 +53,12 @@ public final class AutomaticShape {
     private AutomaticShape(Kind kind,ParsedQuery query){
         this.kind=kind;this.query=query;
         var q=query.ast();
+        compositePage=kind==Kind.page2?CompositePage.match(query):null;
+        if(compositePage!=null){
+            left=table(q,true);
+            refs.get(table()).addAll(compositePage.projection());
+            return;
+        }
         boolean businessJoin=kind==Kind.join3 || kind==Kind.self || kind==Kind.outer;
         left=table(q,kind==Kind.join||kind==Kind.semi||businessJoin||kind==Kind.exists);
         require(q.getSelectItems().size()<=8 && q.getOffset()==null);
@@ -65,7 +78,7 @@ public final class AutomaticShape {
     static AutomaticShape parse(Kind kind,String sql){
         try{
             require(sql!=null && sql.length()<=10000 && tokens(sql).size()<=512);
-            return new AutomaticShape(kind,parseAutomaticSource(sql));
+            return new AutomaticShape(kind,kind==Kind.page2?parsePageSource(sql):parseAutomaticSource(sql));
         }
         catch(Invalid | UnboundParameterException direct){throw direct;}
         catch(IllegalArgumentException outside){
@@ -78,7 +91,7 @@ public final class AutomaticShape {
     public String dateTable(){return dateOwner==null?null:dateOwner.getName();}
     public String dateColumn(){return date;}
     boolean business(){return kind.business();}
-    public boolean ordered(){return kind==Kind.page;}
+    public boolean ordered(){return kind==Kind.page || kind==Kind.page2;}
     private static void require(boolean ok){if(!ok)throw unsupported();}
     private Table table(PlainSelect p,boolean alias){
         require(p.getFromItem() instanceof Table);
@@ -293,6 +306,10 @@ public final class AutomaticShape {
             tables.put(name,(CreateTable)OfflineInput.mutation(text));
         }
         var main=tables.get(table());
+        if(compositePage!=null){
+            try{pageProof=compositePage.prove(main);return null;}
+            catch(Invalid invalid){return invalid.issue;}
+        }
         for(var edge:edges){
             var domain=domain(tables,edge.from());
             if(domain==null || !domain.equals(domain(tables,edge.to())))return Issue.KEY_DOMAIN_MISMATCH;
@@ -327,6 +344,7 @@ public final class AutomaticShape {
     public String proofFailure(){
         return switch(kind){
             case join3,self,outer,exists -> "请核对持久 InnoDB 表、限定列、同类型同符号整数连接键和 DATETIME 日期列。";
+            case page2 -> "未确认有界投影及覆盖完整唯一键的非空整数全序。";
             case page -> "未确认有界投影及非空整数单列唯一排序键；游标方案需客户端传入上页键。";
             case group -> "未确认持久表、整数分组键、COUNT 列非空或日期列类型。";
             default -> "未确认两张持久 InnoDB 表、有界投影、两侧整数连接键或日期类型。";

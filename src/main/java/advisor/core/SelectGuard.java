@@ -23,7 +23,7 @@ final class SelectGuard {
     private static final String QUOTED_ID="`[A-Za-z_][A-Za-z_0-9]*`";
     private static final Pattern REWRITE_TOKEN=Pattern.compile(QUOTED_ID+"|"+TOKEN.pattern());
     private static final Pattern EXPANDED_COLUMN=Pattern.compile("(?:"+QUOTED_ID+"\\.){1,2}"+QUOTED_ID);
-    private enum Mode { AUTO_SOURCE, STANDARD, INSPECT, NAMED_PROJECTION, STAR, PREDICATE_REWRITE, COMPARISON, GROUP_ALIAS, GROUPED_HAVING, INDEX_HINTS, PARENS }
+    private enum Mode { PAGE_SOURCE, AUTO_SOURCE, STANDARD, INSPECT, NAMED_PROJECTION, STAR, PREDICATE_REWRITE, COMPARISON, GROUP_ALIAS, GROUPED_HAVING, INDEX_HINTS, PARENS }
     static List<String> tokens(String s) {return tokens(s,TOKEN);}
     private static List<String> tokens(String s,Pattern tokenizer) {
         var out=new ArrayList<String>(); var m=tokenizer.matcher(s);
@@ -91,6 +91,7 @@ final class SelectGuard {
             throw unsupported();
         return q;
     }
+    static ParsedQuery parsePageSource(String sql){return parse(sql,true,Mode.PAGE_SOURCE);}
     static ParsedQuery parseAutomaticSource(String sql){return parse(sql,true,Mode.AUTO_SOURCE);}
     static ParsedQuery parseOnline(String sql){return parse(sql,true,Mode.STANDARD);}
     // Mixed literal lists are admitted only for this metadata-only review, never execution.
@@ -233,8 +234,8 @@ final class SelectGuard {
         }).collect(joining(","));
         if(p.getLimit()!=null){
             var l=p.getLimit();
-            s+=" LIMIT "+(l.getOffset()==null?"":integer(l.getOffset())+",")+integer(l.getRowCount());
-            if(p.getOffset()!=null)s+=" OFFSET "+integer(p.getOffset().getOffset());
+            s+=" LIMIT "+(l.getOffset()==null?"":integer(l.getOffset(),mode)+",")+integer(l.getRowCount(),mode);
+            if(p.getOffset()!=null)s+=" OFFSET "+integer(p.getOffset().getOffset(),mode);
         }
         return s;
     }
@@ -301,7 +302,12 @@ final class SelectGuard {
         }
         return new ReadShape(text+tail(set,mode),wildcard?-1:known);
     }
-    private static String integer(Expression e){if(e instanceof LongValue l && l.getValue()>=0)return expr(e);throw unsupported();}
+    private static String integer(Expression e,Mode mode){
+        if(!(e instanceof LongValue l))throw unsupported();
+        if(mode==Mode.PAGE_SOURCE && l.toString().matches("[0-9]+"))return l.toString();
+        if(l.getValue()>=0)return expr(e);
+        throw unsupported();
+    }
     private static String from(FromItem f,Mode nested){
         String s=switch(f){
             case Table t -> (t.getSchemaName()==null?"":id(t.getSchemaName())+".")+id(t.getName());
