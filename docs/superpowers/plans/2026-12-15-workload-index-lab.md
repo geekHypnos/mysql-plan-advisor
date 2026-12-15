@@ -18,10 +18,12 @@
 
 ### T11a 核心保留一次覆盖判断的证据（P0）
 
-- [ ] 先用 IndexGroupNamingTest 记录原单模板输出与 JDBC 序列。新增 core/IndexCoverageEvidenceTest.java，覆盖 IndexAdvisor 普通访问和 derivedLookups 两个过滤点。断言被覆盖候选虽不进入旧建议列表，仍留下来源、用途、覆盖原因。测同键过滤与排序不同结论、等值前导列、整体逆向扫描、混合方向、截断前缀及不可信绑定。
-- [ ] 修改 core/IndexAdvisor.java，在已有 covers 和 coveredOrder 判定处按需保留证据；通过现有分析路径传递给汇总，按来源保留用途。禁止将 ExistingIndexReport.coveredByProposed 反向套用。无证据则标缺口，保持旧 SDK 构造和默认 JSON 兼容。
-- [ ] 核对核心证据在建议被过滤时仍可达；未开启时不构建汇总，不增加 SQL 解析、字典请求或额外连接。
-- [ ] 验证：./mvnw -o -Dtest=IndexCoverageEvidenceTest,IndexGroupNamingTest,WorkloadSchemaIndexesTest test。提交 T11a。
+- [x] 先用 IndexGroupNamingTest 记录原单模板输出与 JDBC 序列。新增 core/IndexCoverageEvidenceTest.java，覆盖 IndexAdvisor 普通访问和 derivedLookups 两个过滤点。断言被覆盖候选虽不进入旧建议列表，仍留下来源、用途、覆盖原因。测同键过滤与排序不同结论、等值前导列、整体逆向扫描、混合方向、截断前缀及不可信绑定。
+- [x] 修改 core/IndexAdvisor.java，在已有 covers 和 coveredOrder 判定处按需保留证据；通过现有分析路径传递给汇总，按来源保留用途。禁止将 ExistingIndexReport.coveredByProposed 反向套用。无证据则标缺口，保持旧 SDK 构造和默认 JSON 兼容。
+- [x] 核对核心证据在建议被过滤时仍可达；未开启时不构建汇总，不增加 SQL 解析、字典请求或额外连接。
+- [x] 验证：./mvnw -o -Dtest=IndexCoverageEvidenceTest,IndexGroupNamingTest,WorkloadSchemaIndexesTest test。提交 T11a。
+
+T11a 本地验证：IndexCoverageEvidenceTest、IndexGroupNamingTest、WorkloadSchemaIndexesTest、RecursiveIndexPolicyTest、WorkloadOnlineCliTest 共 63 项通过。
 
 ### T11b 纯归并、排名与 CLI（P0）
 

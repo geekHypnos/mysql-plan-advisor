@@ -1,6 +1,7 @@
 package advisor.core;
 
 import java.sql.*;
+import advisor.internal.IndexEvidence;
 import java.util.*;
 import net.sf.jsqlparser.util.TablesNamesFinder;
 
@@ -94,6 +95,9 @@ public final class MysqlAdvisor {
     @FunctionalInterface public interface PreparedIndexRead {
         AnalysisReport inspect(Connection c);
         default AnalysisReport inspectForWorkload(Connection c)throws SQLException{return inspect(c);}
+        default AnalysisReport inspectForWorkload(Connection c,List<IndexEvidence> evidence)throws SQLException{
+            return inspectForWorkload(c);
+        }
         /** True if admission specifically forbids upgrading metadata review to a row sample. */
         default boolean catalogOnly(){return false;}
     }
@@ -106,7 +110,12 @@ public final class MysqlAdvisor {
         // Includes the destination even when it contributes no read-side columns.
         Set<String> all=new TablesNamesFinder().getTables(OfflineInput.single(JoinedWritePreview.normalizeUsingDelete(sql)));
         if(all.stream().anyMatch(name->name.contains(".")))throw new IllegalArgumentException("不重定向写语句中的限定表。");
-        return c->boundIndexReview(c,branches,options);
+        return new PreparedIndexRead(){
+            public AnalysisReport inspect(Connection c){return boundIndexReview(c,branches,options);}
+            public AnalysisReport inspectForWorkload(Connection c,List<IndexEvidence> evidence){
+                return boundIndexReview(c,branches,options,evidence);
+            }
+        };
     }
     public static final class DoubleQuoteModeRequired extends IllegalArgumentException {
         DoubleQuoteModeRequired(){super("需要独立确认双引号在来源会话中的含义。");}
@@ -125,13 +134,16 @@ public final class MysqlAdvisor {
         return new PreparedIndexRead(){
             public AnalysisReport inspect(Connection c){return boundIndexReview(c,branches,options);}
             public AnalysisReport inspectForWorkload(Connection c)throws SQLException{
+                return inspectForWorkload(c,null);
+            }
+            public AnalysisReport inspectForWorkload(Connection c,List<IndexEvidence> evidence)throws SQLException{
                 if(onlyCatalog || !options.fixedSortPolicy() || branches.size()<2 || options.maxIndexColumns()==0)
-                    return inspect(c);
-                var metadata=MetadataReader.read(c,readTables(branches),false);
+                    return boundIndexReview(c,branches,options,evidence);
+                var metadata=MetadataReader.read(c,readTables(branches),evidence!=null);
                 var facts=ColumnResolver.resolve(branches,metadata.columns());
                 var advisor=IndexAdvisor.prepare(facts,metadata,options);
                 var display=advisor.unionDisplay(c,facts,options);
-                return boundIndexReview(branches,options,metadata,facts,advisor,display);
+                return boundIndexReview(branches,options,metadata,facts,advisor,display,evidence);
             }
             public boolean catalogOnly(){return onlyCatalog;}
         };
@@ -155,21 +167,24 @@ public final class MysqlAdvisor {
         return boundIndexReview(borrowed,SelectGuard.parseForIndexHints(sql,true),options);
     }
     private static AnalysisReport boundIndexReview(Connection borrowed,List<ParsedQuery> branches,AnalyzeOptions options){
+        return boundIndexReview(borrowed,branches,options,null);
+    }
+    private static AnalysisReport boundIndexReview(Connection borrowed,List<ParsedQuery> branches,AnalyzeOptions options,List<IndexEvidence> evidence){
         Objects.requireNonNull(borrowed);Objects.requireNonNull(options);
         if(options.maxIndexColumns()==0)return new AnalysisReport(List.of(),List.of(),List.of(),List.of("maxIndexColumns=0：未请求索引候选。"));
-        var metadata=MetadataReader.read(borrowed,readTables(branches),false);
+        var metadata=MetadataReader.read(borrowed,readTables(branches),evidence!=null);
         var facts=ColumnResolver.resolve(branches,metadata.columns());
-        return boundIndexReview(branches,options,metadata,facts,IndexAdvisor.prepare(facts,metadata,options),null);
+        return boundIndexReview(branches,options,metadata,facts,IndexAdvisor.prepare(facts,metadata,options),null,evidence);
     }
     private static AnalysisReport boundIndexReview(List<ParsedQuery> branches,AnalyzeOptions options,MetadataReader metadata,
-            QueryFacts facts,IndexAdvisor advisor,AnalysisReport.FixedIndexView display){
+            QueryFacts facts,IndexAdvisor advisor,AnalysisReport.FixedIndexView display,List<IndexEvidence> evidence){
         var keys=new ArrayList<Finding>();
         var defs=metadata.boundColumns(facts);
         ComparisonReview.inspectUsing(facts,metadata,keys);
         for(var predicate:facts.predicates())ComparisonReview.inspect(predicate,defs,keys,ComparisonReview.Mode.LITERAL_FAMILIES);
         for(var q:branches)if(q.ast().getGroupBy()!=null || q.ast().getOrderByElements()!=null)
             keys.addAll(SqlRules.fixedKeys(q,branches.size()==1?facts:ColumnResolver.resolve(List.of(q),metadata.columns()),metadata));
-        var physical=advisor.candidates(options,Map.of(),0);
+        var physical=advisor.candidates(options,Map.of(),0,evidence);
         return new AnalysisReport(keys,physical,List.of(),metadata.warnings(),advisor.omissions(),
                 display!=null?display:advisor.fixedReferences(options,physical));
     }
@@ -439,8 +454,11 @@ public final class MysqlAdvisor {
             return new AutomaticAnalysis(new PlannedAnalysis(report,json,md.warnings().size()),alternatives);
         }
         public PlannedAnalysis inspect(Connection c) throws SQLException{
+            return inspect(c,null);
+        }
+        public PlannedAnalysis inspect(Connection c,List<IndexEvidence> evidence)throws SQLException{
             issuedBusinessSql=null;
-            return analyzeWithPlan(c,parsed,options);
+            return analyzeWithPlan(c,parsed,options,evidence);
         }
     }
     public PreparedAnalysis prepareAutomatic(String sql,AnalyzeOptions options,AutomaticShape.Kind family){
@@ -496,30 +514,33 @@ public final class MysqlAdvisor {
     }
     private AnalysisReport analyze(Connection c,ParsedQuery q,AnalyzeOptions options) throws SQLException {
         Objects.requireNonNull(options);
-        return analyzeWithPlan(c,q,options).report();
+        return analyzeWithPlan(c,q,options,null).report();
     }
-    private PlannedAnalysis analyzeWithPlan(Connection c,ParsedQuery q,AnalyzeOptions options)throws SQLException{
+    private PlannedAnalysis analyzeWithPlan(Connection c,ParsedQuery q,AnalyzeOptions options,List<IndexEvidence> evidence)throws SQLException{
         String json=ExplainReader.read(c,q);
         var plan=parseExplain(json);
-        var metadata=MetadataReader.read(c,q.physicalTables(),q.ast().getGroupBy()!=null);
-        return new PlannedAnalysis(report(q,plan,options,metadata),json,metadata.warnings().size());
+        var metadata=MetadataReader.read(c,q.physicalTables(),evidence!=null || q.ast().getGroupBy()!=null);
+        return new PlannedAnalysis(assess(q,plan,options,metadata,evidence).report(),json,metadata.warnings().size());
     }
     record Assessment(AnalysisReport report,SqlRules.Matches matches){}
     static AnalysisReport report(ParsedQuery q,ExplainPlan plan,AnalyzeOptions options,MetadataReader metadata){
         return assess(q,plan,options,metadata).report();
     }
     static Assessment assess(ParsedQuery q,ExplainPlan plan,AnalyzeOptions options,MetadataReader metadata){
+        return assess(q,plan,options,metadata,null);
+    }
+    private static Assessment assess(ParsedQuery q,ExplainPlan plan,AnalyzeOptions options,MetadataReader metadata,List<IndexEvidence> evidence){
         var facts=ColumnResolver.resolve(q,metadata.columns());
         var findings=new ArrayList<>(StaticRules.run(plan,options,facts.blockCount()==1?q:null));
         var matches=SqlRules.run(q,facts,options,metadata);
         findings.addAll(matches.findings());
-        if(facts.blockCount()==1 && !metadata.definitions().isEmpty())
+        if(facts.blockCount()==1 && !metadata.definitions().isEmpty() && (evidence==null || q.ast().getGroupBy()!=null))
             findings.addAll(GroupAliasReview.review(q,metadata.definitions()::get));
         var warnings=new ArrayList<>(metadata.warnings());
         var candidates=new ArrayList<>(SqlRewriter.candidates(q,facts.blockCount(),matches.ranges(),metadata,warnings));
         for(var m:matches.orToIn())m.candidate(q,metadata,warnings).ifPresent(candidates::add);
         var advisor=IndexAdvisor.prepare(facts,metadata,options);
-        var physical=advisor.candidates(options,Map.of(),0);
+        var physical=advisor.candidates(options,Map.of(),0,evidence);
         return new Assessment(new AnalysisReport(findings,physical,candidates,warnings,advisor.omissions(),advisor.fixedReferences(options,physical)),matches);
     }
 }

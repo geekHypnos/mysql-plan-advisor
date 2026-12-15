@@ -1,6 +1,7 @@
 package advisor.core;
 
 import java.util.*;
+import advisor.internal.IndexEvidence;
 import net.sf.jsqlparser.expression.*;
 import net.sf.jsqlparser.expression.operators.relational.*;
 import net.sf.jsqlparser.schema.Column;
@@ -295,7 +296,12 @@ final class IndexAdvisor {
         return result;
     }
     List<IndexCandidate> candidates(AnalyzeOptions options,Map<String,Map<String,Double>> scores,double minPercent){
+        return candidates(options,scores,minPercent,null);
+    }
+    List<IndexCandidate> candidates(AnalyzeOptions options,Map<String,Map<String,Double>> scores,double minPercent,
+                                    List<IndexEvidence> evidence){
         if(options.maxIndexColumns()==0)return List.of();
+        var observed=evidence==null?null:new ArrayList<IndexEvidence>();
         record Definition(String table,List<String> columns,Map<String,Integer> prefixLengths){}
         var definitions=new LinkedHashMap<Definition,IndexCandidate>();
         var sources=new HashMap<Definition,List<IndexCandidate.Source>>();
@@ -322,7 +328,19 @@ final class IndexAdvisor {
             var candidate=fit(owner.table(),ordered,options);
             if(candidate==null)return;
             var ordering=access.joinId==0?coveredOrder(owner,candidate):Set.<String>of();
-            if(metadata.indexes().get(owner.table()).stream().anyMatch(k->covers(k,candidate,ordering)))return;
+            boolean covered=metadata.indexes().get(owner.table()).stream().anyMatch(k->covers(k,candidate,ordering));
+            if(evidence!=null){
+                var uses=new TreeSet<String>();
+                if(access.joinId!=0)uses.add("JOIN");
+                for(String col:candidate.columns()){
+                    var role=ordered.get(col);
+                    if(role==Role.GROUP_OR_ORDER)
+                        uses.add(sortKeys.getOrDefault(owner,Set.of()).contains(col)?"ORDER":"GROUP");
+                    else if(access.joinId==0 || selfKeys.containsKey(access))uses.add(role.name());
+                }
+                observe(observed,candidate,owner,uses,covered);
+            }
+            if(covered)return;
             var key=new Definition(candidate.table(),candidate.columns(),candidate.prefixLengths());
             definitions.putIfAbsent(key,candidate);
             var refs=sources.computeIfAbsent(key,k->new ArrayList<>());
@@ -336,7 +354,10 @@ final class IndexAdvisor {
             var score=scores.getOrDefault(owner.table(),Map.of()).get(col.name);
             if(score!=null && score<minPercent)continue;
             var candidate=fit(owner.table(),Map.of(col.name,Role.EQUALITY),options);
-            if(candidate==null || metadata.indexes().get(owner.table()).stream().anyMatch(k->covers(k,candidate,Set.of())))continue;
+            if(candidate==null)continue;
+            boolean covered=metadata.indexes().get(owner.table()).stream().anyMatch(k->covers(k,candidate,Set.of()));
+            if(evidence!=null)observe(observed,candidate,owner,Set.of("JOIN"),covered);
+            if(covered)continue;
             var key=new Definition(candidate.table(),candidate.columns(),candidate.prefixLengths());
             definitions.putIfAbsent(key,candidate);
             var source=new IndexCandidate.Source(owner.block(),owner.alias());
@@ -344,11 +365,27 @@ final class IndexAdvisor {
             if(!refs.contains(source))refs.add(source);
         }
         long independent=derivedLookups.size()+buckets.keySet().stream().filter(a->a.joinId!=0).count();
-        return definitions.entrySet().stream().map(e->{
+        var result=definitions.entrySet().stream().map(e->{
             var c=e.getValue();
             return new IndexCandidate(c.table(),c.columns(),c.reason(),c.validation(),c.prefixLengths(),sources.get(e.getKey()));
         }).sorted(Comparator.comparing(IndexCandidate::table).thenComparing(c->String.join(",",c.columns())))
             .limit(MAX_CANDIDATES+Math.min(MAX_CANDIDATES,independent)).toList();
+        if(observed!=null)observed.stream().filter(e->e.status().equals("EXISTING_PREFIX_COVERS") ||
+                result.stream().anyMatch(k->k.table().equals(e.table()) && k.columns().equals(e.columns()) &&
+                        k.prefixLengths().equals(e.prefixes()))).forEach(evidence::add);
+        return result;
+    }
+    private void observe(List<IndexEvidence> out,IndexCandidate candidate,QueryFacts.Owner owner,
+                         Set<String> uses,boolean covered){
+        String table=owner.table();
+        String ddl=metadata.definitions().get(table);
+        boolean uncertain=ddl==null || !metadata.warnings().isEmpty() ||
+                !covered && (ddl.contains("INVISIBLE") || metadata.indexes().get(table).stream().anyMatch(key->
+                    !key.isEmpty() && (key.getFirst().name()==null || candidate.columns().getFirst().equals(key.getFirst().name()))
+                    && key.stream().anyMatch(p->p.name()==null || p.prefix()!=null || !("A".equals(p.direction()) || "D".equals(p.direction())))));
+        String status=uncertain?"COVERAGE_UNPROVEN":covered?"EXISTING_PREFIX_COVERS":"NEEDS_TEST";
+        out.add(new IndexEvidence(table,candidate.columns(),candidate.prefixLengths(),
+                new IndexCandidate.Source(owner.block(),owner.alias()),uses,status,ddl));
     }
     // Stable ties; an unmeasured column keeps its original slot, never a made-up score.
     private static List<String> ranked(List<String> cols,Role role,Map<String,Double> counts){
