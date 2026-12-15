@@ -41,11 +41,24 @@ final class GroupPageControls {
             for(String sql:Files.readAllLines(SCHEMA))admin.execute(sql);
             admin.execute("CREATE USER 'labreader'@'%' IDENTIFIED BY 'fixture-pass'");
             admin.execute("GRANT SELECT ON lab05.* TO 'labreader'@'%'");
+            for(String user:List.of("nocounters","denied")){
+                admin.execute("CREATE USER '"+user+"'@'%' IDENTIFIED BY 'fixture-pass'");
+                admin.execute("GRANT SELECT ON lab05."+(user.equals("denied")?"digits":"*")+" TO '"+user+"'@'%'");
+            }
             for(String table:List.of("threads","events_statements_history"))
                 admin.execute("GRANT SELECT ON performance_schema."+table+" TO 'labreader'@'%'");
             try(var c=DriverManager.getConnection(url,"labreader","fixture-pass");var reader=c.createStatement()){
                 for(String kind:List.of("group2","page2"))matrix(kind,reader);
             }
+            for(String[] test:List.of(cases.getFirst(),cases.stream().filter(c->c[0].equals("offset1000")).findFirst().orElseThrow())){
+                var shape=advisor.core.AutomaticShape.Kind.valueOf(test[1]);
+                var prep=new advisor.core.MysqlAdvisor().prepareAutomatic(test[2],advisor.core.AnalyzeOptions.DEFAULT,shape);
+                String name=shape.name().equals("group2")?"g_orders":"p_orders";
+                admin.execute("CREATE TEMPORARY TABLE "+name+" LIKE "+name);
+                assertFalse(prep.extension().confirm(admin.getConnection()));
+                admin.execute("DROP TEMPORARY TABLE "+name);
+            }
+            meta.put("shadowRejected",true);
             meta.set("results",M.valueToTree(results));
             M.writeValue(run.resolve("meta.json").toFile(),meta);
         }finally{admin.execute("USE fixture");}
@@ -118,6 +131,17 @@ final class GroupPageControls {
         }
         var second=group.stream().filter(v->v[0].equals(page?"offset1020":"selective")).findFirst().orElseThrow()[2];
         if(!page)second=group.getFirst()[2].replace("=7","=8");
+        if(old!=null){
+            var legacy=new ArrayList<>(args);legacy.set(legacy.size()-1,group.getFirst()[5]);
+            var secondDigest=run.resolve(kind+"-second.json");
+            var secondInput=M.createObjectNode();
+            add(secondInput.putArray("classes"),"A0",second.replaceAll("[0-9]+","?"),"1",1,second);
+            var next=profile.deepCopy();
+            next.withObjectProperty("samples").withObjectProperty("A0").put("sha256",hash(second));
+            M.writeValue(cfg.toFile(),next);M.writeValue(secondDigest.toFile(),secondInput);
+            legacy.set(legacy.indexOf(digest.toString()),secondDigest.toString());
+            packaged(old,run,kind+"-second-old",0,legacy.toArray(String[]::new));
+        }
         proofs.withObjectProperty("A0").put("secondSha256",hash(second));
         M.writeValue(cfg.toFile(),profile);
         var replay=M.createObjectNode().put("version",1);
@@ -127,5 +151,14 @@ final class GroupPageControls {
         args.addAll(List.of("--replay-file",rf.toString(),"--include-sql","--private-report",run.resolve(kind+"-replay-private.json").toString()));
         var result=cli(run,kind+"-replay",0,args.toArray(String[]::new));
         assertEquals(36,result.at("/replayBudget/businessExecutions").asInt(-1),()->result.at("/items/0/replay/status").asText());
+        args.subList(args.indexOf("--include-sql"),args.size()).clear();
+        for(String user:List.of("nocounters","denied")){
+            profile.put("user",user);M.writeValue(cfg.toFile(),profile);
+            var bad=cli(run,kind+"-"+user,0,args.toArray(String[]::new));
+            assertEquals("INCONCLUSIVE",bad.at("/items/0/replay/status").asText());
+            assertEquals(user.equals("denied")?0:36,bad.at("/replayBudget/businessExecutions").asInt(-1));
+            assertEquals(0,bad.at("/replayBudget/completedSamples").asInt(-1));
+        }
+        profile.put("user","labreader");M.writeValue(cfg.toFile(),profile);
     }
 }
