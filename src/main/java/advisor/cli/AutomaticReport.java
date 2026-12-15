@@ -182,10 +182,14 @@ final class AutomaticReport {
     }
     private static ObjectNode publicStage(JsonNode source){
         var result=fields(source,"status","reasonCode","detailCode");
-        var detail=result.path("detailCode").asText();
+        var detail=result.path("detailCode").asText(result.path("reasonCode").asText());
         for(var issue:AutomaticShape.Issue.values())if(issue.name().equals(detail))
             return result.put("explanation",issue.advice());
         return result.put("explanation",switch(source.path("reasonCode").asText()){
+            case "ALREADY_COVERED"->"原计划已用覆盖索引按序取页，不再额外回表。";
+            case "COUNTERS_PERMISSION_DENIED"->"无法读取语句计数，保留结果对照但不推荐。";
+            case "RESULT_WARNING"->"查询产生警告，已停止本次比较。";
+            case "RESULT_BUDGET_EXCEEDED"->"结果超过行数或字节上限，不比较截断数据。";
             case "MEASURED"->"当前快照下结果一致，计数完整。";
             case "EMPTY_RESULT"->"两侧结果均为空，不推断收益。";
             case "RESULT_MISMATCH"->"候选改变结果，不可采用。";
@@ -215,7 +219,8 @@ final class AutomaticReport {
         var candidates=opt.putArray("candidates");
         for(var c:raw.path("candidates"))candidates.add(side(c));
         var skips=opt.putArray("skips");
-        for(var skip:raw.path("skips"))skips.add(located(skip,"rule","reasonCode"));
+        for(var skip:raw.path("skips"))skips.add(located(skip,"rule","reasonCode")
+                .put("reason",publicStage(skip).path("explanation").asText()));
         if(raw.has("order")){
             var order=opt.putArray("order");
             for(var round:raw.get("order")){

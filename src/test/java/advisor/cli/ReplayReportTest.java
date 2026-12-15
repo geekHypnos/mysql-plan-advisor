@@ -41,6 +41,15 @@ class ReplayReportTest {
         partial.putObject("verification").put("reasonCode","RESULT_MISMATCH");
         assertEquals("RESULT_MISMATCH",decision(regression,partial));
     }
+    @Test void publicFindingsExplainSkipsWithoutCopyingFreeText(){
+        for(String code:List.of("ALREADY_COVERED","GROUP_FILTER_CONFLICT","GROUP_FILTER_REDUNDANT","COUNTERS_PERMISSION_DENIED")){
+            var item=JSON.createObjectNode();
+            item.putObject("verification").put("reasonCode",code).put("explanation","sentinel");
+            var view=AutomaticReport.publicSample(item);
+            assertFalse(view.toString().contains("sentinel"));
+            assertFalse(view.at("/verification/explanation").asText().contains("原因码"),code);
+        }
+    }
     @Test void noNestedSecrets()throws Exception{
         var gain=trial(10,5,0,1,1);
         gain.putObject("_private").put("sourceSql","sentinel");
