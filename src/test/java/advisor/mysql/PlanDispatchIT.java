@@ -270,7 +270,13 @@ class PlanDispatchIT {
 
     private static List<String> statements(Statement s,String sql,boolean enabled,boolean session)throws SQLException{
         var events=new ArrayList<String>();var threads=new HashSet<Long>();
-        try(var r=s.executeQuery("SELECT thread_id,argument FROM mysql.general_log WHERE command_type IN ('Query','Execute') AND user_host LIKE 'reader%' ORDER BY event_time")){
+        // This isolated, truncated CSV is an append log. Scan the stopped log sequentially:
+        // event_time is wall time and can go backwards in a VM or tie for adjacent requests.
+        try(var table=s.executeQuery("SELECT ENGINE FROM information_schema.tables WHERE table_schema='mysql' AND table_name='general_log'")){
+            assertTrue(table.next());
+            assertEquals("CSV",table.getString(1));
+        }
+        try(var r=s.executeQuery("SELECT thread_id,argument FROM mysql.general_log WHERE command_type IN ('Query','Execute') AND user_host LIKE 'reader%'")){
             boolean adjacent=false;
             while(r.next()){
                 String q=r.getString(2).strip();
