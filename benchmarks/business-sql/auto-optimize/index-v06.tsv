@@ -1,0 +1,16 @@
+id	shape	fixture	seed	expectedKeyParts	expectedCells	expectedReason	writeTracks	origin
+0	rows	orders	dates-50000	orders.created_at:orders	ABCD	-	insert,update	synthetic
+201	join	tickets	seed-1000	tickets.b:y	AC	NO_SAFE_REWRITE	-	synthetic
+202	join	tickets	seed-1000	tickets.a:x	AC	NO_SAFE_REWRITE	-	synthetic
+203	join	tickets	seed-1000	tickets.b:y	AC	NO_SAFE_REWRITE	-	synthetic
+204	join	tickets	seed-1000	tickets.a:x	AC	NO_SAFE_REWRITE	-	synthetic
+205	join	tickets	seed-1000	tickets.a:y	AC	NO_SAFE_REWRITE	-	synthetic
+206	join	tickets	seed-1000	tickets.a:y	AC	NO_SAFE_REWRITE	-	synthetic
+207	join	tickets	seed-1000	tickets.b:y tickets.c:x	AC	NO_SAFE_REWRITE	-	synthetic
+208	join	tickets	seed-1000	tickets.a:y tickets.b:y tickets.c:x	AC	NO_SAFE_REWRITE	-	synthetic
+209	join	tickets	seed-1000	tickets.b_a:y	AC	NO_SAFE_REWRITE	-	synthetic
+210	join	tickets	seed-1000	tickets.a_c:x tickets.b_a:y	AC	NO_SAFE_REWRITE	-	synthetic
+211	join	covered	seed-1000	covered.b:y	AC	NO_SAFE_REWRITE	-	synthetic
+212	join	tickets,peers	seed-1000	peers.c:p tickets.b:y tickets.c:x	AC	NO_SAFE_REWRITE	-	synthetic
+213	covered	covered	seed-1000	-	A	EXISTING_PREFIX_COVERS	-	synthetic
+214	group2	g_scale	skew-100000	g_scale.tenant_id:o	ABCD	-	insert,update,control	synthetic

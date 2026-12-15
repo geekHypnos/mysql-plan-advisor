@@ -158,7 +158,7 @@ final class AutomaticComparison {
     private static String statement(String sql){return sql.strip().replaceFirst(";$","").stripTrailing();}
 
     // Identifiers have already passed SelectGuard.id; no user-provided expression is interpolated.
-    private static boolean validDates(Statement s,String table,String date)throws SQLException{
+    static boolean validDates(Statement s,String table,String date)throws SQLException{
         String col="`"+date+"`";
         String query="SELECT 1 FROM `"+table+"` WHERE "+col+" IS NOT NULL AND ("+
                 "YEAR("+col+") < 1000 OR MONTH("+col+") = 0 OR DAYOFMONTH("+col+") = 0 OR "+

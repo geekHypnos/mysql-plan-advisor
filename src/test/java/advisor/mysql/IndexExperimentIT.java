@@ -47,16 +47,7 @@ class IndexExperimentIT {
             String url="jdbc:mysql://"+image.getHost()+":"+image.getMappedPort(3306)+"/fixture";
             try(var admin=DriverManager.getConnection(image.getJdbcUrl(),"root",image.getPassword());var s=admin.createStatement()){
                 try(var r=s.executeQuery("SELECT VERSION()")){assertTrue(r.next());assertEquals(version,r.getString(1));}
-                s.execute("SET SESSION information_schema_stats_expiry=0");
-                s.execute("CREATE USER 'reader'@'%' IDENTIFIED BY 'fixture-pass'");
-                for(String scope:List.of("fixture.*","performance_schema.threads","performance_schema.events_statements_history"))
-                    s.execute("GRANT SELECT ON "+scope+" TO 'reader'@'%'");
-                s.execute("UPDATE performance_schema.setup_consumers SET ENABLED='YES' WHERE NAME IN ('events_statements_history','events_statements_current')");
-                s.execute("CREATE TABLE seed(id INT PRIMARY KEY,a INT,b INT,c INT,label VARCHAR(24)) ENGINE=InnoDB");
-                s.execute("INSERT INTO seed WITH RECURSIVE seq(n) AS (SELECT 1 UNION ALL SELECT n+1 FROM seq WHERE n<1000) "+
-                          "SELECT n,IF(n%37=0,NULL,n%251),n%113,n%53,'fixture' FROM seq");
-                s.execute("CREATE TABLE dates(id INT PRIMARY KEY,created_at DATETIME(6)) ENGINE=InnoDB");
-                s.execute("INSERT INTO dates SELECT a.id+1000*(b.id-1),IF(a.id=1,'2024-02-29','2023-01-01') FROM seed a JOIN seed b ON b.id<=50");
+                seed(s);
                 for(var entry:cases().entrySet()){
                     var trial=entry.getValue();
                     var row=results.addObject().put("ordinal",entry.getKey()).put("sql",trial.sql());
@@ -102,6 +93,18 @@ class IndexExperimentIT {
             M.writerWithDefaultPrettyPrinter().writeValue(path.resolve("index-experiment.json").toFile(),report);
         }
     }
+    static void seed(Statement s)throws SQLException{
+        s.execute("SET SESSION information_schema_stats_expiry=0");
+        s.execute("CREATE USER 'reader'@'%' IDENTIFIED BY 'fixture-pass'");
+        for(String scope:List.of("fixture.*","performance_schema.threads","performance_schema.events_statements_history"))
+            s.execute("GRANT SELECT ON "+scope+" TO 'reader'@'%'");
+        s.execute("UPDATE performance_schema.setup_consumers SET ENABLED='YES' WHERE NAME IN ('events_statements_history','events_statements_current')");
+        s.execute("CREATE TABLE seed(id INT PRIMARY KEY,a INT,b INT,c INT,label VARCHAR(24)) ENGINE=InnoDB");
+        s.execute("INSERT INTO seed WITH RECURSIVE seq(n) AS (SELECT 1 UNION ALL SELECT n+1 FROM seq WHERE n<1000) "+
+                  "SELECT n,IF(n%37=0,NULL,n%251),n%113,n%53,'fixture' FROM seq");
+        s.execute("CREATE TABLE dates(id INT PRIMARY KEY,created_at DATETIME(6)) ENGINE=InnoDB");
+        s.execute("INSERT INTO dates SELECT a.id+1000*(b.id-1),IF(a.id=1,'2024-02-29','2023-01-01') FROM seed a JOIN seed b ON b.id<=50");
+    }
     private static String cloneData(Statement s,List<String> tables)throws Exception{
         var sha=java.security.MessageDigest.getInstance("SHA-256");
         for(String table:tables){
@@ -120,7 +123,7 @@ class IndexExperimentIT {
         }
         return HexFormat.of().formatHex(sha.digest());
     }
-    private static void inspect(Statement s,ObjectNode side,List<String> expected,boolean covered)throws Exception{
+    static void inspect(Statement s,ObjectNode side,List<String> expected,boolean covered)throws Exception{
         var actual=new TreeMap<String,String>();
         try(var r=s.executeQuery("SELECT table_name,index_name,GROUP_CONCAT(column_name ORDER BY seq_in_index SEPARATOR '_') "+
             "FROM information_schema.statistics WHERE table_schema='fixture' AND index_name<>'PRIMARY' GROUP BY table_name,index_name")){
@@ -130,7 +133,7 @@ class IndexExperimentIT {
         if(covered)wanted.put("covered.idx_ab","a_b");
         for(String key:expected)wanted.put(key.replace(".",".idx_"),key.substring(key.indexOf('.')+1));
         assertEquals(wanted,actual);side.set("secondaryIndexes",M.valueToTree(actual));
-        try(var r=s.executeQuery("SELECT SUM(index_length) FROM information_schema.tables WHERE table_schema='fixture' AND table_name IN ('tickets','peers','covered','orders')")){
+        try(var r=s.executeQuery("SELECT SUM(index_length) FROM information_schema.tables WHERE table_schema='fixture' AND table_name IN ('tickets','peers' ,'covered','orders','g_scale')")){
             assertTrue(r.next());side.put("secondaryAllocatedBytes",r.getLong(1));assertFalse(r.wasNull());
         }
     }

@@ -9,15 +9,24 @@ HERE=Path(__file__).resolve().parent
 ROOT=HERE.parents[2]
 
 
+def verify_engine():
+    if not os.environ.get("COLIMA_HOME") or not os.environ.get("DOCKER_HOST"):
+        raise ValueError("dedicated mysqlqa engine required")
+    sys.path.insert(0,str(HERE.parent/'public-cases/percona/live-year'))
+    from dual_workload import external_engine, run
+    external_engine()
+    for version in ('8.0.20','8.0.44','8.4.4'):
+        run('docker','image','inspect','--format','{{.Id}}','mysql:'+version)
+    return run('docker','info','--format','{{.ID}}')
+
+
 def main(args):
     if args:
         raise ValueError("索引实验不接受任何外部目标、SQL、卷或参数。")
-    sys.path.insert(0,str(HERE.parent/'public-cases/percona/live-year'))
-    from dual_workload import external_engine
-    external_engine()
+    verify_engine()
     env=dict(os.environ,MYSQL_ADVISOR_IT_TMPFS='true',TESTCONTAINERS_DOCKER_SOCKET_OVERRIDE='/var/run/docker.sock')
     subprocess.run(['./mvnw','-o','package'],cwd=ROOT,env=env,check=True)
-    external_engine()
+    verify_engine()
     subprocess.run(['./mvnw','-o','-Pit','test-compile','failsafe:integration-test','failsafe:verify',
                     '-Dit.test=IndexExperimentIT'],cwd=ROOT,env=env,check=True)
     for v in ('8.0.20','8.0.44'):
