@@ -80,6 +80,9 @@ def check(run, kind, cases, meta):
         return rows
     for old in items(kind+'-old',len(cases))+items(kind+'-second-old',1):
         require(old['verification']['reasonCode']=='UNSUPPORTED_ONLINE_SHAPE','legacy admission')
+    group_inputs=read(run/(kind+'-digest.json'))['classes']
+    sequence(group_inputs,len(cases))
+    require([c['example']['query'] for c in group_inputs]==[c['sourceSql'] for c in cases],'fixture inputs')
     batch=items(kind,len(cases))
     details=read(run/(kind+'-private.json'))['items']
     sequence(details,len(cases))
@@ -108,11 +111,31 @@ def check(run, kind, cases, meta):
     sequence(report['items'],1)
     group=report['items'][0]['replay']
     pair(group['samples'])
+    private_samples=read(run/(kind+'-replay-private.json'))['items'][0]['replay']['samples']
+    pair(private_samples)
+    first=cases[0]['sourceSql']
+    second=first.replace('=7','=8') if kind=='group2' else first.replace('1000,20','1020,20')
+    require(read(run/(kind+'-second.json'))['classes'][0]['example']['query']==second,'legacy sample')
+    profile=read(run/(kind+'-profile.json'))['samples']['A0']
+    require(profile['sha256']==digest(first) and profile['secondSha256']==digest(second),'attestation')
+    for sample,detail,sql in zip(group['samples'],private_samples,(first,second),strict=True):
+        require(detail['_private']['sourceSql']==sql,'replay input')
+        opt=sample['optimization']
+        rule='GROUP_KEYS_HAVING_PUSH' if kind=='group2' else 'COMPOSITE_DEFERRED_PAGE'
+        snippets=[sql.split('HAVING ')[1].split(' AND ')[0]] if kind=='group2' else [
+            sql[sql.index('ORDER BY'):sql.index(' LIMIT')],sql[sql.index('LIMIT'):]]
+        edits=opt['candidates'][0]['edits']
+        require(all(e['rule']==rule for e in edits) and
+                [sql[e['span']['start']:e['span']['end']] for e in edits]==snippets,'source spans')
+        require(opt['comparison']==('TYPED_ORDERED_ROWS' if kind=='page2' else 'TYPED_UNORDERED_MULTISET'),'comparison')
     samples=[metrics(s['optimization']) for s in group['samples']]
     budget=report['replayBudget']
     require(budget['businessExecutions']==group['businessExecutions']==36 and budget['remainingExecutions']==144
             and budget['completedSamples']==budget['selectedSamples']==2,'budget')
-    status='REGRESSION' if any(s['regression'] for s in samples) else (
+    coverage=report['optimizationCoverage']
+    require(coverage['importedTemplates']==len(cases) and coverage['stages']['measured']['templates']==1 and
+            coverage['stages']['recommended']['templates']==0,'denominator')
+    status='REGRESSION'  if any(s['regression'] for s in samples) else (
         'ALL_SAMPLED_GAIN' if all(s['status']=='RECOMMENDED' for s in samples) else 'NO_UNIFORM_GAIN')
     require(status==group['status'] and 'winner' not in group,'pair verdict')
     for user,count in [('denied',0),('nocounters',36)]:
@@ -127,6 +150,7 @@ def collect(runs):
     with CASES.open() as f:
         cases=list(csv.DictReader(f,delimiter='\t'))
     unique([c['id'] for c in cases])
+    require(len(cases)==16 and all(c['origin']=='synthetic' and c['mechanism'] for c in cases),'manifest size')
     jar=sha(JAR)
     out={}
     gains={'group2':[], 'page2':[]}
