@@ -28,6 +28,31 @@
 
 程序分别尝试 DATE 半开区间、同列 OR 转 IN、两者组合。读取 optimization.decision：RECOMMENDED 才有唯一 winner；TIE、NO_GAIN、INCONCLUSIVE、RESULT_MISMATCH、NO_ELIGIBLE_CANDIDATE 均不指定赢家。批量报告不展示 SQL 正文；按同条私有报告内 _private.candidatePaths[winner] 对 **_private 对象** 解析 JSON Pointer。旧形态单条报告直接含 SQL；下列新形态只把原文和完整候选写入 --save-json 指定的私有新文件。不要公开上传这些原始报告。
 
+### v0.5.0：分组、深分页与双样本回放
+
+[本地验收记录](benchmarks/business-sql/acceptance/2026-12-15-group-page-v05/README.md) · [语义与限制](docs/superpowers/specs/2026-12-15-group-page-replay.md)。这些开关不改变原有形态。程序只生成和比较候选，不替换业务 SQL。
+
+- `group2`：例如 `SELECT o.tenant_id,o.state,COUNT(*) AS n,SUM(o.amount) AS total FROM orders o WHERE o.active=1 GROUP BY o.tenant_id,o.state HAVING o.tenant_id=7 AND COUNT(*)>=2`。只移动已证明的整数分组键等值条件；保留聚合过滤。冲突、纯冗余不执行候选。低筛选性下回表可能更慢。
+- `page2`：例如 `SELECT o.id,o.payload FROM orders o ORDER BY o.created_seq DESC,o.tenant_id ASC,o.id DESC LIMIT 1000,20`。要求排序列为非空整数且覆盖完整唯一键，例如主键 (tenant_id,id)。先取键再按全部键回表，恢复原序；若原计划已证明覆盖且无额外排序，返回 ALREADY_COVERED。不是游标分页。
+
+将第一条例子存为 group.sql，在隔离只读副本上运行。新文件需不存在。公开报告提供原文位置、计划路径、实际检查行及计时；完整候选在私有报告 `_private.candidateSql[0]`。
+
+    java -jar target/mysql-plan-advisor-0.1-SNAPSHOT.jar compare --auto-optimize --auto-shape group2 \
+      --sql-file group.sql --isolated-readonly --url jdbc:mysql://localhost:3306/app --user reader \
+      --password-stdin --save-json group-private.json --format json
+
+若 digest 中模板 AB 的原例是第一条例子，可以用另一个经授权的租户值作为第二条完整查询。只允许改变指定实值，不插值。私有 replay.json 示例：
+
+    {"version":1,"templates":{"AB":{"sql":"SELECT o.tenant_id,o.state,COUNT(*) AS n,SUM(o.amount) AS total FROM orders o WHERE o.active=1 GROUP BY o.tenant_id,o.state HAVING o.tenant_id=8 AND COUNT(*)>=2"}}}
+
+由目标维护者独立确认两份原始 UTF-8 SQL（包括空白和分号）。在原目标配置的 `samples.AB` 中保留 schema、sha256，增加 secondSha256；不要根据待测文件自行授权。两条任一未通过离线准入则整组不连接，不回退为单条。
+
+    java -jar target/mysql-plan-advisor-0.1-SNAPSHOT.jar workload --mode compare --auto-optimize --auto-shape group2 \
+      --digest digest.json --top 5 --replay-file replay.json --isolated-readonly --target-profile isolated.json \
+      --password-stdin --include-sql --private-report replay-private.json --format json
+
+回放支持 group2、page2、join3、self、outer。按累计耗时最多取前 5 个模板，每组同一只读快照依次比较 S1、S2，各预热 1 对、正式 8 对。每组最多 36 次业务执行、24 秒，全批 180 次、120 秒；辅助 JDBC 请求另列。见 `items[].replay.samples[]` 和 `replayBudget`。只有两条都达标才报 ALL_SAMPLED_GAIN，不设模板赢家；结果不等、明确回退、证据不足和未一致获益分别为 RESULT_MISMATCH、REGRESSION、INCONCLUSIVE、NO_UNIFORM_GAIN。空结果不推荐。覆盖率按完整导入集合统计，不外推生产收益。
+
 **v0.4.0 新形态**：以下两条命令均需显式选择一种形态；不指定仍是 rows。旧的 group、join、semi、page 准入不变。
 
 - `join3`：三个不同表、两条显式 INNER JOIN，改写首表日期等值。

@@ -1,0 +1,2902 @@
+{
+  "jar": "399fbc09d1db640027de19f1c9e2a566cecf0fa3038b2f349cccefa7d1855609",
+  "baseline": "375d20f87da51321386e8025955750949607034885fa69f759c5777167782190",
+  "schema": "d9932320a294ae477cb02aa48bb585d33e5999eb81586a4e427a459cdeccbfa7",
+  "cases": "0abd84affc4201f2352ec1ca7517fb33f33d372d06fc50605173c0687d0f6979",
+  "synthetic": true,
+  "businessImpact": "UNKNOWN",
+  "replicated": {
+    "group2": [
+      [
+        "8.0.20",
+        "selective"
+      ],
+      [
+        "8.0.44",
+        "selective"
+      ],
+      [
+        "8.4.4",
+        "selective"
+      ]
+    ],
+    "page2": [
+      [
+        "8.0.20",
+        "depth100000"
+      ],
+      [
+        "8.0.44",
+        "depth100000"
+      ],
+      [
+        "8.4.4",
+        "depth100000"
+      ]
+    ]
+  },
+  "versions": {
+    "8.0.20": {
+      "group2": {
+        "cases": {
+          "groups": {
+            "single": {
+              "status": "NO_GAIN",
+              "wins": 6,
+              "rows": 2,
+              "regression": false,
+              "examined": [
+                11.0,
+                9.0
+              ],
+              "ms": [
+                0.2161085,
+                0.1707305
+              ],
+              "plans": [
+                [
+                  [
+                    "root/grouping_operation/table",
+                    "ALL"
+                  ]
+                ],
+                [
+                  [
+                    "root/grouping_operation/table",
+                    "ALL"
+                  ]
+                ]
+              ]
+            },
+            "workload": {
+              "status": "NO_GAIN",
+              "wins": 4,
+              "rows": 2,
+              "regression": false,
+              "examined": [
+                11.0,
+                9.0
+              ],
+              "ms": [
+                0.449266,
+                0.4327385
+              ],
+              "plans": [
+                [
+                  [
+                    "root/grouping_operation/table",
+                    "ALL"
+                  ]
+                ],
+                [
+                  [
+                    "root/grouping_operation/table",
+                    "ALL"
+                  ]
+                ]
+              ]
+            }
+          },
+          "nulls": {
+            "single": {
+              "status": "NO_GAIN",
+              "wins": 7,
+              "rows": 2,
+              "regression": false,
+              "examined": [
+                11.0,
+                9.0
+              ],
+              "ms": [
+                0.20451950000000002,
+                0.166201
+              ],
+              "plans": [
+                [
+                  [
+                    "root/grouping_operation/table",
+                    "ALL"
+                  ]
+                ],
+                [
+                  [
+                    "root/grouping_operation/table",
+                    "ALL"
+                  ]
+                ]
+              ]
+            },
+            "workload": {
+              "status": "NO_GAIN",
+              "wins": 4,
+              "rows": 2,
+              "regression": false,
+              "examined": [
+                11.0,
+                9.0
+              ],
+              "ms": [
+                0.2973285,
+                0.341655
+              ],
+              "plans": [
+                [
+                  [
+                    "root/grouping_operation/table",
+                    "ALL"
+                  ]
+                ],
+                [
+                  [
+                    "root/grouping_operation/table",
+                    "ALL"
+                  ]
+                ]
+              ]
+            }
+          },
+          "empty": {
+            "single": {
+              "status": "NO_GAIN",
+              "wins": 7,
+              "rows": 0,
+              "regression": false,
+              "examined": [
+                11.0,
+                7.0
+              ],
+              "ms": [
+                0.19832149999999998,
+                0.164312
+              ],
+              "plans": [
+                [
+                  [
+                    "root/grouping_operation/table",
+                    "ALL"
+                  ]
+                ],
+                [
+                  [
+                    "root/grouping_operation/table",
+                    "ALL"
+                  ]
+                ]
+              ]
+            },
+            "workload": {
+              "status": "NO_GAIN",
+              "wins": 6,
+              "rows": 0,
+              "regression": false,
+              "examined": [
+                11.0,
+                7.0
+              ],
+              "ms": [
+                0.40187799999999996,
+                0.3207115
+              ],
+              "plans": [
+                [
+                  [
+                    "root/grouping_operation/table",
+                    "ALL"
+                  ]
+                ],
+                [
+                  [
+                    "root/grouping_operation/table",
+                    "ALL"
+                  ]
+                ]
+              ]
+            }
+          },
+          "emptytable": {
+            "single": {
+              "status": "NO_GAIN",
+              "wins": 5,
+              "rows": 0,
+              "regression": false,
+              "examined": [
+                0.0,
+                0.0
+              ],
+              "ms": [
+                0.226657,
+                0.18442
+              ],
+              "plans": [
+                [
+                  [
+                    "root/grouping_operation/table",
+                    "ALL"
+                  ]
+                ],
+                [
+                  [
+                    "root/grouping_operation/table",
+                    "ALL"
+                  ]
+                ]
+              ]
+            },
+            "workload": {
+              "status": "NO_GAIN",
+              "wins": 8,
+              "rows": 0,
+              "regression": false,
+              "examined": [
+                0.0,
+                0.0
+              ],
+              "ms": [
+                0.3255055,
+                0.2733155
+              ],
+              "plans": [
+                [
+                  [
+                    "root/grouping_operation/table",
+                    "ALL"
+                  ]
+                ],
+                [
+                  [
+                    "root/grouping_operation/table",
+                    "ALL"
+                  ]
+                ]
+              ]
+            }
+          },
+          "duplicate": {
+            "reason": "GROUP_FILTER_REDUNDANT"
+          },
+          "conflict": {
+            "reason": "GROUP_FILTER_CONFLICT"
+          },
+          "selective": {
+            "single": {
+              "status": "RECOMMENDED",
+              "wins": 8,
+              "rows": 1,
+              "regression": false,
+              "examined": [
+                110010.0,
+                2.0
+              ],
+              "ms": [
+                56.828003,
+                0.3127535
+              ],
+              "plans": [
+                [
+                  [
+                    "root/grouping_operation/table",
+                    "ALL"
+                  ]
+                ],
+                [
+                  [
+                    "root/grouping_operation/table",
+                    "ref"
+                  ]
+                ]
+              ]
+            },
+            "workload": {
+              "status": "RECOMMENDED",
+              "wins": 8,
+              "rows": 1,
+              "regression": false,
+              "examined": [
+                110010.0,
+                2.0
+              ],
+              "ms": [
+                57.535068499999994,
+                0.2791185
+              ],
+              "plans": [
+                [
+                  [
+                    "root/grouping_operation/table",
+                    "ALL"
+                  ]
+                ],
+                [
+                  [
+                    "root/grouping_operation/table",
+                    "ref"
+                  ]
+                ]
+              ]
+            }
+          },
+          "skew": {
+            "single": {
+              "status": "NO_GAIN",
+              "wins": 0,
+              "rows": 10,
+              "regression": true,
+              "examined": [
+                110010.0,
+                90010.0
+              ],
+              "ms": [
+                56.53539,
+                67.866218
+              ],
+              "plans": [
+                [
+                  [
+                    "root/grouping_operation/table",
+                    "ALL"
+                  ]
+                ],
+                [
+                  [
+                    "root/grouping_operation/table",
+                    "ref"
+                  ]
+                ]
+              ]
+            },
+            "workload": {
+              "status": "NO_GAIN",
+              "wins": 0,
+              "rows": 10,
+              "regression": true,
+              "examined": [
+                110010.0,
+                90010.0
+              ],
+              "ms": [
+                56.438612500000005,
+                66.70106899999999
+              ],
+              "plans": [
+                [
+                  [
+                    "root/grouping_operation/table",
+                    "ALL"
+                  ]
+                ],
+                [
+                  [
+                    "root/grouping_operation/table",
+                    "ref"
+                  ]
+                ]
+              ]
+            }
+          }
+        },
+        "replay": {
+          "status": "NO_UNIFORM_GAIN",
+          "samples": [
+            {
+              "status": "NO_GAIN",
+              "wins": 4,
+              "rows": 2,
+              "regression": false,
+              "examined": [
+                11.0,
+                9.0
+              ],
+              "ms": [
+                0.32841750000000003,
+                0.368046
+              ],
+              "plans": [
+                [
+                  [
+                    "root/grouping_operation/table",
+                    "ALL"
+                  ]
+                ],
+                [
+                  [
+                    "root/grouping_operation/table",
+                    "ALL"
+                  ]
+                ]
+              ]
+            },
+            {
+              "status": "NO_GAIN",
+              "wins": 3,
+              "rows": 0,
+              "regression": false,
+              "examined": [
+                11.0,
+                8.0
+              ],
+              "ms": [
+                0.685469,
+                0.57634
+              ],
+              "plans": [
+                [
+                  [
+                    "root/grouping_operation/table",
+                    "ALL"
+                  ]
+                ],
+                [
+                  [
+                    "root/grouping_operation/table",
+                    "ALL"
+                  ]
+                ]
+              ]
+            }
+          ],
+          "requests": 139
+        }
+      },
+      "page2": {
+        "cases": {
+          "offset1000": {
+            "single": {
+              "status": "NO_GAIN",
+              "wins": 5,
+              "rows": 20,
+              "regression": false,
+              "examined": [
+                2045.0,
+                60.0
+              ],
+              "ms": [
+                0.897993,
+                1.0267650000000001
+              ],
+              "plans": [
+                [
+                  [
+                    "root/ordering_operation/table",
+                    "ALL"
+                  ]
+                ],
+                [
+                  [
+                    "root/ordering_operation/nested_loop[0]/table",
+                    "ALL"
+                  ],
+                  [
+                    "root/ordering_operation/nested_loop[0]/table/materialized_from_subquery/query_block/ordering_operation/table",
+                    "ALL"
+                  ],
+                  [
+                    "root/ordering_operation/nested_loop[1]/table",
+                    "eq_ref"
+                  ]
+                ]
+              ]
+            },
+            "workload": {
+              "status": "NO_GAIN",
+              "wins": 1,
+              "rows": 20,
+              "regression": false,
+              "examined": [
+                2045.0,
+                60.0
+              ],
+              "ms": [
+                0.7685230000000001,
+                1.015374
+              ],
+              "plans": [
+                [
+                  [
+                    "root/ordering_operation/table",
+                    "ALL"
+                  ]
+                ],
+                [
+                  [
+                    "root/ordering_operation/nested_loop[0]/table",
+                    "ALL"
+                  ],
+                  [
+                    "root/ordering_operation/nested_loop[0]/table/materialized_from_subquery/query_block/ordering_operation/table",
+                    "ALL"
+                  ],
+                  [
+                    "root/ordering_operation/nested_loop[1]/table",
+                    "eq_ref"
+                  ]
+                ]
+              ]
+            }
+          },
+          "offset1020": {
+            "single": {
+              "status": "NO_GAIN",
+              "wins": 1,
+              "rows": 5,
+              "regression": false,
+              "examined": [
+                2050.0,
+                15.0
+              ],
+              "ms": [
+                0.7537564999999999,
+                1.1490799999999999
+              ],
+              "plans": [
+                [
+                  [
+                    "root/ordering_operation/table",
+                    "ALL"
+                  ]
+                ],
+                [
+                  [
+                    "root/ordering_operation/nested_loop[0]/table",
+                    "ALL"
+                  ],
+                  [
+                    "root/ordering_operation/nested_loop[0]/table/materialized_from_subquery/query_block/ordering_operation/table",
+                    "ALL"
+                  ],
+                  [
+                    "root/ordering_operation/nested_loop[1]/table",
+                    "eq_ref"
+                  ]
+                ]
+              ]
+            },
+            "workload": {
+              "status": "NO_GAIN",
+              "wins": 0,
+              "rows": 5,
+              "regression": false,
+              "examined": [
+                2050.0,
+                15.0
+              ],
+              "ms": [
+                0.6897595,
+                0.941755
+              ],
+              "plans": [
+                [
+                  [
+                    "root/ordering_operation/table",
+                    "ALL"
+                  ]
+                ],
+                [
+                  [
+                    "root/ordering_operation/nested_loop[0]/table",
+                    "ALL"
+                  ],
+                  [
+                    "root/ordering_operation/nested_loop[0]/table/materialized_from_subquery/query_block/ordering_operation/table",
+                    "ALL"
+                  ],
+                  [
+                    "root/ordering_operation/nested_loop[1]/table",
+                    "eq_ref"
+                  ]
+                ]
+              ]
+            }
+          },
+          "offset1025": {
+            "single": {
+              "status": "NO_GAIN",
+              "wins": 3,
+              "rows": 0,
+              "regression": false,
+              "examined": [
+                2050.0,
+                0.0
+              ],
+              "ms": [
+                0.9086145000000001,
+                1.064441
+              ],
+              "plans": [
+                [
+                  [
+                    "root/ordering_operation/table",
+                    "ALL"
+                  ]
+                ],
+                [
+                  [
+                    "root/ordering_operation/nested_loop[0]/table",
+                    "ALL"
+                  ],
+                  [
+                    "root/ordering_operation/nested_loop[0]/table/materialized_from_subquery/query_block/ordering_operation/table",
+                    "ALL"
+                  ],
+                  [
+                    "root/ordering_operation/nested_loop[1]/table",
+                    "eq_ref"
+                  ]
+                ]
+              ]
+            },
+            "workload": {
+              "status": "NO_GAIN",
+              "wins": 3,
+              "rows": 0,
+              "regression": false,
+              "examined": [
+                2050.0,
+                0.0
+              ],
+              "ms": [
+                0.6960505,
+                0.847541
+              ],
+              "plans": [
+                [
+                  [
+                    "root/ordering_operation/table",
+                    "ALL"
+                  ]
+                ],
+                [
+                  [
+                    "root/ordering_operation/nested_loop[0]/table",
+                    "ALL"
+                  ],
+                  [
+                    "root/ordering_operation/nested_loop[0]/table/materialized_from_subquery/query_block/ordering_operation/table",
+                    "ALL"
+                  ],
+                  [
+                    "root/ordering_operation/nested_loop[1]/table",
+                    "eq_ref"
+                  ]
+                ]
+              ]
+            }
+          },
+          "shallow": {
+            "reason": "PAGE_LIMIT_OUT_OF_RANGE"
+          },
+          "depth1000": {
+            "single": {
+              "status": "NO_GAIN",
+              "wins": 8,
+              "rows": 20,
+              "regression": false,
+              "examined": [
+                1020.0,
+                60.0
+              ],
+              "ms": [
+                0.826485,
+                0.6730375
+              ],
+              "plans": [
+                [
+                  [
+                    "root/ordering_operation/table",
+                    "index"
+                  ]
+                ],
+                [
+                  [
+                    "root/ordering_operation/nested_loop[0]/table",
+                    "ALL"
+                  ],
+                  [
+                    "root/ordering_operation/nested_loop[0]/table/materialized_from_subquery/query_block/ordering_operation/table",
+                    "index"
+                  ],
+                  [
+                    "root/ordering_operation/nested_loop[1]/table",
+                    "eq_ref"
+                  ]
+                ]
+              ]
+            },
+            "workload": {
+              "status": "NO_GAIN",
+              "wins": 6,
+              "rows": 20,
+              "regression": false,
+              "examined": [
+                1020.0,
+                60.0
+              ],
+              "ms": [
+                1.4670079999999999,
+                1.0185710000000001
+              ],
+              "plans": [
+                [
+                  [
+                    "root/ordering_operation/table",
+                    "index"
+                  ]
+                ],
+                [
+                  [
+                    "root/ordering_operation/nested_loop[0]/table",
+                    "ALL"
+                  ],
+                  [
+                    "root/ordering_operation/nested_loop[0]/table/materialized_from_subquery/query_block/ordering_operation/table",
+                    "index"
+                  ],
+                  [
+                    "root/ordering_operation/nested_loop[1]/table",
+                    "eq_ref"
+                  ]
+                ]
+              ]
+            }
+          },
+          "depth100000": {
+            "single": {
+              "status": "RECOMMENDED",
+              "wins": 8,
+              "rows": 20,
+              "regression": false,
+              "examined": [
+                600020.0,
+                60.0
+              ],
+              "ms": [
+                282.170252,
+                10.6854185
+              ],
+              "plans": [
+                [
+                  [
+                    "root/ordering_operation/table",
+                    "ALL"
+                  ]
+                ],
+                [
+                  [
+                    "root/ordering_operation/nested_loop[0]/table",
+                    "ALL"
+                  ],
+                  [
+                    "root/ordering_operation/nested_loop[0]/table/materialized_from_subquery/query_block/ordering_operation/table",
+                    "index"
+                  ],
+                  [
+                    "root/ordering_operation/nested_loop[1]/table",
+                    "eq_ref"
+                  ]
+                ]
+              ]
+            },
+            "workload": {
+              "status": "RECOMMENDED",
+              "wins": 8,
+              "rows": 20,
+              "regression": false,
+              "examined": [
+                600020.0,
+                60.0
+              ],
+              "ms": [
+                407.78215550000004,
+                13.963848500000001
+              ],
+              "plans": [
+                [
+                  [
+                    "root/ordering_operation/table",
+                    "ALL"
+                  ]
+                ],
+                [
+                  [
+                    "root/ordering_operation/nested_loop[0]/table",
+                    "ALL"
+                  ],
+                  [
+                    "root/ordering_operation/nested_loop[0]/table/materialized_from_subquery/query_block/ordering_operation/table",
+                    "index"
+                  ],
+                  [
+                    "root/ordering_operation/nested_loop[1]/table",
+                    "eq_ref"
+                  ]
+                ]
+              ]
+            }
+          },
+          "covered": {
+            "reason": "ALREADY_COVERED"
+          },
+          "repeated": {
+            "single": {
+              "status": "NO_GAIN",
+              "wins": 0,
+              "rows": 20,
+              "regression": false,
+              "examined": [
+                2045.0,
+                60.0
+              ],
+              "ms": [
+                0.4879335,
+                0.5668725
+              ],
+              "plans": [
+                [
+                  [
+                    "root/ordering_operation/table",
+                    "ALL"
+                  ]
+                ],
+                [
+                  [
+                    "root/ordering_operation/nested_loop[0]/table",
+                    "ALL"
+                  ],
+                  [
+                    "root/ordering_operation/nested_loop[0]/table/materialized_from_subquery/query_block/ordering_operation/table",
+                    "ALL"
+                  ],
+                  [
+                    "root/ordering_operation/nested_loop[1]/table",
+                    "eq_ref"
+                  ]
+                ]
+              ]
+            },
+            "workload": {
+              "status": "NO_GAIN",
+              "wins": 2,
+              "rows": 20,
+              "regression": false,
+              "examined": [
+                2045.0,
+                60.0
+              ],
+              "ms": [
+                1.3534705,
+                1.052825
+              ],
+              "plans": [
+                [
+                  [
+                    "root/ordering_operation/table",
+                    "ALL"
+                  ]
+                ],
+                [
+                  [
+                    "root/ordering_operation/nested_loop[0]/table",
+                    "ALL"
+                  ],
+                  [
+                    "root/ordering_operation/nested_loop[0]/table/materialized_from_subquery/query_block/ordering_operation/table",
+                    "ALL"
+                  ],
+                  [
+                    "root/ordering_operation/nested_loop[1]/table",
+                    "eq_ref"
+                  ]
+                ]
+              ]
+            }
+          }
+        },
+        "replay": {
+          "status": "NO_UNIFORM_GAIN",
+          "samples": [
+            {
+              "status": "NO_GAIN",
+              "wins": 0,
+              "rows": 20,
+              "regression": false,
+              "examined": [
+                2045.0,
+                60.0
+              ],
+              "ms": [
+                0.47989000000000004,
+                0.656995
+              ],
+              "plans": [
+                [
+                  [
+                    "root/ordering_operation/table",
+                    "ALL"
+                  ]
+                ],
+                [
+                  [
+                    "root/ordering_operation/nested_loop[0]/table",
+                    "ALL"
+                  ],
+                  [
+                    "root/ordering_operation/nested_loop[0]/table/materialized_from_subquery/query_block/ordering_operation/table",
+                    "ALL"
+                  ],
+                  [
+                    "root/ordering_operation/nested_loop[1]/table",
+                    "eq_ref"
+                  ]
+                ]
+              ]
+            },
+            {
+              "status": "NO_GAIN",
+              "wins": 0,
+              "rows": 5,
+              "regression": false,
+              "examined": [
+                2050.0,
+                15.0
+              ],
+              "ms": [
+                0.44606999999999997,
+                0.5931139999999999
+              ],
+              "plans": [
+                [
+                  [
+                    "root/ordering_operation/table",
+                    "ALL"
+                  ]
+                ],
+                [
+                  [
+                    "root/ordering_operation/nested_loop[0]/table",
+                    "ALL"
+                  ],
+                  [
+                    "root/ordering_operation/nested_loop[0]/table/materialized_from_subquery/query_block/ordering_operation/table",
+                    "ALL"
+                  ],
+                  [
+                    "root/ordering_operation/nested_loop[1]/table",
+                    "eq_ref"
+                  ]
+                ]
+              ]
+            }
+          ],
+          "requests": 139
+        }
+      }
+    },
+    "8.0.44": {
+      "group2": {
+        "cases": {
+          "groups": {
+            "single": {
+              "status": "NO_GAIN",
+              "wins": 3,
+              "rows": 2,
+              "regression": false,
+              "examined": [
+                7.0,
+                7.0
+              ],
+              "ms": [
+                0.109484,
+                0.1094835
+              ],
+              "plans": [
+                [
+                  [
+                    "root/grouping_operation/table",
+                    "ALL"
+                  ]
+                ],
+                [
+                  [
+                    "root/grouping_operation/table",
+                    "ALL"
+                  ]
+                ]
+              ]
+            },
+            "workload": {
+              "status": "NO_GAIN",
+              "wins": 4,
+              "rows": 2,
+              "regression": false,
+              "examined": [
+                7.0,
+                7.0
+              ],
+              "ms": [
+                0.10071050000000001,
+                0.11604149999999999
+              ],
+              "plans": [
+                [
+                  [
+                    "root/grouping_operation/table",
+                    "ALL"
+                  ]
+                ],
+                [
+                  [
+                    "root/grouping_operation/table",
+                    "ALL"
+                  ]
+                ]
+              ]
+            }
+          },
+          "nulls": {
+            "single": {
+              "status": "NO_GAIN",
+              "wins": 4,
+              "rows": 2,
+              "regression": false,
+              "examined": [
+                7.0,
+                7.0
+              ],
+              "ms": [
+                0.097237,
+                0.1034855
+              ],
+              "plans": [
+                [
+                  [
+                    "root/grouping_operation/table",
+                    "ALL"
+                  ]
+                ],
+                [
+                  [
+                    "root/grouping_operation/table",
+                    "ALL"
+                  ]
+                ]
+              ]
+            },
+            "workload": {
+              "status": "NO_GAIN",
+              "wins": 4,
+              "rows": 2,
+              "regression": false,
+              "examined": [
+                7.0,
+                7.0
+              ],
+              "ms": [
+                0.100273,
+                0.08583850000000001
+              ],
+              "plans": [
+                [
+                  [
+                    "root/grouping_operation/table",
+                    "ALL"
+                  ]
+                ],
+                [
+                  [
+                    "root/grouping_operation/table",
+                    "ALL"
+                  ]
+                ]
+              ]
+            }
+          },
+          "empty": {
+            "single": {
+              "status": "NO_GAIN",
+              "wins": 6,
+              "rows": 0,
+              "regression": false,
+              "examined": [
+                7.0,
+                7.0
+              ],
+              "ms": [
+                0.1061115,
+                0.0921975
+              ],
+              "plans": [
+                [
+                  [
+                    "root/grouping_operation/table",
+                    "ALL"
+                  ]
+                ],
+                [
+                  [
+                    "root/grouping_operation/table",
+                    "ALL"
+                  ]
+                ]
+              ]
+            },
+            "workload": {
+              "status": "NO_GAIN",
+              "wins": 5,
+              "rows": 0,
+              "regression": false,
+              "examined": [
+                7.0,
+                7.0
+              ],
+              "ms": [
+                0.10979249999999999,
+                0.104606
+              ],
+              "plans": [
+                [
+                  [
+                    "root/grouping_operation/table",
+                    "ALL"
+                  ]
+                ],
+                [
+                  [
+                    "root/grouping_operation/table",
+                    "ALL"
+                  ]
+                ]
+              ]
+            }
+          },
+          "emptytable": {
+            "single": {
+              "status": "NO_GAIN",
+              "wins": 2,
+              "rows": 0,
+              "regression": false,
+              "examined": [
+                0.0,
+                0.0
+              ],
+              "ms": [
+                0.09919700000000001,
+                0.114841
+              ],
+              "plans": [
+                [
+                  [
+                    "root/grouping_operation/table",
+                    "ALL"
+                  ]
+                ],
+                [
+                  [
+                    "root/grouping_operation/table",
+                    "ALL"
+                  ]
+                ]
+              ]
+            },
+            "workload": {
+              "status": "NO_GAIN",
+              "wins": 5,
+              "rows": 0,
+              "regression": false,
+              "examined": [
+                0.0,
+                0.0
+              ],
+              "ms": [
+                0.0904835,
+                0.096899
+              ],
+              "plans": [
+                [
+                  [
+                    "root/grouping_operation/table",
+                    "ALL"
+                  ]
+                ],
+                [
+                  [
+                    "root/grouping_operation/table",
+                    "ALL"
+                  ]
+                ]
+              ]
+            }
+          },
+          "duplicate": {
+            "reason": "GROUP_FILTER_REDUNDANT"
+          },
+          "conflict": {
+            "reason": "GROUP_FILTER_CONFLICT"
+          },
+          "selective": {
+            "single": {
+              "status": "RECOMMENDED",
+              "wins": 8,
+              "rows": 1,
+              "regression": false,
+              "examined": [
+                100000.0,
+                1.0
+              ],
+              "ms": [
+                29.991267,
+                0.147068
+              ],
+              "plans": [
+                [
+                  [
+                    "root/grouping_operation/table",
+                    "ALL"
+                  ]
+                ],
+                [
+                  [
+                    "root/grouping_operation/table",
+                    "ref"
+                  ]
+                ]
+              ]
+            },
+            "workload": {
+              "status": "RECOMMENDED",
+              "wins": 8,
+              "rows": 1,
+              "regression": false,
+              "examined": [
+                100000.0,
+                1.0
+              ],
+              "ms": [
+                30.0586715,
+                0.110813
+              ],
+              "plans": [
+                [
+                  [
+                    "root/grouping_operation/table",
+                    "ALL"
+                  ]
+                ],
+                [
+                  [
+                    "root/grouping_operation/table",
+                    "ref"
+                  ]
+                ]
+              ]
+            }
+          },
+          "skew": {
+            "single": {
+              "status": "NO_GAIN",
+              "wins": 0,
+              "rows": 10,
+              "regression": true,
+              "examined": [
+                100000.0,
+                90000.0
+              ],
+              "ms": [
+                29.8843935,
+                45.969806
+              ],
+              "plans": [
+                [
+                  [
+                    "root/grouping_operation/table",
+                    "ALL"
+                  ]
+                ],
+                [
+                  [
+                    "root/grouping_operation/table",
+                    "ref"
+                  ]
+                ]
+              ]
+            },
+            "workload": {
+              "status": "NO_GAIN",
+              "wins": 0,
+              "rows": 10,
+              "regression": true,
+              "examined": [
+                100000.0,
+                90000.0
+              ],
+              "ms": [
+                29.5886425,
+                46.826822500000006
+              ],
+              "plans": [
+                [
+                  [
+                    "root/grouping_operation/table",
+                    "ALL"
+                  ]
+                ],
+                [
+                  [
+                    "root/grouping_operation/table",
+                    "ref"
+                  ]
+                ]
+              ]
+            }
+          }
+        },
+        "replay": {
+          "status": "NO_UNIFORM_GAIN",
+          "samples": [
+            {
+              "status": "NO_GAIN",
+              "wins": 3,
+              "rows": 2,
+              "regression": false,
+              "examined": [
+                7.0,
+                7.0
+              ],
+              "ms": [
+                0.104512,
+                0.124844
+              ],
+              "plans": [
+                [
+                  [
+                    "root/grouping_operation/table",
+                    "ALL"
+                  ]
+                ],
+                [
+                  [
+                    "root/grouping_operation/table",
+                    "ALL"
+                  ]
+                ]
+              ]
+            },
+            {
+              "status": "NO_GAIN",
+              "wins": 6,
+              "rows": 0,
+              "regression": false,
+              "examined": [
+                7.0,
+                7.0
+              ],
+              "ms": [
+                0.1238235,
+                0.1033045
+              ],
+              "plans": [
+                [
+                  [
+                    "root/grouping_operation/table",
+                    "ALL"
+                  ]
+                ],
+                [
+                  [
+                    "root/grouping_operation/table",
+                    "ALL"
+                  ]
+                ]
+              ]
+            }
+          ],
+          "requests": 139
+        }
+      },
+      "page2": {
+        "cases": {
+          "offset1000": {
+            "single": {
+              "status": "NO_GAIN",
+              "wins": 1,
+              "rows": 20,
+              "regression": false,
+              "examined": [
+                2045.0,
+                60.0
+              ],
+              "ms": [
+                0.25825549999999997,
+                0.279463
+              ],
+              "plans": [
+                [
+                  [
+                    "root/ordering_operation/table",
+                    "ALL"
+                  ]
+                ],
+                [
+                  [
+                    "root/ordering_operation/nested_loop[0]/table",
+                    "ALL"
+                  ],
+                  [
+                    "root/ordering_operation/nested_loop[0]/table/materialized_from_subquery/query_block/ordering_operation/table",
+                    "ALL"
+                  ],
+                  [
+                    "root/ordering_operation/nested_loop[1]/table",
+                    "eq_ref"
+                  ]
+                ]
+              ]
+            },
+            "workload": {
+              "status": "NO_GAIN",
+              "wins": 2,
+              "rows": 20,
+              "regression": false,
+              "examined": [
+                2045.0,
+                60.0
+              ],
+              "ms": [
+                0.268065,
+                0.29064650000000003
+              ],
+              "plans": [
+                [
+                  [
+                    "root/ordering_operation/table",
+                    "ALL"
+                  ]
+                ],
+                [
+                  [
+                    "root/ordering_operation/nested_loop[0]/table",
+                    "ALL"
+                  ],
+                  [
+                    "root/ordering_operation/nested_loop[0]/table/materialized_from_subquery/query_block/ordering_operation/table",
+                    "ALL"
+                  ],
+                  [
+                    "root/ordering_operation/nested_loop[1]/table",
+                    "eq_ref"
+                  ]
+                ]
+              ]
+            }
+          },
+          "offset1020": {
+            "single": {
+              "status": "NO_GAIN",
+              "wins": 1,
+              "rows": 5,
+              "regression": false,
+              "examined": [
+                2050.0,
+                15.0
+              ],
+              "ms": [
+                0.2837135,
+                0.29833699999999996
+              ],
+              "plans": [
+                [
+                  [
+                    "root/ordering_operation/table",
+                    "ALL"
+                  ]
+                ],
+                [
+                  [
+                    "root/ordering_operation/nested_loop[0]/table",
+                    "ALL"
+                  ],
+                  [
+                    "root/ordering_operation/nested_loop[0]/table/materialized_from_subquery/query_block/ordering_operation/table",
+                    "ALL"
+                  ],
+                  [
+                    "root/ordering_operation/nested_loop[1]/table",
+                    "eq_ref"
+                  ]
+                ]
+              ]
+            },
+            "workload": {
+              "status": "NO_GAIN",
+              "wins": 0,
+              "rows": 5,
+              "regression": false,
+              "examined": [
+                2050.0,
+                15.0
+              ],
+              "ms": [
+                0.25633700000000004,
+                0.2794185
+              ],
+              "plans": [
+                [
+                  [
+                    "root/ordering_operation/table",
+                    "ALL"
+                  ]
+                ],
+                [
+                  [
+                    "root/ordering_operation/nested_loop[0]/table",
+                    "ALL"
+                  ],
+                  [
+                    "root/ordering_operation/nested_loop[0]/table/materialized_from_subquery/query_block/ordering_operation/table",
+                    "ALL"
+                  ],
+                  [
+                    "root/ordering_operation/nested_loop[1]/table",
+                    "eq_ref"
+                  ]
+                ]
+              ]
+            }
+          },
+          "offset1025": {
+            "single": {
+              "status": "NO_GAIN",
+              "wins": 2,
+              "rows": 0,
+              "regression": false,
+              "examined": [
+                2050.0,
+                0.0
+              ],
+              "ms": [
+                0.2599025,
+                0.279297
+              ],
+              "plans": [
+                [
+                  [
+                    "root/ordering_operation/table",
+                    "ALL"
+                  ]
+                ],
+                [
+                  [
+                    "root/ordering_operation/nested_loop[0]/table",
+                    "ALL"
+                  ],
+                  [
+                    "root/ordering_operation/nested_loop[0]/table/materialized_from_subquery/query_block/ordering_operation/table",
+                    "ALL"
+                  ],
+                  [
+                    "root/ordering_operation/nested_loop[1]/table",
+                    "eq_ref"
+                  ]
+                ]
+              ]
+            },
+            "workload": {
+              "status": "NO_GAIN",
+              "wins": 1,
+              "rows": 0,
+              "regression": false,
+              "examined": [
+                2050.0,
+                0.0
+              ],
+              "ms": [
+                0.2580865,
+                0.2861055
+              ],
+              "plans": [
+                [
+                  [
+                    "root/ordering_operation/table",
+                    "ALL"
+                  ]
+                ],
+                [
+                  [
+                    "root/ordering_operation/nested_loop[0]/table",
+                    "ALL"
+                  ],
+                  [
+                    "root/ordering_operation/nested_loop[0]/table/materialized_from_subquery/query_block/ordering_operation/table",
+                    "ALL"
+                  ],
+                  [
+                    "root/ordering_operation/nested_loop[1]/table",
+                    "eq_ref"
+                  ]
+                ]
+              ]
+            }
+          },
+          "shallow": {
+            "reason": "PAGE_LIMIT_OUT_OF_RANGE"
+          },
+          "depth1000": {
+            "single": {
+              "status": "NO_GAIN",
+              "wins": 8,
+              "rows": 20,
+              "regression": false,
+              "examined": [
+                1020.0,
+                60.0
+              ],
+              "ms": [
+                0.465746,
+                0.2586325
+              ],
+              "plans": [
+                [
+                  [
+                    "root/ordering_operation/table",
+                    "index"
+                  ]
+                ],
+                [
+                  [
+                    "root/ordering_operation/nested_loop[0]/table",
+                    "ALL"
+                  ],
+                  [
+                    "root/ordering_operation/nested_loop[0]/table/materialized_from_subquery/query_block/ordering_operation/table",
+                    "index"
+                  ],
+                  [
+                    "root/ordering_operation/nested_loop[1]/table",
+                    "eq_ref"
+                  ]
+                ]
+              ]
+            },
+            "workload": {
+              "status": "NO_GAIN",
+              "wins": 8,
+              "rows": 20,
+              "regression": false,
+              "examined": [
+                1020.0,
+                60.0
+              ],
+              "ms": [
+                0.4082425,
+                0.236796
+              ],
+              "plans": [
+                [
+                  [
+                    "root/ordering_operation/table",
+                    "index"
+                  ]
+                ],
+                [
+                  [
+                    "root/ordering_operation/nested_loop[0]/table",
+                    "ALL"
+                  ],
+                  [
+                    "root/ordering_operation/nested_loop[0]/table/materialized_from_subquery/query_block/ordering_operation/table",
+                    "index"
+                  ],
+                  [
+                    "root/ordering_operation/nested_loop[1]/table",
+                    "eq_ref"
+                  ]
+                ]
+              ]
+            }
+          },
+          "depth100000": {
+            "single": {
+              "status": "RECOMMENDED",
+              "wins": 8,
+              "rows": 20,
+              "regression": false,
+              "examined": [
+                600020.0,
+                60.0
+              ],
+              "ms": [
+                168.015514,
+                7.0675855
+              ],
+              "plans": [
+                [
+                  [
+                    "root/ordering_operation/table",
+                    "ALL"
+                  ]
+                ],
+                [
+                  [
+                    "root/ordering_operation/nested_loop[0]/table",
+                    "ALL"
+                  ],
+                  [
+                    "root/ordering_operation/nested_loop[0]/table/materialized_from_subquery/query_block/ordering_operation/table",
+                    "index"
+                  ],
+                  [
+                    "root/ordering_operation/nested_loop[1]/table",
+                    "eq_ref"
+                  ]
+                ]
+              ]
+            },
+            "workload": {
+              "status": "RECOMMENDED",
+              "wins": 8,
+              "rows": 20,
+              "regression": false,
+              "examined": [
+                600020.0,
+                60.0
+              ],
+              "ms": [
+                164.18847599999998,
+                7.9415005
+              ],
+              "plans": [
+                [
+                  [
+                    "root/ordering_operation/table",
+                    "ALL"
+                  ]
+                ],
+                [
+                  [
+                    "root/ordering_operation/nested_loop[0]/table",
+                    "ALL"
+                  ],
+                  [
+                    "root/ordering_operation/nested_loop[0]/table/materialized_from_subquery/query_block/ordering_operation/table",
+                    "index"
+                  ],
+                  [
+                    "root/ordering_operation/nested_loop[1]/table",
+                    "eq_ref"
+                  ]
+                ]
+              ]
+            }
+          },
+          "covered": {
+            "reason": "ALREADY_COVERED"
+          },
+          "repeated": {
+            "single": {
+              "status": "NO_GAIN",
+              "wins": 0,
+              "rows": 20,
+              "regression": false,
+              "examined": [
+                2045.0,
+                60.0
+              ],
+              "ms": [
+                0.2722165,
+                0.32175549999999997
+              ],
+              "plans": [
+                [
+                  [
+                    "root/ordering_operation/table",
+                    "ALL"
+                  ]
+                ],
+                [
+                  [
+                    "root/ordering_operation/nested_loop[0]/table",
+                    "ALL"
+                  ],
+                  [
+                    "root/ordering_operation/nested_loop[0]/table/materialized_from_subquery/query_block/ordering_operation/table",
+                    "ALL"
+                  ],
+                  [
+                    "root/ordering_operation/nested_loop[1]/table",
+                    "eq_ref"
+                  ]
+                ]
+              ]
+            },
+            "workload": {
+              "status": "NO_GAIN",
+              "wins": 1,
+              "rows": 20,
+              "regression": false,
+              "examined": [
+                2045.0,
+                60.0
+              ],
+              "ms": [
+                0.25240149999999995,
+                0.28781599999999996
+              ],
+              "plans": [
+                [
+                  [
+                    "root/ordering_operation/table",
+                    "ALL"
+                  ]
+                ],
+                [
+                  [
+                    "root/ordering_operation/nested_loop[0]/table",
+                    "ALL"
+                  ],
+                  [
+                    "root/ordering_operation/nested_loop[0]/table/materialized_from_subquery/query_block/ordering_operation/table",
+                    "ALL"
+                  ],
+                  [
+                    "root/ordering_operation/nested_loop[1]/table",
+                    "eq_ref"
+                  ]
+                ]
+              ]
+            }
+          }
+        },
+        "replay": {
+          "status": "NO_UNIFORM_GAIN",
+          "samples": [
+            {
+              "status": "NO_GAIN",
+              "wins": 2,
+              "rows": 20,
+              "regression": false,
+              "examined": [
+                2045.0,
+                60.0
+              ],
+              "ms": [
+                0.2679045,
+                0.2951525
+              ],
+              "plans": [
+                [
+                  [
+                    "root/ordering_operation/table",
+                    "ALL"
+                  ]
+                ],
+                [
+                  [
+                    "root/ordering_operation/nested_loop[0]/table",
+                    "ALL"
+                  ],
+                  [
+                    "root/ordering_operation/nested_loop[0]/table/materialized_from_subquery/query_block/ordering_operation/table",
+                    "ALL"
+                  ],
+                  [
+                    "root/ordering_operation/nested_loop[1]/table",
+                    "eq_ref"
+                  ]
+                ]
+              ]
+            },
+            {
+              "status": "NO_GAIN",
+              "wins": 2,
+              "rows": 5,
+              "regression": false,
+              "examined": [
+                2050.0,
+                15.0
+              ],
+              "ms": [
+                0.2543215,
+                0.27705
+              ],
+              "plans": [
+                [
+                  [
+                    "root/ordering_operation/table",
+                    "ALL"
+                  ]
+                ],
+                [
+                  [
+                    "root/ordering_operation/nested_loop[0]/table",
+                    "ALL"
+                  ],
+                  [
+                    "root/ordering_operation/nested_loop[0]/table/materialized_from_subquery/query_block/ordering_operation/table",
+                    "ALL"
+                  ],
+                  [
+                    "root/ordering_operation/nested_loop[1]/table",
+                    "eq_ref"
+                  ]
+                ]
+              ]
+            }
+          ],
+          "requests": 139
+        }
+      }
+    },
+    "8.4.4": {
+      "group2": {
+        "cases": {
+          "groups": {
+            "single": {
+              "status": "NO_GAIN",
+              "wins": 8,
+              "rows": 2,
+              "regression": false,
+              "examined": [
+                7.0,
+                7.0
+              ],
+              "ms": [
+                0.1341955,
+                0.1118155
+              ],
+              "plans": [
+                [
+                  [
+                    "root/grouping_operation/table",
+                    "ALL"
+                  ]
+                ],
+                [
+                  [
+                    "root/grouping_operation/table",
+                    "ALL"
+                  ]
+                ]
+              ]
+            },
+            "workload": {
+              "status": "NO_GAIN",
+              "wins": 6,
+              "rows": 2,
+              "regression": false,
+              "examined": [
+                7.0,
+                7.0
+              ],
+              "ms": [
+                0.113206,
+                0.09928100000000001
+              ],
+              "plans": [
+                [
+                  [
+                    "root/grouping_operation/table",
+                    "ALL"
+                  ]
+                ],
+                [
+                  [
+                    "root/grouping_operation/table",
+                    "ALL"
+                  ]
+                ]
+              ]
+            }
+          },
+          "nulls": {
+            "single": {
+              "status": "NO_GAIN",
+              "wins": 4,
+              "rows": 2,
+              "regression": false,
+              "examined": [
+                7.0,
+                7.0
+              ],
+              "ms": [
+                0.095469,
+                0.10474449999999999
+              ],
+              "plans": [
+                [
+                  [
+                    "root/grouping_operation/table",
+                    "ALL"
+                  ]
+                ],
+                [
+                  [
+                    "root/grouping_operation/table",
+                    "ALL"
+                  ]
+                ]
+              ]
+            },
+            "workload": {
+              "status": "NO_GAIN",
+              "wins": 5,
+              "rows": 2,
+              "regression": false,
+              "examined": [
+                7.0,
+                7.0
+              ],
+              "ms": [
+                0.1008705,
+                0.095826
+              ],
+              "plans": [
+                [
+                  [
+                    "root/grouping_operation/table",
+                    "ALL"
+                  ]
+                ],
+                [
+                  [
+                    "root/grouping_operation/table",
+                    "ALL"
+                  ]
+                ]
+              ]
+            }
+          },
+          "empty": {
+            "single": {
+              "status": "NO_GAIN",
+              "wins": 4,
+              "rows": 0,
+              "regression": false,
+              "examined": [
+                7.0,
+                7.0
+              ],
+              "ms": [
+                0.1129125,
+                0.10478699999999999
+              ],
+              "plans": [
+                [
+                  [
+                    "root/grouping_operation/table",
+                    "ALL"
+                  ]
+                ],
+                [
+                  [
+                    "root/grouping_operation/table",
+                    "ALL"
+                  ]
+                ]
+              ]
+            },
+            "workload": {
+              "status": "NO_GAIN",
+              "wins": 5,
+              "rows": 0,
+              "regression": false,
+              "examined": [
+                7.0,
+                7.0
+              ],
+              "ms": [
+                0.113948,
+                0.1069325
+              ],
+              "plans": [
+                [
+                  [
+                    "root/grouping_operation/table",
+                    "ALL"
+                  ]
+                ],
+                [
+                  [
+                    "root/grouping_operation/table",
+                    "ALL"
+                  ]
+                ]
+              ]
+            }
+          },
+          "emptytable": {
+            "single": {
+              "status": "NO_GAIN",
+              "wins": 3,
+              "rows": 0,
+              "regression": false,
+              "examined": [
+                0.0,
+                0.0
+              ],
+              "ms": [
+                0.0813425,
+                0.089416
+              ],
+              "plans": [
+                [
+                  [
+                    "root/grouping_operation/table",
+                    "ALL"
+                  ]
+                ],
+                [
+                  [
+                    "root/grouping_operation/table",
+                    "ALL"
+                  ]
+                ]
+              ]
+            },
+            "workload": {
+              "status": "NO_GAIN",
+              "wins": 5,
+              "rows": 0,
+              "regression": false,
+              "examined": [
+                0.0,
+                0.0
+              ],
+              "ms": [
+                0.095529,
+                0.09061150000000001
+              ],
+              "plans": [
+                [
+                  [
+                    "root/grouping_operation/table",
+                    "ALL"
+                  ]
+                ],
+                [
+                  [
+                    "root/grouping_operation/table",
+                    "ALL"
+                  ]
+                ]
+              ]
+            }
+          },
+          "duplicate": {
+            "reason": "GROUP_FILTER_REDUNDANT"
+          },
+          "conflict": {
+            "reason": "GROUP_FILTER_CONFLICT"
+          },
+          "selective": {
+            "single": {
+              "status": "RECOMMENDED",
+              "wins": 8,
+              "rows": 1,
+              "regression": false,
+              "examined": [
+                100000.0,
+                1.0
+              ],
+              "ms": [
+                31.6567535,
+                0.14302150000000002
+              ],
+              "plans": [
+                [
+                  [
+                    "root/grouping_operation/table",
+                    "ALL"
+                  ]
+                ],
+                [
+                  [
+                    "root/grouping_operation/table",
+                    "ref"
+                  ]
+                ]
+              ]
+            },
+            "workload": {
+              "status": "RECOMMENDED",
+              "wins": 8,
+              "rows": 1,
+              "regression": false,
+              "examined": [
+                100000.0,
+                1.0
+              ],
+              "ms": [
+                31.9151155,
+                0.11920449999999999
+              ],
+              "plans": [
+                [
+                  [
+                    "root/grouping_operation/table",
+                    "ALL"
+                  ]
+                ],
+                [
+                  [
+                    "root/grouping_operation/table",
+                    "ref"
+                  ]
+                ]
+              ]
+            }
+          },
+          "skew": {
+            "single": {
+              "status": "NO_GAIN",
+              "wins": 0,
+              "rows": 10,
+              "regression": true,
+              "examined": [
+                100000.0,
+                90000.0
+              ],
+              "ms": [
+                31.55996,
+                57.142849
+              ],
+              "plans": [
+                [
+                  [
+                    "root/grouping_operation/table",
+                    "ALL"
+                  ]
+                ],
+                [
+                  [
+                    "root/grouping_operation/table",
+                    "ref"
+                  ]
+                ]
+              ]
+            },
+            "workload": {
+              "status": "NO_GAIN",
+              "wins": 0,
+              "rows": 10,
+              "regression": true,
+              "examined": [
+                100000.0,
+                90000.0
+              ],
+              "ms": [
+                32.1157215,
+                58.189605
+              ],
+              "plans": [
+                [
+                  [
+                    "root/grouping_operation/table",
+                    "ALL"
+                  ]
+                ],
+                [
+                  [
+                    "root/grouping_operation/table",
+                    "ref"
+                  ]
+                ]
+              ]
+            }
+          }
+        },
+        "replay": {
+          "status": "NO_UNIFORM_GAIN",
+          "samples": [
+            {
+              "status": "NO_GAIN",
+              "wins": 5,
+              "rows": 2,
+              "regression": false,
+              "examined": [
+                7.0,
+                7.0
+              ],
+              "ms": [
+                0.1153985,
+                0.0981425
+              ],
+              "plans": [
+                [
+                  [
+                    "root/grouping_operation/table",
+                    "ALL"
+                  ]
+                ],
+                [
+                  [
+                    "root/grouping_operation/table",
+                    "ALL"
+                  ]
+                ]
+              ]
+            },
+            {
+              "status": "NO_GAIN",
+              "wins": 5,
+              "rows": 0,
+              "regression": false,
+              "examined": [
+                7.0,
+                7.0
+              ],
+              "ms": [
+                0.102711,
+                0.0907675
+              ],
+              "plans": [
+                [
+                  [
+                    "root/grouping_operation/table",
+                    "ALL"
+                  ]
+                ],
+                [
+                  [
+                    "root/grouping_operation/table",
+                    "ALL"
+                  ]
+                ]
+              ]
+            }
+          ],
+          "requests": 139
+        }
+      },
+      "page2": {
+        "cases": {
+          "offset1000": {
+            "single": {
+              "status": "NO_GAIN",
+              "wins": 1,
+              "rows": 20,
+              "regression": false,
+              "examined": [
+                2045.0,
+                60.0
+              ],
+              "ms": [
+                0.292675,
+                0.317655
+              ],
+              "plans": [
+                [
+                  [
+                    "root/ordering_operation/table",
+                    "ALL"
+                  ]
+                ],
+                [
+                  [
+                    "root/ordering_operation/nested_loop[0]/table",
+                    "ALL"
+                  ],
+                  [
+                    "root/ordering_operation/nested_loop[0]/table/materialized_from_subquery/query_block/ordering_operation/table",
+                    "ALL"
+                  ],
+                  [
+                    "root/ordering_operation/nested_loop[1]/table",
+                    "eq_ref"
+                  ]
+                ]
+              ]
+            },
+            "workload": {
+              "status": "NO_GAIN",
+              "wins": 2,
+              "rows": 20,
+              "regression": false,
+              "examined": [
+                2045.0,
+                60.0
+              ],
+              "ms": [
+                0.2723925,
+                0.29384699999999997
+              ],
+              "plans": [
+                [
+                  [
+                    "root/ordering_operation/table",
+                    "ALL"
+                  ]
+                ],
+                [
+                  [
+                    "root/ordering_operation/nested_loop[0]/table",
+                    "ALL"
+                  ],
+                  [
+                    "root/ordering_operation/nested_loop[0]/table/materialized_from_subquery/query_block/ordering_operation/table",
+                    "ALL"
+                  ],
+                  [
+                    "root/ordering_operation/nested_loop[1]/table",
+                    "eq_ref"
+                  ]
+                ]
+              ]
+            }
+          },
+          "offset1020": {
+            "single": {
+              "status": "NO_GAIN",
+              "wins": 2,
+              "rows": 5,
+              "regression": false,
+              "examined": [
+                2050.0,
+                15.0
+              ],
+              "ms": [
+                0.272528,
+                0.3002745
+              ],
+              "plans": [
+                [
+                  [
+                    "root/ordering_operation/table",
+                    "ALL"
+                  ]
+                ],
+                [
+                  [
+                    "root/ordering_operation/nested_loop[0]/table",
+                    "ALL"
+                  ],
+                  [
+                    "root/ordering_operation/nested_loop[0]/table/materialized_from_subquery/query_block/ordering_operation/table",
+                    "ALL"
+                  ],
+                  [
+                    "root/ordering_operation/nested_loop[1]/table",
+                    "eq_ref"
+                  ]
+                ]
+              ]
+            },
+            "workload": {
+              "status": "NO_GAIN",
+              "wins": 5,
+              "rows": 5,
+              "regression": false,
+              "examined": [
+                2050.0,
+                15.0
+              ],
+              "ms": [
+                0.2722655,
+                0.268359
+              ],
+              "plans": [
+                [
+                  [
+                    "root/ordering_operation/table",
+                    "ALL"
+                  ]
+                ],
+                [
+                  [
+                    "root/ordering_operation/nested_loop[0]/table",
+                    "ALL"
+                  ],
+                  [
+                    "root/ordering_operation/nested_loop[0]/table/materialized_from_subquery/query_block/ordering_operation/table",
+                    "ALL"
+                  ],
+                  [
+                    "root/ordering_operation/nested_loop[1]/table",
+                    "eq_ref"
+                  ]
+                ]
+              ]
+            }
+          },
+          "offset1025": {
+            "single": {
+              "status": "NO_GAIN",
+              "wins": 1,
+              "rows": 0,
+              "regression": false,
+              "examined": [
+                2050.0,
+                0.0
+              ],
+              "ms": [
+                0.272625,
+                0.29423900000000003
+              ],
+              "plans": [
+                [
+                  [
+                    "root/ordering_operation/table",
+                    "ALL"
+                  ]
+                ],
+                [
+                  [
+                    "root/ordering_operation/nested_loop[0]/table",
+                    "ALL"
+                  ],
+                  [
+                    "root/ordering_operation/nested_loop[0]/table/materialized_from_subquery/query_block/ordering_operation/table",
+                    "ALL"
+                  ],
+                  [
+                    "root/ordering_operation/nested_loop[1]/table",
+                    "eq_ref"
+                  ]
+                ]
+              ]
+            },
+            "workload": {
+              "status": "NO_GAIN",
+              "wins": 3,
+              "rows": 0,
+              "regression": false,
+              "examined": [
+                2050.0,
+                0.0
+              ],
+              "ms": [
+                0.286794,
+                0.283922
+              ],
+              "plans": [
+                [
+                  [
+                    "root/ordering_operation/table",
+                    "ALL"
+                  ]
+                ],
+                [
+                  [
+                    "root/ordering_operation/nested_loop[0]/table",
+                    "ALL"
+                  ],
+                  [
+                    "root/ordering_operation/nested_loop[0]/table/materialized_from_subquery/query_block/ordering_operation/table",
+                    "ALL"
+                  ],
+                  [
+                    "root/ordering_operation/nested_loop[1]/table",
+                    "eq_ref"
+                  ]
+                ]
+              ]
+            }
+          },
+          "shallow": {
+            "reason": "PAGE_LIMIT_OUT_OF_RANGE"
+          },
+          "depth1000": {
+            "single": {
+              "status": "NO_GAIN",
+              "wins": 8,
+              "rows": 20,
+              "regression": false,
+              "examined": [
+                1020.0,
+                60.0
+              ],
+              "ms": [
+                0.760443,
+                0.263173
+              ],
+              "plans": [
+                [
+                  [
+                    "root/ordering_operation/table",
+                    "index"
+                  ]
+                ],
+                [
+                  [
+                    "root/ordering_operation/nested_loop[0]/table",
+                    "ALL"
+                  ],
+                  [
+                    "root/ordering_operation/nested_loop[0]/table/materialized_from_subquery/query_block/ordering_operation/table",
+                    "index"
+                  ],
+                  [
+                    "root/ordering_operation/nested_loop[1]/table",
+                    "eq_ref"
+                  ]
+                ]
+              ]
+            },
+            "workload": {
+              "status": "NO_GAIN",
+              "wins": 8,
+              "rows": 20,
+              "regression": false,
+              "examined": [
+                1020.0,
+                60.0
+              ],
+              "ms": [
+                0.7470669999999999,
+                0.224097
+              ],
+              "plans": [
+                [
+                  [
+                    "root/ordering_operation/table",
+                    "index"
+                  ]
+                ],
+                [
+                  [
+                    "root/ordering_operation/nested_loop[0]/table",
+                    "ALL"
+                  ],
+                  [
+                    "root/ordering_operation/nested_loop[0]/table/materialized_from_subquery/query_block/ordering_operation/table",
+                    "index"
+                  ],
+                  [
+                    "root/ordering_operation/nested_loop[1]/table",
+                    "eq_ref"
+                  ]
+                ]
+              ]
+            }
+          },
+          "depth100000": {
+            "single": {
+              "status": "RECOMMENDED",
+              "wins": 8,
+              "rows": 20,
+              "regression": false,
+              "examined": [
+                600020.0,
+                60.0
+              ],
+              "ms": [
+                169.1636215,
+                8.0719945
+              ],
+              "plans": [
+                [
+                  [
+                    "root/ordering_operation/table",
+                    "ALL"
+                  ]
+                ],
+                [
+                  [
+                    "root/ordering_operation/nested_loop[0]/table",
+                    "ALL"
+                  ],
+                  [
+                    "root/ordering_operation/nested_loop[0]/table/materialized_from_subquery/query_block/ordering_operation/table",
+                    "index"
+                  ],
+                  [
+                    "root/ordering_operation/nested_loop[1]/table",
+                    "eq_ref"
+                  ]
+                ]
+              ]
+            },
+            "workload": {
+              "status": "RECOMMENDED",
+              "wins": 8,
+              "rows": 20,
+              "regression": false,
+              "examined": [
+                600020.0,
+                60.0
+              ],
+              "ms": [
+                167.73167999999998,
+                8.015386
+              ],
+              "plans": [
+                [
+                  [
+                    "root/ordering_operation/table",
+                    "ALL"
+                  ]
+                ],
+                [
+                  [
+                    "root/ordering_operation/nested_loop[0]/table",
+                    "ALL"
+                  ],
+                  [
+                    "root/ordering_operation/nested_loop[0]/table/materialized_from_subquery/query_block/ordering_operation/table",
+                    "index"
+                  ],
+                  [
+                    "root/ordering_operation/nested_loop[1]/table",
+                    "eq_ref"
+                  ]
+                ]
+              ]
+            }
+          },
+          "covered": {
+            "reason": "ALREADY_COVERED"
+          },
+          "repeated": {
+            "single": {
+              "status": "NO_GAIN",
+              "wins": 2,
+              "rows": 20,
+              "regression": false,
+              "examined": [
+                2045.0,
+                60.0
+              ],
+              "ms": [
+                0.2929265,
+                0.32749249999999996
+              ],
+              "plans": [
+                [
+                  [
+                    "root/ordering_operation/table",
+                    "ALL"
+                  ]
+                ],
+                [
+                  [
+                    "root/ordering_operation/nested_loop[0]/table",
+                    "ALL"
+                  ],
+                  [
+                    "root/ordering_operation/nested_loop[0]/table/materialized_from_subquery/query_block/ordering_operation/table",
+                    "ALL"
+                  ],
+                  [
+                    "root/ordering_operation/nested_loop[1]/table",
+                    "eq_ref"
+                  ]
+                ]
+              ]
+            },
+            "workload": {
+              "status": "NO_GAIN",
+              "wins": 4,
+              "rows": 20,
+              "regression": false,
+              "examined": [
+                2045.0,
+                60.0
+              ],
+              "ms": [
+                0.2729125,
+                0.279355
+              ],
+              "plans": [
+                [
+                  [
+                    "root/ordering_operation/table",
+                    "ALL"
+                  ]
+                ],
+                [
+                  [
+                    "root/ordering_operation/nested_loop[0]/table",
+                    "ALL"
+                  ],
+                  [
+                    "root/ordering_operation/nested_loop[0]/table/materialized_from_subquery/query_block/ordering_operation/table",
+                    "ALL"
+                  ],
+                  [
+                    "root/ordering_operation/nested_loop[1]/table",
+                    "eq_ref"
+                  ]
+                ]
+              ]
+            }
+          }
+        },
+        "replay": {
+          "status": "NO_UNIFORM_GAIN",
+          "samples": [
+            {
+              "status": "NO_GAIN",
+              "wins": 3,
+              "rows": 20,
+              "regression": false,
+              "examined": [
+                2045.0,
+                60.0
+              ],
+              "ms": [
+                0.276044,
+                0.2931485
+              ],
+              "plans": [
+                [
+                  [
+                    "root/ordering_operation/table",
+                    "ALL"
+                  ]
+                ],
+                [
+                  [
+                    "root/ordering_operation/nested_loop[0]/table",
+                    "ALL"
+                  ],
+                  [
+                    "root/ordering_operation/nested_loop[0]/table/materialized_from_subquery/query_block/ordering_operation/table",
+                    "ALL"
+                  ],
+                  [
+                    "root/ordering_operation/nested_loop[1]/table",
+                    "eq_ref"
+                  ]
+                ]
+              ]
+            },
+            {
+              "status": "NO_GAIN",
+              "wins": 4,
+              "rows": 5,
+              "regression": false,
+              "examined": [
+                2050.0,
+                15.0
+              ],
+              "ms": [
+                0.2724125,
+                0.27919099999999997
+              ],
+              "plans": [
+                [
+                  [
+                    "root/ordering_operation/table",
+                    "ALL"
+                  ]
+                ],
+                [
+                  [
+                    "root/ordering_operation/nested_loop[0]/table",
+                    "ALL"
+                  ],
+                  [
+                    "root/ordering_operation/nested_loop[0]/table/materialized_from_subquery/query_block/ordering_operation/table",
+                    "ALL"
+                  ],
+                  [
+                    "root/ordering_operation/nested_loop[1]/table",
+                    "eq_ref"
+                  ]
+                ]
+              ]
+            }
+          ],
+          "requests": 139
+        }
+      }
+    }
+  }
+}
