@@ -38,4 +38,13 @@ class IndexLabTest {
         rows.set(1,rows.get(1).replace("orders","untrusted"));
         assertThrows(AssertionError.class,()->IndexLabFixture.parse(rows));
     }
+    @Test void preflightTimeoutAndRefusalDoNotStartDocker()throws Exception{
+        var seconds=java.util.concurrent.TimeUnit.SECONDS;
+        var child=new ProcessBuilder("python3","-I","-c","import time;time.sleep(30)").start();
+        assertThrows(AssertionError.class,()->IndexLabFixture.preflight(child,0,seconds));
+        assertTrue(child.waitFor(3,seconds));
+        var refused=new ProcessBuilder("python3","-I","-c","raise SystemExit(1)").start();
+        assertThrows(AssertionError.class,()->IndexLabFixture.preflight(refused,3,seconds));
+        assertFalse(refused.isAlive());
+    }
 }

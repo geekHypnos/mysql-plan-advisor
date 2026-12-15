@@ -11,32 +11,55 @@ import static org.junit.jupiter.api.Assertions.*;
 /** Test classpath only. Read-only side has no administrator handle. */
 public final class ExperimentReader {
     public static Object measure(Connection c,String url,List<String> queries,ObjectNode report)throws Exception{
+        return measure(c,url,()->queries,report,null);
+    }
+    public interface Approved {List<String> queries()throws Exception;}
+    public static Object measure(Connection c,String url,Approved approved,ObjectNode report,
+            java.util.function.BiFunction<String,String,String> binding)throws Exception{
+        boolean lab=binding!=null;
         WorkloadOnline.target(c,new WorkloadTarget(url,"reader","fixture",Map.of()));
         try(var s=c.createStatement()){
-            s.setQueryTimeout(6);
+            s.setQueryTimeout(lab?5:6);
+            if(lab){
+                s.execute("SET SESSION max_execution_time=5000");
+                s.execute("SET SESSION sql_select_limit=10001");
+            }
             s.execute("SET SESSION TRANSACTION ISOLATION LEVEL REPEATABLE READ");
             s.execute("START TRANSACTION WITH CONSISTENT SNAPSHOT, READ ONLY");
             try{
+                var queries=approved.queries();
                 var sides=new ArrayList<ObjectNode>();
                 var measurements=new ArrayList<List<Run>>();
                 for(var sql:queries){
                     var side=report.putObject(sides.isEmpty()?"original":"rewrite");
                     try(var r=s.executeQuery("EXPLAIN FORMAT=JSON "+sql)){
-                        assertTrue(r.next());side.set("plan",WorkloadOnline.accesses(r.getString(1)));
+                        assertTrue(r.next());
+                        String json=r.getString(1);
+                        side.set("plan",WorkloadOnline.accesses(json));
+                        if(lab)bindPlan(side,json,binding);
                     }
                     assertFalse(side.path("plan").isEmpty());
                     sides.add(side);measurements.add(new ArrayList<>());
                 }
                 Rows expected=null;
                 for(int round=0;round<=8;round++){
+                    var order=lab?report.withArray("order").addArray():null;
                     for(int j=0;j<queries.size();j++){
                         int i=(round+j)%queries.size();
-                        var observation=run(s,queries.get(i),GroupedYearComparison::projectedRows);
+                        if(lab)order.add(i);
+                        var observation=run(s,queries.get(i),r->{
+                            var rows=projectedRows(r);
+                            if(r.getWarnings()!=null||s.getWarnings()!=null)throw new SQLWarning("RESULT_WARNING");
+                            return rows;
+                        });
                         assertNull(s.getWarnings());
                         if(expected==null)expected=observation.rows();
-                        assertTrue(expected.equals(observation.rows()),"typed result mismatch");
+                        if(!expected.equals(observation.rows())){
+                            if(!lab)fail("typed result mismatch");
+                            report.put("resultMismatch",true);
+                        }
                         if(round>0){
-                            assertNull(observation.run().reasonCode());
+                            if(!lab)assertNull(observation.run().reasonCode());
                             measurements.get(i).add(observation.run());
                         }
                     }
@@ -45,6 +68,12 @@ public final class ExperimentReader {
                     var side=sides.get(i);
                     var rounds=measurements.get(i);
                     side.set("rounds",WorkloadOnline.JSON.valueToTree(rounds));
+                    if(lab){
+                        side.put("resultRows",expected.count());
+                        String missing=IndexMatrix.summarize(side);
+                        if(missing!=null)side.put("reasonCode",missing);
+                        continue;
+                    }
                     side.put("rowsExaminedMedian",median(rounds.stream().mapToDouble(Run::rowsExamined).toArray()))
                             .put("serverMsMedian",median(rounds.stream().mapToDouble(Run::serverMs).toArray()))
                             .put("resultRows",expected.count());
@@ -52,6 +81,37 @@ public final class ExperimentReader {
                 return expected;
             }finally{s.execute("ROLLBACK");}
         }
+    }
+
+    static void bindPlan(ObjectNode side,String json,java.util.function.BiFunction<String,String,String> binding){
+        boolean used=false,unknown=false;
+        int pos=0;
+        for(var node:new MysqlAdvisor().parseExplain(json).tableAccesses()){
+            var row=(ObjectNode)side.path("plan").get(pos++);
+            String alias=node.table().orElse("");
+            row.put("alias",alias).put("schema","fixture").put("queryBlock",0);
+            if(alias.isEmpty()||alias.startsWith("<")){unknown=true;continue;}
+            String key=binding.apply(alias,node.chosenKey().orElse(null));
+            if(key!=null){
+                used=true;
+                row.put("selectedDefinition",key).put("physicalTable",key.split("[.]")[0]);
+            }
+        }
+        if(unknown&&!used)side.putNull("selectedNewKey");else side.put("selectedNewKey",used);
+    }
+    public static void expectedResult(int id,Object result){
+        Rows rows=(Rows)result;
+        if(id==0){
+            assertEquals(50,rows.count());
+            for(int i=0;i<50;i++)assertEquals(1,rows.bag().get(List.of(encode(1+i*1000))));
+        }
+        if(id==214){
+            assertEquals(1,rows.count());
+            assertEquals(1,rows.bag().get(List.of(encode(99999),encode(9),encode(1),encode(99))));
+        }
+    }
+    private static String encode(int n){
+        return Base64.getEncoder().encodeToString(Integer.toString(n).getBytes(java.nio.charset.StandardCharsets.US_ASCII));
     }
 
     /** Only this test can substitute a faulty query. Never expose it to CLI arguments. */

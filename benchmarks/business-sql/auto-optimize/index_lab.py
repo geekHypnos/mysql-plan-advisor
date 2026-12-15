@@ -28,7 +28,11 @@ def main(args):
     subprocess.run(['./mvnw','-o','package'],cwd=ROOT,env=env,check=True)
     verify_engine()
     subprocess.run(['./mvnw','-o','-Pit','test-compile','failsafe:integration-test','failsafe:verify',
-                    '-Dit.test=IndexExperimentIT'],cwd=ROOT,env=env,check=True)
+                    '-Dit.test=IndexExperimentIT,WorkloadIndexIT'],cwd=ROOT,env=env,check=True)
+    for v in ('8.0.20','8.0.44','8.4.4'):
+        folder=ROOT/'target/index-v06'/v
+        print(v,'合成样本，未测写入成本。报告：',folder.relative_to(ROOT))
+        print((folder/'report.txt').read_text())
     for v in ('8.0.20','8.0.44'):
         path=ROOT/'target/auto-optimize'/v/'index-experiment.json'
         print(v,'仅限合成夹具，写入成本未知。报告：',path.relative_to(ROOT))

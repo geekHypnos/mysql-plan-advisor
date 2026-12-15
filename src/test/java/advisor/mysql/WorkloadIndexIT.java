@@ -1,6 +1,7 @@
 package advisor.mysql;
 
-import advisor.cli.IndexAdmission;
+import advisor.cli.*;
+import java.nio.file.*;
 import advisor.core.*;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 import java.sql.*;
@@ -29,12 +30,34 @@ class WorkloadIndexIT {
                 s.execute("CREATE TABLE skew(id INT PRIMARY KEY,tenant_id INT,state INT,active INT,amount INT) ENGINE=InnoDB");
                 s.execute("INSERT INTO skew SELECT n+1,IF(n<90000,1,n),n%10,1,n%100 FROM "+
                     "(SELECT a.id-1+1000*(b.id-1) n FROM seed a JOIN seed b ON b.id<=100) AS nums");
+                assertClean(s);
+                s.execute("CREATE TABLE tickets LIKE seed");
+                assertThrows(AssertionError.class,()->assertClean(s));
+                s.execute("DROP TABLE tickets");
+                try(var reader=DriverManager.getConnection(url,"reader","fixture-pass")){
+                    assertThrows(IllegalArgumentException.class,()->IndexAdmission.issue(reader,0,"DELETE FROM seed"));
+                }
                 var groups=new LinkedHashMap<List<String>,List<IndexLabFixture>>();
                 for(var f:IndexLabFixture.cases().values())groups.computeIfAbsent(List.copyOf(f.roles().keySet()),k->new ArrayList<>()).add(f);
                 assertEquals(2,groups.get(List.of("tickets.b")).size());
-                for(var group:groups.values())experiment(s,url,group);
+                var report=M.createObjectNode().put("version",version).put("jar",jarSha256())
+                    .put("scope","SYNTHETIC_ONLY").put("writeOverhead","NOT_ASSESSED")
+                    .put("source","performance_schema.events_statements_history").put("warmup",1).put("rounds",8);
+                var text=new StringBuilder();
+                for(var group:groups.values())experiment(s,url,group,report,text);
+                assertClean(s);
+                assertEquals(15,report.path("cases").size());
+                var dir=Files.createDirectories(Path.of("target","index-v06",version));
+                M.writerWithDefaultPrettyPrinter().writeValue(dir.resolve("report.json").toFile(),report);
+                Files.writeString(dir.resolve("report.txt"),text);
+                report.path("cases").forEach(row->assertTrue(row.path("equalResults").asBoolean(),"RESULT_MISMATCH"));
             }
         }
+    }
+    static void assertClean(Statement s)throws SQLException{
+        var tables=new TreeSet<String>();
+        try(var r=s.executeQuery("SHOW TABLES")){while(r.next())tables.add(r.getString(1));}
+        assertEquals(Set.of("seed","dates","skew"),tables);
     }
     static String cloneData(Statement s,List<String> tables)throws Exception{
         var sha=MessageDigest.getInstance("SHA-256");
@@ -81,29 +104,81 @@ class WorkloadIndexIT {
             assertEquals(List.of(new IndexCandidate.Source(0,f.roles().get(key))),keys.get(i).sources(),"case "+f.id());
         }
     }
-    static void experiment(Statement s,String url,List<IndexLabFixture> group)throws Exception{
+    static void experiment(Statement s,String url,List<IndexLabFixture> group,ObjectNode report,StringBuilder text)throws Exception{
         var first=group.getFirst();
         var keys=List.copyOf(first.roles().keySet());
+        var batch=report.withArray("groups").addObject().put("id",first.id()).put("seed",first.seed());
+        batch.set("keys",M.valueToTree(keys));
         var frozen=new HashMap<Integer,OptimizationCandidates.Choice>();
+        var baseline=new HashMap<Integer,Object>();
+        var cases=new TreeMap<Integer,ObjectNode>();
+        var mismatch=new HashSet<Integer>();
+        for(var f:group){
+            assertEquals(first.tables(),f.tables());
+            var row=report.withArray("cases").addObject().put("id",f.id()).put("group",first.id()).put("sql",f.sql());
+            row.set("roles",M.valueToTree(f.roles()));
+            if(keys.size()>1)row.put("indexScope","BUNDLE_ONLY");
+            if(f.cells().equals("AC"))row.put("missingBD","NO_SAFE_REWRITE");
+            if(f.cells().equals("A"))row.put("missingBCD","EXISTING_PREFIX_COVERS");
+            cases.put(f.id(),row);
+        }
         String digest=null;
-        for(boolean installed:keys.isEmpty()?List.of(false):List.of(false,true)){
-            String hash=cloneData(s,first.tables());
-            if(digest!=null)assertEquals(digest,hash);
-            digest=hash;
-            var side=M.createObjectNode().put("dataSha256",digest);
-            IndexExperimentIT.inspect(s,side,List.of(),first.tables().contains("covered"));
-            if(installed)for(String key:keys)s.execute(IndexLabFixture.install(key));
-            s.execute("ANALYZE TABLE "+String.join(",",first.tables()));
-            IndexExperimentIT.inspect(s,side,installed?keys:List.of(),first.tables().contains("covered"));
-            for(var f:group)try(var reader=DriverManager.getConnection(url,"reader","fixture-pass")){
-                assertEquals(first.tables(),f.tables());
-                var choice=IndexAdmission.issue(reader,f.id(),f.sql());
-                if(!installed){
-                    verify(reader,f,choice);
-                    frozen.put(f.id(),choice);
-                }else assertEquals(frozen.get(f.id()),choice,"UNSAFE_REWRITE");
+        for(int order=0;order<2;order++){
+            var states=batch.withArray("orders").addArray();
+            for(var row:cases.values())row.withArray("orders").addObject();
+            var sequence=keys.isEmpty()?List.of(false):order==0?List.of(false,true):List.of(true,false);
+            for(boolean installed:sequence){
+                assertClean(s);
+                String hash=cloneData(s,first.tables());
+                if(digest!=null)assertEquals(digest,hash);
+                digest=hash;
+                var side=states.addObject().put("dataSha256",digest).put("state",installed?"K1":"K0");
+                IndexExperimentIT.inspect(s,side,List.of(),first.tables().contains("covered"));
+                var builds=side.putArray("builds");
+                if(installed){
+                    assertEquals(group.size(),frozen.size());
+                    for(String key:keys){
+                        String ddl=IndexLabFixture.install(key);
+                        long start=System.nanoTime();
+                        s.execute(ddl);
+                        builds.addObject().put("definition",key).put("wallMs",(System.nanoTime()-start)/1e6);
+                    }
+                }
+                assertEquals(installed?keys.size():0,builds.size());
+                s.execute("ANALYZE TABLE "+String.join(",",first.tables()));
+                IndexExperimentIT.inspect(s,side,installed?keys:List.of(),first.tables().contains("covered"));
+                for(var f:group)try(var reader=DriverManager.getConnection(url,"reader","fixture-pass")){
+                    var row=cases.get(f.id());
+                    var measured=M.createObjectNode();
+                    Object rows=ExperimentReader.measure(reader,url,()->{
+                        var choice=IndexAdmission.issue(reader,f.id(),f.sql());
+                        if(!installed)verify(reader,f,choice);
+                        if(!frozen.containsKey(f.id()))frozen.put(f.id(),choice);
+                        else assertEquals(frozen.get(f.id()),choice,"UNSAFE_REWRITE");
+                        if(choice==null)return List.of(f.sql());
+                        row.put("rewrite",choice.sql()).set("edits",M.valueToTree(choice.edits()));
+                        return List.of(f.sql(),choice.sql());
+                    },measured,f::selected);
+                    var cells=(ObjectNode)row.path("orders").get(order);
+                    cells.set(installed?"C":"A",measured.required("original"));
+                    if(measured.has("rewrite"))cells.set(installed?"D":"B",measured.get("rewrite"));
+                    cells.set(installed?"K1Order":"K0Order",measured.required("order"));
+                    if(f.id()==213)assertEquals("idx_ab",cells.at("/A/plan/0/index").asText());
+                    baseline.putIfAbsent(f.id(),rows);
+                    if(measured.path("resultMismatch").asBoolean()||!baseline.get(f.id()).equals(rows))mismatch.add(f.id());
+                }
+                s.execute("DROP TABLE "+String.join(",",first.tables()));
             }
-            s.execute("DROP TABLE "+String.join(",",first.tables()));
+        }
+        for(var f:group){
+            var row=cases.get(f.id());
+            var orders=row.path("orders");
+            boolean equal=!mismatch.contains(f.id());
+            row.put("equalResults",equal);
+            var verdict=IndexMatrix.evaluate(f.cells(),List.of((ObjectNode)orders.get(0),(ObjectNode)orders.get(1)),equal);
+            row.set("decision",verdict);
+            text.append(f.id()).append(" ").append(IndexMatrix.text(verdict)).append(System.lineSeparator());
+            ExperimentReader.expectedResult(f.id(),baseline.get(f.id()));
         }
     }
 }

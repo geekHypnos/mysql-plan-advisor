@@ -41,18 +41,20 @@ T11b 本地验证（2026-12-15）：72 项聚焦测试、2022 项 Java 单测通
 
 ### T12a 先证明隔离和样本来源
 
-- [ ] 阅读 mysql/IndexExperimentIT.java、RecursiveCommonIndexIT.aliasControls、cli/ExperimentReader.java、bench/index_lab.py 和 collect.index_cases。冻结历史 14 个 ID、两个旧版本的报告格式与基线。新建 bench/index-v06.tsv，包含 id、shape、fixture、seed、expectedKeyParts、expectedCells、expectedReason、writeTracks、origin。保留 0/201–213，增加 214；列出共用键模板和多键组合。固定预期不能从本轮输出反向生成。
-- [ ] 新建 mysql/IndexLabTest.java 与 B/test_index_lab.py，先测拒绝任意 URL、凭证、SQL、DDL、卷、非专用 socket、错误镜像、未确认版本、用户构造键名、残留表和重复 ID。验证异常时的销毁与超时路径。直接 Maven 运行也要覆盖引擎拒绝测试。
-- [ ] 优先复用 IndexExperimentIT；仅共用逻辑确需拆分时提取测试助手 mysql/IndexLabFixture.java，复用原装载和 installSql 白名单；新建 mysql/WorkloadIndexIT.java 负责三版新矩阵。保留历史 IndexExperimentIT 输出。用项目已有 external_engine 预检，Java 入口复核实际 Docker endpoint 与已验引擎身份，不仅判断环境变量是否存在。无镜像不自动拉取。账户按管理员、只读、固定写入分离，凭证仅存本地。
-- [ ] 每版用 201–212 真实绑定校验结构化建议；0、214 通过现有自动候选入口取得 Q1，先确认生产路径能给出目标索引。0 必须源自 DATE 改写后范围条件，214 必须来自下推后的过滤。缺失则先为该受限形态补建议与反例，或明确阻断；绝不硬编码为已命中。213 验证已有覆盖、零建键。至少一个共享键在同一次装载中供两个模板使用，建键次数按物理定义断言。 同一组未变数据可共享装载。逐项注入漏键、列序错、多余键、已有覆盖和不安全改写，核对设计 §3.1 的原因码及零错误建键。
-- [ ] 验证：./mvnw -o -Dtest=IndexLabTest,WorkloadIndexSummaryTest test；python3 -m unittest discover -s benchmarks/business-sql -p test_index_lab.py。提交 T12a。
+- [x] 阅读 mysql/IndexExperimentIT.java、RecursiveCommonIndexIT.aliasControls、cli/ExperimentReader.java、bench/index_lab.py 和 collect.index_cases。冻结历史 14 个 ID、两个旧版本的报告格式与基线。新建 bench/index-v06.tsv，包含 id、shape、fixture、seed、expectedKeyParts、expectedCells、expectedReason、writeTracks、origin。保留 0/201–213，增加 214；列出共用键模板和多键组合。固定预期不能从本轮输出反向生成。
+- [x] 新建 mysql/IndexLabTest.java 与 B/test_index_lab.py，先测拒绝任意 URL、凭证、SQL、DDL、卷、非专用 socket、错误镜像、未确认版本、用户构造键名、残留表和重复 ID。验证异常时的销毁与超时路径。直接 Maven 运行也要覆盖引擎拒绝测试。
+- [x] 优先复用 IndexExperimentIT；仅共用逻辑确需拆分时提取测试助手 mysql/IndexLabFixture.java，复用原装载和 installSql 白名单；新建 mysql/WorkloadIndexIT.java 负责三版新矩阵。保留历史 IndexExperimentIT 输出。用项目已有 external_engine 预检，Java 入口复核实际 Docker endpoint 与已验引擎身份，不仅判断环境变量是否存在。无镜像不自动拉取。账户按管理员、只读、固定写入分离，凭证仅存本地。
+- [x] 每版用 201–212 真实绑定校验结构化建议；0、214 通过现有自动候选入口取得 Q1，先确认生产路径能给出目标索引。0 必须源自 DATE 改写后范围条件，214 必须来自下推后的过滤。缺失则先为该受限形态补建议与反例，或明确阻断；绝不硬编码为已命中。213 验证已有覆盖、零建键。至少一个共享键在同一次装载中供两个模板使用，建键次数按物理定义断言。 同一组未变数据可共享装载。逐项注入漏键、列序错、多余键、已有覆盖和不安全改写，核对设计 §3.1 的原因码及零错误建键。
+- [x] 验证：./mvnw -o -Dtest=IndexLabTest,WorkloadIndexSummaryTest test；python3 -m unittest discover -s benchmarks/business-sql -p test_index_lab.py。提交 T12a。
 
 ### T12b 核对每格与读收益
 
-- [ ] 新建 cli/IndexMatrixTest.java：原文等价与不等、标签或精度变化、重复行、NULL、空集、错误排序、前缀覆盖、无安全候选、多键组合、同名异表键、possible_keys 假命中、不可归属事件、超大无符号 TIMER_WAIT、少一轮、超时、警告和结果超限。先验证 A/B/C/D 的缺格原因，不允许用零补缺。
-- [ ] 扩展测试侧 cli/ExperimentReader.java，沿用 GroupedYearComparison.run 与 typed rows、现有计划节点。mysql/WorkloadIndexIT 构造 K0→K1、K1→K0 两次全新对照。核对表结构、数据摘要、实际差异键集合；每个状态一个只读快照，记录 1+8 轮顺序、返回行、计划路径、选键证据、计量和缺口。保留生产签发校验，不开放外部候选。检查 A/B、C/D 及跨状态结果一致。 K1 只因性能过滤时，验证同一候选重新证明后才能标 FIXED_CANDIDATE_CONTROL；任一安全证明失效或目标不同均不得执行。测试中确认无对外绕过入口。
-- [ ] 用确定性 8 轮读数验证 §3.4：100/10/95/11 → REWRITE_ONLY；100/98/8/9 → INDEX_ONLY；100/95/90/5 → COMBINED_GAIN；100/20/95/21 不能把 D 对 A 归给索引。补两项各自有效、回退、无收益、空集、缺格、缺测、错结果和反序冲突。核对 10% 和 1 ms 边界、检查行增加、未选键。文本与 JSON 复用同一结论，跨克隆不用配对胜次、不评分。
-- [ ] 运行 ./mvnw -o -Dtest=IndexMatrixTest,IndexLabTest,AutomaticTrialsTest,WorkloadCompareTest test。确认专用引擎后独立打包并执行阶段命令，核对每版本所有 ID 及成本字段，提交 T12b。
+- [x] 新建 cli/IndexMatrixTest.java：原文等价与不等、标签或精度变化、重复行、NULL、空集、错误排序、前缀覆盖、无安全候选、多键组合、同名异表键、possible_keys 假命中、不可归属事件、超大无符号 TIMER_WAIT、少一轮、超时、警告和结果超限。先验证 A/B/C/D 的缺格原因，不允许用零补缺。
+- [x] 扩展测试侧 cli/ExperimentReader.java，沿用 GroupedYearComparison.run 与 typed rows、现有计划节点。mysql/WorkloadIndexIT 构造 K0→K1、K1→K0 两次全新对照。核对表结构、数据摘要、实际差异键集合；每个状态一个只读快照，记录 1+8 轮顺序、返回行、计划路径、选键证据、计量和缺口。保留生产签发校验，不开放外部候选。检查 A/B、C/D 及跨状态结果一致。 K1 只因性能过滤时，验证同一候选重新证明后才能标 FIXED_CANDIDATE_CONTROL；任一安全证明失效或目标不同均不得执行。测试中确认无对外绕过入口。
+- [x] 用确定性 8 轮读数验证 §3.4：100/10/95/11 → REWRITE_ONLY；100/98/8/9 → INDEX_ONLY；100/95/90/5 → COMBINED_GAIN；100/20/95/21 不能把 D 对 A 归给索引。补两项各自有效、回退、无收益、空集、缺格、缺测、错结果和反序冲突。核对 10% 和 1 ms 边界、检查行增加、未选键。文本与 JSON 复用同一结论，跨克隆不用配对胜次、不评分。
+- [x] 运行 ./mvnw -o -Dtest=IndexMatrixTest,IndexLabTest,AutomaticTrialsTest,WorkloadCompareTest test。确认专用引擎后独立打包并执行阶段命令，核对每版本所有 ID 及成本字段，提交 T12b。
+
+T12 阶段验证（2026-12-15）：21 项聚焦 Java 测试、3 项 Python 入口测试、2 项历史 IT 和 3 项新 IT 通过。三版各 15 例、528 次正式读，结果一致，0/214 都重新签发并观察到组合收益。208 空结果不判收益，213 只测 A；212 键组出现回退。当前两种可改写形态不走性能跳过分支，未引入 FIXED_CANDIDATE_CONTROL 旁路，缺签发即阻断。事件归属和无符号计数溢出复用 WorkloadCompareTest。写入、独立重算和完整发布门禁尚未验收。
 
 ## T13a 建键与空间成本（P0）
 

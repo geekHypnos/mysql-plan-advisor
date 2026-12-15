@@ -15,14 +15,18 @@ record IndexLabFixture(int id,String sql,List<String> tables,SortedMap<String,St
         assertEquals("true",System.getenv("MYSQL_ADVISOR_IT_TMPFS"));
         var p=new ProcessBuilder("python3","-I","-c","import sys;sys.path.insert(0,'benchmarks/business-sql/auto-optimize');"+
             "from index_lab import verify_engine;print(verify_engine())").start();
+        String id=preflight(p,45,TimeUnit.SECONDS);
+        var docker=DockerClientFactory.instance();
+        assertEquals(java.net.URI.create(System.getenv("DOCKER_HOST")),docker.getTransportConfig().getDockerHost());
+        assertEquals(id,docker.client().infoCmd().exec().getId());
+    }
+    static String preflight(Process p,long limit,TimeUnit unit)throws Exception{
         try{
-            assertTrue(p.waitFor(45,TimeUnit.SECONDS),"engine preflight timeout");
+            assertTrue(p.waitFor(limit,unit),"engine preflight timeout");
             assertEquals(0,p.exitValue(),"external mysqlqa required");
             String id=new String(p.getInputStream().readAllBytes()).strip();
             assertFalse(id.isBlank());
-            var docker=DockerClientFactory.instance();
-            assertEquals(java.net.URI.create(System.getenv("DOCKER_HOST")),docker.getTransportConfig().getDockerHost());
-            assertEquals(id,docker.client().infoCmd().exec().getId());
+            return id;
         }finally{p.destroyForcibly();}
     }
     static String install(String key){
@@ -46,6 +50,9 @@ record IndexLabFixture(int id,String sql,List<String> tables,SortedMap<String,St
             var trial=expected.get(id);
             assertNotNull(trial);
             String table=switch(id){case 0->"orders";case 211,213->"covered";case 212->"tickets,peers";case 214->"g_scale";default->"tickets";};
+            assertEquals(switch(id){case 0->"rows";case 214->"group2";case 213->"covered";default->"join";},f[1]);
+            assertEquals(id==0?"dates-50000":id==214?"skew-100000":"seed-1000",f[3]);
+            assertEquals(id==0?"insert,update":id==214?"insert,update,control":"-",f[7]);
             assertEquals(table,f[2]);assertEquals("synthetic",f[8]);
             assertEquals(id==213?"A":id==0||id==214?"ABCD":"AC",f[5]);
             assertEquals(id==213?"EXISTING_PREFIX_COVERS":f[5].equals("AC")?"NO_SAFE_REWRITE":"-",f[6]);

@@ -48,6 +48,13 @@ checksum 关联模板。哈希包括原始空白和分号；这个配置由副�
 
     python3 benchmarks/business-sql/auto-optimize/index_lab.py
 
-只接受零参数，要求已配置并启动外盘 mysqlqa（COLIMA_HOME、MYSQLQA_STORAGE_HOME、DOCKER_HOST；沿用 dual_workload.external_engine 检查）。Java 21+、离线 Maven 依赖、MySQL 两版镜像、Testcontainers 需就绪。它会本地重新打包并运行独立 Java 实验，不是业务库 DDL 接口。报告在 target/auto-optimize/版本/index-experiment.json。只对 Testcontainers 创建的新实例做初始化；管理员建表、建索引，reader 只读；测试结束关闭实例。不接受现有库、卷、候选 DDL 或 SQL。无可用专用环境时停止，不切换默认 Docker。
+只接受零参数，要求已配置并启动外盘 mysqlqa（COLIMA_HOME、MYSQLQA_STORAGE_HOME、DOCKER_HOST；沿用 dual_workload.external_engine 检查）。Java 21+、离线 Maven 依赖、MySQL 8.0.20、8.0.44、8.4.4 三版本地镜像、Testcontainers 需就绪。它会本地重新打包并运行独立 Java 实验，不是业务库 DDL 接口。两版历史报告在 target/auto-optimize/版本/index-experiment.json。只对 Testcontainers 创建的新实例做初始化；管理员建表、建索引，reader 只读；测试结束关闭实例。不接受现有库、卷、候选 DDL 或 SQL。无可用专用环境时停止，不切换默认 Docker。
 
 实验 0 用 50,000 行确定性日期数据，改写为与生产生成器同形的固定对照 SQL；每种索引条件从同一只读种子重建，逐行哈希校验；原文和改写在各自条件下共享一次快照。201–212 复用已有 12 个别名连接，物理键规格固定，原文分别在原索引和加索引后对照，不冒充自动改写。tickets、covered 各 1,000 行，peers 取相同种子的前 100 行，保证末例三表连接不超过比较预算。213 验证现有 (a,b) 覆盖，不增建。每组 1 轮预热加 8 轮实测；DDL 墙钟时间、次级索引分配空间、自然计划选键与实际耗时分别报告。未测写入成本，不能把索引被选用解释为提速。
+
+
+### v0.6 三版读侧对照
+
+同一命令也输出 `target/index-v06/<版本>/report.json` 和 `report.txt`。仅限 [固定合成样本](index-v06.tsv)。0 的日期范围和 214 的 HAVING 下推由程序分别在每个快照重新签发，不读取历史实验的手写改写。214 使用 10 万行倾斜数据，所有 active=1，去掉恒真的 active 条件，限制建议为一列以隔离 tenant_id 的作用。201–212 只有原文，213 已有覆盖。键组与建键次数见 groups，cases 用 group 引用，不要按模板重复加总。
+
+A/B 是原索引下的原文/改写，C/D 是加键后的原文/改写。每个版本按 K0→K1、K1→K0 各跑一次，K0Order、K1Order 的 0/1 是原文/改写，第一轮只预热。耗时为语句级 TIMER_WAIT 换算毫秒，检查行数是 ROWS_EXAMINED，不是计划估计。AB、CD 复用同一快照的配对判定，AC、BD、AD 只比较独立中位数。文本中 XY 为 Y 减 X；AD 不能单独证明索引收益。选键按物理定义和查询别名核对，多键只评价组合。空结果、计数缺失、反序冲突不判收益。签发或建议不符合固定预期会停止实验，不回退为手写 SQL。未覆盖的写成本不能视为零。
