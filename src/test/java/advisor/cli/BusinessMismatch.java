@@ -8,10 +8,13 @@ import static org.junit.jupiter.api.Assertions.*;
 public final class BusinessMismatch {
     public static void check(Statement reader,String source,String target)throws Exception{
         String broken=target.replace(" GROUP BY b.k","");
+        check(reader,source,target,broken,false);
+    }
+    public static void check(Statement reader,String source,String target,String broken,boolean ordered)throws Exception{
         assertNotEquals(target,broken);
         var trials=AutomaticTrials.run(1,i->{
             try(var rs=reader.executeQuery(i==0?source:broken)){
-                return new Result(projectedRows(rs),new Run(null,null,"TEST"));
+                return new Result(projectedRows(rs,ordered),new Run(null,null,"TEST"));
             }
         });
         var item=WorkloadOnline.JSON.createObjectNode();

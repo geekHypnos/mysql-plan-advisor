@@ -14,6 +14,7 @@ import static org.junit.jupiter.api.Assertions.*;
 final class GroupPageControls {
     private static final String OLD="375d20f87da51321386e8025955750949607034885fa69f759c5777167782190";
     private static final Path CASES=BASE.resolve("group-page-v05.tsv"),SCHEMA=BASE.resolve("group-page-v05.sql");
+    private final Map<String,String> results=new TreeMap<>();
     private final Path run;
     private final String url;
     private final String old=System.getenv("MPA_V04_JAR");
@@ -45,6 +46,7 @@ final class GroupPageControls {
             try(var c=DriverManager.getConnection(url,"labreader","fixture-pass");var reader=c.createStatement()){
                 for(String kind:List.of("group2","page2"))matrix(kind,reader);
             }
+            meta.set("results",M.valueToTree(results));
             M.writeValue(run.resolve("meta.json").toFile(),meta);
         }finally{admin.execute("USE fixture");}
     }
@@ -93,12 +95,18 @@ final class GroupPageControls {
             assertTrue(opt.at("/candidates/0/equalResults").asBoolean(),()->test[0]+opt);
             assertEquals(8,opt.at("/candidates/0/rounds").size());
             var expected=test[3].isEmpty()?List.<String>of():Arrays.asList(test[3].split(";"));
-            if(!page)Collections.sort(expected);
+            if(!page && !expected.isEmpty())Collections.sort(expected);
             assertEquals(expected.size(),opt.path("resultRows").asInt(-1));
             var candidate=details.get(i).at("/_private/candidateSql/0").asText();
             assertFalse(candidate.isBlank());
             assertEquals(expected,rows(reader,test[2],page),test[0]);
             assertEquals(expected,rows(reader,candidate,page),test[0]);
+            results.put(test[0],hash(String.join(";",expected)));
+            if(i==0){
+                String broken=page?candidate.replace("mpa_row.id DESC","mpa_row.id ASC"):
+                        candidate.replace("SUM(o.amount)","COUNT(o.amount)");
+                advisor.cli.BusinessMismatch.check(reader,test[2],candidate,broken,page);
+            }
             var file=run.resolve(test[0]+".sql");Files.writeString(file,test[2]);
             var saved=run.resolve(test[0]+"-private.json");
             var single=cli(run,test[0],0,"compare","--isolated-readonly","--password-stdin","--user","labreader",
