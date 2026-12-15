@@ -47,4 +47,29 @@ class IndexLabTest {
         assertThrows(AssertionError.class,()->IndexLabFixture.preflight(refused,3,seconds));
         assertFalse(refused.isAlive());
     }
+    @Test void spaceIsSignedAndMissingIsNotZero(){
+        var k0=WorkloadReleaseIT.M.createObjectNode().put("state","K0").put("secondaryAllocatedBytes",16384L);
+        var k1=k0.deepCopy().put("state","K1");
+        assertEquals(0,IndexLabFixture.space(k0,k1).required("deltaBytes").longValue());
+        k1.put("secondaryAllocatedBytes",0L);
+        assertEquals(-16384,IndexLabFixture.space(k1,k0).required("deltaBytes").longValue());
+        k1.remove("secondaryAllocatedBytes");
+        var unknown=IndexLabFixture.space(k0,k1);
+        assertEquals("UNKNOWN",unknown.required("status").asText());
+        assertFalse(unknown.has("deltaBytes"));
+        assertThrows(IllegalArgumentException.class,()->IndexLabFixture.space(k0,k0));
+    }
+    @Test void missingSpacePrivilegeDoesNotHideOtherErrors()throws Exception{
+        for(int code:List.of(1142,2013)){
+            var statement=(java.sql.Statement)java.lang.reflect.Proxy.newProxyInstance(getClass().getClassLoader(),
+                new Class<?>[]{java.sql.Statement.class},(o,m,a)->{throw new java.sql.SQLException("test","HY000",code);});
+            var side=WorkloadReleaseIT.M.createObjectNode();
+            if(code==2013)assertThrows(java.sql.SQLException.class,()->IndexLabFixture.storage(statement,side));
+            else{
+                IndexLabFixture.storage(statement,side);
+                assertEquals("ACCESS_DENIED",side.required("spaceReason").asText());
+                assertFalse(side.has("secondaryAllocatedBytes"));
+            }
+        }
+    }
 }

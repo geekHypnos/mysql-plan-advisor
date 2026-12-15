@@ -1,6 +1,8 @@
 package advisor.mysql;
 
 import java.nio.file.*;
+import java.sql.*;
+import com.fasterxml.jackson.databind.node.ObjectNode;
 import java.util.*;
 import java.util.concurrent.TimeUnit;
 import org.testcontainers.DockerClientFactory;
@@ -76,5 +78,26 @@ record IndexLabFixture(int id,String sql,List<String> tables,SortedMap<String,St
     String selected(String alias,String index){
         for(var e:roles.entrySet())if(e.getValue().equals(alias)&&("idx_"+e.getKey().split("[.]")[1]).equals(index))return e.getKey();
         return null;
+    }
+    static void storage(Statement s,ObjectNode side)throws SQLException{
+        try{
+            var bytes=IndexExperimentIT.allocated(s);
+            if(bytes!=null)side.put("secondaryAllocatedBytes",bytes.longValue());
+            else side.put("spaceReason","STATISTICS_MISSING");
+        }catch(SQLException e){
+            if(e.getErrorCode()!=1142&&e.getErrorCode()!=1044&&e.getErrorCode()!=1227)throw e;
+            side.put("spaceReason","ACCESS_DENIED");
+        }
+    }
+    static ObjectNode space(ObjectNode a,ObjectNode b){
+        var k0=a.path("state").asText().equals("K0")?a:b;
+        var k1=k0==a?b:a;
+        if(!k0.path("state").asText().equals("K0")||!k1.path("state").asText().equals("K1"))
+            throw new IllegalArgumentException("need both states");
+        var out=WorkloadReleaseIT.M.createObjectNode();
+        var before=k0.path("secondaryAllocatedBytes");
+        var after=k1.path("secondaryAllocatedBytes");
+        if(!before.isIntegralNumber()||!after.isIntegralNumber())return out.put("status","UNKNOWN");
+        return out.put("status","MEASURED").put("deltaBytes",Math.subtractExact(after.longValue(),before.longValue()));
     }
 }

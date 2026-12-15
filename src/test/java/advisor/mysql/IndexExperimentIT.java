@@ -124,6 +124,11 @@ class IndexExperimentIT {
         return HexFormat.of().formatHex(sha.digest());
     }
     static void inspect(Statement s,ObjectNode side,List<String> expected,boolean covered)throws Exception{
+        inspectKeys(s,side,expected,covered);
+        var bytes=allocated(s);
+        assertNotNull(bytes);side.put("secondaryAllocatedBytes",bytes.longValue());
+    }
+    static void inspectKeys(Statement s,ObjectNode side,List<String> expected,boolean covered)throws SQLException{
         var actual=new TreeMap<String,String>();
         try(var r=s.executeQuery("SELECT table_name,index_name,GROUP_CONCAT(column_name ORDER BY seq_in_index SEPARATOR '_') "+
             "FROM information_schema.statistics WHERE table_schema='fixture' AND index_name<>'PRIMARY' GROUP BY table_name,index_name")){
@@ -133,8 +138,12 @@ class IndexExperimentIT {
         if(covered)wanted.put("covered.idx_ab","a_b");
         for(String key:expected)wanted.put(key.replace(".",".idx_"),key.substring(key.indexOf('.')+1));
         assertEquals(wanted,actual);side.set("secondaryIndexes",M.valueToTree(actual));
-        try(var r=s.executeQuery("SELECT SUM(index_length) FROM information_schema.tables WHERE table_schema='fixture' AND table_name IN ('tickets','peers' ,'covered','orders','g_scale')")){
-            assertTrue(r.next());side.put("secondaryAllocatedBytes",r.getLong(1));assertFalse(r.wasNull());
+    }
+    static Long allocated(Statement s)throws SQLException{
+        try(var r=s.executeQuery("SELECT IF(COUNT(index_length)=COUNT(*),SUM(index_length),NULL) FROM information_schema.tables WHERE table_schema='fixture' AND table_name IN ('tickets','peers','covered','orders','g_scale')")){
+            assertTrue(r.next());
+            long bytes=r.getLong(1);
+            return r.wasNull()?null:bytes;
         }
     }
 }

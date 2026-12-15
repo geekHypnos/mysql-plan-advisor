@@ -58,3 +58,5 @@ checksum 关联模板。哈希包括原始空白和分号；这个配置由副�
 同一命令也输出 `target/index-v06/<版本>/report.json` 和 `report.txt`。仅限 [固定合成样本](index-v06.tsv)。0 的日期范围和 214 的 HAVING 下推由程序分别在每个快照重新签发，不读取历史实验的手写改写。214 使用 10 万行倾斜数据，所有 active=1，去掉恒真的 active 条件，限制建议为一列以隔离 tenant_id 的作用。201–212 只有原文，213 已有覆盖。键组与建键次数见 groups，cases 用 group 引用，不要按模板重复加总。
 
 A/B 是原索引下的原文/改写，C/D 是加键后的原文/改写。每个版本按 K0→K1、K1→K0 各跑一次，K0Order、K1Order 的 0/1 是原文/改写，第一轮只预热。耗时为语句级 TIMER_WAIT 换算毫秒，检查行数是 ROWS_EXAMINED，不是计划估计。AB、CD 复用同一快照的配对判定，AC、BD、AD 只比较独立中位数。文本中 XY 为 Y 减 X；AD 不能单独证明索引收益。选键按物理定义和查询别名核对，多键只评价组合。空结果、计数缺失、反序冲突不判收益。签发或建议不符合固定预期会停止实验，不回退为手写 SQL。未覆盖的写成本不能视为零。
+
+每个键组的 orders 按实际顺序保存每条 CREATE INDEX 的墙钟毫秒数（不含装载、ANALYZE 和查询）及统计刷新后的二级索引分配字节。space 始终按 K1−K0 计算，反序时符号不变。来源是 information_schema.tables.INDEX_LENGTH，stats_expiry 设为 0。组合空间不拆到单键；缺权限为 UNKNOWN，已有覆盖为 NO_NEW_KEY。分配粒度会产生零差或负差，不能据此认定没有成本。storage 记录页大小、刷盘和 binlog 配置；临时数据目录在 guest tmpfs 上，不能推算生产磁盘或写延迟。

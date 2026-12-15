@@ -43,6 +43,13 @@ class WorkloadIndexIT {
                 var report=M.createObjectNode().put("version",version).put("jar",jarSha256())
                     .put("scope","SYNTHETIC_ONLY").put("writeOverhead","NOT_ASSESSED")
                     .put("source","performance_schema.events_statements_history").put("warmup",1).put("rounds",8);
+                var storage=report.putObject("storage").put("source","information_schema.tables.INDEX_LENGTH")
+                    .put("medium","DISPOSABLE_TMPFS").put("unit","allocated bytes");
+                try(var config=s.executeQuery("SELECT @@information_schema_stats_expiry,@@innodb_flush_log_at_trx_commit,@@sync_binlog,@@log_bin,@@innodb_page_size")){
+                    assertTrue(config.next());assertEquals(0,config.getInt(1));
+                    storage.put("statsExpiry",config.getInt(1)).put("flushAtCommit",config.getInt(2))
+                        .put("syncBinlog",config.getInt(3)).put("logBin",config.getBoolean(4)).put("pageBytes",config.getLong(5));
+                }
                 var text=new StringBuilder();
                 for(var group:groups.values())experiment(s,url,group,report,text);
                 assertClean(s);
@@ -133,7 +140,7 @@ class WorkloadIndexIT {
                 if(digest!=null)assertEquals(digest,hash);
                 digest=hash;
                 var side=states.addObject().put("dataSha256",digest).put("state",installed?"K1":"K0");
-                IndexExperimentIT.inspect(s,side,List.of(),first.tables().contains("covered"));
+                IndexExperimentIT.inspectKeys(s,side,List.of(),first.tables().contains("covered"));
                 var builds=side.putArray("builds");
                 if(installed){
                     assertEquals(group.size(),frozen.size());
@@ -146,7 +153,8 @@ class WorkloadIndexIT {
                 }
                 assertEquals(installed?keys.size():0,builds.size());
                 s.execute("ANALYZE TABLE "+String.join(",",first.tables()));
-                IndexExperimentIT.inspect(s,side,installed?keys:List.of(),first.tables().contains("covered"));
+                IndexExperimentIT.inspectKeys(s,side,installed?keys:List.of(),first.tables().contains("covered"));
+                IndexLabFixture.storage(s,side);
                 for(var f:group)try(var reader=DriverManager.getConnection(url,"reader","fixture-pass")){
                     var row=cases.get(f.id());
                     var measured=M.createObjectNode();
@@ -169,6 +177,14 @@ class WorkloadIndexIT {
                 }
                 s.execute("DROP TABLE "+String.join(",",first.tables()));
             }
+            var space=keys.isEmpty()?M.createObjectNode().put("status","NO_NEW_KEY"):
+                IndexLabFixture.space((ObjectNode)states.get(0),(ObjectNode)states.get(1));
+            batch.withArray("space").add(space);
+            text.append("键组 ").append(first.id()).append(" 轮次 ").append(order+1)
+                .append(" 二级索引分配变化 ").append(space.path("deltaBytes").asText(space.path("status").asText()));
+            for(var state:states)for(var build:state.path("builds"))
+                text.append(" | ").append(build.path("definition").asText()).append(" 建键 ms ").append(build.path("wallMs").asText());
+            text.append(System.lineSeparator());
         }
         for(var f:group){
             var row=cases.get(f.id());

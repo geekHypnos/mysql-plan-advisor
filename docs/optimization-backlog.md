@@ -4,9 +4,9 @@
 
 基线：[双版本验收](../benchmarks/business-sql/acceptance/2026-12-12-ddl-locations/README.md) · [逐项对照](../benchmarks/business-sql/acceptance/2026-12-12-ddl-locations/evidence-index.json)。下表保留原始差距，最新状态以本页进度表为准。P0 为自动优化主线，P1 为独立数据与发布能力，P2 为按需平台化。编号稳定，后续每项用“状态、提交、通过的测试、报告、剩余限制”更新，未验收不划掉。
 
-## v0.6.0 实施中（T11 已完成）
+## v0.6.0 实施中（T11–T13a 已完成）
 
-[详细设计](superpowers/specs/2026-12-15-workload-index-lab.md) · [实施计划](superpowers/plans/2026-12-15-workload-index-lab.md)。A09/B06：已接入 --index-summary，跨模板归并只读索引建议，已验证 8.0.20、8.0.44。待 T12–T14 复用现有 14 个固定实验，补 8.4.4、四格增量归因、建键与写入成本。复用核心覆盖结论，单连接写测仅限代表性场景，P99 仅供观察。业务连接不执行 DDL，合成实验不外推生产收益。
+[详细设计](superpowers/specs/2026-12-15-workload-index-lab.md) · [实施计划](superpowers/plans/2026-12-15-workload-index-lab.md)。A09/B06：已接入 --index-summary，跨模板归并只读索引建议，已验证 8.0.20、8.0.44。三版（含 8.4.4）各 15 例已完成四格读对照、建键时间与分配空间核对。待 T13b 写入成本与 T14 独立验收。复用核心覆盖结论，单连接写测仅限代表性场景，P99 仅供观察。业务连接不执行 DDL，合成实验不外推生产收益。
 
 ## v0.6.1 独立规划（未实施）
 
