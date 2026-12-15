@@ -126,17 +126,40 @@ final class GroupPush {
     OptimizationCandidates build(){
         // Only after type proof. The sole bound owner makes normalized column names local identities.
         var seen=new HashMap<String,Equality>();
-        var append=new ArrayList<String>();
+        var append=new ArrayList<Equality>();
         for(var list:List.of(filters,movable))for(var eq:list){
             var first=seen.putIfAbsent(eq.column(),eq);
             if(first!=null && !first.value().equals(eq.value()))return skip(GROUP_FILTER_CONFLICT,first.span(),eq.span());
-            if(first==null && list==movable)append.add("("+raw(eq.span())+")");
+            if(first==null && list==movable)append.add(eq);
         }
         if(append.isEmpty())return skip(GROUP_FILTER_REDUNDANT,movable.stream().map(Equality::span).toArray(Evidence.Span[]::new));
         var b=GroupedHaving.boundaries(source.sql(),source.ast());
         if(b.group()<0 || b.having()<=b.group())throw new Invalid(HAVING_SCOPE_UNSAFE);
-        String sql=GroupedHaving.splice(source.sql(),source.ast(),b.group(),b.having(),b.end(),append,retained);
+        var additions=append.stream().map(eq->"("+raw(eq.span())+")").toList();
+        String sql=GroupedHaving.splice(source.sql(),source.ast(),b.group(),b.having(),b.end(),additions,retained);
+        verify(sql,append);
         var edits=movable.stream().map(e->new OptimizationCandidates.Edit(RULE,0,e.span())).toList();
         return new OptimizationCandidates(List.of(new OptimizationCandidates.Choice("C1",sql,edits,List.of(ADVICE))),List.of());
+    }
+
+    // Reparse the emitted text independently; compare every clause, not just the physical table.
+    private void verify(String sql,List<Equality> append){
+        if(sql.length()>10000 || SelectGuard.tokens(sql).size()>512)throw new Invalid(HAVING_SCOPE_UNSAFE);
+        var target=SelectGuard.parseGroupPush(sql);
+        var p=source.ast();
+        var t=target.ast();
+        var expected=new ArrayList<>(filters);
+        expected.addAll(append);
+        if(!p.getFromItem().toString().equals(t.getFromItem().toString()) || !SelectGuard.list(t.getJoins()).isEmpty() ||
+                !p.getSelectItems().toString().equals(t.getSelectItems().toString()) ||
+                !p.getGroupBy().toString().equals(String.valueOf(t.getGroupBy())) ||
+                t.getOrderByElements()!=null || t.getLimit()!=null || t.getOffset()!=null ||
+                !fragments(target,t.getWhere()).equals(expected.stream().map(eq->raw(eq.span())).toList()) ||
+                !fragments(target,t.getHaving()).equals(retained))
+            throw new Invalid(HAVING_SCOPE_UNSAFE);
+    }
+    private static List<String> fragments(ParsedQuery target,Expression predicate){
+        return terms(predicate).stream().map(target::extent)
+                .map(span->target.sql().substring(span.start(),span.end())).toList();
     }
 }
