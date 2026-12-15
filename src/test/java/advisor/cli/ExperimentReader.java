@@ -64,12 +64,20 @@ public final class ExperimentReader {
                         }
                     }
                 }
+                String resultHash=null;
+                if(lab){
+                    var hash=java.security.MessageDigest.getInstance("SHA-256");
+                    hash.update(WorkloadOnline.JSON.writeValueAsBytes(expected.columns()));
+                    var rows=new TreeMap<String,Integer>();
+                    for(var entry:expected.bag().entrySet())rows.put(WorkloadOnline.JSON.writeValueAsString(entry.getKey()),entry.getValue());
+                    resultHash=HexFormat.of().formatHex(hash.digest(WorkloadOnline.JSON.writeValueAsBytes(rows)));
+                }
                 for(int i=0;i<sides.size();i++){
                     var side=sides.get(i);
                     var rounds=measurements.get(i);
                     side.set("rounds",WorkloadOnline.JSON.valueToTree(rounds));
                     if(lab){
-                        side.put("resultRows",expected.count());
+                        side.put("resultRows",expected.count()).put("resultSha256",resultHash);
                         String missing=IndexMatrix.summarize(side);
                         if(missing!=null)side.put("reasonCode",missing);
                         continue;

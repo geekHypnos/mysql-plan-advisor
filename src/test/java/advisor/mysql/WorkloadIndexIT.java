@@ -15,6 +15,37 @@ import static advisor.mysql.WorkloadReleaseIT.*;
 import static org.junit.jupiter.api.Assertions.*;
 
 class WorkloadIndexIT {
+    private static final String RUN=UUID.randomUUID().toString();
+    private static final Path ROOT=Path.of("target","index-v06");
+    private static String sha(Path path)throws Exception{
+        return HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(path)));
+    }
+    private static void save(String version,ObjectNode report,StringBuilder text)throws Exception{
+        var dir=Files.createDirectories(ROOT.resolve(version).resolve(RUN));
+        var path=dir.resolve("report.json");
+        var git=new ProcessBuilder("git","rev-parse","HEAD").start();
+        assertTrue(git.waitFor(5,java.util.concurrent.TimeUnit.SECONDS));
+        assertEquals(0,git.exitValue());
+        report.put("runId",RUN).put("revision",new String(git.getInputStream().readAllBytes()).strip());
+        var inputs=report.putObject("inputs");
+        for(String name:List.of("benchmarks/business-sql/auto-optimize/index-v06.tsv",
+                "src/test/java/advisor/mysql/IndexExperimentIT.java","src/test/java/advisor/mysql/RecursiveCommonIndexIT.java",
+                "src/test/java/advisor/mysql/IndexLabFixture.java","src/test/java/advisor/mysql/IndexWriteCost.java",
+                "src/test/java/advisor/mysql/WorkloadIndexIT.java"))
+            inputs.put(Path.of(name).getFileName().toString(),sha(Path.of(name)));
+        M.writerWithDefaultPrettyPrinter().writeValue(path.toFile(),report);
+        Files.writeString(dir.resolve("report.txt"),text);
+    }
+    @org.junit.jupiter.api.AfterAll static void manifest()throws Exception{
+        var index=M.createObjectNode().put("runId",RUN);
+        var hashes=index.putObject("sha256");
+        for(String v:List.of("8.0.20","8.0.44","8.4.4")){
+            var p=ROOT.resolve(v).resolve(RUN).resolve("report.json");
+            if(!Files.exists(p))return;
+            hashes.put(v,sha(p));
+        }
+        M.writeValue(ROOT.resolve("manifest.json").toFile(),index);
+    }
     @ParameterizedTest @ValueSource(strings={"8.0.20","8.0.44","8.4.4"})
     void matrix(String version)throws Exception{
         IndexLabFixture.engine();
@@ -24,45 +55,44 @@ class WorkloadIndexIT {
         long start=System.nanoTime();
         try{
             assertTimeoutPreemptively(Duration.ofMinutes(20),()->{
-            image.start();
-            String url="jdbc:mysql://"+image.getHost()+":"+image.getMappedPort(3306)+"/fixture";
-            try(var admin=DriverManager.getConnection(image.getJdbcUrl(),"root",image.getPassword());var s=admin.createStatement()){
-                s.setQueryTimeout(60);
-                try(var r=s.executeQuery("SELECT VERSION()")){assertTrue(r.next());assertEquals(version,r.getString(1));}
-                IndexExperimentIT.seed(s);
-                s.execute("CREATE TABLE skew(id INT PRIMARY KEY,tenant_id INT,state INT,active INT,amount INT) ENGINE=InnoDB");
-                s.execute("INSERT INTO skew SELECT n+1,IF(n<90000,1,n),n%10,1,n%100 FROM "+
-                    "(SELECT a.id-1+1000*(b.id-1) n FROM seed a JOIN seed b ON b.id<=100) AS nums");
-                assertClean(s);
-                s.execute("CREATE TABLE tickets LIKE seed");
-                assertThrows(AssertionError.class,()->assertClean(s));
-                s.execute("DROP TABLE tickets");
-                try(var reader=DriverManager.getConnection(url,"reader","fixture-pass")){
-                    assertThrows(IllegalArgumentException.class,()->IndexAdmission.issue(reader,0,"DELETE FROM seed"));
+                image.start();
+                String url="jdbc:mysql://"+image.getHost()+":"+image.getMappedPort(3306)+"/fixture";
+                try(var admin=DriverManager.getConnection(image.getJdbcUrl(),"root",image.getPassword());var s=admin.createStatement()){
+                    s.setQueryTimeout(60);
+                    try(var r=s.executeQuery("SELECT VERSION()")){assertTrue(r.next());assertEquals(version,r.getString(1));}
+                    IndexExperimentIT.seed(s);
+                    s.execute("CREATE TABLE skew(id INT PRIMARY KEY,tenant_id INT,state INT,active INT,amount INT) ENGINE=InnoDB");
+                    s.execute("INSERT INTO skew SELECT n+1,IF(n<90000,1,n),n%10,1,n%100 FROM "+
+                        "(SELECT a.id-1+1000*(b.id-1) n FROM seed a JOIN seed b ON b.id<=100) AS nums");
+                    assertClean(s);
+                    s.execute("CREATE TABLE tickets LIKE seed");
+                    assertThrows(AssertionError.class,()->assertClean(s));
+                    s.execute("DROP TABLE tickets");
+                    try(var reader=DriverManager.getConnection(url,"reader","fixture-pass")){
+                        assertThrows(IllegalArgumentException.class,()->IndexAdmission.issue(reader,0,"DELETE FROM seed"));
+                    }
+                    var groups=new LinkedHashMap<List<String>,List<IndexLabFixture>>();
+                    for(var f:IndexLabFixture.cases().values())groups.computeIfAbsent(List.copyOf(f.roles().keySet()),k->new ArrayList<>()).add(f);
+                    assertEquals(2,groups.get(List.of("tickets.b")).size());
+                    var report=M.createObjectNode().put("version",version).put("jar",jarSha256())
+                        .put("scope","SYNTHETIC_ONLY").put("writeOverhead","NOT_ASSESSED")
+                        .put("source","performance_schema.events_statements_history").put("warmup",1).put("rounds",8);
+                    var storage=report.putObject("storage").put("source","information_schema.tables.INDEX_LENGTH")
+                        .put("medium","DISPOSABLE_TMPFS").put("unit","allocated bytes");
+                    try(var config=s.executeQuery("SELECT @@information_schema_stats_expiry,@@innodb_flush_log_at_trx_commit,@@sync_binlog,@@log_bin,@@innodb_page_size")){
+                        assertTrue(config.next());assertEquals(0,config.getInt(1));
+                        storage.put("statsExpiry",config.getInt(1)).put("flushAtCommit",config.getInt(2))
+                            .put("syncBinlog",config.getInt(3)).put("logBin",config.getBoolean(4)).put("pageBytes",config.getLong(5));
+                    }
+                    var text=new StringBuilder();
+                    for(var group:groups.values())experiment(s,url,group,report,text);
+                    IndexWriteCost.run(s,url,report,text);
+                    assertClean(s);
+                    assertEquals(15,report.path("cases").size());
+                    report.put("durationNs",System.nanoTime()-start);
+                    save(version,report,text);
+                    report.path("cases").forEach(row->assertTrue(row.path("equalResults").asBoolean(),"RESULT_MISMATCH"));
                 }
-                var groups=new LinkedHashMap<List<String>,List<IndexLabFixture>>();
-                for(var f:IndexLabFixture.cases().values())groups.computeIfAbsent(List.copyOf(f.roles().keySet()),k->new ArrayList<>()).add(f);
-                assertEquals(2,groups.get(List.of("tickets.b")).size());
-                var report=M.createObjectNode().put("version",version).put("jar",jarSha256())
-                    .put("scope","SYNTHETIC_ONLY").put("writeOverhead","NOT_ASSESSED")
-                    .put("source","performance_schema.events_statements_history").put("warmup",1).put("rounds",8);
-                var storage=report.putObject("storage").put("source","information_schema.tables.INDEX_LENGTH")
-                    .put("medium","DISPOSABLE_TMPFS").put("unit","allocated bytes");
-                try(var config=s.executeQuery("SELECT @@information_schema_stats_expiry,@@innodb_flush_log_at_trx_commit,@@sync_binlog,@@log_bin,@@innodb_page_size")){
-                    assertTrue(config.next());assertEquals(0,config.getInt(1));
-                    storage.put("statsExpiry",config.getInt(1)).put("flushAtCommit",config.getInt(2))
-                        .put("syncBinlog",config.getInt(3)).put("logBin",config.getBoolean(4)).put("pageBytes",config.getLong(5));
-                }
-                var text=new StringBuilder();
-                for(var group:groups.values())experiment(s,url,group,report,text);
-                IndexWriteCost.run(s,url,report,text);
-                assertClean(s);
-                assertEquals(15,report.path("cases").size());
-                var dir=Files.createDirectories(Path.of("target","index-v06",version));
-                M.writerWithDefaultPrettyPrinter().writeValue(dir.resolve("report.json").toFile(),report);
-                Files.writeString(dir.resolve("report.txt"),text);
-                report.path("cases").forEach(row->assertTrue(row.path("equalResults").asBoolean(),"RESULT_MISMATCH"));
-            }
             });
         }finally{assertTimeoutPreemptively(Duration.ofSeconds(60),image::close);}
     }
