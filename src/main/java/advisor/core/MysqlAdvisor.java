@@ -387,7 +387,7 @@ public final class MysqlAdvisor {
         public String explainGenerated(Connection c,String sql)throws SQLException{
             if(extension!=null && extension.business() && (issuedBusinessSql==null ||
                     !statement(sql).equals(issuedBusinessSql)))throw SelectGuard.unsupported();
-            var target=SelectGuard.parseForAnalysis(sql);
+            var target=extension==null?SelectGuard.parseForAnalysis(sql):extension.parseGenerated(sql);
             if(!parsed.physicalTables().equals(target.physicalTables()))throw SelectGuard.unsupported();
             return ExplainReader.read(c,target);
         }
@@ -412,11 +412,15 @@ public final class MysqlAdvisor {
             var alternatives=extension!=null?extension.alternatives(result.matches(),md,validDates):
                     OptimizationCandidates.generate(parsed,report,result.matches(),md,validDates);
             for(var choice:alternatives.choices())for(var edit:choice.edits()){
-                if(!edit.rule().equals("POSITIVE_EXISTS_SEMIJOIN"))continue;
                 var findings=new ArrayList<>(report.findings());
-                findings.add(new Finding(edit.rule(),Finding.Severity.INFO,"单键相关 EXISTS 可比较内键去重连接。",
+                if(edit.rule().equals(GroupPush.RULE)){
+                    findings.add(new Finding(edit.rule(),Finding.Severity.INFO,"分组键等值条件可在分组前过滤。",
+                            List.of(Evidence.sql(edit.span(),"having_group_key",true,"predicate")),GroupPush.ADVICE));
+                }else if(edit.rule().equals("POSITIVE_EXISTS_SEMIJOIN"))
+                    findings.add(new Finding(edit.rule(),Finding.Severity.INFO,"单键相关 EXISTS 可比较内键去重连接。",
                         List.of(Evidence.sql(edit.span(),"correlated_equality",true,"predicate")),
                         "只在内表去重，保留外表重复行；以实测判断是否优于原生半连接。"));
+                else continue;
                 report=new AnalysisReport(findings,report.indexCandidates(),report.rewriteCandidates(),report.warnings(),
                         report.indexSuffixOmissions(),report.comparisonOnlyIndexReferences());
             }

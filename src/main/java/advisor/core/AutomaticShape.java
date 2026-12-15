@@ -83,6 +83,7 @@ public final class AutomaticShape {
         }
     }
     ParsedQuery query(){return query;}
+    ParsedQuery parseGenerated(String sql){return groupPush==null?parseForAnalysis(sql):parseGroupPush(sql);}
     public String table(){return left.getName();}
     public String dateTable(){return dateOwner==null?null:dateOwner.getName();}
     public String dateColumn(){return date;}

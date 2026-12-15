@@ -1,6 +1,8 @@
 package advisor.core;
 
 import java.util.*;
+import java.sql.*;
+import java.lang.reflect.*;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -9,7 +11,7 @@ class GroupPushTest {
     static final String GROUP="GROUP BY o.tenant_id,o.state";
     static final String BASE=HEAD+"WHERE o.active=1 "+GROUP+" HAVING o.tenant_id=7 AND COUNT(*)>=2";
     static final String DDL="CREATE TABLE orders (tenant_id INT,state INT,active INT,amount INT) ENGINE=InnoDB";
-    static AutomaticShape parse(String sql){return AutomaticShape.parse(AutomaticShape.Kind.valueOf("group2"),sql);}
+    static AutomaticShape parse(String sql){return AutomaticShape.parse(AutomaticShape.Kind.group2,sql);}
     static OptimizationCandidates options(String sql){
         var shape=parse(sql);
         var definitions=Map.of("orders",DDL);
@@ -86,5 +88,46 @@ class GroupPushTest {
             if(!entry.getKey().equals("BIGINT UNSIGNED"))
                 assertFalse(parse(BASE.replace("=7","="+new java.math.BigInteger(entry.getValue()).add(java.math.BigInteger.ONE))).proven(ddl));
         }
+    }
+    private static <T> T proxy(Class<T> type,InvocationHandler handler){
+        return type.cast(Proxy.newProxyInstance(type.getClassLoader(),new Class[]{type},handler));
+    }
+    private static final String PLAN="{\"query_block\":{\"message\":\"test\"}}";
+    private static Connection planning(List<String> calls){
+        return proxy(Connection.class,(p,m,a)->switch(m.getName()){
+            case "prepareStatement" -> throw new SQLException("dictionary unavailable");
+            case "createStatement" -> proxy(Statement.class,(s,sm,sa)->{
+                if(sm.getName().equals("close"))return null;
+                String sql=(String)sa[0];calls.add(sql);
+                boolean[] next={!sql.equals("SELECT 1 FROM `orders` LIMIT 0")};
+                return proxy(ResultSet.class,(r,rm,ra)->switch(rm.getName()){
+                    case "next" -> {boolean row=next[0];next[0]=false;yield row;}
+                    case "getString" -> sql.startsWith("SHOW CREATE")?DDL:PLAN;
+                    case "close" -> null;
+                    default -> throw new AssertionError(rm);
+                });
+            });
+            default -> throw new AssertionError(m);
+        });
+    }
+    @Test void issueOnlyTheExactApprovedTargetAndClearOnFailure()throws Exception{
+        var p=new MysqlAdvisor().prepareAutomatic(BASE,AnalyzeOptions.DEFAULT,AutomaticShape.Kind.group2);
+        var calls=new ArrayList<String>();
+        var connection=planning(calls);
+        var never=proxy(Connection.class,(c,m,a)->{throw new AssertionError("unexpected JDBC "+m);});
+        var analysis=p.inspectAutomatic(connection,false);
+        var c=analysis.alternatives().choices().getFirst();
+        String target=c.sql();
+        for(String changed:List.of(target.replace(" HAVING COUNT(*)>=2",""),target.replace("SUM","COUNT"),
+                target.replace("AS total","AS total2"),target.replace("=7","=8"),target.replace("o.active=1","o.state=1"))){
+            assertThrows(IllegalArgumentException.class,()->p.explainGenerated(never,changed));
+            p.inspectAutomatic(connection,false);
+        }
+        assertEquals(PLAN,p.explainGenerated(connection,target));
+        assertEquals("EXPLAIN FORMAT=JSON "+target,calls.getLast());
+        var finding=analysis.baseline().report().findings().stream().filter(f->f.code().equals("GROUP_KEYS_HAVING_PUSH")).findFirst().orElseThrow();
+        assertEquals(c.edits().getFirst().span(),finding.evidence().getFirst().span());
+        assertThrows(IllegalArgumentException.class,()->p.inspectAutomatic(proxy(Connection.class,(x,m,a)->{throw new SQLTimeoutException();}),false));
+        assertThrows(IllegalArgumentException.class,()->p.explainGenerated(never,target));
     }
 }
