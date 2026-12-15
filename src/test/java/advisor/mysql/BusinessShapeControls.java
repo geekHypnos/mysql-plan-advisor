@@ -111,6 +111,7 @@ final class BusinessShapeControls {
                                     advisor.core.AutomaticShape.Kind.exists);
                             handle.inspectAutomatic(con,false);
                             assertThrows(IllegalArgumentException.class,()->handle.explainGenerated(con,candidate.replace(" GROUP BY b.k","")));
+                            handle.inspectAutomatic(con,false); // Failed target validation revokes the previous proof.
                             assertNotNull(handle.explainGenerated(con,candidate));
                         }
                         meta.withObjectProperty("bags").put(test[0],sha(String.join(";",expected).getBytes(StandardCharsets.UTF_8)));
