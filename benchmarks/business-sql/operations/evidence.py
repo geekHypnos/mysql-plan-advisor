@@ -124,20 +124,25 @@ def main():
     for xml in (TARGET / "failsafe-reports").glob("TEST-advisor.mysql.*IT.xml"):
         root = ET.parse(xml).getroot()
         name = root.attrib["name"]
-        if args.controls_only and name == "advisor.mysql.CompatibilityIT":
+        if args.controls_only and name in ("advisor.mysql.CompatibilityIT", "advisor.mysql.WorkloadIndexIT"):
             continue
         require(xml.stat().st_mtime_ns >= JAR.stat().st_mtime_ns, "old XML " + name)
         require(all(int(root.attrib[k]) == 0 for k in ("errors", "failures", "skipped")), "failed " + name)
         suites[name] = int(root.attrib["tests"])
-    expected = {f"advisor.mysql.{p.stem}" for p in Path("src/test/java/advisor/mysql").glob("*IT.java")
-                if "@Test" in p.read_text() or "@ParameterizedTest" in p.read_text()}
+    # Freeze the 18 legacy identities: adding a suite must not mask a missing old one.
+    legacy = "DmlPreviewParity YearRangeRewrite SelectEffects Analyze TemporaryShadow IndexExperiment RecursiveCommonIndex MetadataRewriteParity WorkloadRelease FixedAlwaysTrue VerifyRelease PinnedSoarVirtualOracle PlanDispatch IndexBudget Compatibility SoarParity AutoOptimize UniqueSamplingParity".split()
+    expected = {f"advisor.mysql.{name}IT": {"Analyze":1, "YearRangeRewrite":1, "RecursiveCommonIndex":4}.get(name,2)
+                for name in legacy}
     if args.controls_only:
-        expected.remove("advisor.mysql.CompatibilityIT")
-    require(set(suites) == expected and sum(suites.values()) == (34 if args.controls_only else 36),
-            "incomplete suites: " + str(expected.symmetric_difference(suites)))
+        del expected["advisor.mysql.CompatibilityIT"]
+    else:
+        expected["advisor.mysql.WorkloadIndexIT"] = 3
+    require(suites == expected, "missing or changed integration suites")
     versions = SERVERS[:2] if args.controls_only else SERVERS
     results = {v: control(v, jar) for v in versions}
     print(json.dumps(dict(publicSample=public_sample(jar), jarSha256=jar, javaSourceSha256=auto.source_hash(JAR), integrationTests=sum(suites.values()),
+                          legacyIntegrationTests=34 if args.controls_only else 36,
+                          indexMatrixTests=0 if args.controls_only else 3,
                           gates={v: r[0] for v, r in results.items()},
                           cli={v: cli_control(v) for v in versions},
                           compatibility844="NOT_ASSESSED" if args.controls_only else "PASSED",

@@ -65,10 +65,12 @@ T13a 阶段验证（2026-12-15）：2034 项 Java 单元测试、5 项阶段 IT 
 
 ## T13b 代表性写入与负控（P1）
 
-- [ ] 新增 mysql/IndexWriteCostTest.java。固定时钟与 1000 个有序值验证 P50/P95/P99 取第 500/950/990 个；预热不入分母；测 10% singleWriterTps、20% 且 1 ms P95的等号和略低边界。覆盖负差值、零分母、总墙钟与耗时求和不同、单次超线、两次同向、写失败、超时阻塞、连接丢失、行数错误与摘要不符。 单独 P99 翻倍不能判回退；非索引列也退化时标注归因不确定。
-- [ ] 测试包 mysql/IndexWriteCost.java：0、214 各测 INSERT 和按主键修改索引列；仅 214 加按相同主键更新非索引列 amount。五条轨迹各两状态两次反序，每侧预热 100 次、正式 1000 次；每版正式 20000 次、预热 2000 次。记录正式区间、成功/失败数、错误率、singleWriterTps、P50/P95/P99。不得把单连接结果解释为最大 TPS。按设计 §4 限时，失败不重试。
-- [ ] WorkloadIndexIT 断言新增键差异、写前和写后两侧摘要与预期一致。验证 reader 无写权限、writer 无 DDL 权限、实验结束无残留容器和持久卷。注入读快写慢、写成本未知、组合键空间和无新增键，不能给自动部署结论。
-- [ ] 执行 ./mvnw -o -Dtest=IndexWriteCostTest,IndexMatrixTest,WorkloadDeadlineTest test 和阶段真库命令。按版本记录真实 TPS、P95/P99 及空间，不能删除未达收益案例。提交 T13b。
+- [x] 新增 mysql/IndexWriteCostTest.java。固定时钟与 1000 个有序值验证 P50/P95/P99 取第 500/950/990 个；预热不入分母；测 10% singleWriterTps、20% 且 1 ms P95的等号和略低边界。覆盖负差值、零分母、总墙钟与耗时求和不同、单次超线、两次同向、写失败、超时阻塞、连接丢失、行数错误与摘要不符。 单独 P99 翻倍不能判回退；非索引列也退化时标注归因不确定。
+- [x] 测试包 mysql/IndexWriteCost.java：0、214 各测 INSERT 和按主键修改索引列；仅 214 加按相同主键更新非索引列 amount。五条轨迹各两状态两次反序，每侧预热 100 次、正式 1000 次；每版正式 20000 次、预热 2000 次。记录正式区间、成功/失败数、错误率、singleWriterTps、P50/P95/P99。不得把单连接结果解释为最大 TPS。按设计 §4 限时，失败不重试。
+- [x] WorkloadIndexIT 断言新增键差异、写前和写后两侧摘要与预期一致。验证 reader 无写权限、writer 无 DDL 权限、实验结束无残留容器和持久卷。注入读快写慢、写成本未知、组合键空间和无新增键，不能给自动部署结论。
+- [x] 执行 ./mvnw -o -Dtest=IndexWriteCostTest,IndexMatrixTest,WorkloadDeadlineTest test 和阶段真库命令。按版本记录真实 TPS、P95/P99 及空间，不能删除未达收益案例。提交 T13b。
+
+T13b（2026-12-15）：外盘 mysqlqa 三版各 20000 次正式写、2000 次预热。5 条固定轨迹各自从相同初态正反序运行，按主键逐行校验预期终态；异常停止，不复用旧样本。读者和写者分别核对授权。完整运行未确认连续两轮同指标写回退，但保留 MIXED 和未知成本，不能解释为生产无代价。
 
 ## T14 独立验收和文档
 
@@ -80,7 +82,7 @@ T13a 阶段验证（2026-12-15）：2034 项 Java 单元测试、5 项阶段 IT 
 
 ### 命令与环境
 
-复用 v0.5 的 MPA_V03_JAR、MPA_V04_JAR、MPA_SOAR_ORACLE 与专用引擎验证方式。MPA_V05_JAR 为归档的 v0.5.0 验收包，SHA-256 为 399fbc09d1db640027de19f1c9e2a566cecf0fa3038b2f349cccefa7d1855609。以下新增测试名、收集器和参数是本计划交付物，当前尚不可直接运行。
+复用 v0.5 的 MPA_V03_JAR、MPA_V04_JAR、MPA_SOAR_ORACLE 与专用引擎验证方式。MPA_V05_JAR 为归档的 v0.5.0 验收包，SHA-256 为 399fbc09d1db640027de19f1c9e2a566cecf0fa3038b2f349cccefa7d1855609。使用同一次干净构建，三版新证据必须有共同 runId。
 
 阶段真库（项目根目录，先完成预检；新目录先打包，测试代码或源码有变则重新构建）：
 
@@ -97,4 +99,5 @@ T13a 阶段验证（2026-12-15）：2034 项 Java 单元测试、5 项阶段 IT 
     python3 benchmarks/business-sql/auto-optimize/collect_business.py --runs target/business-v04 --output target/business-v04-summary.json
     python3 benchmarks/business-sql/auto-optimize/collect_group_page.py --runs target/group-page-v05 --output target/group-page-v05-summary.json
     python3 benchmarks/business-sql/auto-optimize/collect_index_v06.py --runs target/index-v06 --output target/index-v06-summary.json
-    python3 benchmarks/business-sql/auto-optimize/tool-overhead.py --baseline "$MPA_V05_JAR" --candidate target/mysql-plan-advisor-0.1-SNAPSHOT.jar --output target/tool-overhead-v06.json
+    python3 benchmarks/business-sql/test_index_v06.py
+    python3 benchmarks/business-sql/auto-optimize/tool-overhead.py --baseline-version v0.5.0 --baseline "$MPA_V05_JAR" --candidate target/mysql-plan-advisor-0.1-SNAPSHOT.jar --output target/tool-overhead-v06.json

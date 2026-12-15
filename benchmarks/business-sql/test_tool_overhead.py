@@ -33,3 +33,10 @@ class ToolOverheadTest(unittest.TestCase):
         b = dict(jdbcRequests=3, diagnosed=True, codes=['C'], rules=['D'], measured=False)
         changes = bench['regressions']({'x': a, 'y': b}, {'x': b, 'y': a})
         self.assertEqual({'codes', 'rules', 'measured', 'jdbcRequests'}, set(changes['x']))
+
+    def test_reject_unpinned_v05(self):
+        self.assertEqual('legacy',bench['baseline_version'](Path(__file__)))
+        from unittest.mock import patch
+        with patch('hashlib.sha256') as sha:
+            sha.return_value.hexdigest.return_value='399fbc09d1db640027de19f1c9e2a566cecf0fa3038b2f349cccefa7d1855609'
+            self.assertEqual('v0.5.0',bench['baseline_version'](Path(__file__)))

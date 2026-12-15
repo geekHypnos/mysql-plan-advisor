@@ -1,4 +1,4 @@
-"""Local v0.4 replay-cost gate. No database or network needed.
+"""Local v0.4/v0.5 replay-cost gate. No database or network needed.
 
 Run on an otherwise idle macOS/Linux host with the same JAVA_HOME for both JARs:
 python3 tool-overhead.py --baseline old.jar --candidate new.jar --output report.json
@@ -101,12 +101,23 @@ def compare(commands, coverage, measure=timed):
                 passed=not (groups[-1]['exceeded'] or issues))
 
 
+def baseline_version(path):
+    sha = hashlib.sha256(path.read_bytes()).hexdigest()
+    if sha == '399fbc09d1db640027de19f1c9e2a566cecf0fa3038b2f349cccefa7d1855609':
+        return 'v0.5.0'
+    return 'legacy'
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--baseline-version', choices=['legacy', 'v0.5.0'])
     for name in ('baseline', 'candidate', 'output'):
         parser.add_argument('--' + name, required=True, type=Path)
     args = parser.parse_args()
     jars = dict(baseline=args.baseline, candidate=args.candidate)
+    version = baseline_version(args.baseline)
+    if args.baseline_version and args.baseline_version != version:
+        parser.error('baseline SHA-256 does not match requested version')
     java = Path(os.environ['JAVA_HOME']) / 'bin' if 'JAVA_HOME' in os.environ else Path()
     cases = corpus()
     encoded = json.dumps(cases).encode()
@@ -127,7 +138,17 @@ def main():
         for items in coverage.values():
             if set(items) != {c['id'] for c in cases}:
                 raise ValueError('missing coverage')
+        if version == 'v0.5.0':
+            frozen = HERE.parent/'acceptance/2026-12-15-group-page-v05/tool-overhead-v05.json'
+            prior = json.loads(frozen.read_text())
+            if coverage['baseline'] != prior['coverage']['candidate'] or prior['corpusSha256'] != report['corpusSha256']:
+                raise ValueError('v0.5 coverage or corpus differs from the archived controls')
         report.update(compare(commands, coverage))
+        if version == 'v0.5.0':
+            report['baselineVersion'] = version
+            subprocess.run([java/'javac','-proc:none','-cp',args.candidate,'-d',tmp,HERE/'IndexSummaryOverhead.java'],check=True)
+            report['indexSummary'] = json.loads(subprocess.check_output(
+                [java/'java', *FLAGS, '-cp', tmp + os.pathsep + str(args.candidate), 'advisor.cli.IndexSummaryOverhead']))
     args.output.write_text(json.dumps(report, indent=2) + '\n')
     return 0 if report['passed'] else 1
 

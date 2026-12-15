@@ -55,8 +55,17 @@ checksum 关联模板。哈希包括原始空白和分号；这个配置由副�
 
 ### v0.6 三版读侧对照
 
-同一命令也输出 `target/index-v06/<版本>/report.json` 和 `report.txt`。仅限 [固定合成样本](index-v06.tsv)。0 的日期范围和 214 的 HAVING 下推由程序分别在每个快照重新签发，不读取历史实验的手写改写。214 使用 10 万行倾斜数据，所有 active=1，去掉恒真的 active 条件，限制建议为一列以隔离 tenant_id 的作用。201–212 只有原文，213 已有覆盖。键组与建键次数见 groups，cases 用 group 引用，不要按模板重复加总。
+同一命令为三版生成一份 `target/index-v06/manifest.json`，引用各版的 `target/index-v06/<版本>/<runId>/report.json`。原始文件留在本机。独立收集器通过校验后同时输出 `target/index-v06-summary.json` 和同名 Markdown。必须在 Git 检出目录运行，使用同一构建的 JAR、脚本和源文件。仅限 [固定合成样本](index-v06.tsv)。0 的日期范围和 214 的 HAVING 下推由程序分别在每个快照重新签发，不读取历史实验的手写改写。214 使用 10 万行倾斜数据，所有 active=1，去掉恒真的 active 条件，限制建议为一列以隔离 tenant_id 的作用。201–212 只有原文，213 已有覆盖。键组与建键次数见 groups，cases 用 group 引用，不要按模板重复加总。
 
 A/B 是原索引下的原文/改写，C/D 是加键后的原文/改写。每个版本按 K0→K1、K1→K0 各跑一次，K0Order、K1Order 的 0/1 是原文/改写，第一轮只预热。耗时为语句级 TIMER_WAIT 换算毫秒，检查行数是 ROWS_EXAMINED，不是计划估计。AB、CD 复用同一快照的配对判定，AC、BD、AD 只比较独立中位数。文本中 XY 为 Y 减 X；AD 不能单独证明索引收益。选键按物理定义和查询别名核对，多键只评价组合。空结果、计数缺失、反序冲突不判收益。签发或建议不符合固定预期会停止实验，不回退为手写 SQL。未覆盖的写成本不能视为零。
 
 每个键组的 orders 按实际顺序保存每条 CREATE INDEX 的墙钟毫秒数（不含装载、ANALYZE 和查询）及统计刷新后的二级索引分配字节。space 始终按 K1−K0 计算，反序时符号不变。来源是 information_schema.tables.INDEX_LENGTH，stats_expiry 设为 0。组合空间不拆到单键；缺权限为 UNKNOWN，已有覆盖为 NO_NEW_KEY。分配粒度会产生零差或负差，不能据此认定没有成本。storage 记录页大小、刷盘和 binlog 配置；临时数据目录在 guest tmpfs 上，不能推算生产磁盘或写延迟。
+
+### 写入成本与证据核对
+
+0 和 214 分别测试插入、按主键更新索引列。214 另测相同主键序列更新普通列，若该对照也回退则标记 ATTRIBUTION_UNCERTAIN。各轨迹按 K0→K1 和 K1→K0 反序，每侧重建后预热 100 次，正式 1000 次，每条 DML 单独提交。整段墙钟换算单连接 TPS；从执行到 commit 返回记录单条时延。两次均出现同类退化（TPS 损失至少 10%，或 P95 增加至少 20% 且至少 1 ms）才确认 WRITE_REGRESSION。P99 只展示。未测轨迹不等于零成本，不合并成部署评分。
+
+    python3 benchmarks/business-sql/auto-optimize/collect_index_v06.py --runs target/index-v06 --output target/index-v06-summary.json
+    python3 benchmarks/business-sql/test_index_v06.py
+
+第二条命令对内存副本做错误注入，不修改原始报告。收集器核对三版清单、来源与 JAR，重算键归属、读侧边际、后置数据摘要、百分位、写入回退和空间差值。清单用于发现误拼接，不是防篡改签名。失败时整次重跑，不拷贝其他轮次的计数。业务环境只使用 workload 的只读汇总，不能向实验传业务 SQL 或凭证。

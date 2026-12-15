@@ -40,6 +40,10 @@
 - `totalSeconds`、`calls`、`checksums` 只统计 NEEDS_TEST 来源；`sourceTotals` 包含已覆盖及证据不足的来源。MIXED 表示同一键在不同来源下的判断不同。定义漂移时标 DEFINITION_CHANGED，不计入待验证热度。
 - `needsTestCoverage` 对 checksum 求并集，分母为全部有效导入模板及其累计秒数，含未入选模板。**这是涉及的查询耗时，不是预计节省的时间。** 例如 A、B 共用一键，分别耗时 70、20 秒，即使 A 还需要另一键，整体仍只计 90 秒。详见[设计与范围](docs/superpowers/specs/2026-12-15-workload-index-lab.md)。
 
+### v0.6.0：如何验证索引是否值得加
+
+`--index-summary` 负责找出值得优先验证的索引，不在连接的业务库建键或写入。另有[独立索引实验](benchmarks/business-sql/auto-optimize/README.md#v06-三版读侧对照)，只接受项目内固定合成样本。程序分别测量原文、只改 SQL、只加索引和联合方案，区分实际检查行数和估算行数；单独给出建键耗时、分配空间与写入成本。出现读快写慢、结果不一致、计数缺失或反序冲突时保留对应结论，不自动部署。
+
 ### v0.5.0：分组、深分页与双样本回放
 
 [本地验收记录](benchmarks/business-sql/acceptance/2026-12-15-group-page-v05/README.md) · [语义与限制](docs/superpowers/specs/2026-12-15-group-page-replay.md)。这些开关不改变原有形态。程序只生成和比较候选，不替换业务 SQL。
