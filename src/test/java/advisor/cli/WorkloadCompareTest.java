@@ -14,7 +14,11 @@ class WorkloadCompareTest {
             case "close" -> null;
             case "next" -> {boolean next=!sent[0];sent[0]=true;yield next;}
             case "getString","getObject","getBytes" -> cols[(int)a[0]-1];
-            case "getLong" -> ((Number)cols[(int)a[0]-1]).longValue();
+            case "getLong" -> {
+                var n=(Number)cols[(int)a[0]-1];
+                if(n instanceof java.math.BigInteger value && value.bitLength()>63)throw new SQLDataException("out of range","22003");
+                yield n.longValue();
+            }
             default -> throw new AssertionError(m);
         });
     }
@@ -27,6 +31,15 @@ class WorkloadCompareTest {
             if(((String)a[0]).startsWith("SELECT COALESCE(MAX(EVENT_ID)"))return row(10L);
             return counters;
         });
+    }
+    @Test void unsignedTimerOverflowPreservesEqualityButNotTiming()throws Exception{
+        String sql=GroupedYearComparisonTest.SQL;
+        var overflow=new java.math.BigInteger("18446743421012770616");
+        var result=GroupedYearComparison.run(stmt(sql,row(sql,3L,overflow,12L),null),sql);
+        assertEquals(1,result.bag().size());
+        assertEquals(3L,result.run().rowsExamined());
+        assertNull(result.run().serverMs());
+        assertEquals("INCOMPLETE_COUNTERS",result.run().reasonCode());
     }
     @Test void keepBagAndOnlyAttributableMetrics() throws Exception{
         String sql=GroupedYearComparisonTest.SQL;

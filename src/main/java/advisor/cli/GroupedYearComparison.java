@@ -102,7 +102,11 @@ final class GroupedYearComparison {
         try(var r=s.executeQuery("SELECT SQL_TEXT, ROWS_EXAMINED, TIMER_WAIT, EVENT_ID"+HISTORY+" ORDER BY EVENT_ID DESC LIMIT 1")){
             if(!r.next() || !sql.equals(r.getString(1)) || r.getObject(4)==null || r.getLong(4)<=watermark)return new Result(bag,new Run(null,null,"UNATTRIBUTED_COUNTERS"));
             Long rows=r.getObject(2)==null?null:r.getLong(2);
-            Double ms=r.getObject(3)==null?null:r.getLong(3)/1_000_000_000.0;
+            // TIMER_WAIT is unsigned. Out-of-range values cannot describe a bounded SELECT.
+            // Do not let Connector/J's getLong conversion destroy a completed result comparison.
+            Object timer=r.getObject(3);
+            Double ms=timer==null || timer instanceof java.math.BigInteger n && n.bitLength()>63
+                    ?null:r.getLong(3)/1_000_000_000.0;
             if(rows!=null && rows<0)rows=null;
             if(ms!=null && ms<=0)ms=null;
             return new Result(bag,new Run(rows,ms,rows==null||ms==null?"INCOMPLETE_COUNTERS":null));
