@@ -7,6 +7,7 @@ import com.fasterxml.jackson.databind.node.ObjectNode;
 import java.sql.*;
 import java.io.*;
 import java.security.*;
+import java.time.Duration;
 import java.util.*;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
@@ -20,7 +21,9 @@ class WorkloadIndexIT {
         var image=MysqlTestFixture.container(IndexLabFixture.version(version)).withDatabaseName("fixture")
             .withPassword("local-fixture").withImagePullPolicy(img->false);
         if(version.endsWith(".20"))image.withCreateContainerCmdModifier(c->c.withPlatform("linux/amd64"));
-        try(image){
+        long start=System.nanoTime();
+        try{
+            assertTimeoutPreemptively(Duration.ofMinutes(20),()->{
             image.start();
             String url="jdbc:mysql://"+image.getHost()+":"+image.getMappedPort(3306)+"/fixture";
             try(var admin=DriverManager.getConnection(image.getJdbcUrl(),"root",image.getPassword());var s=admin.createStatement()){
@@ -52,6 +55,7 @@ class WorkloadIndexIT {
                 }
                 var text=new StringBuilder();
                 for(var group:groups.values())experiment(s,url,group,report,text);
+                IndexWriteCost.run(s,url,report,text);
                 assertClean(s);
                 assertEquals(15,report.path("cases").size());
                 var dir=Files.createDirectories(Path.of("target","index-v06",version));
@@ -59,7 +63,8 @@ class WorkloadIndexIT {
                 Files.writeString(dir.resolve("report.txt"),text);
                 report.path("cases").forEach(row->assertTrue(row.path("equalResults").asBoolean(),"RESULT_MISMATCH"));
             }
-        }
+            });
+        }finally{assertTimeoutPreemptively(Duration.ofSeconds(60),image::close);}
     }
     static void assertClean(Statement s)throws SQLException{
         var tables=new TreeSet<String>();
