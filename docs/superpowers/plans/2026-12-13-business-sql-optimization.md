@@ -1,6 +1,6 @@
 # 业务 SQL 自动优化 v0.4.0 Implementation Plan
 
-[v0.4.0 三版本验收](../../../benchmarks/business-sql/acceptance/2026-12-13-business-v04/README.md)：受限形态已通过本地验收，尚未公开发布。
+[v0.4.0 三版本验收](../../../benchmarks/business-sql/acceptance/2026-12-13-business-v04/README.md)：受限形态已通过本地验收，[GitHub Release](https://github.com/geekHypnos/mysql-plan-advisor/releases/tag/v0.4.0)。
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 

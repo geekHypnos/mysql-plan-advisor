@@ -1,6 +1,6 @@
 # v0.4.0 业务 SQL 自动优化验收
 
-范围：受限的 join3、self、outer、exists；不代表任意多表查询或相关子查询可自动执行。代码提交 `a648789997b9654d325195debf10a0e4f5cbbe94`，仅在本地验收，未发布到 GitHub。
+范围：受限的 join3、self、outer、exists；不代表任意多表查询或相关子查询可自动执行。代码提交 `a648789997b9654d325195debf10a0e4f5cbbe94`，[GitHub Release](https://github.com/geekHypnos/mysql-plan-advisor/releases/tag/v0.4.0)。
 
 - 验收 JAR SHA-256：`375d20f87da51321386e8025955750949607034885fa69f759c5777167782190`。仓库不含 JAR、数据库连接配置、私有 SQL 报告或原始数据库日志。
 - [本轮脱敏证据](business.json) · [旧矩阵及 CLI 回归](regression.json) · [合成用例与预期](../../auto-optimize/business-v04.tsv) · [合成数据](../../auto-optimize/business-v04.sql)。
