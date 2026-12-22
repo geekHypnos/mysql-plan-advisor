@@ -92,4 +92,31 @@ class IndexMatrixTest {
         assertNotEquals(rows,new GroupedYearComparison.Rows(rows.bag(),List.of(other),rows.count()));
         assertNotEquals(rows,AutomaticTrialsTest.bag(1,"v",java.sql.Types.VARCHAR));
     }
+    @Test void dualCombinesOnlyIndependentEvidence(){
+        var t=trial(100,30,88,2);
+        var r=trial(100,31,99,2);
+        assertEquals("INCONCLUSIVE",compare(t,r).path("readVerdict").asText());
+        var d=DualIndexTrials.decision("ABCD",List.of(t,r));
+        assertEquals("COMBINED_GAIN",d.path("readVerdict").asText());
+        assertEquals("PARTIAL",d.path("evidenceCompleteness").asText());
+        assertEquals(JSON.createArrayNode().add("AC"),d.get("uncertainEdges"));
+        assertEquals("ORDER_CONFLICT",d.at("/edges/AC/reasonCode").asText());
+        for(String cell:List.of("A","B","C","D")){
+            var bad=t.deepCopy();
+            ((ObjectNode)bad.at("/"+cell+"/rounds/2")).remove("serverMs");
+            var incomplete=DualIndexTrials.decision("ABCD",List.of(t,bad));
+            assertEquals("INCONCLUSIVE",incomplete.path("readVerdict").asText());
+            for(String edge:List.of("AB","AC","BD","CD","AD"))
+                assertEquals(edge.contains(cell),"INCONCLUSIVE".equals(incomplete.at("/edges/"+edge+"/status").asText()));
+        }
+    }
+    @Test void dualAcIsNotAnExclusiveVerdict(){
+        var t=trial(100,100,20);
+        t.remove("B");
+        var d=DualIndexTrials.decision("AC",List.of(t,t));
+        assertEquals("INDEX_ON_ORIGINAL",d.path("scope").asText());
+        assertEquals("OBSERVED_READ_GAIN",d.path("readVerdict").asText());
+        assertEquals("COMPLETE",d.path("evidenceCompleteness").asText());
+        assertEquals(1,d.path("edges").size());
+    }
 }

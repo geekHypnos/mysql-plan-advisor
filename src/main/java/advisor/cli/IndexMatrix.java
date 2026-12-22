@@ -9,7 +9,7 @@ import java.util.*;
 import static advisor.cli.WorkloadOnline.JSON;
 import static advisor.cli.GroupedYearComparison.median;
 
-/** Two independent clone orders, not sixteen paired observations. Test fixtures only. */
+/** Two independent clone orders, not sixteen paired observations. */
 public final class IndexMatrix {
     private static final String GAIN="OBSERVED_READ_GAIN", LOSS="READ_REGRESSION", NONE="NO_CLEAR_GAIN", UNKNOWN="INCONCLUSIVE";
     static String summarize(ObjectNode cell){
@@ -73,7 +73,17 @@ public final class IndexMatrix {
         };
     }
     public static ObjectNode evaluate(String layout,List<ObjectNode> orders,boolean equal){
+        return evaluate(layout,orders,equal,false);
+    }
+    static ObjectNode dual(String layout,List<ObjectNode> orders){
+        return evaluate(layout,orders,true,true);
+    }
+    private static ObjectNode evaluate(String layout,List<ObjectNode> orders,boolean equal,boolean dual){
         var result=JSON.createObjectNode().put("readVerdict",UNKNOWN);
+        if(dual){
+            result.put("evidenceCompleteness","PARTIAL").putArray("uncertainEdges");
+            if(layout.equals("AC"))result.put("scope","INDEX_ON_ORIGINAL");
+        }
         if(!equal)return result.put("readVerdict","RESULT_MISMATCH");
         if(orders.size()!=2)return result.put("reasonCode","MISSING_ORDER");
         if(layout.equals("A"))return result.put("reasonCode","EXISTING_PREFIX_COVERS");
@@ -85,6 +95,10 @@ public final class IndexMatrix {
             var values=new HashSet<String>();
             for(var order:orders){
                 var row=runs.addObject();
+                if(dual){
+                    var selected=order.path(name.substring(1)).path("selectedNewKey");
+                    if(selected.isBoolean())row.put("selectedNewKey",selected.asBoolean());
+                }
                 String raw=compare(name,order,row);
                 row.put("reasonCode",raw);
                 values.add(classify(raw));
@@ -93,9 +107,16 @@ public final class IndexMatrix {
             if(values.size()>1)edge.put("reasonCode",values.contains(UNKNOWN)?"MISSING_EVIDENCE":"ORDER_CONFLICT");
             edge.put("status",verdict);status.put(name,verdict);
         }
-        if(status.containsValue(UNKNOWN))return result.put("reasonCode","INCOMPLETE_OR_CONFLICT");
-        if(GAIN.equals(status.get("AD")) && GAIN.equals(status.get("BD")) && GAIN.equals(status.get("CD")))
+        boolean incomplete=status.containsValue(UNKNOWN);
+        if(dual){
+            var uncertain=result.withArray("uncertainEdges");
+            status.forEach((name,value)->{if(UNKNOWN.equals(value))uncertain.add(name);});
+            if(!incomplete)result.put("evidenceCompleteness","COMPLETE");
+            if(layout.equals("AC"))return result.put("readVerdict",status.get("AC"));
+        }
+        if((dual||!incomplete) && GAIN.equals(status.get("AD")) && GAIN.equals(status.get("BD")) && GAIN.equals(status.get("CD")))
             return result.put("readVerdict","COMBINED_GAIN");
+        if(incomplete)return result.put("reasonCode","INCOMPLETE_OR_CONFLICT");
         boolean rewrite=GAIN.equals(status.get("AB")),index=GAIN.equals(status.get("AC"));
         if(rewrite&&index)return result.put("reasonCode","MULTIPLE_OPTIONS");
         if(rewrite||index)return result.put("readVerdict",rewrite?"REWRITE_ONLY":"INDEX_ONLY");

@@ -93,16 +93,10 @@ final class AutomaticComparison {
     record Plan(ObjectNode item,List<String> queries,boolean ordered){}
     static Plan planInSnapshot(Connection c,Statement s,CheckedRowQuery source,String sql,MysqlAdvisor.PreparedAnalysis prepared,
                                boolean include,AtomicReference<ObjectNode> checkpoint)throws Exception{
-        var extension=prepared.extension();
-        if(extension!=null){
-            var issue=extension.confirmationIssue(c);
-            if(issue!=null)throw new Rejected("SHAPE_PROOF_MISSING",issue.advice(),issue.name());
-        }
-        if(extension==null && !source.confirm(c))throw new Rejected("BOUNDED_TABLE_NOT_CONFIRMED","未确认有界列类型、DATETIME 或持久 InnoDB 表。");
-        String date=extension!=null?extension.dateColumn():source.dateColumn();
-        boolean ordered=extension!=null && extension.ordered();
-        boolean valid=date!=null && validDates(s,extension!=null?extension.dateTable():source.table(),date);
-        var analysis=prepared.inspectAutomatic(c,valid);
+        var proof=prove(c,s,source,prepared);
+        var analysis=proof.analysis();
+        boolean ordered=proof.ordered(),valid=proof.valid();
+        String date=proof.date();
         var item=AutomaticReport.planned(checkpoint.get(),analysis,include);
         var opt=(ObjectNode)item.get("optimization");
         if(ordered)opt.put("comparison","TYPED_ORDERED_ROWS");
@@ -110,20 +104,7 @@ final class AutomaticComparison {
         checkpoint.set(item.deepCopy());
         var choices=analysis.alternatives().choices();
         if(choices.isEmpty())return null;
-        var queries=new ArrayList<String>();
-        queries.add(statement(sql));
-        for(var choice:choices){
-            if(extension!=null){
-                queries.add(statement(choice.sql()));
-                continue;
-            }
-            CheckedRowQuery checked;
-            try{checked=CheckedRowQuery.parseAutomatic(choice.sql());}
-            catch(IllegalArgumentException bad){throw new Rejected("CANDIDATE_OUTSIDE_COMPARE_SHAPE","生成物未通过独立准入，不运行样本或候选。");}
-            if(!source.table().equals(checked.table()) || !checked.confirm(c))
-                throw new Rejected("CANDIDATE_TABLE_NOT_CONFIRMED","未确认候选所属表和类型。");
-            queries.add(statement(choice.sql()));
-        }
+        var queries=admitted(c,source,sql,choices);
         String before=analysis.baseline().originalPlanJson();
         for(int i=1;i<queries.size();i++){
             String after=prepared.explainGenerated(c,queries.get(i));
@@ -166,5 +147,37 @@ final class AutomaticComparison {
         try(var result=s.executeQuery(query)){
             return !result.next() && result.getWarnings()==null && s.getWarnings()==null;
         }
+    }
+
+    record Proof(MysqlAdvisor.AutomaticAnalysis analysis,boolean ordered,boolean valid,String date){}
+    static Proof prove(Connection c,Statement s,CheckedRowQuery source,MysqlAdvisor.PreparedAnalysis prepared)throws Exception{
+        var extension=prepared.extension();
+        if(extension!=null){
+            var issue=extension.confirmationIssue(c);
+            if(issue!=null)throw new Rejected("SHAPE_PROOF_MISSING",issue.advice(),issue.name());
+        }
+        if(extension==null && !source.confirm(c))throw new Rejected("BOUNDED_TABLE_NOT_CONFIRMED","未确认有界列类型、DATETIME 或持久 InnoDB 表。");
+        String date=extension!=null?extension.dateColumn():source.dateColumn();
+        boolean ordered=extension!=null && extension.ordered();
+        boolean valid=date!=null && validDates(s,extension!=null?extension.dateTable():source.table(),date);
+        var analysis=prepared.inspectAutomatic(c,valid);
+        return new Proof(analysis,ordered,valid,date);
+    }
+    static List<String> admitted(Connection c,CheckedRowQuery source,String sql,List<OptimizationCandidates.Choice> choices)throws Exception{
+        var queries=new ArrayList<String>();
+        queries.add(statement(sql));
+        for(var choice:choices){
+            if(source==null){
+                queries.add(statement(choice.sql()));
+                continue;
+            }
+            CheckedRowQuery checked;
+            try{checked=CheckedRowQuery.parseAutomatic(choice.sql());}
+            catch(IllegalArgumentException bad){throw new Rejected("CANDIDATE_OUTSIDE_COMPARE_SHAPE","生成物未通过独立准入，不运行样本或候选。");}
+            if(!source.table().equals(checked.table()) || !checked.confirm(c))
+                throw new Rejected("CANDIDATE_TABLE_NOT_CONFIRMED","未确认候选所属表和类型。");
+            queries.add(statement(choice.sql()));
+        }
+        return queries;
     }
 }
