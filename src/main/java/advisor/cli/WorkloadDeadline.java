@@ -9,6 +9,8 @@ import java.util.concurrent.atomic.*;
 /** One physical connection per task. All tasks in a batch receive the same monotonic deadline. */
 final class WorkloadDeadline {
     interface Action<T>{T apply(Connection c)throws Exception;}
+    interface PairAction<T>{T apply(Connection a,Connection b)throws Exception;}
+    private boolean paired;
     private final long end;
     private volatile boolean expired;
     private final AtomicReference<Connection> owned=new AtomicReference<>();
@@ -72,6 +74,11 @@ final class WorkloadDeadline {
                 Class<?> iface=stmt instanceof PreparedStatement?PreparedStatement.class:Statement.class;
                 return Proxy.newProxyInstance(iface.getClassLoader(),new Class<?>[]{iface},(proxy,method,args)->{
                     active=stmt;check(); // publish before admission; cancellation never waits for this driver's return
+                    if(paired && method.getName().startsWith("execute")){
+                        int seconds=stmt.getQueryTimeout();
+                        if(seconds==0 || seconds>5)stmt.setQueryTimeout(5);
+                        check();
+                    }
                     if(budget!=null && method.getName().startsWith("execute")){
                         String sql=args!=null && args.length>0 && args[0] instanceof String text?text:
                                 a!=null && a.length>0 && a[0] instanceof String prepared?prepared:null;
@@ -107,5 +114,35 @@ final class WorkloadDeadline {
         catch(InterruptedException e){gate.discard();Thread.currentThread().interrupt();throw new SQLException("Workload interrupted","HY008",e);}
         catch(ExecutionException e){if(e.getCause() instanceof Exception ex)throw ex;
             if(e.getCause() instanceof Error error)throw error;throw new IllegalStateException(e.getCause());}
+    }
+
+    private <T>T withOwned(VerificationConnectionFactory factory,Action<T> work)throws Exception{
+        paired=true;
+        check();
+        var c=factory.open();
+        owned.set(c);
+        try{check();return work.apply(gated(c));}
+        finally{
+            if(expired || end-System.nanoTime()<=0)discard();
+            else try{c.close();owned.compareAndSet(c,null);}
+            catch(SQLException failure){discard();throw new CleanupFailure();}
+        }
+    }
+    static final class CleanupFailure extends SQLException{}
+    static <T>T pair(long end,VerificationConnectionFactory first,VerificationConnectionFactory second,
+                    PairAction<T> work)throws Exception{
+        var left=new WorkloadDeadline(end,null);
+        var right=new WorkloadDeadline(end,null);
+        var job=new FutureTask<T>(()->left.withOwned(first,a->right.withOwned(second,b->work.apply(a,b))));
+        Thread.startVirtualThread(job);
+        try{return job.get(Math.max(0,end-System.nanoTime()),TimeUnit.NANOSECONDS);}
+        catch(TimeoutException e){left.discard();right.discard();throw timeout();}
+        catch(InterruptedException e){
+            left.discard();right.discard();Thread.currentThread().interrupt();throw new SQLException("Interrupted","HY008");
+        }catch(ExecutionException e){
+            if(e.getCause() instanceof Exception ex)throw ex;
+            if(e.getCause() instanceof Error error)throw error;
+            throw new IllegalStateException(e.getCause());
+        }
     }
 }
