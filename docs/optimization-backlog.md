@@ -4,13 +4,17 @@
 
 基线：[双版本验收](../benchmarks/business-sql/acceptance/2026-12-12-ddl-locations/README.md) · [逐项对照](../benchmarks/business-sql/acceptance/2026-12-12-ddl-locations/evidence-index.json)。下表保留原始差距，最新状态以本页进度表为准。P0 为自动优化主线，P1 为独立数据与发布能力，P2 为按需平台化。编号稳定，后续每项用“状态、提交、通过的测试、报告、剩余限制”更新，未验收不划掉。
 
+## v0.6.2 自动改写与真库验证（待审核，未实施）
+
+[详细设计](superpowers/specs/2026-12-22-automatic-shapes-v062.md) · [实施计划 T21–T26](superpowers/plans/2026-12-22-automatic-shapes-v062.md)。优先扩展复合键 INNER JOIN 日期过滤、带过滤的相关 EXISTS、分组键范围下推。单库 compare 与已授权 workload 共用证据；暂不放开双库新形态、多参数或全表校验。以每版新增完整可测模板数验收，不以枚举数量或强制提速验收。
+
 ## v0.6.0 本地验收通过（T11–T14）
 
 [详细设计](superpowers/specs/2026-12-15-workload-index-lab.md) · [实施计划](superpowers/plans/2026-12-15-workload-index-lab.md)。A09/B06：已接入 --index-summary，跨模板归并只读索引建议，已验证 8.0.20、8.0.44。三版（含 8.4.4）各 15 例已完成四格读对照、建键时间与分配空间核对。五条单连接写入轨迹与独立重算已通过，见[验收报告](../benchmarks/business-sql/acceptance/2026-12-15-index-v06/README.md)。复用核心覆盖结论，单连接写测仅限代表性场景，P99 仅供观察。业务连接不执行 DDL，合成实验不外推生产收益。
 
 ## v0.6.1 双库只读对照（本地验收通过，[已发布](https://github.com/geekHypnos/mysql-plan-advisor/releases/tag/v0.6.1)）
 
-[验收证据](../benchmarks/business-sql/acceptance/2026-12-22-readonly-index-compare/README.md) · [详细设计](superpowers/specs/2026-12-16-readonly-index-compare.md) · [实施计划](superpowers/plans/2026-12-16-readonly-index-compare.md)。同一隔离实例的两个 schema、一个只读账号和一个新增索引。支持 rows 与 group2 的结果级正反序对照，不额外扫描整表核对数据；按各项结论所需证据分别判断，报告预算、分阶段耗时与覆盖率。结果相同不证明数据分布相同，不外推生产收益。严格全表核对留待 v0.6.2 评估。
+[验收证据](../benchmarks/business-sql/acceptance/2026-12-22-readonly-index-compare/README.md) · [详细设计](superpowers/specs/2026-12-16-readonly-index-compare.md) · [实施计划](superpowers/plans/2026-12-16-readonly-index-compare.md)。同一隔离实例的两个 schema、一个只读账号和一个新增索引。支持 rows 与 group2 的结果级正反序对照，不额外扫描整表核对数据；按各项结论所需证据分别判断，报告预算、分阶段耗时与覆盖率。结果相同不证明数据分布相同，不外推生产收益。严格全表核对暂缓，不纳入 v0.6.2。
 
 ## v0.5.0 实施状态（[已发布](https://github.com/geekHypnos/mysql-plan-advisor/releases/tag/v0.5.0)）
 
