@@ -84,4 +84,4 @@
 - 设计修订 522d710。独立分支 codex/readonly-index-v061。T15 共享证明和判定、T16 双连接截止时间、T17 结构差异、T18 顺序测量、T19 CLI 与 T20 真库夹具的 Java 基线为 795df9a。T16 的 CLI 联合用例随 T19 提交。按实际依赖集中执行聚焦回归和干净构建，不是每项各跑一次完整回归。
 - 失败复盘：专项第一轮 group2 后验计划走了较窄的 verify 语法，已改为复用准入树；第二轮同名临时表准备改为显式列定义；第三轮 8.0.20 异步断连记录尚未消失，测试最多等两秒，只轮询管理元数据，不重跑业务样本。随后三版 DualIndexIT 同构建通过。
 - 补充命令（同一构建、同一外盘专用引擎）：`python3 benchmarks/business-sql/auto-optimize/collect_dual_index.py` 核验三版原始报告；`python3 benchmarks/business-sql/auto-optimize/dual_coverage.py` 只在临时 8.0.44 容器重放历史适用子集；工具成本使用 `tool-overhead.py --baseline-version v0.6.0` 加归档包及本次构建。
-- [本地同构建验收](../../../benchmarks/business-sql/acceptance/2026-12-22-readonly-index-compare/README.md)：2060 项 Java 单测、142 项 Python 测试、20 套件 42 项集成测试全通过。旧路径覆盖与成本核对通过。未获得真实业务授权，未正式发布。
+- [本地同构建验收](../../../benchmarks/business-sql/acceptance/2026-12-22-readonly-index-compare/README.md)：2060 项 Java 单测、142 项 Python 测试、20 套件 42 项集成测试全通过。旧路径覆盖与成本核对通过。未获得真实业务样本授权；已发布源码，不附带 JAR。

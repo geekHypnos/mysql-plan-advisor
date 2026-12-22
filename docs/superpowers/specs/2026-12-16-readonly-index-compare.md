@@ -1,6 +1,6 @@
 # MySQL Plan Advisor v0.6.1：业务 SQL 双库只读对照
 
-2026-12-16 · 按第二轮审核意见修订；已实施，发布另行确认。基线 v0.6.0，文档基线 9284ba1。[实施计划](../plans/2026-12-16-readonly-index-compare.md) · [上版实验口径](2026-12-15-workload-index-lab.md)
+2026-12-16 · 按第二轮审核意见修订；已实施并发布。基线 v0.6.0，文档基线 9284ba1。[实施计划](../plans/2026-12-16-readonly-index-compare.md) · [上版实验口径](2026-12-15-workload-index-lab.md)
 
 ## 1. 要回答的问题
 

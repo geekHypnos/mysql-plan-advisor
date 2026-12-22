@@ -1,6 +1,6 @@
 # MySQL Plan Advisor
 
-**简体中文** · [English](README.en.md) · [v0.6.0](https://github.com/geekHypnos/mysql-plan-advisor/releases/tag/v0.6.0) · [CLI & SDK](REFERENCE.md)
+**简体中文** · [English](README.en.md) · [v0.6.1](https://github.com/geekHypnos/mysql-plan-advisor/releases/tag/v0.6.1) · [CLI & SDK](REFERENCE.md)
 
 用 Java CLI 或 SDK 找出最值得优化的 MySQL 查询。按累计耗时排序，结合 SQL 语法树和执行计划定位问题。对支持的查询，程序可以生成改写 SQL，在隔离库比较结果、检查行数和耗时，并解释为什么推荐或跳过某个方案。
 
@@ -62,7 +62,17 @@ WHERE created_at >= '2024-02-29' AND created_at < '2024-03-01';
 
 ## 和小米 SOAR 一样吗？
 
-不是完全等价的替代品。[固定版对照](benchmarks/business-sql/acceptance/2026-12-12-ddl-locations/README.md)区分 125 个诊断编号、23 个改写名、21 项索引行为、19 项分派。183 项有 workload 入口，另外两项诊断未启用、三项改写在上游原样返回。82 类语句能进入审核，不等于全部可自动改写、执行或建索引。历史每版 64 个索引场景中，物理建议 38 同、24 异、2 个上游报错；对照展示不能替代真库验证。
+不是完全等价的替代品。下表按[固定版 SOAR 对照报告](benchmarks/business-sql/acceptance/2026-12-12-ddl-locations/README.md)（`c12ae96`）统计。
+
+| 功能 | SOAR 清单 | 当前支持情况 |
+|---|---:|---|
+| SQL 语句审核 | 82 类 | 82 类均有审核入口 |
+| 诊断规则 | 125 项 | 123 项有入口；上游未启用 `JOI.003`、`JOI.004` |
+| 自动改写 | 23 项 | 20 项有行为；上游 `innull`、`or2union`、`join2sub` 原样返回 |
+| 索引建议 | 21 项 | 全部有入口 |
+| 执行分派 | 19 项 | 全部有入口 |
+
+82 类语句单独统计。其余 188 项中，183 项有 workload 入口。能审核不等于能安全执行改写，也不代表实际建议相同。历史每版 64 个索引场景中，物理建议 38 同、24 异、2 个上游报错。
 
 ## v0.6.1：加上索引以后，这条查询真的变快了吗？
 
@@ -103,7 +113,7 @@ String plan = sdk.explain(connection, sql);
 
 ## 验证范围与参考资料
 
-v0.6.0 在 MySQL 8.0.20、8.0.44 和 8.4.4 上完成验收。合成实验不代表生产收益。GitHub Release 提供源码，不附带 JAR。
+v0.6.1 在 MySQL 8.0.20、8.0.44 和 8.4.4 上完成验收。合成实验不代表生产收益。GitHub Release 提供源码，不附带 JAR。
 
 - [完整 CLI 与 SDK 参考手册（中英文混排）](REFERENCE.md)
 - [三版本验收报告](benchmarks/business-sql/acceptance/2026-12-15-index-v06/README.md) · [JSON](benchmarks/business-sql/acceptance/2026-12-15-index-v06/index-v06-summary.json)
