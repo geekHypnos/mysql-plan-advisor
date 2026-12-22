@@ -60,6 +60,23 @@ WHERE created_at >= '2024-02-29' AND created_at < '2024-03-01';
 
 Read `optimization.decision`. Only `RECOMMENDED` identifies a single winner. The report explains mismatched results, missing counters or insufficient gains. Matching results on one snapshot do not prove equivalence for all data.
 
+## Is this a drop-in replacement for Xiaomi SOAR?
+
+No. The [pinned comparison](benchmarks/business-sql/acceptance/2026-12-12-ddl-locations/README.md) tracks 125 diagnostic IDs, 23 rewrite names, 21 index behaviors and 19 dispatch behaviors. 183 have workload entry points; two upstream diagnostics are inactive and three rewrites are no-ops. Audit support for 82 statement families is not permission to rewrite or execute them. In the historical 64 index scenarios per version, physical advice matched in 38, differed in 24 and was not comparable in two upstream errors.
+
+## v0.6.1: Did the extra index help this query?
+
+Prepare two static schemas on **one isolated instance**. Use the same table definition except for one additional ordinary index on the second copy. Use one read-only account for both copies and the required statement counters.
+
+```sh
+java -jar "$JAR" compare --auto-optimize --isolated-readonly \
+  --url jdbc:mysql://localhost:3306/app --user reader --password-stdin \
+  --index-schema app_indexed --expect-index idx_created_at \
+  --sql-file query.sql --format json --save-json private-new.json
+```
+
+Read plans, actual rows examined and server milliseconds in `dualCompare.rounds`, then check `edges`, `readVerdict` and `uncertainEdges`. A/C run the original on each copy; B/D run the same generated rewrite. Without a unique safe rewrite only A/C run. Single-table explicit projections (rows) and restricted groups (`--auto-shape group2`) only. Two cells take up to 36 sample executions; four take up to 72. Metadata, date integrity checks (potentially a full scan), plans and counter requests are additional, within one 120-second deadline. No DDL or write test. Matching results do not establish dataset equality or causality. [Limits and exit codes](REFERENCE.md#dual-index)
+
 ## v0.6.0: Which queries could share an index?
 
 Prepare `digest.json` and an independently verified target profile, `isolated.json`. The profile identifies the source schema, read-only account and SHA-256 hashes of approved samples. See the [profile example](REFERENCE.md#workload-profile).

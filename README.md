@@ -60,6 +60,23 @@ WHERE created_at >= '2024-02-29' AND created_at < '2024-03-01';
 
 查看 `optimization.decision`。只有 `RECOMMENDED` 才指定唯一赢家。若结果不一致、缺少计数或没有明显收益，程序会报告原因。一次快照上的结果一致不等于对所有数据证明了等价。
 
+## 和小米 SOAR 一样吗？
+
+不是完全等价的替代品。[固定版对照](benchmarks/business-sql/acceptance/2026-12-12-ddl-locations/README.md)区分 125 个诊断编号、23 个改写名、21 项索引行为、19 项分派。183 项有 workload 入口，另外两项诊断未启用、三项改写在上游原样返回。82 类语句能进入审核，不等于全部可自动改写、执行或建索引。历史每版 64 个索引场景中，物理建议 38 同、24 异、2 个上游报错；对照展示不能替代真库验证。
+
+## v0.6.1：加上索引以后，这条查询真的变快了吗？
+
+在**同一隔离实例**准备两个静止的 schema。两边同名表结构相同，只在第二个库多建一个普通索引。账号只能读两个副本及所需的计数表。沿用上面的 SQL 文件：
+
+```sh
+java -jar "$JAR" compare --auto-optimize --isolated-readonly \
+  --url jdbc:mysql://localhost:3306/app --user reader --password-stdin \
+  --index-schema app_indexed --expect-index idx_created_at \
+  --sql-file query.sql --format json --save-json private-new.json
+```
+
+看 `dualCompare.rounds` 的计划、实际检查行数和服务端毫秒，再看 `edges`、`readVerdict`、`uncertainEdges`。A/C 是两库的原文，B/D 是两库的同一改写。没有唯一安全改写时只比较 A/C。仅限单表显式列投影（rows）和受限分组（`--auto-shape group2`）。两种布局最多分别执行 36 / 72 次样本，另有元数据、日期合法性检查（可能扫描整表）、计划和计数请求；共用 120 秒。不会建索引或测试写入。结果相同不等于两库数据相同，也不能证明索引是提速的唯一原因。[详细限制与退出码](REFERENCE.md#dual-index)
+
 ## v0.6.0：哪些查询可以共用索引？
 
 准备 `digest.json` 和独立核实的目标配置 `isolated.json`。配置中需要来源库、只读账号和获准样本的 SHA-256，详见[配置示例](REFERENCE.md#workload-profile)。

@@ -32,6 +32,17 @@
 
 程序分别尝试 DATE 半开区间、同列 OR 转 IN、两者组合。读取 optimization.decision：RECOMMENDED 才有唯一 winner；TIE、NO_GAIN、INCONCLUSIVE、RESULT_MISMATCH、NO_ELIGIBLE_CANDIDATE 均不指定赢家。批量报告不展示 SQL 正文；按同条私有报告内 _private.candidatePaths[winner] 对 **_private 对象** 解析 JSON Pointer。旧形态单条报告直接含 SQL；下列新形态只把原文和完整候选写入 --save-json 指定的私有新文件。不要公开上传这些原始报告。
 
+<a id="dual-index"></a>
+### v0.6.1：只读双库对照 / Read-only index comparison
+
+两库由操作者提前从相同数据准备、更新统计并停止写入。仅在 K1 多建一个非唯一、可见、完整列、升序 BTREE，不能用已有左前缀覆盖的冗余键。不是两台服务器；不接受第二个 URL、URL 参数、跨库表名、占位符、任意候选或 DDL。只给同一账号直接 SELECT 权限（含 performance_schema.threads 和 events_statements_history），不授予角色或写权限。未启用计数 consumer 时程序不会替你开启。
+
+从 [中文示例](README.md) 或 [English example](README.en.md) 开始。两个参数必须和 `--auto-optimize --isolated-readonly` 一起使用。默认 rows，不支持星号；显式 group2 可用经过证明的 COUNT(*) 等分组聚合。无额外全表校验；原查询及既有日期合法性证明仍可能扫描全表。SQL 文件至多 64 KiB。每条语句上限 5 秒，单次最多 10000 行 / 2 MiB。单行密码仅从 stdin 读取一次。
+
+每轮新开两个只读一致性快照，先 K0 后 K1，再反序。每格预热一次、正式八次；筛选不试跑。检查 A→B、C→D 的同库改写，A→C、B→D 的跨库变化，A→D 的联合变化。跨库没有配对胜次。时间阈值同时要求至少 1 ms、10%，且检查行不能增加；AB/CD 还要求至少 6/8 胜。AC/BD 的收益要求实际选中新键。优先读 `reasonCodes`、逐边状态、`evidenceCompleteness` 及 `uncertainEdges`；部分证据只能用于不依赖缺失项的判断。核对时间 `dataCheckMs` 已包含在测量中，不重复相加。只读工具不测写入成本。
+
+Exit 0 means an observation finished, **not** that it improved. Exit 1 means invalid SQL, failed checks, incomplete execution or an output failure; exit 2 means invalid options. Public reports omit SQL, identifiers and result rows. Use a new private `--save-json` path for `_private.sourceSql` and, when available, `_private.candidateSql`. Keep it out of Git. Remove both new options to return to the original single-schema comparison.
+
 ### 跨模板索引汇总（v0.6.0）
 
 只读分析同一目标库时，使用以下命令查看哪些模板需要验证相同的索引。复用已授权的样本和本次字典读取，不执行索引 DDL。

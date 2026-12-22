@@ -124,7 +124,7 @@ def main():
     for xml in (TARGET / "failsafe-reports").glob("TEST-advisor.mysql.*IT.xml"):
         root = ET.parse(xml).getroot()
         name = root.attrib["name"]
-        if args.controls_only and name in ("advisor.mysql.CompatibilityIT", "advisor.mysql.WorkloadIndexIT"):
+        if args.controls_only and name in ("advisor.mysql.CompatibilityIT", "advisor.mysql.WorkloadIndexIT", "advisor.mysql.DualIndexIT"):
             continue
         require(xml.stat().st_mtime_ns >= JAR.stat().st_mtime_ns, "old XML " + name)
         require(all(int(root.attrib[k]) == 0 for k in ("errors", "failures", "skipped")), "failed " + name)
@@ -137,11 +137,13 @@ def main():
         del expected["advisor.mysql.CompatibilityIT"]
     else:
         expected["advisor.mysql.WorkloadIndexIT"] = 3
+        expected["advisor.mysql.DualIndexIT"] = 3
     require(suites == expected, "missing or changed integration suites")
     versions = SERVERS[:2] if args.controls_only else SERVERS
     results = {v: control(v, jar) for v in versions}
     print(json.dumps(dict(publicSample=public_sample(jar), jarSha256=jar, javaSourceSha256=auto.source_hash(JAR), integrationTests=sum(suites.values()),
                           legacyIntegrationTests=34 if args.controls_only else 36,
+                          dualIndexTests=0 if args.controls_only else 3,
                           indexMatrixTests=0 if args.controls_only else 3,
                           gates={v: r[0] for v, r in results.items()},
                           cli={v: cli_control(v) for v in versions},

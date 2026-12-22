@@ -105,12 +105,14 @@ def baseline_version(path):
     sha = hashlib.sha256(path.read_bytes()).hexdigest()
     if sha == '399fbc09d1db640027de19f1c9e2a566cecf0fa3038b2f349cccefa7d1855609':
         return 'v0.5.0'
+    if sha == 'ab834a6e82a3ce83bf52e52073f10055e635b70897fd7bce0e821d897c684914':
+        return 'v0.6.0'
     return 'legacy'
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--baseline-version', choices=['legacy', 'v0.5.0'])
+    parser.add_argument('--baseline-version', choices=['legacy', 'v0.5.0', 'v0.6.0'])
     for name in ('baseline', 'candidate', 'output'):
         parser.add_argument('--' + name, required=True, type=Path)
     args = parser.parse_args()
@@ -138,13 +140,15 @@ def main():
         for items in coverage.values():
             if set(items) != {c['id'] for c in cases}:
                 raise ValueError('missing coverage')
-        if version == 'v0.5.0':
+        if version != 'legacy':
             frozen = HERE.parent/'acceptance/2026-12-15-group-page-v05/tool-overhead-v05.json'
+            if version == 'v0.6.0':
+                frozen = HERE.parent/'acceptance/2026-12-15-index-v06/tool-overhead-v06.json'
             prior = json.loads(frozen.read_text())
             if coverage['baseline'] != prior['coverage']['candidate'] or prior['corpusSha256'] != report['corpusSha256']:
-                raise ValueError('v0.5 coverage or corpus differs from the archived controls')
+                raise ValueError(f'{version} coverage or corpus differs from the archived controls')
         report.update(compare(commands, coverage))
-        if version == 'v0.5.0':
+        if version != 'legacy':
             report['baselineVersion'] = version
             subprocess.run([java/'javac','-proc:none','-cp',args.candidate,'-d',tmp,HERE/'IndexSummaryOverhead.java'],check=True)
             report['indexSummary'] = json.loads(subprocess.check_output(
