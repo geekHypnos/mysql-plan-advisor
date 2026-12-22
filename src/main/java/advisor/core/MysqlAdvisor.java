@@ -394,6 +394,21 @@ public final class MysqlAdvisor {
         private final AutomaticShape extension;
         // One fixed business target per source. Physical table equality alone loses roles and join edges.
         private volatile String issuedBusinessSql;
+        private SqlRules.Matches boundMatches;
+        /** Restrict a multi-choice comparison to edits on the proven leading column. */
+        public boolean editsColumn(OptimizationCandidates.Choice choice,String column){
+            if(boundMatches==null)return false;
+            for(var edit:choice.edits()){
+                for(var range:boundMatches.ranges())
+                    if(range.code().equals(edit.rule()) && range.span().equals(edit.span()) &&
+                       range.block()==edit.blockId() && column.equalsIgnoreCase(range.column().node().getColumnName()))return true;
+                for(var or:boundMatches.orToIn())
+                    if("OR_EQ_TO_IN".equals(edit.rule()) && or.predicate().span().equals(edit.span()) &&
+                       or.terms().stream().anyMatch(t->t.ref().block()==edit.blockId() &&
+                           column.equalsIgnoreCase(t.ref().node().getColumnName())))return true;
+            }
+            return false;
+        }
         /** Both handles have already passed the online source guard. Never compare folded identifiers. */
         public boolean sameReplayShape(PreparedAnalysis peer){
             return extension!=null && peer!=null && extension.sameReplayShape(peer.extension);
@@ -434,6 +449,7 @@ public final class MysqlAdvisor {
             var document=JsonPlanParser.document(json);
             var result=assess(parsed,JsonPlanParser.fromDocument(document,null),options,md);
             var report=result.report();
+            boundMatches=result.matches();
             var alternatives=extension!=null?extension.alternatives(result.matches(),md,validDates,document):
                     OptimizationCandidates.generate(parsed,report,result.matches(),md,validDates);
             for(var choice:alternatives.choices())for(var edit:choice.edits()){
