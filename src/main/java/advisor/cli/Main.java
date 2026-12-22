@@ -24,7 +24,7 @@ public final class Main {
         return DriverManager.getConnection(url,properties);
     }
     static int run(String[] args,Reader in,PrintWriter out,PrintWriter err,Connector connector){
-        var cli=new CommandLine(new Root()).addSubcommand("serve",new AdvisorService.CommandLineEntry(connector,out,err)).addSubcommand("watch",new WatchCommand(out,err)).addSubcommand("audit",new AuditCommand(out,err)).addSubcommand("slowlog",new SlowLogCommand(out,err)).addSubcommand("workload",new WorkloadCommand(in,out,err,connector)).addSubcommand("analyze",new Analyze(in,out,connector)).addSubcommand("compare",new Compare(in,out,connector)).addSubcommand("inspect",new Inspect(out)).addSubcommand("verify",new Verify(in,out,connector));
+        var cli=new CommandLine(new Root()).addSubcommand("serve",new AdvisorService.CommandLineEntry(connector,out,err)).addSubcommand("watch",new WatchCommand(out,err)).addSubcommand("audit",new AuditCommand(out,err)).addSubcommand("slowlog",new SlowLogCommand(out,err)).addSubcommand("workload",new WorkloadCommand(in,out,err,connector)).addSubcommand("analyze",new Analyze(in,out,connector)).addSubcommand("compare",new Compare(in,out,err,connector)).addSubcommand("inspect",new Inspect(out)).addSubcommand("verify",new Verify(in,out,connector));
         cli.setOut(out).setErr(err);
         cli.setParameterExceptionHandler((e,a)->{err.println("参数错误；使用子命令 --help 查看用法。");return 2;});
         cli.setExecutionExceptionHandler((e,c,p)->{err.println(e instanceof UnboundParameterException ? e.getMessage() : e instanceof SQLTimeoutException || e instanceof SQLException se && se.getErrorCode()==3024?"验证超时；服务端是否停止尚未确认。":e instanceof SQLException?"数据库请求失败。":"分析失败：请检查输入。");return 1;});
@@ -66,8 +66,12 @@ public final class Main {
         @Option(names="--auto-shape",description="隔离比较的可选形态：rows/group/join/semi/page/join3/self/outer/exists/group2/page2") AutomaticShape.Kind family;
         @Option(names="--auto-optimize",description="实测受限候选；新业务形态用 --save-json 私存 SQL。") boolean automatic;
         @Option(names="--save-json",description="将本次完整证据保存到新文件（不覆盖）") Path save;
-        Compare(Reader in,PrintWriter out,Connector connector){super(in,out,connector);}
+        @Option(names="--index-schema",description="只读副本库，与 --expect-index 同用；两轮 A/C 36 次或四格 72 次样本，另有预检和计数，共 120 秒") String replica;
+        @Option(names="--expect-index",description="已安装的新增索引名；不执行 DDL，仅比较结果，不证明数据集相同") String index;
+        final PrintWriter err;
+        Compare(Reader in,PrintWriter out,PrintWriter err,Connector connector){super(in,out,connector);this.err=err;}
         public Integer call() throws Exception {
+            if(replica!=null || index!=null)return DualIndexComparison.run(this);
             if(!confirmed)throw new IllegalArgumentException();
             if(family!=null && !automatic)return 2;
             String sql=Files.readString(file);
