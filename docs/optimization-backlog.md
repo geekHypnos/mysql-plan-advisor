@@ -8,9 +8,9 @@
 
 [详细设计](superpowers/specs/2026-12-15-workload-index-lab.md) · [实施计划](superpowers/plans/2026-12-15-workload-index-lab.md)。A09/B06：已接入 --index-summary，跨模板归并只读索引建议，已验证 8.0.20、8.0.44。三版（含 8.4.4）各 15 例已完成四格读对照、建键时间与分配空间核对。五条单连接写入轨迹与独立重算已通过，见[验收报告](../benchmarks/business-sql/acceptance/2026-12-15-index-v06/README.md)。复用核心覆盖结论，单连接写测仅限代表性场景，P99 仅供观察。业务连接不执行 DDL，合成实验不外推生产收益。
 
-## v0.6.1 独立规划（未实施）
+## v0.6.1 双库只读对照（审核后修订，未实施）
 
-用户自行准备两个只读测试库。独立校验两侧授权、数据、结构差异、版本与会话；无法证明可比时只展示观测值。不引入管理员权限，不阻塞 v0.6.0。
+[详细设计](superpowers/specs/2026-12-16-readonly-index-compare.md) · [实施计划](superpowers/plans/2026-12-16-readonly-index-compare.md)。同一隔离实例的两个 schema、一个只读账号和一个新增索引。支持 rows 与 group2 的结果级正反序对照，不额外扫描整表核对数据；按各项结论所需证据分别判断，报告预算、分阶段耗时与覆盖率。结果相同不证明数据分布相同，不外推生产收益。严格全表核对留待 v0.6.2 评估。
 
 ## v0.5.0 实施状态（[已发布](https://github.com/geekHypnos/mysql-plan-advisor/releases/tag/v0.5.0)）
 
