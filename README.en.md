@@ -66,6 +66,8 @@ No. The [pinned comparison](benchmarks/business-sql/acceptance/2026-12-12-ddl-lo
 
 ## v0.6.1: Did the extra index help this query?
 
+[Local acceptance and coverage](benchmarks/business-sql/acceptance/2026-12-22-readonly-index-compare/README.md)
+
 Prepare two static schemas on **one isolated instance**. Use the same table definition except for one additional ordinary index on the second copy. Use one read-only account for both copies and the required statement counters.
 
 ```sh

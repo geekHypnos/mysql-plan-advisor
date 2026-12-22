@@ -66,6 +66,8 @@ WHERE created_at >= '2024-02-29' AND created_at < '2024-03-01';
 
 ## v0.6.1：加上索引以后，这条查询真的变快了吗？
 
+[本地验收与覆盖率](benchmarks/business-sql/acceptance/2026-12-22-readonly-index-compare/README.md)
+
 在**同一隔离实例**准备两个静止的 schema。两边同名表结构相同，只在第二个库多建一个普通索引。账号只能读两个副本及所需的计数表。沿用上面的 SQL 文件：
 
 ```sh
