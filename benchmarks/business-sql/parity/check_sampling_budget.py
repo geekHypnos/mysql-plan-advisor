@@ -11,8 +11,8 @@ def require(ok, context):
         raise ValueError(context)
 
 
-def audit(budget, reference, version, build):
-    check_unique(reference, version)
+def audit(budget, reference, version, build, *, soar_build="historical"):
+    check_unique(reference, version, soar_build=soar_build)
     for report in (budget, reference):
         require((report["jarSha256"], report["mysql"]) == (build, version), "mixed run")
     cases = {(4, 50), (4, 51), (5, 50), (5, 51)}

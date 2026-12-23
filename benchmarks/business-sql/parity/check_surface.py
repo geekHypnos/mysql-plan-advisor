@@ -5,7 +5,7 @@ from pathlib import Path
 import subprocess
 import tempfile
 
-from oracle_rewrites import BINARY, COMMIT, sha
+from oracle_rewrites import BUILDS, COMMIT, sha, require_binary
 
 INPUT = Path(__file__).parent / "direct/surface-cases.tsv"
 
@@ -35,9 +35,8 @@ def workload(java, jar, rules, delimiter, queries):
         return [rows[i] for i in range(1, len(queries) + 1)]
 
 
-def audit(binary, jar, java):
-    if sha(binary) != BINARY:
-        raise ValueError("wrong SOAR")
+def audit(binary, jar, java, *, soar_build="historical"):
+    fixed_hash=require_binary(binary,soar_build)
     build = sha(jar)
     inputs = samples()
     results = {}
@@ -72,13 +71,13 @@ def audit(binary, jar, java):
                                   repeated=again, secondSteps=reasons)
     if build != sha(jar):
         raise ValueError("mixed build")
-    return dict(commit=COMMIT, soarSha256=BINARY, jarSha256=build, inputSha256=sha(INPUT),
+    return dict(commit=COMMIT, soarSha256=fixed_hash, jarSha256=build, inputSha256=sha(INPUT),
                 rows=[results[i] for i in range(1, len(inputs)+1)])
 
 
-def check_report(report, build):
+def check_report(report, build, *, soar_build="historical"):
     if (report["commit"], report["soarSha256"], report["jarSha256"], report["inputSha256"]) != (
-            COMMIT, BINARY, build, sha(INPUT)):
+            COMMIT, BUILDS[soar_build], build, sha(INPUT)):
         raise ValueError("wrong surface inputs or build")
     groups = {"standard": [], "delimiter": []}
     for i, ((rules, end, sql), row) in enumerate(zip(samples(), report["rows"], strict=True), 1):

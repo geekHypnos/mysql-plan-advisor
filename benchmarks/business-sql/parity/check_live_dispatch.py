@@ -7,7 +7,7 @@ from statistics import median
 from math import isclose
 
 from check_live_indexes import require, VERSIONS
-from oracle_rewrites import BINARY, sha
+from oracle_rewrites import BUILDS, sha
 
 HERE = Path(__file__).resolve().parent
 # Each evidence type stays explicit. For example, a filtered catalog page does not prove ERR.003.
@@ -94,6 +94,13 @@ def check_measurement(m):
 
 
 def check_server(folder, version, build):
+    check_plans(folder, version, build)
+    data=json.loads((folder/f"{version}-observations.json").read_text())
+    require((data["mysql"],data["jarSha256"])==(version,build),version)
+    check_observations(data,version,"historical")
+
+
+def check_plans(folder, version, build):
     def read(name):
         data = json.loads((folder / f"{version}-{name}.json").read_text())
         require((data["mysql"], data["jarSha256"]) == (version, build), name)
@@ -115,7 +122,9 @@ def check_server(folder, version, build):
     trace = read("catalog")["trace"]
     require(trace["upstreamCode"] == "TRA.001" and trace["reasonCode"] == "CAPTURED"
             and trace["complete"] and trace["missingBytes"] == 0, version)
-    data = read("observations")
+
+
+def check_observations(data,version,soar_build):
     require(data["collation"]["mysqlErrno"] == 1267 and data["collation"]["upstreamCode"] == "ERR.002", version)
     require(data["measurement"]["resultGroups"] == 2 and data["explicit"]["resultRows"] == 3, version)
     require(data["explicit"]["counterSource"] == "performance_schema.events_statements_history", version)
@@ -131,7 +140,7 @@ def check_server(folder, version, build):
     require(data["groupPreview"]["executable"] is False
             and data["groupPreview"]["reasonCode"] == "SEMANTICS_CHANGE_PREVIEW", version)
     errors = data["buildErrors"]
-    require(errors["fixedSoarSha256"] == BINARY and errors["mysql"] == version, version)
+    require(errors["fixedSoarSha256"] == BUILDS[soar_build] and errors["mysql"] == version, version)
     require([r["local"]["mysqlErrno"] for r in errors["cases"]] == [1824, 1061, 1064], version)
     for row in errors["cases"]:
         code, level = ("IDX.001", "L2") if row["local"]["mysqlErrno"] == 1061 else ("ERR.001", "L0")

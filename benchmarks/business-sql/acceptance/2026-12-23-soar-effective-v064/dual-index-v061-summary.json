@@ -1,0 +1,998 @@
+{
+  "jarSha256": "852e32332e990154e464e8c1ad55e82ad398fe660b58fd7d0974d2e01ed7f6e6",
+  "servers": {
+    "8.0.20": {
+      "date": {
+        "layout": "ABCD",
+        "verdict": "COMBINED_GAIN",
+        "timing": {
+          "connectionMs": 425.276583,
+          "metadataMs": 331.463542,
+          "planningMs": 408.14875,
+          "selectionMs": 30.899875,
+          "measurementMs": 1188.913292,
+          "cleanupMs": 20.040625,
+          "totalMs": 2417.207958,
+          "dataCheckMs": 6.538672
+        },
+        "observations": [
+          {
+            "A": [
+              50000.0,
+              11.795643
+            ],
+            "B": [
+              50000.0,
+              12.3414775
+            ],
+            "C": [
+              50000.0,
+              9.981928
+            ],
+            "D": [
+              50.0,
+              0.983744
+            ]
+          },
+          {
+            "A": [
+              50000.0,
+              11.7430785
+            ],
+            "B": [
+              50000.0,
+              11.346262500000002
+            ],
+            "C": [
+              50000.0,
+              9.470142
+            ],
+            "D": [
+              50.0,
+              0.9474245000000001
+            ]
+          }
+        ]
+      },
+      "group2": {
+        "layout": "ABCD",
+        "verdict": "COMBINED_GAIN",
+        "timing": {
+          "connectionMs": 394.977333,
+          "metadataMs": 304.488709,
+          "planningMs": 292.880333,
+          "selectionMs": 35.775583,
+          "measurementMs": 3900.324417,
+          "cleanupMs": 10.90875,
+          "totalMs": 4956.770375,
+          "dataCheckMs": 5.878338
+        },
+        "observations": [
+          {
+            "A": [
+              110010.0,
+              80.6723255
+            ],
+            "B": [
+              100001.0,
+              19.6781485
+            ],
+            "C": [
+              110010.0,
+              82.2418545
+            ],
+            "D": [
+              2.0,
+              1.152814
+            ]
+          },
+          {
+            "A": [
+              110010.0,
+              84.2801835
+            ],
+            "B": [
+              100001.0,
+              17.3561285
+            ],
+            "C": [
+              110010.0,
+              81.335654
+            ],
+            "D": [
+              2.0,
+              1.1707085
+            ]
+          }
+        ]
+      },
+      "multiple": {
+        "layout": "AC",
+        "verdict": "INCONCLUSIVE",
+        "timing": {
+          "connectionMs": 455.9305,
+          "metadataMs": 400.115875,
+          "planningMs": 586.956041,
+          "selectionMs": 46.517625,
+          "measurementMs": 762.484167,
+          "cleanupMs": 23.382834,
+          "totalMs": 2287.251833,
+          "dataCheckMs": 4.067667
+        },
+        "observations": [
+          {
+            "A": [
+              50000.0,
+              9.8569
+            ],
+            "C": [
+              50000.0,
+              13.525062
+            ]
+          },
+          {
+            "A": [
+              50000.0,
+              12.034561499999999
+            ],
+            "C": [
+              50000.0,
+              10.8233465
+            ]
+          }
+        ]
+      },
+      "noRewrite": {
+        "layout": "AC",
+        "verdict": "OBSERVED_READ_GAIN",
+        "timing": {
+          "connectionMs": 401.563084,
+          "metadataMs": 308.563083,
+          "planningMs": 192.155042,
+          "selectionMs": 3.563167,
+          "measurementMs": 492.801708,
+          "cleanupMs": 11.442958,
+          "totalMs": 1430.795625,
+          "dataCheckMs": 3.616331
+        },
+        "observations": [
+          {
+            "A": [
+              50000.0,
+              9.760874000000001
+            ],
+            "C": [
+              50.0,
+              0.8537645
+            ]
+          },
+          {
+            "A": [
+              50000.0,
+              8.5418175
+            ],
+            "C": [
+              50.0,
+              1.0013065
+            ]
+          }
+        ]
+      },
+      "unselected": {
+        "layout": "AC",
+        "verdict": "KEY_NOT_SELECTED",
+        "timing": {
+          "connectionMs": 442.519,
+          "metadataMs": 320.666751,
+          "planningMs": 163.380125,
+          "selectionMs": 2.531042,
+          "measurementMs": 282.854916,
+          "cleanupMs": 13.430791,
+          "totalMs": 1243.099583,
+          "dataCheckMs": 3.444872
+        },
+        "observations": [
+          {
+            "A": [
+              1.0,
+              1.0489365
+            ],
+            "C": [
+              1.0,
+              0.6535314999999999
+            ]
+          },
+          {
+            "A": [
+              1.0,
+              0.9348305
+            ],
+            "C": [
+              1.0,
+              0.911659
+            ]
+          }
+        ]
+      },
+      "wide": {
+        "layout": "AC",
+        "verdict": "OBSERVED_READ_GAIN",
+        "timing": {
+          "connectionMs": 453.864291,
+          "metadataMs": 376.604625,
+          "planningMs": 217.937501,
+          "selectionMs": 4.889959,
+          "measurementMs": 5006.033416,
+          "cleanupMs": 11.220916,
+          "totalMs": 6083.00925,
+          "dataCheckMs": 3.154541
+        },
+        "observations": [
+          {
+            "A": [
+              1000000.0,
+              259.88363000000004
+            ],
+            "C": [
+              1.0,
+              0.9977935
+            ]
+          },
+          {
+            "A": [
+              1000000.0,
+              253.83370200000002
+            ],
+            "C": [
+              1.0,
+              0.9399255
+            ]
+          }
+        ]
+      },
+      "distribution": {
+        "layout": "AC",
+        "verdict": "OBSERVED_READ_GAIN",
+        "timing": {
+          "connectionMs": 416.078333,
+          "metadataMs": 334.010166,
+          "planningMs": 217.119292,
+          "selectionMs": 2.399041,
+          "measurementMs": 477.338876,
+          "cleanupMs": 11.830209,
+          "totalMs": 1478.93525,
+          "dataCheckMs": 3.731037
+        },
+        "observations": [
+          {
+            "A": [
+              50000.0,
+              8.257313
+            ],
+            "C": [
+              50.0,
+              1.159236
+            ]
+          },
+          {
+            "A": [
+              50000.0,
+              8.264981500000001
+            ],
+            "C": [
+              50.0,
+              0.9819825
+            ]
+          }
+        ]
+      },
+      "mismatch": {
+        "reason": "SOURCE_RESULT_MISMATCH"
+      },
+      "unsafe": {
+        "reason": "TARGET_NOT_READ_ONLY"
+      },
+      "counters": {
+        "layout": "AC",
+        "verdict": "INCONCLUSIVE",
+        "timing": {
+          "connectionMs": 647.425,
+          "metadataMs": 324.26925,
+          "planningMs": 193.334874,
+          "selectionMs": 4.747292,
+          "measurementMs": 382.398292,
+          "cleanupMs": 15.010042,
+          "totalMs": 1583.396292,
+          "dataCheckMs": 3.477626
+        },
+        "observations": [
+          {
+            "A": [
+              null,
+              null
+            ],
+            "C": [
+              null,
+              null
+            ]
+          },
+          {
+            "A": [
+              null,
+              null
+            ],
+            "C": [
+              null,
+              null
+            ]
+          }
+        ]
+      },
+      "covered": {
+        "reason": "EXISTING_PREFIX_COVERS"
+      }
+    },
+    "8.0.44": {
+      "date": {
+        "layout": "ABCD",
+        "verdict": "COMBINED_GAIN",
+        "timing": {
+          "connectionMs": 477.622792,
+          "metadataMs": 261.28825,
+          "planningMs": 310.979375,
+          "selectionMs": 21.61725,
+          "measurementMs": 892.371625,
+          "cleanupMs": 11.131125,
+          "totalMs": 1987.489917,
+          "dataCheckMs": 6.20437
+        },
+        "observations": [
+          {
+            "A": [
+              50000.0,
+              7.045756
+            ],
+            "B": [
+              50000.0,
+              6.6972945
+            ],
+            "C": [
+              50000.0,
+              7.0656005
+            ],
+            "D": [
+              50.0,
+              0.5255
+            ]
+          },
+          {
+            "A": [
+              50000.0,
+              7.848974
+            ],
+            "B": [
+              50000.0,
+              8.064671
+            ],
+            "C": [
+              50000.0,
+              6.9503319999999995
+            ],
+            "D": [
+              50.0,
+              0.519849
+            ]
+          }
+        ]
+      },
+      "group2": {
+        "layout": "ABCD",
+        "verdict": "COMBINED_GAIN",
+        "timing": {
+          "connectionMs": 462.334251,
+          "metadataMs": 296.468708,
+          "planningMs": 303.870083,
+          "selectionMs": 31.787709,
+          "measurementMs": 2244.132708,
+          "cleanupMs": 10.029458,
+          "totalMs": 3361.60875,
+          "dataCheckMs": 5.711667
+        },
+        "observations": [
+          {
+            "A": [
+              100000.0,
+              37.5926665
+            ],
+            "B": [
+              100000.0,
+              15.2855885
+            ],
+            "C": [
+              100000.0,
+              40.411742000000004
+            ],
+            "D": [
+              1.0,
+              0.512234
+            ]
+          },
+          {
+            "A": [
+              100000.0,
+              38.198263999999995
+            ],
+            "B": [
+              100000.0,
+              14.877297500000001
+            ],
+            "C": [
+              100000.0,
+              38.8939435
+            ],
+            "D": [
+              1.0,
+              0.6636685
+            ]
+          }
+        ]
+      },
+      "multiple": {
+        "layout": "AC",
+        "verdict": "KEY_NOT_SELECTED",
+        "timing": {
+          "connectionMs": 507.550917,
+          "metadataMs": 302.287458,
+          "planningMs": 503.404707,
+          "selectionMs": 48.835416,
+          "measurementMs": 646.974668,
+          "cleanupMs": 11.535584,
+          "totalMs": 2034.727625,
+          "dataCheckMs": 8.737334
+        },
+        "observations": [
+          {
+            "A": [
+              50000.0,
+              10.7162095
+            ],
+            "C": [
+              50000.0,
+              9.308779999999999
+            ]
+          },
+          {
+            "A": [
+              50000.0,
+              7.823448000000001
+            ],
+            "C": [
+              50000.0,
+              8.379265499999999
+            ]
+          }
+        ]
+      },
+      "noRewrite": {
+        "layout": "AC",
+        "verdict": "OBSERVED_READ_GAIN",
+        "timing": {
+          "connectionMs": 458.631584,
+          "metadataMs": 284.003708,
+          "planningMs": 199.131084,
+          "selectionMs": 5.936291,
+          "measurementMs": 391.091792,
+          "cleanupMs": 10.283082,
+          "totalMs": 1361.187458,
+          "dataCheckMs": 4.333707
+        },
+        "observations": [
+          {
+            "A": [
+              50000.0,
+              6.756912
+            ],
+            "C": [
+              50.0,
+              0.523901
+            ]
+          },
+          {
+            "A": [
+              50000.0,
+              5.3142255
+            ],
+            "C": [
+              50.0,
+              0.5154905000000001
+            ]
+          }
+        ]
+      },
+      "unselected": {
+        "layout": "AC",
+        "verdict": "KEY_NOT_SELECTED",
+        "timing": {
+          "connectionMs": 470.678084,
+          "metadataMs": 285.712458,
+          "planningMs": 156.289917,
+          "selectionMs": 4.122625,
+          "measurementMs": 233.119666,
+          "cleanupMs": 11.684,
+          "totalMs": 1175.136,
+          "dataCheckMs": 3.255584
+        },
+        "observations": [
+          {
+            "A": [
+              1.0,
+              0.556398
+            ],
+            "C": [
+              1.0,
+              0.443253
+            ]
+          },
+          {
+            "A": [
+              1.0,
+              0.4947455
+            ],
+            "C": [
+              1.0,
+              0.5064705
+            ]
+          }
+        ]
+      },
+      "wide": {
+        "layout": "AC",
+        "verdict": "OBSERVED_READ_GAIN",
+        "timing": {
+          "connectionMs": 496.969917,
+          "metadataMs": 297.219958,
+          "planningMs": 201.178375,
+          "selectionMs": 3.34825,
+          "measurementMs": 4467.569875,
+          "cleanupMs": 12.764291,
+          "totalMs": 5493.223,
+          "dataCheckMs": 3.5655
+        },
+        "observations": [
+          {
+            "A": [
+              1000000.0,
+              233.10825599999998
+            ],
+            "C": [
+              1.0,
+              0.5828720000000001
+            ]
+          },
+          {
+            "A": [
+              1000000.0,
+              236.4368435
+            ],
+            "C": [
+              1.0,
+              0.55783
+            ]
+          }
+        ]
+      },
+      "distribution": {
+        "layout": "AC",
+        "verdict": "OBSERVED_READ_GAIN",
+        "timing": {
+          "connectionMs": 590.245417,
+          "metadataMs": 321.288751,
+          "planningMs": 163.689083,
+          "selectionMs": 2.83175,
+          "measurementMs": 406.933708,
+          "cleanupMs": 11.248833,
+          "totalMs": 1509.057917,
+          "dataCheckMs": 3.367875
+        },
+        "observations": [
+          {
+            "A": [
+              50000.0,
+              5.472986499999999
+            ],
+            "C": [
+              50.0,
+              0.531293
+            ]
+          },
+          {
+            "A": [
+              50000.0,
+              6.220521
+            ],
+            "C": [
+              50.0,
+              0.6141405
+            ]
+          }
+        ]
+      },
+      "mismatch": {
+        "reason": "SOURCE_RESULT_MISMATCH"
+      },
+      "unsafe": {
+        "reason": "TARGET_NOT_READ_ONLY"
+      },
+      "counters": {
+        "layout": "AC",
+        "verdict": "INCONCLUSIVE",
+        "timing": {
+          "connectionMs": 476.206166,
+          "metadataMs": 300.095584,
+          "planningMs": 176.941457,
+          "selectionMs": 3.370667,
+          "measurementMs": 265.673042,
+          "cleanupMs": 11.829043,
+          "totalMs": 1247.711542,
+          "dataCheckMs": 2.653039
+        },
+        "observations": [
+          {
+            "A": [
+              null,
+              null
+            ],
+            "C": [
+              null,
+              null
+            ]
+          },
+          {
+            "A": [
+              null,
+              null
+            ],
+            "C": [
+              null,
+              null
+            ]
+          }
+        ]
+      },
+      "covered": {
+        "reason": "EXISTING_PREFIX_COVERS"
+      }
+    },
+    "8.4.4": {
+      "date": {
+        "layout": "ABCD",
+        "verdict": "COMBINED_GAIN",
+        "timing": {
+          "connectionMs": 485.950667,
+          "metadataMs": 284.595083,
+          "planningMs": 291.335625,
+          "selectionMs": 30.057124,
+          "measurementMs": 939.341251,
+          "cleanupMs": 11.658125,
+          "totalMs": 2064.13725,
+          "dataCheckMs": 11.375666
+        },
+        "observations": [
+          {
+            "A": [
+              50000.0,
+              7.0139309999999995
+            ],
+            "B": [
+              50000.0,
+              7.165073
+            ],
+            "C": [
+              50000.0,
+              8.236473
+            ],
+            "D": [
+              50.0,
+              0.552693
+            ]
+          },
+          {
+            "A": [
+              50000.0,
+              7.825787
+            ],
+            "B": [
+              50000.0,
+              8.332695000000001
+            ],
+            "C": [
+              50000.0,
+              6.211409
+            ],
+            "D": [
+              50.0,
+              0.6532825
+            ]
+          }
+        ]
+      },
+      "group2": {
+        "layout": "ABCD",
+        "verdict": "COMBINED_GAIN",
+        "timing": {
+          "connectionMs": 486.446667,
+          "metadataMs": 284.582999,
+          "planningMs": 242.076751,
+          "selectionMs": 32.706374,
+          "measurementMs": 2243.929667,
+          "cleanupMs": 8.734876,
+          "totalMs": 3313.705583,
+          "dataCheckMs": 9.489037
+        },
+        "observations": [
+          {
+            "A": [
+              100000.0,
+              40.379481
+            ],
+            "B": [
+              100000.0,
+              14.64067
+            ],
+            "C": [
+              100000.0,
+              38.602041
+            ],
+            "D": [
+              1.0,
+              0.691557
+            ]
+          },
+          {
+            "A": [
+              100000.0,
+              41.434715
+            ],
+            "B": [
+              100000.0,
+              17.3895065
+            ],
+            "C": [
+              100000.0,
+              41.549229499999996
+            ],
+            "D": [
+              1.0,
+              0.5873919999999999
+            ]
+          }
+        ]
+      },
+      "multiple": {
+        "layout": "AC",
+        "verdict": "KEY_NOT_SELECTED",
+        "timing": {
+          "connectionMs": 482.305458,
+          "metadataMs": 277.552958,
+          "planningMs": 516.330376,
+          "selectionMs": 57.425791,
+          "measurementMs": 564.601125,
+          "cleanupMs": 10.407625,
+          "totalMs": 1920.883292,
+          "dataCheckMs": 3.74088
+        },
+        "observations": [
+          {
+            "A": [
+              50000.0,
+              8.962783
+            ],
+            "C": [
+              50000.0,
+              8.301251
+            ]
+          },
+          {
+            "A": [
+              50000.0,
+              8.498497
+            ],
+            "C": [
+              50000.0,
+              7.939351
+            ]
+          }
+        ]
+      },
+      "noRewrite": {
+        "layout": "AC",
+        "verdict": "OBSERVED_READ_GAIN",
+        "timing": {
+          "connectionMs": 564.66525,
+          "metadataMs": 305.896624,
+          "planningMs": 202.226626,
+          "selectionMs": 5.055499,
+          "measurementMs": 377.744125,
+          "cleanupMs": 15.813959,
+          "totalMs": 1483.723541,
+          "dataCheckMs": 3.742456
+        },
+        "observations": [
+          {
+            "A": [
+              50000.0,
+              6.011926
+            ],
+            "C": [
+              50.0,
+              0.5408310000000001
+            ]
+          },
+          {
+            "A": [
+              50000.0,
+              6.661673
+            ],
+            "C": [
+              50.0,
+              0.67921
+            ]
+          }
+        ]
+      },
+      "unselected": {
+        "layout": "AC",
+        "verdict": "KEY_NOT_SELECTED",
+        "timing": {
+          "connectionMs": 471.040542,
+          "metadataMs": 302.389957,
+          "planningMs": 160.535585,
+          "selectionMs": 3.196624,
+          "measurementMs": 217.68875,
+          "cleanupMs": 9.39925,
+          "totalMs": 1173.369667,
+          "dataCheckMs": 2.551914
+        },
+        "observations": [
+          {
+            "A": [
+              1.0,
+              0.39474149999999997
+            ],
+            "C": [
+              1.0,
+              0.28761349999999997
+            ]
+          },
+          {
+            "A": [
+              1.0,
+              0.565187
+            ],
+            "C": [
+              1.0,
+              0.34687049999999997
+            ]
+          }
+        ]
+      },
+      "wide": {
+        "layout": "AC",
+        "verdict": "OBSERVED_READ_GAIN",
+        "timing": {
+          "connectionMs": 447.550375,
+          "metadataMs": 323.570251,
+          "planningMs": 207.376623,
+          "selectionMs": 4.382792,
+          "measurementMs": 4264.999709,
+          "cleanupMs": 12.020167,
+          "totalMs": 5273.159167,
+          "dataCheckMs": 3.421999
+        },
+        "observations": [
+          {
+            "A": [
+              1000000.0,
+              221.06415850000002
+            ],
+            "C": [
+              1.0,
+              0.5791729999999999
+            ]
+          },
+          {
+            "A": [
+              1000000.0,
+              229.018215
+            ],
+            "C": [
+              1.0,
+              0.48219500000000004
+            ]
+          }
+        ]
+      },
+      "distribution": {
+        "layout": "AC",
+        "verdict": "OBSERVED_READ_GAIN",
+        "timing": {
+          "connectionMs": 488.337917,
+          "metadataMs": 286.584917,
+          "planningMs": 170.428083,
+          "selectionMs": 5.033625,
+          "measurementMs": 400.795875,
+          "cleanupMs": 10.715958,
+          "totalMs": 1379.661917,
+          "dataCheckMs": 4.026331
+        },
+        "observations": [
+          {
+            "A": [
+              50000.0,
+              6.5210545
+            ],
+            "C": [
+              50.0,
+              0.46725649999999996
+            ]
+          },
+          {
+            "A": [
+              50000.0,
+              7.270412
+            ],
+            "C": [
+              50.0,
+              0.5029159999999999
+            ]
+          }
+        ]
+      },
+      "mismatch": {
+        "reason": "SOURCE_RESULT_MISMATCH"
+      },
+      "unsafe": {
+        "reason": "TARGET_NOT_READ_ONLY"
+      },
+      "counters": {
+        "layout": "AC",
+        "verdict": "INCONCLUSIVE",
+        "timing": {
+          "connectionMs": 494.590792,
+          "metadataMs": 297.574083,
+          "planningMs": 197.856293,
+          "selectionMs": 3.385208,
+          "measurementMs": 305.812,
+          "cleanupMs": 11.661374,
+          "totalMs": 1318.713084,
+          "dataCheckMs": 3.686373
+        },
+        "observations": [
+          {
+            "A": [
+              null,
+              null
+            ],
+            "C": [
+              null,
+              null
+            ]
+          },
+          {
+            "A": [
+              null,
+              null
+            ],
+            "C": [
+              null,
+              null
+            ]
+          }
+        ]
+      },
+      "covered": {
+        "reason": "EXISTING_PREFIX_COVERS"
+      }
+    }
+  }
+}

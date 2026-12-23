@@ -297,6 +297,8 @@ def main():
                 if prior:
                     row['automatic']=dict(source='CURRENT_MYSQL',reference='versions.*.observed',
                         measured=prior['measured'],modes=['compare','workload'],versions=sorted(runs))
+            import verify_v064
+            verify_v064.reconcile(a.runs.parent,report)
             report['liveMysql']=True
             result['effective']=report
         else:

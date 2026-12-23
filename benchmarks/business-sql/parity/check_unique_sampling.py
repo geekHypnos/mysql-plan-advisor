@@ -1,10 +1,10 @@
 """I12: compare structural proof, observed counts and fixed ranking convention (never combine them)."""
 import json
 from pathlib import Path
-from oracle_rewrites import BINARY
+from oracle_rewrites import BUILDS
 HERE=Path(__file__).resolve().parent
-def audit(d,version):
-    if d['mysql']!=version or d['soarSha256']!=BINARY:raise ValueError('wrong baseline')
+def audit(d,version,*, soar_build="historical"):
+    if d['mysql']!=version or d['soarSha256']!=BUILDS[soar_build]:raise ValueError('wrong baseline')
     rows={r['table']:r for r in d['cases']}
     if len(d['cases'])!=4 or set(rows)!={'ipk','iuk','inul','ipair'}:raise ValueError('lost key form')
     for table,r in rows.items():

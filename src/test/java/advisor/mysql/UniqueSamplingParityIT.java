@@ -24,6 +24,10 @@ class UniqueSamplingParityIT {
         var result=json.createObjectNode().put("mysql",version).put("jarSha256",WorkloadReleaseIT.jarSha256()).put("soarSha256",PinnedSoarVirtualOracleIT.SHA);
         var cases=result.putArray("cases");var source=helper.db(version);var scratch=helper.db(version);
         try(source;scratch){
+            // SOAR derives its budget from SHOW TABLE STATUS immediately after
+            // populating a fresh scratch table. A cached zero gives 100% instead.
+            // Only the disposable oracle server needs fresh in-memory statistics.
+            scratch.withCommand("--information-schema-stats-expiry=0", "--innodb-stats-persistent=OFF");
             source.start();scratch.start();
             var cfg=Files.createFile(dir.resolve("oracle.yaml"),PosixFilePermissions.asFileAttribute(PosixFilePermissions.fromString("rw-------")));
             try(var admin=DriverManager.getConnection(source.getJdbcUrl(),"root",source.getPassword());var s=admin.createStatement()){

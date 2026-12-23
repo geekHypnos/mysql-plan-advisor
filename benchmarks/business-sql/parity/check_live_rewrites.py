@@ -8,7 +8,7 @@ from check_or_writes import check_effects, check_join_effects
 from check_metadata_rewrites import audit as metadata_audit, check_routes
 from check_rewrite_lifecycle import SAMPLES
 from freeze_select_effects import cases as select_cases
-from oracle_rewrites import BINARY,COMMIT,sha
+from oracle_rewrites import BINARY,BUILDS,COMMIT,sha
 
 HERE=Path(__file__).resolve().parent
 FIXTURE=HERE.parents[2]/"src/test/resources/fixtures/soar-select-effects.json"
@@ -18,13 +18,13 @@ def require(condition,why):
     if not condition:raise ValueError(why)
 
 
-def audit(evidence,build):
+def audit(evidence,build,*,soar_build="historical"):
     fixture=json.loads(FIXTURE.read_text())
     require((fixture["commit"],fixture["soarSha256"])==(COMMIT,BINARY),"wrong SELECT oracle")
     require([(x["rule"],x["sql"],x["originalRows"],x["expectCandidate"]) for x in fixture["cases"]]==select_cases,
             "SELECT input set changed")
     ddl=json.loads((evidence/"ddl-effects.json").read_text())
-    require((ddl["commit"],ddl["soarSha256"],ddl["jarSha256"])==(COMMIT,BINARY,build),"wrong DDL oracle")
+    require((ddl["commit"],ddl["soarSha256"],ddl["jarSha256"])==(COMMIT,BUILDS[soar_build],build),"wrong DDL oracle")
     versions=("8.0.20","8.0.44")
     require([d["mysql"] for d in ddl["versions"]]==list(versions),"wrong DDL versions")
     by_version={}
@@ -57,7 +57,7 @@ def audit(evidence,build):
         if "formatLabels" in selects:
             from check_surface import check_labels, check_report
             surface=json.loads((evidence/'surface.json').read_text())
-            for name, lines in check_report(surface,build).items():
+            for name, lines in check_report(surface,build,soar_build=soar_build).items():
                 observed[name]['surfaceLines']=lines
             observed["standard"]["labelControlIds"]=check_labels(selects["formatLabels"])
         meta=read("metadata-rewrites")
@@ -72,7 +72,7 @@ def audit(evidence,build):
         if "metadataLifecycle" in meta:
             from check_subquery_previews import verify_recorded
             preview=json.loads((evidence/"subquery-references.json").read_text())
-            observed["sub2join"]["fixedReferenceResults"]=verify_recorded(preview,read("subqueries"),build,v)
+            observed["sub2join"]["fixedReferenceResults"]=verify_recorded(preview,read("subqueries"),build,v,soar_build=soar_build)
         previews=read("preview-dml")
         if "orWriteEffects" in previews:
             observed["or2in"]["previewDmlIds"]=check_effects(previews["orWriteEffects"])

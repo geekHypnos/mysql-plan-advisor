@@ -1393,4 +1393,4 @@ INSERT INTO stock (`sku`, `qty`) SELECT `s`.`sku`, `s`.`qty` FROM staging s;
 
 ### v0.6.4 候选版（未发布）
 
-已绑定列的 BETWEEN / NOT BETWEEN 复用隐式比较诊断，不自动更改引号。传统计划的 filtered 先按十进制比较，JSON 和传统计划均检查百分比范围；估计比例不代表真实检查行数。未增加生产开关。见[离线审查](benchmarks/business-sql/acceptance/2026-12-23-soar-effective-v064/README.md)。
+已绑定列的 BETWEEN / NOT BETWEEN 复用隐式比较诊断，不自动更改引号。传统计划的 filtered 先按十进制比较，JSON 和传统计划均检查百分比范围；估计比例不代表真实检查行数。未增加生产开关。见[限定范围与三版真库复核](benchmarks/business-sql/acceptance/2026-12-23-soar-effective-v064/README.md)。

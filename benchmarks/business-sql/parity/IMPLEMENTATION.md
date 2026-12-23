@@ -1273,3 +1273,13 @@ I15、I19 早期清单中的限制以本文件实际验收记录为准：同一�
 ## v0.6.4 · 候选版
 
 使用固定归档、重建件及旧包，设置 MPA_SOAR_ARCHIVE、MPA_SOAR_ORACLE、MPA_V063_JAR。运行 `python3 benchmarks/business-sql/parity/effective_v063.py "$J" --offline-v064`。旧命令按旧合同执行。离线不读人工填写的通过状态。真库收集器的 `--v064` 复用 v0.6.3 夹具，单独检查原 20 项两入口三版本，不把夹具中相对 v0.6.2 的差值当成本版增量。见[当前范围](../acceptance/2026-12-23-soar-effective-v064/README.md)。
+
+新验收在独立检出中运行，指定 MPA_SOAR_BUILD=archive-c12ae96-go1266。完成集成测试、固定回调和表面行为回放后，同一 target 需包含 surface.json、subquery-references.json、ddl-effects.json、soar-v064.json 和各套件原始输出。DDL 参数依次是归档、探针、回放、JAR、输出、固定程序，另传 --soar-build。执行：
+
+```sh
+python3 benchmarks/business-sql/auto-optimize/collect_automatic_v062.py --v064 \
+  --soar target/soar-v064.json --runs target/automatic-v063 \
+  --output target/automatic-v064-summary.json
+```
+
+verify_v064.py 复核同一候选构建、单一运行目录、固定来源、元数据正反例与字典请求、双版专项和三版原文计量。离线文件不能代替真库输入。P19 只证明独立回调预览，I05 等保留差异见报告。

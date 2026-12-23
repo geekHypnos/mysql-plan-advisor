@@ -11,7 +11,7 @@ from pathlib import Path
 
 from check_create_dispatch import audit, shape
 from check_rewrite_lifecycle import run as workload
-from oracle_rewrites import BINARY, compare, sha
+from oracle_rewrites import BUILDS, compare, sha, require_binary
 from replay_workload_rewrites import read_cases
 
 HERE=Path(__file__).resolve().parent
@@ -40,9 +40,9 @@ def require(condition,message):
 
 
 def prepare(args):
-    require(sha(args.soar)==BINARY,"wrong fixed binary")
-    result=audit(args.archive,args.probe,args.replay)
-    result["soarSha256"]=BINARY
+    binary_hash=require_binary(args.soar,args.soar_build)
+    result=audit(args.archive,args.probe,args.replay,soar_build=args.soar_build)
+    result["soarSha256"]=binary_hash
     require(result["jarSha256"]==sha(args.jar),"mixed builds")
     cases=read_cases(args.archive)[0]
     refs=json.loads(args.replay.read_text())["fixtures"]
@@ -151,6 +151,7 @@ if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__)
     for name in ("archive","probe","replay","jar","output","soar"):parser.add_argument(name,type=Path)
     parser.add_argument("--java",default="java")
+    parser.add_argument("--soar-build", choices=BUILDS, default="historical")
     args=parser.parse_args()
     external_engine()
     result,invalid,samples=prepare(args)

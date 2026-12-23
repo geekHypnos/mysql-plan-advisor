@@ -1,7 +1,7 @@
 """Compare 8 CREATE fixtures structurally; scoped grammar, not arbitrary DDL equivalence."""
 import argparse,json,re,subprocess,tempfile
 from pathlib import Path
-from oracle_rewrites import ARCHIVE,BINARY,COMMIT,sha
+from oracle_rewrites import ARCHIVE,BUILDS,COMMIT,sha
 from replay_workload_rewrites import read_cases
 from replay_rewrites import digest
 
@@ -15,10 +15,10 @@ def shape(sql):
     return dict(table=table,column=col,type=kind.lower(),width=width,notNull=True,
                 columnAutoIncrement=True,engine=engine.lower() if engine else None,tableAutoIncrement=start)
 
-def audit(archive,probe,report):
+def audit(archive,probe,report,*, soar_build="historical"):
     if sha(archive)!=ARCHIVE:raise ValueError("wrong archive")
     replay=json.loads(report.read_text())
-    if replay["commit"]!=COMMIT or replay["soarBinarySha256"]!=BINARY:raise ValueError("wrong baseline")
+    if replay["commit"]!=COMMIT or replay["soarBinarySha256"]!=BUILDS[soar_build]:raise ValueError("wrong baseline")
     cases,_=read_cases(archive);rows=[]
     with tempfile.TemporaryDirectory() as d:
         for c,r in zip(cases,replay["fixtures"],strict=True):

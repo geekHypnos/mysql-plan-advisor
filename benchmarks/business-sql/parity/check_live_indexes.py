@@ -7,7 +7,7 @@ from pathlib import Path
 
 from check_sampling_budget import audit as audit_budget
 from check_unique_sampling import audit as audit_unique
-from oracle_rewrites import BINARY
+from oracle_rewrites import BUILDS
 
 VERSIONS = ("8.0.20", "8.0.44")
 ORACLE = {"catalog-boundaries", "recursive-index", "fixed-soar-virtual", "unique-sampling"}
@@ -56,19 +56,19 @@ def matrix(data, catalog):
     return counts
 
 
-def audit(folder, version, build, *, grouped=False, union=False):
+def audit(folder, version, build, *, grouped=False, union=False, soar_build="historical"):
     def read(name):
         data = json.loads((folder / f"{version}-{name}.json").read_text())
         require(data["mysql"] == version and data["jarSha256"] == build, name)
         if name in ORACLE:
-            require(data["soarSha256"] == BINARY, name)
+            require(data["soarSha256"] == BUILDS[soar_build], name)
         return data
 
     catalog = read("catalog-boundaries")
     results = {"recursive-index": matrix(read("recursive-index"), False)}
     if grouped or union:
         results["physical"] = Counter(r["comparison"]["status"] for r in catalog["cases"])
-        results["fixedDisplay"] = grouping_references(catalog, version, build, union=union)
+        results["fixedDisplay"] = grouping_references(catalog, version, build, union=union, soar_build=soar_build)
         if union:
             results["separateIndexOnlyControls"] = Counter(
                 row["indexOnlyControl"]["comparison"]["status"] for row in catalog["cases"] if row["ordinal"] in ERROR)
@@ -81,9 +81,9 @@ def audit(folder, version, build, *, grouped=False, union=False):
     unique = read("unique-sampling")
     budget = read("index-budget")
     if "configuredSampling" in budget or "fixedRowBudget" in unique:
-        audit_budget(budget, unique, version, build)
+        audit_budget(budget, unique, version, build, soar_build=soar_build)
     else:
-        audit_unique(unique, version)
+        audit_unique(unique, version, soar_build=soar_build)
     for threshold in (49, 50, 51):
         sample = budget["thresholds"][str(threshold)]
         require(sample["aggregateRequests"] == 1 and sample["minDistinctPercent"] == threshold, threshold)
@@ -109,9 +109,9 @@ def audit(folder, version, build, *, grouped=False, union=False):
     return results
 
 
-def join_references(data, version, build):
+def join_references(data, version, build, *, soar_build="historical"):
     """Check both the physical and display views, without upgrading a physical mismatch."""
-    require((data["mysql"], data["jarSha256"], data["soarSha256"]) == (version, build, BINARY), version)
+    require((data["mysql"], data["jarSha256"], data["soarSha256"]) == (version, build, BUILDS[soar_build]), version)
     preserved = {111, 112, *range(139, 145)}
     rows = data["cases"]
     require([r["ordinal"] for r in rows] == [0, *range(101, 145)], "catalog fixture inventory")
@@ -165,13 +165,13 @@ def check_union_display(row):
     require(action["columns"] == list({155: "ba", 159: "ba", 160: "a", 161: "abc"}.get(n, "ab")), n)
 
 
-def grouping_references(data, version, build, *, union=False):
+def grouping_references(data, version, build, *, union=False, soar_build="historical"):
     rows = data["cases"]
     require([r["ordinal"] for r in rows] == [0, *range(101, 164 if union else 155)], "group fixture inventory")
     grouped = {114, 115, 145, 146, 148, 149, 152, 153, 154}
     prior = [{k: v for k, v in row.items() if k not in ("fixedComparison", "fixedReferenceView")}
              if row["ordinal"] in grouped else row for row in rows[:45]]
-    join_references(dict(data, cases=prior), version, build)
+    join_references(dict(data, cases=prior), version, build, soar_build=soar_build)
     for row in rows:
         n = row["ordinal"]
         if union and n in ERROR:
