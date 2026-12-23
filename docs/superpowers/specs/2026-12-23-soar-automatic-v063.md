@@ -1,6 +1,6 @@
 # MySQL Plan Advisor v0.6.3 设计：覆盖 SOAR 的有效能力
 
-2026-12-23 · 按第三轮审核修订，T27–T30 已执行，T31 验收中。基线 [v0.6.2 / 20f297d](https://github.com/geekHypnos/mysql-plan-advisor/tree/v0.6.2) · [实施计划](../plans/2026-12-23-soar-automatic-v063.md) · [已发布验收](../../../benchmarks/business-sql/acceptance/2026-12-23-automatic-shapes-v062/README.md)
+2026-12-23 · 按第三轮审核修订，已实施，验收范围与条件见[本版记录](../../../benchmarks/business-sql/acceptance/2026-12-23-automatic-v063/README.md)。基线 [v0.6.2 / 20f297d](https://github.com/geekHypnos/mysql-plan-advisor/tree/v0.6.2) · [实施计划](../plans/2026-12-23-soar-automatic-v063.md) · [已发布验收](../../../benchmarks/business-sql/acceptance/2026-12-23-automatic-shapes-v062/README.md)
 
 ## 1. 要解决的缺口
 

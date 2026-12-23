@@ -1,6 +1,6 @@
 # v0.6.3 实施计划：先核对 SOAR 有效能力，再补自动改写和真库验证
 
-2026-12-23 · 按第三轮审核修订，T27–T30 已执行，T31 同构建验收进行中。以[详细设计](../specs/2026-12-23-soar-automatic-v063.md)为准。基线 [v0.6.2](https://github.com/geekHypnos/mysql-plan-advisor/tree/v0.6.2)，目标是补有效行为缺口，不是增加规则、入口或测试数量。以下命令和文件是实施约定，未执行的新能力不能算已通过。
+2026-12-23 · 按第三轮审核修订，T27–T30 已执行，T31 三版自动实测通过，整体验收见[记录](../../../benchmarks/business-sql/acceptance/2026-12-23-automatic-v063/README.md)。以[详细设计](../specs/2026-12-23-soar-automatic-v063.md)为准。基线 [v0.6.2](https://github.com/geekHypnos/mysql-plan-advisor/tree/v0.6.2)，目标是补有效行为缺口，不是增加规则、入口或测试数量。以下命令和文件是实施约定，未执行的新能力不能算已通过。
 
 **顺序**：T27 核对证据、冻结差异 → T27b 补齐有效能力 → 按需执行 T28 单表 OR、T29 正向 IN → T30 双入口与拒绝测试 → T31 三版本复算。每步先写失败测试、最小改动、跑相关回归并独立提交。T27 未过不做新入口。B = benchmarks/business-sql，A = B/auto-optimize，Java 包前缀 advisor。JDK 21+，沿用 Maven Wrapper、JSqlParser、JUnit、Jackson、Testcontainers；不新增生产依赖。
 
@@ -92,13 +92,17 @@
 
 ### 最终回归顺序（拟执行）
 
-先验证外盘挂载、mysqlqa 两块虚拟磁盘真实路径和专用 socket，沿用 v0.6.2 的旧包、SOAR、tmpfs 环境。只用本地固定镜像 8.0.20、8.0.44、8.4.4；任一条件不满足就停止，不回落默认 Docker。以下新增的 --v063、目录和版本参数在 T31 实现。全量仅在联调通过后串行运行一次，新 target 不混用历史证据。
+先验证外盘挂载、mysqlqa 两块虚拟磁盘真实路径和专用 socket，沿用 v0.6.2 的旧包、SOAR、tmpfs 环境。只用本地固定镜像 8.0.20、8.0.44、8.4.4；任一条件不满足就停止，不回落默认 Docker。在独立 Git 检出中运行，不使用缺少 .git 的源码归档；WorkloadIndexIT 必须读取可核对的 revision。先配置本地归档变量 MPA_V03_JAR、MPA_V04_JAR、MPA_V062_JAR 及固定 SOAR 路径 MPA_SOAR_ARCHIVE、MPA_SOAR_ORACLE 和 MPA_SOAR_BUILD=archive-c12ae96-go1266。只在 mysqlqa 外盘预检通过且 MYSQL_ADVISOR_IT_TMPFS=true、专属 socket 已配置时运行。全量仅在联调通过后串行运行一次，新 target 不混用历史证据。
 
 ```sh
 set -eu
 B=benchmarks/business-sql
 A="$B/auto-optimize"
 J=target/mysql-plan-advisor-0.1-SNAPSHOT.jar
+git rev-parse --verify HEAD
+PYTHONPATH="$A" python3 -c 'from index_lab import verify_engine; print(verify_engine())'
+test "$(shasum -a 256 "$MPA_V03_JAR" | cut -d' ' -f1)" = 6a2f527898559b6c24dc5478637774902dd1db3916bbdaeea5486666cb73e1a3
+test "$(shasum -a 256 "$MPA_V04_JAR" | cut -d' ' -f1)" = 375d20f87da51321386e8025955750949607034885fa69f759c5777167782190
 test "$(shasum -a 256 "$MPA_V062_JAR" | cut -d' ' -f1)" = 151b36b8ccfa187fcc3aeb353192275688211038c834b3b9637977beb890a2fe
 ./mvnw -o package
 python3 -m unittest discover -s "$B"
