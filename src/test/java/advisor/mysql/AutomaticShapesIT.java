@@ -84,6 +84,10 @@ class AutomaticShapesIT {
                     for(var shape:List.of("joinKeys","semiKeys","groupFilter"))
                         matrix(admin,reader,shape,tests.stream().filter(t->t.shape.equals(shape)).toList(),results);
                 }
+                // These controls run only after the frozen cases, never as new coverage.
+                for(String anchor:List.of("join1","semi22","go218"))
+                    issuance(admin,tests.stream().filter(t->t.id.equals(anchor)).findFirst().orElseThrow());
+                distributions(admin,tests.stream().filter(t->t.id.equals("semiAnd")).findFirst().orElseThrow());
                 controls(admin,image.getPassword(),tests.stream().filter(t->t.id.equals("join1")).findFirst().orElseThrow(),meta.putObject("controls"));
                 try(var r=admin.executeQuery("SELECT COUNT(*) FROM performance_schema.threads WHERE PROCESSLIST_USER IN ('reader','excess')")){
                     assertTrue(r.next());assertEquals(0,r.getInt(1));
@@ -183,6 +187,9 @@ class AutomaticShapesIT {
         assertFalse(item.has("sql")||item.has("_private"));
         var opt=item.required("optimization");
         assertEquals(1,opt.required("candidates").size(),test.id);
+        assertEquals(switch(test.shape){case "joinKeys"->"or2in";case "semiKeys"->"sub2join";default->"having";},
+                opt.at("/candidates/0/soarRule").asText());
+        assertTrue(opt.at("/candidates/0/planNotes").isArray());
         assertEquals(test.rows,opt.required("resultRows").asInt(),test.id);
         assertTrue(opt.at("/candidates/0/equalResults").asBoolean(),test.id);
         assertEquals(test.ordered(),opt.path("comparison").asText().equals("TYPED_ORDERED_ROWS"));
@@ -233,6 +240,53 @@ class AutomaticShapesIT {
             }
         }
         assertEquals(18,seen);
+    }
+
+    private void issuance(Statement admin,Trial test)throws Exception{
+        var shape=AutomaticShape.Kind.valueOf(test.shape);
+        var prepared=new MysqlAdvisor().prepareAutomatic(test.sql,AnalyzeOptions.DEFAULT,shape);
+        try(var reader=DriverManager.getConnection(url,"reader","fixture-pass")){
+            reader.setReadOnly(true);
+            reader.setAutoCommit(false);
+            var candidate=prepared.inspectAutomatic(reader,true).alternatives().choices().getFirst().sql();
+            assertThrows(IllegalArgumentException.class,()->prepared.explainGenerated(reader,candidate+" LIMIT 1"));
+            assertThrows(IllegalArgumentException.class,()->prepared.explainGenerated(reader,candidate));
+            prepared.inspectAutomatic(reader,true);
+            assertThrows(IllegalArgumentException.class,()->prepared.explainGenerated(admin.getConnection(),candidate));
+            prepared.inspectAutomatic(reader,true);
+            prepared.explainGenerated(reader,candidate);
+            assertThrows(IllegalArgumentException.class,()->prepared.explainGenerated(reader,candidate));
+            prepared.inspectAutomatic(reader,true);
+            String name=prepared.extension().table();
+            admin.execute("CREATE TEMPORARY TABLE "+name+" (unrelated INT)");
+            try{
+                assertThrows(IllegalArgumentException.class,()->prepared.inspectAutomatic(admin.getConnection(),true));
+                assertThrows(IllegalArgumentException.class,()->prepared.explainGenerated(reader,candidate));
+            }finally{admin.execute("DROP TEMPORARY TABLE "+name);}
+            reader.rollback();
+        }
+    }
+
+    private void distributions(Statement admin,Trial test)throws Exception{
+        var saved=M.readTree(run.resolve(test.id+"-private.json").toFile());
+        String candidate=saved.at("/_private/candidateSql/0").asText();
+        // The original 100000:8 case is the fourth point. Keep the same SQL and matching keys.
+        assertEquals(100000,admin.executeUpdate("INSERT INTO tags SELECT 7,1,1,1 FROM orders"));
+        for(String scenario:List.of("duplicates","smallOuter","noInnerIndex")){
+            if(scenario.equals("smallOuter")){
+                admin.execute("TRUNCATE TABLE orders");
+                admin.execute("INSERT INTO orders(id) VALUES (1),(3),(4)");
+            }
+            if(scenario.equals("noInnerIndex"))admin.execute("ALTER TABLE tags DROP INDEX ix_k");
+            admin.execute("ANALYZE TABLE orders,tags");
+            checkRows(admin,test,test.sql);checkRows(admin,test,candidate);
+            admin.execute("TRUNCATE TABLE performance_schema.events_statements_history_long");
+            var item=single(scenario,"reader",test.shape,test.sql,0);
+            complete(item,test);
+            var evidence=M.readTree(run.resolve(scenario+"-private.json").toFile());
+            assertEquals(candidate,evidence.at("/_private/candidateSql/0").asText());
+            audit(admin,test.sql,candidate,item.required("optimization"));
+        }
     }
 
     private void controls(Statement admin,String rootPassword,Trial test,ObjectNode flags)throws Exception{

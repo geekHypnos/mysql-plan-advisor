@@ -67,4 +67,59 @@ class AutomaticShapesCliTest {
         assertTrue(safe.get(2).path("materialized").asBoolean());
         assertEquals("UNKNOWN",safe.get(2).path("indexRole").asText());
     }
+    @Test void planNotesUseOnlyPairedEvidenceAndSurvivePublicRendering(){
+        var json=new ObjectMapper();
+        for(String mode:List.of("first","new","both","same","different","unpaired")){
+            var item=json.createObjectNode();
+            var opt=item.putObject("optimization");
+            var before=opt.putObject("baseline").putArray("accessPlan");
+            var c=opt.putArray("candidates").addObject().put("id","C1");
+            c.putArray("edits").addObject().put("rule","POSITIVE_IN_SEMIJOIN");
+            var a=before.addObject().put("queryBlock",1).put("access","ref").put("indexRole","SELECTED").put("index","hidden");
+            var b=c.putArray("accessPlan").addObject();
+            b.setAll(a);
+            if(mode.equals("different"))b.put("index","other");
+            if(mode.equals("both"))a.put("materialized",true);
+            if(mode.equals("new") || mode.equals("both"))b.put("materialized",true);
+            if(mode.equals("first"))a.put("firstMatch",true);
+            boolean paired=mode.equals("same") || mode.equals("different");
+            AutomaticReport.explainAccess(before,c,paired?PlanComparison.Mode.FIELD_COMPARISON:PlanComparison.Mode.SIDE_BY_SIDE);
+            c.withArray("planNotes").add("hidden");
+            var view=AutomaticReport.publicSample(item);
+            var text=new StringWriter();
+            AutomaticReport.print(view,new PrintWriter(text,true),false);
+            for(String result:List.of(view.toString(),text.toString())){
+                assertFalse(result.contains("hidden"));assertTrue(result.contains("sub2join"));
+                assertEquals(mode.equals("first"),result.contains("FIRST_MATCH"));
+                assertEquals(mode.equals("new"),result.contains("MATERIALIZATION"));
+                assertEquals(mode.equals("same"),result.contains("SAME_ACCESS"));
+                assertEquals(!paired,result.contains("UNPAIRED"));
+            }
+        }
+    }
+    @Test void expandedDeadlineCapsEachExecutionAndNeverSetsZero()throws Exception{
+        var timeouts=new ArrayList<Integer>();
+        var s=WorkloadCompareTest.proxy(java.sql.Statement.class,(o,m,a)->switch(m.getName()){
+            case "setQueryTimeout"->{timeouts.add((Integer)a[0]);yield null;}
+            case "execute"->false;
+            default->throw new AssertionError(m);
+        });
+        var c=WorkloadCompareTest.proxy(java.sql.Connection.class,(o,m,a)->m.getName().equals("createStatement")?s:null);
+        for(long ms:List.of(10000L,2900L,800L)){
+            var end=System.nanoTime()+ms*1000000;
+            WorkloadDeadline.Action<Boolean> run=conn->conn.createStatement().execute("SELECT 1");
+            if(ms<1000)assertThrows(java.sql.SQLTimeoutException.class,()->WorkloadDeadline.run(end,()->c,run,null,true));
+            else WorkloadDeadline.run(end,()->c,run,null,true);
+        }
+        assertEquals(List.of(5,2),timeouts);
+    }
+    @Test void sharedPrefixAndStaleEventCannotSupplyCounters()throws Exception{
+        String prefix="SELECT "+" ".repeat(1200),sql=prefix+"1";
+        for(String observed:List.of(prefix,prefix+"2",sql)){
+            var event=WorkloadCompareTest.row(observed,1L,100L,observed.equals(sql)?10L:11L);
+            var result=GroupedYearComparison.run(WorkloadCompareTest.stmt(sql,event,null),sql);
+            assertEquals("UNATTRIBUTED_COUNTERS",result.run().reasonCode());
+            assertNull(result.run().serverMs());
+        }
+    }
 }

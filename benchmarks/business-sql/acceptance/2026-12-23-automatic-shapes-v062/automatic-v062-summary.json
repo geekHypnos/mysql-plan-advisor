@@ -1,6 +1,6 @@
 {
-  "jarSha256": "9265eaaabab15f98ea083efc90316e80e801b143235f44dbe9305ed4853219db",
-  "javaSourceSha256": "991ac83bc7a335e6de8cc876b3fc5a640e7d2826879f3eb4e382d3402342618e",
+  "jarSha256": "151b36b8ccfa187fcc3aeb353192275688211038c834b3b9637977beb890a2fe",
+  "javaSourceSha256": "4747e8fbd7e7b73e231c0194afcbec1067d6151de03a776a9e8090f6c35f11df",
   "baseline": "da908a8c3de2ca7e4914f1d70da70a39137a27376585f02b2852563ebee6cbc8",
   "fixture": "4e6d308c183601275c07477eba5c62686e26da498ccfb8c7cea5afe268a143cb",
   "soar": "c12ae96ca63adac5eda38ca07b6d0fdf33a8552b",
@@ -538,7 +538,7 @@
           "measured": true,
           "empty": false,
           "workload": {
-            "reason": "BELOW_TIME_THRESHOLD",
+            "reason": "TOO_FEW_PAIRED_WINS",
             "plans": [
               [
                 {
@@ -565,15 +565,18 @@
                 }
               ]
             ],
+            "planNotes": [
+              "UNPAIRED"
+            ],
             "serverMs": [
-              1.592352,
-              1.401942
+              0.385921,
+              0.3494855
             ],
             "rowsExamined": [
               7.0,
               7.0
             ],
-            "wins": 7,
+            "wins": 5,
             "recommended": false,
             "regression": false,
             "moreRows": false
@@ -606,15 +609,18 @@
                 }
               ]
             ],
+            "planNotes": [
+              "UNPAIRED"
+            ],
             "serverMs": [
-              1.1719784999999998,
-              1.2160229999999999
+              0.4128395,
+              0.395113
             ],
             "rowsExamined": [
               7.0,
               7.0
             ],
-            "wins": 4,
+            "wins": 5,
             "recommended": false,
             "regression": false,
             "moreRows": false
@@ -683,15 +689,18 @@
                 }
               ]
             ],
+            "planNotes": [
+              "UNPAIRED"
+            ],
             "serverMs": [
-              1.6155815,
-              1.3499780000000001
+              0.3966845,
+              0.31456
             ],
             "rowsExamined": [
               7.0,
               7.0
             ],
-            "wins": 4,
+            "wins": 5,
             "recommended": false,
             "regression": false,
             "moreRows": false
@@ -724,15 +733,18 @@
                 }
               ]
             ],
+            "planNotes": [
+              "UNPAIRED"
+            ],
             "serverMs": [
-              1.2106455,
-              1.1814355
+              0.7832250000000001,
+              0.635265
             ],
             "rowsExamined": [
               7.0,
               7.0
             ],
-            "wins": 5,
+            "wins": 4,
             "recommended": false,
             "regression": false,
             "moreRows": false
@@ -771,15 +783,18 @@
                 }
               ]
             ],
+            "planNotes": [
+              "UNPAIRED"
+            ],
             "serverMs": [
-              1.5018615,
-              1.2057985
+              0.44579749999999996,
+              0.4705355
             ],
             "rowsExamined": [
               4.0,
               5.0
             ],
-            "wins": 5,
+            "wins": 2,
             "recommended": false,
             "regression": false,
             "moreRows": true
@@ -812,15 +827,18 @@
                 }
               ]
             ],
+            "planNotes": [
+              "UNPAIRED"
+            ],
             "serverMs": [
-              1.2030385,
-              1.6818
+              0.3887925,
+              0.4230275
             ],
             "rowsExamined": [
               4.0,
               5.0
             ],
-            "wins": 1,
+            "wins": 2,
             "recommended": false,
             "regression": false,
             "moreRows": true
@@ -859,15 +877,18 @@
                 }
               ]
             ],
+            "planNotes": [
+              "UNPAIRED"
+            ],
             "serverMs": [
-              1.7741924999999998,
-              1.4388965
+              0.3310875,
+              0.37570950000000003
             ],
             "rowsExamined": [
               14.0,
               14.0
             ],
-            "wins": 3,
+            "wins": 5,
             "recommended": false,
             "regression": false,
             "moreRows": false
@@ -900,15 +921,18 @@
                 }
               ]
             ],
+            "planNotes": [
+              "UNPAIRED"
+            ],
             "serverMs": [
-              1.5195165,
-              1.3138155
+              0.2838035,
+              0.343748
             ],
             "rowsExamined": [
               14.0,
               14.0
             ],
-            "wins": 5,
+            "wins": 3,
             "recommended": false,
             "regression": false,
             "moreRows": false
@@ -957,9 +981,12 @@
                 }
               ]
             ],
+            "planNotes": [
+              "UNPAIRED"
+            ],
             "serverMs": [
-              1.548278,
-              1.890761
+              0.5359185,
+              0.5097695
             ],
             "rowsExamined": [
               16.0,
@@ -1008,15 +1035,18 @@
                 }
               ]
             ],
+            "planNotes": [
+              "UNPAIRED"
+            ],
             "serverMs": [
-              1.886205,
-              1.978316
+              0.5116615,
+              0.4207665
             ],
             "rowsExamined": [
               16.0,
               16.0
             ],
-            "wins": 3,
+            "wins": 4,
             "recommended": false,
             "regression": false,
             "moreRows": false
@@ -1066,15 +1096,20 @@
                 }
               ]
             ],
+            "planNotes": [
+              "FIRST_MATCH",
+              "MATERIALIZATION",
+              "UNPAIRED"
+            ],
             "serverMs": [
-              2.0701910000000003,
-              1.9417665
+              0.37006,
+              0.48030300000000004
             ],
             "rowsExamined": [
               6.0,
               3.0
             ],
-            "wins": 6,
+            "wins": 2,
             "recommended": false,
             "regression": false,
             "moreRows": false
@@ -1112,15 +1147,20 @@
                 }
               ]
             ],
+            "planNotes": [
+              "FIRST_MATCH",
+              "MATERIALIZATION",
+              "UNPAIRED"
+            ],
             "serverMs": [
-              1.3515175,
-              1.6430555
+              0.310593,
+              0.4060155
             ],
             "rowsExamined": [
               6.0,
               3.0
             ],
-            "wins": 2,
+            "wins": 4,
             "recommended": false,
             "regression": false,
             "moreRows": false
@@ -1194,9 +1234,14 @@
                 }
               ]
             ],
+            "planNotes": [
+              "FIRST_MATCH",
+              "MATERIALIZATION",
+              "UNPAIRED"
+            ],
             "serverMs": [
-              1.8245909999999999,
-              1.8141325
+              0.3615345,
+              0.34536
             ],
             "rowsExamined": [
               6.0,
@@ -1240,9 +1285,14 @@
                 }
               ]
             ],
+            "planNotes": [
+              "FIRST_MATCH",
+              "MATERIALIZATION",
+              "UNPAIRED"
+            ],
             "serverMs": [
-              0.9830159999999999,
-              1.147901
+              0.340399,
+              0.4074745
             ],
             "rowsExamined": [
               6.0,
@@ -1260,7 +1310,7 @@
           "measured": true,
           "empty": false,
           "workload": {
-            "reason": "TOO_FEW_PAIRED_WINS",
+            "reason": "BELOW_TIME_THRESHOLD",
             "plans": [
               [
                 {
@@ -1297,15 +1347,18 @@
                 }
               ]
             ],
+            "planNotes": [
+              "UNPAIRED"
+            ],
             "serverMs": [
-              1.735503,
-              1.6539355
+              0.3849215,
+              0.343943
             ],
             "rowsExamined": [
               14.0,
               7.0
             ],
-            "wins": 4,
+            "wins": 6,
             "recommended": false,
             "regression": false,
             "moreRows": false
@@ -1348,15 +1401,18 @@
                 }
               ]
             ],
+            "planNotes": [
+              "UNPAIRED"
+            ],
             "serverMs": [
-              1.7904565,
-              2.4529325
+              0.6464065,
+              0.5966724999999999
             ],
             "rowsExamined": [
               14.0,
               7.0
             ],
-            "wins": 2,
+            "wins": 3,
             "recommended": false,
             "regression": false,
             "moreRows": false
@@ -1400,9 +1456,13 @@
                 }
               ]
             ],
+            "planNotes": [
+              "MATERIALIZATION",
+              "UNPAIRED"
+            ],
             "serverMs": [
-              1.3828545,
-              154.72797500000001
+              0.639069,
+              100.5869145
             ],
             "rowsExamined": [
               14.0,
@@ -1446,9 +1506,13 @@
                 }
               ]
             ],
+            "planNotes": [
+              "MATERIALIZATION",
+              "UNPAIRED"
+            ],
             "serverMs": [
-              1.52492,
-              125.385413
+              0.48209500000000005,
+              96.256625
             ],
             "rowsExamined": [
               14.0,
@@ -1483,9 +1547,12 @@
                 }
               ]
             ],
+            "planNotes": [
+              "SAME_ACCESS"
+            ],
             "serverMs": [
-              1.6915300000000002,
-              1.058308
+              0.44793249999999996,
+              0.29769049999999997
             ],
             "rowsExamined": [
               13.0,
@@ -1514,15 +1581,18 @@
                 }
               ]
             ],
+            "planNotes": [
+              "SAME_ACCESS"
+            ],
             "serverMs": [
-              1.1047045,
-              1.2335025
+              0.415416,
+              0.436426
             ],
             "rowsExamined": [
               13.0,
               10.0
             ],
-            "wins": 4,
+            "wins": 5,
             "recommended": false,
             "regression": false,
             "moreRows": false
@@ -1551,15 +1621,18 @@
                 }
               ]
             ],
+            "planNotes": [
+              "SAME_ACCESS"
+            ],
             "serverMs": [
-              0.7689170000000001,
-              1.2720485
+              0.399262,
+              0.360076
             ],
             "rowsExamined": [
               9.0,
               8.0
             ],
-            "wins": 1,
+            "wins": 5,
             "recommended": false,
             "regression": false,
             "moreRows": false
@@ -1582,15 +1655,18 @@
                 }
               ]
             ],
+            "planNotes": [
+              "SAME_ACCESS"
+            ],
             "serverMs": [
-              1.568769,
-              1.292942
+              0.471027,
+              0.36068
             ],
             "rowsExamined": [
               9.0,
               8.0
             ],
-            "wins": 7,
+            "wins": 6,
             "recommended": false,
             "regression": false,
             "moreRows": false
@@ -1619,9 +1695,12 @@
                 }
               ]
             ],
+            "planNotes": [
+              "SAME_ACCESS"
+            ],
             "serverMs": [
-              1.3549695,
-              0.870318
+              0.7240075,
+              0.4736745
             ],
             "rowsExamined": [
               11.0,
@@ -1633,7 +1712,7 @@
             "moreRows": false
           },
           "compare": {
-            "reason": "TOO_FEW_PAIRED_WINS",
+            "reason": "BELOW_TIME_THRESHOLD",
             "plans": [
               [
                 {
@@ -1650,15 +1729,18 @@
                 }
               ]
             ],
+            "planNotes": [
+              "SAME_ACCESS"
+            ],
             "serverMs": [
-              1.608457,
-              1.5303285
+              0.3390865,
+              0.364328
             ],
             "rowsExamined": [
               11.0,
               10.0
             ],
-            "wins": 4,
+            "wins": 6,
             "recommended": false,
             "regression": false,
             "moreRows": false
@@ -1687,9 +1769,12 @@
                 }
               ]
             ],
+            "planNotes": [
+              "SAME_ACCESS"
+            ],
             "serverMs": [
-              69.69532050000001,
-              26.994481
+              40.190752,
+              17.855152
             ],
             "rowsExamined": [
               100003.0,
@@ -1718,9 +1803,12 @@
                 }
               ]
             ],
+            "planNotes": [
+              "SAME_ACCESS"
+            ],
             "serverMs": [
-              51.0328095,
-              20.026045500000002
+              38.2319605,
+              14.9405705
             ],
             "rowsExamined": [
               100003.0,
@@ -1924,6 +2012,167 @@
         "semi25": {
           "reason": "REFERENCE_ONLY",
           "tested": false
+        }
+      },
+      "semiAndControls": {
+        "duplicates": {
+          "reason": "QUALIFIED",
+          "plans": [
+            [
+              {
+                "access": "ALL",
+                "index": "NONE",
+                "materialized": true
+              },
+              {
+                "access": "ALL",
+                "index": "NONE",
+                "materialized": true
+              },
+              {
+                "access": "eq_ref",
+                "index": "SELECTED",
+                "materialized": false
+              }
+            ],
+            [
+              {
+                "access": "ALL",
+                "index": "NONE",
+                "materialized": true
+              },
+              {
+                "access": "index",
+                "index": "SELECTED",
+                "materialized": true
+              },
+              {
+                "access": "eq_ref",
+                "index": "SELECTED",
+                "materialized": false
+              }
+            ]
+          ],
+          "planNotes": [
+            "UNPAIRED"
+          ],
+          "serverMs": [
+            660.6579145,
+            88.658578
+          ],
+          "rowsExamined": [
+            100014.0,
+            7.0
+          ],
+          "wins": 8,
+          "recommended": true,
+          "regression": false,
+          "moreRows": false
+        },
+        "smallOuter": {
+          "reason": "TOO_FEW_PAIRED_WINS",
+          "plans": [
+            [
+              {
+                "access": "index",
+                "index": "SELECTED",
+                "materialized": false
+              },
+              {
+                "access": "ref",
+                "index": "SELECTED",
+                "materialized": false
+              }
+            ],
+            [
+              {
+                "access": "index",
+                "index": "SELECTED",
+                "materialized": false
+              },
+              {
+                "access": "ref",
+                "index": "SELECTED",
+                "materialized": true
+              },
+              {
+                "access": "index",
+                "index": "SELECTED",
+                "materialized": true
+              }
+            ]
+          ],
+          "planNotes": [
+            "FIRST_MATCH",
+            "MATERIALIZATION",
+            "UNPAIRED"
+          ],
+          "serverMs": [
+            0.615558,
+            64.2428555
+          ],
+          "rowsExamined": [
+            6.0,
+            6.0
+          ],
+          "wins": 0,
+          "recommended": false,
+          "regression": true,
+          "moreRows": false
+        },
+        "noInnerIndex": {
+          "reason": "TOO_FEW_PAIRED_WINS",
+          "plans": [
+            [
+              {
+                "access": "index",
+                "index": "SELECTED",
+                "materialized": false
+              },
+              {
+                "access": "eq_ref",
+                "index": "SELECTED",
+                "materialized": true
+              },
+              {
+                "access": "ALL",
+                "index": "NONE",
+                "materialized": true
+              }
+            ],
+            [
+              {
+                "access": "index",
+                "index": "SELECTED",
+                "materialized": false
+              },
+              {
+                "access": "ref",
+                "index": "SELECTED",
+                "materialized": true
+              },
+              {
+                "access": "ALL",
+                "index": "NONE",
+                "materialized": true
+              }
+            ]
+          ],
+          "planNotes": [
+            "UNPAIRED"
+          ],
+          "serverMs": [
+            593.078709,
+            618.6462405
+          ],
+          "rowsExamined": [
+            100014.0,
+            6.0
+          ],
+          "wins": 2,
+          "recommended": false,
+          "regression": false,
+          "moreRows": false
         }
       }
     },
@@ -2071,15 +2320,18 @@
                 }
               ]
             ],
+            "planNotes": [
+              "UNPAIRED"
+            ],
             "serverMs": [
-              0.18917499999999998,
-              0.22715649999999998
+              0.46144399999999997,
+              0.4679755
             ],
             "rowsExamined": [
               7.0,
               7.0
             ],
-            "wins": 3,
+            "wins": 5,
             "recommended": false,
             "regression": false,
             "moreRows": false
@@ -2112,15 +2364,18 @@
                 }
               ]
             ],
+            "planNotes": [
+              "UNPAIRED"
+            ],
             "serverMs": [
-              0.164653,
-              0.2205725
+              0.1900455,
+              0.214996
             ],
             "rowsExamined": [
               7.0,
               7.0
             ],
-            "wins": 4,
+            "wins": 2,
             "recommended": false,
             "regression": false,
             "moreRows": false
@@ -2189,21 +2444,24 @@
                 }
               ]
             ],
+            "planNotes": [
+              "UNPAIRED"
+            ],
             "serverMs": [
-              0.191842,
-              0.2394895
+              0.289733,
+              0.176239
             ],
             "rowsExamined": [
               7.0,
               7.0
             ],
-            "wins": 4,
+            "wins": 5,
             "recommended": false,
             "regression": false,
             "moreRows": false
           },
           "compare": {
-            "reason": "BELOW_TIME_THRESHOLD",
+            "reason": "TOO_FEW_PAIRED_WINS",
             "plans": [
               [
                 {
@@ -2230,15 +2488,18 @@
                 }
               ]
             ],
+            "planNotes": [
+              "UNPAIRED"
+            ],
             "serverMs": [
-              0.271866,
-              0.2698665
+              0.778243,
+              0.8647585
             ],
             "rowsExamined": [
               7.0,
               7.0
             ],
-            "wins": 6,
+            "wins": 4,
             "recommended": false,
             "regression": false,
             "moreRows": false
@@ -2277,15 +2538,18 @@
                 }
               ]
             ],
+            "planNotes": [
+              "UNPAIRED"
+            ],
             "serverMs": [
-              0.337015,
-              0.30022150000000003
+              0.134819,
+              0.275961
             ],
             "rowsExamined": [
               4.0,
               5.0
             ],
-            "wins": 3,
+            "wins": 1,
             "recommended": false,
             "regression": false,
             "moreRows": true
@@ -2318,15 +2582,18 @@
                 }
               ]
             ],
+            "planNotes": [
+              "UNPAIRED"
+            ],
             "serverMs": [
-              0.1888205,
-              0.17732
+              0.4871705,
+              0.378709
             ],
             "rowsExamined": [
               4.0,
               5.0
             ],
-            "wins": 4,
+            "wins": 5,
             "recommended": false,
             "regression": false,
             "moreRows": true
@@ -2338,7 +2605,7 @@
           "measured": true,
           "empty": false,
           "workload": {
-            "reason": "TOO_FEW_PAIRED_WINS",
+            "reason": "BELOW_TIME_THRESHOLD",
             "plans": [
               [
                 {
@@ -2365,21 +2632,24 @@
                 }
               ]
             ],
+            "planNotes": [
+              "UNPAIRED"
+            ],
             "serverMs": [
-              0.28197150000000004,
-              0.301118
+              0.1699565,
+              0.1379395
             ],
             "rowsExamined": [
               14.0,
               14.0
             ],
-            "wins": 5,
+            "wins": 6,
             "recommended": false,
             "regression": false,
             "moreRows": false
           },
           "compare": {
-            "reason": "TOO_FEW_PAIRED_WINS",
+            "reason": "BELOW_TIME_THRESHOLD",
             "plans": [
               [
                 {
@@ -2406,15 +2676,18 @@
                 }
               ]
             ],
+            "planNotes": [
+              "UNPAIRED"
+            ],
             "serverMs": [
-              0.20334249999999998,
-              0.188071
+              0.5137835,
+              0.3461365
             ],
             "rowsExamined": [
               14.0,
               14.0
             ],
-            "wins": 5,
+            "wins": 6,
             "recommended": false,
             "regression": false,
             "moreRows": false
@@ -2463,15 +2736,18 @@
                 }
               ]
             ],
+            "planNotes": [
+              "UNPAIRED"
+            ],
             "serverMs": [
-              0.41966499999999995,
-              0.4699585
+              0.2941165,
+              0.249948
             ],
             "rowsExamined": [
               16.0,
               16.0
             ],
-            "wins": 4,
+            "wins": 5,
             "recommended": false,
             "regression": false,
             "moreRows": false
@@ -2514,9 +2790,12 @@
                 }
               ]
             ],
+            "planNotes": [
+              "UNPAIRED"
+            ],
             "serverMs": [
-              0.37453749999999997,
-              0.3265345
+              0.4557755,
+              0.3388505
             ],
             "rowsExamined": [
               16.0,
@@ -2572,9 +2851,14 @@
                 }
               ]
             ],
+            "planNotes": [
+              "FIRST_MATCH",
+              "MATERIALIZATION",
+              "UNPAIRED"
+            ],
             "serverMs": [
-              0.201925,
-              0.2177385
+              0.2225085,
+              0.2319735
             ],
             "rowsExamined": [
               6.0,
@@ -2618,15 +2902,20 @@
                 }
               ]
             ],
+            "planNotes": [
+              "FIRST_MATCH",
+              "MATERIALIZATION",
+              "UNPAIRED"
+            ],
             "serverMs": [
-              0.28071999999999997,
-              0.329347
+              0.21346749999999998,
+              0.3013565
             ],
             "rowsExamined": [
               6.0,
               3.0
             ],
-            "wins": 2,
+            "wins": 1,
             "recommended": false,
             "regression": false,
             "moreRows": false
@@ -2700,15 +2989,20 @@
                 }
               ]
             ],
+            "planNotes": [
+              "FIRST_MATCH",
+              "MATERIALIZATION",
+              "UNPAIRED"
+            ],
             "serverMs": [
-              0.1858205,
-              0.2093005
+              0.275358,
+              0.2512785
             ],
             "rowsExamined": [
               4.0,
               6.0
             ],
-            "wins": 2,
+            "wins": 5,
             "recommended": false,
             "regression": false,
             "moreRows": true
@@ -2746,15 +3040,20 @@
                 }
               ]
             ],
+            "planNotes": [
+              "FIRST_MATCH",
+              "MATERIALIZATION",
+              "UNPAIRED"
+            ],
             "serverMs": [
-              0.44839399999999996,
-              0.241177
+              0.33458,
+              0.3139005
             ],
             "rowsExamined": [
               4.0,
               6.0
             ],
-            "wins": 5,
+            "wins": 4,
             "recommended": false,
             "regression": false,
             "moreRows": true
@@ -2803,21 +3102,24 @@
                 }
               ]
             ],
+            "planNotes": [
+              "UNPAIRED"
+            ],
             "serverMs": [
-              0.374474,
-              0.346452
+              0.241891,
+              0.2933635
             ],
             "rowsExamined": [
               14.0,
               7.0
             ],
-            "wins": 4,
+            "wins": 3,
             "recommended": false,
             "regression": false,
             "moreRows": false
           },
           "compare": {
-            "reason": "BELOW_TIME_THRESHOLD",
+            "reason": "TOO_FEW_PAIRED_WINS",
             "plans": [
               [
                 {
@@ -2854,15 +3156,18 @@
                 }
               ]
             ],
+            "planNotes": [
+              "UNPAIRED"
+            ],
             "serverMs": [
-              0.2748445,
-              0.2806575
+              0.5081165,
+              0.4079315
             ],
             "rowsExamined": [
               14.0,
               7.0
             ],
-            "wins": 6,
+            "wins": 5,
             "recommended": false,
             "regression": false,
             "moreRows": false
@@ -2906,9 +3211,13 @@
                 }
               ]
             ],
+            "planNotes": [
+              "MATERIALIZATION",
+              "UNPAIRED"
+            ],
             "serverMs": [
-              0.40030849999999996,
-              57.3484035
+              0.2413905,
+              49.118621
             ],
             "rowsExamined": [
               14.0,
@@ -2952,9 +3261,13 @@
                 }
               ]
             ],
+            "planNotes": [
+              "MATERIALIZATION",
+              "UNPAIRED"
+            ],
             "serverMs": [
-              0.357765,
-              57.0889295
+              0.5707835,
+              62.566294
             ],
             "rowsExamined": [
               14.0,
@@ -2989,9 +3302,12 @@
                 }
               ]
             ],
+            "planNotes": [
+              "SAME_ACCESS"
+            ],
             "serverMs": [
-              0.24319749999999998,
-              0.24094749999999998
+              0.2899175,
+              0.2038165
             ],
             "rowsExamined": [
               8.0,
@@ -3020,9 +3336,12 @@
                 }
               ]
             ],
+            "planNotes": [
+              "SAME_ACCESS"
+            ],
             "serverMs": [
-              0.209717,
-              0.22690500000000002
+              0.21906550000000002,
+              0.16152899999999998
             ],
             "rowsExamined": [
               8.0,
@@ -3057,9 +3376,12 @@
                 }
               ]
             ],
+            "planNotes": [
+              "SAME_ACCESS"
+            ],
             "serverMs": [
-              0.244197,
-              0.248718
+              0.1705705,
+              0.355605
             ],
             "rowsExamined": [
               7.0,
@@ -3071,7 +3393,7 @@
             "moreRows": false
           },
           "compare": {
-            "reason": "TOO_FEW_PAIRED_WINS",
+            "reason": "BELOW_TIME_THRESHOLD",
             "plans": [
               [
                 {
@@ -3088,15 +3410,18 @@
                 }
               ]
             ],
+            "planNotes": [
+              "SAME_ACCESS"
+            ],
             "serverMs": [
-              0.4081205,
-              0.25028
+              0.379105,
+              0.192572
             ],
             "rowsExamined": [
               7.0,
               7.0
             ],
-            "wins": 5,
+            "wins": 6,
             "recommended": false,
             "regression": false,
             "moreRows": false
@@ -3125,21 +3450,24 @@
                 }
               ]
             ],
+            "planNotes": [
+              "SAME_ACCESS"
+            ],
             "serverMs": [
-              0.23871799999999999,
-              0.1746525
+              0.1423435,
+              0.18291600000000002
             ],
             "rowsExamined": [
               8.0,
               8.0
             ],
-            "wins": 5,
+            "wins": 2,
             "recommended": false,
             "regression": false,
             "moreRows": false
           },
           "compare": {
-            "reason": "BELOW_TIME_THRESHOLD",
+            "reason": "TOO_FEW_PAIRED_WINS",
             "plans": [
               [
                 {
@@ -3156,15 +3484,18 @@
                 }
               ]
             ],
+            "planNotes": [
+              "SAME_ACCESS"
+            ],
             "serverMs": [
-              0.207779,
-              0.156652
+              0.19213799999999998,
+              0.2182635
             ],
             "rowsExamined": [
               8.0,
               8.0
             ],
-            "wins": 6,
+            "wins": 4,
             "recommended": false,
             "regression": false,
             "moreRows": false
@@ -3193,9 +3524,12 @@
                 }
               ]
             ],
+            "planNotes": [
+              "SAME_ACCESS"
+            ],
             "serverMs": [
-              28.516545999999998,
-              13.2903695
+              26.357767000000003,
+              12.098221
             ],
             "rowsExamined": [
               100000.0,
@@ -3224,9 +3558,12 @@
                 }
               ]
             ],
+            "planNotes": [
+              "SAME_ACCESS"
+            ],
             "serverMs": [
-              26.170347,
-              11.520078999999999
+              25.6500795,
+              11.691127999999999
             ],
             "rowsExamined": [
               100000.0,
@@ -3430,6 +3767,167 @@
         "semi25": {
           "reason": "REFERENCE_ONLY",
           "tested": false
+        }
+      },
+      "semiAndControls": {
+        "duplicates": {
+          "reason": "TOO_FEW_PAIRED_WINS",
+          "plans": [
+            [
+              {
+                "access": "ALL",
+                "index": "NONE",
+                "materialized": true
+              },
+              {
+                "access": "ALL",
+                "index": "NONE",
+                "materialized": true
+              },
+              {
+                "access": "eq_ref",
+                "index": "SELECTED",
+                "materialized": false
+              }
+            ],
+            [
+              {
+                "access": "ALL",
+                "index": "NONE",
+                "materialized": true
+              },
+              {
+                "access": "index",
+                "index": "SELECTED",
+                "materialized": true
+              },
+              {
+                "access": "eq_ref",
+                "index": "SELECTED",
+                "materialized": false
+              }
+            ]
+          ],
+          "planNotes": [
+            "UNPAIRED"
+          ],
+          "serverMs": [
+            27.209924,
+            52.1430675
+          ],
+          "rowsExamined": [
+            100014.0,
+            7.0
+          ],
+          "wins": 0,
+          "recommended": false,
+          "regression": true,
+          "moreRows": false
+        },
+        "smallOuter": {
+          "reason": "TOO_FEW_PAIRED_WINS",
+          "plans": [
+            [
+              {
+                "access": "index",
+                "index": "SELECTED",
+                "materialized": false
+              },
+              {
+                "access": "ref",
+                "index": "SELECTED",
+                "materialized": false
+              }
+            ],
+            [
+              {
+                "access": "index",
+                "index": "SELECTED",
+                "materialized": false
+              },
+              {
+                "access": "ref",
+                "index": "SELECTED",
+                "materialized": true
+              },
+              {
+                "access": "index",
+                "index": "SELECTED",
+                "materialized": true
+              }
+            ]
+          ],
+          "planNotes": [
+            "FIRST_MATCH",
+            "MATERIALIZATION",
+            "UNPAIRED"
+          ],
+          "serverMs": [
+            0.2529145,
+            50.3549935
+          ],
+          "rowsExamined": [
+            6.0,
+            6.0
+          ],
+          "wins": 0,
+          "recommended": false,
+          "regression": true,
+          "moreRows": false
+        },
+        "noInnerIndex": {
+          "reason": "TOO_FEW_PAIRED_WINS",
+          "plans": [
+            [
+              {
+                "access": "index",
+                "index": "SELECTED",
+                "materialized": false
+              },
+              {
+                "access": "eq_ref",
+                "index": "SELECTED",
+                "materialized": true
+              },
+              {
+                "access": "ALL",
+                "index": "NONE",
+                "materialized": true
+              }
+            ],
+            [
+              {
+                "access": "index",
+                "index": "SELECTED",
+                "materialized": false
+              },
+              {
+                "access": "ref",
+                "index": "SELECTED",
+                "materialized": true
+              },
+              {
+                "access": "ALL",
+                "index": "NONE",
+                "materialized": true
+              }
+            ]
+          ],
+          "planNotes": [
+            "UNPAIRED"
+          ],
+          "serverMs": [
+            27.6621015,
+            27.953739499999998
+          ],
+          "rowsExamined": [
+            100014.0,
+            6.0
+          ],
+          "wins": 3,
+          "recommended": false,
+          "regression": false,
+          "moreRows": false
         }
       }
     },
@@ -3577,9 +4075,12 @@
                 }
               ]
             ],
+            "planNotes": [
+              "UNPAIRED"
+            ],
             "serverMs": [
-              0.163756,
-              0.170569
+              0.16510399999999997,
+              0.2128745
             ],
             "rowsExamined": [
               7.0,
@@ -3618,9 +4119,12 @@
                 }
               ]
             ],
+            "planNotes": [
+              "UNPAIRED"
+            ],
             "serverMs": [
-              0.602001,
-              0.5753135
+              0.16260999999999998,
+              0.16589900000000002
             ],
             "rowsExamined": [
               7.0,
@@ -3695,15 +4199,18 @@
                 }
               ]
             ],
+            "planNotes": [
+              "UNPAIRED"
+            ],
             "serverMs": [
-              0.184007,
-              0.192799
+              0.22565449999999998,
+              0.201176
             ],
             "rowsExamined": [
               7.0,
               7.0
             ],
-            "wins": 4,
+            "wins": 3,
             "recommended": false,
             "regression": false,
             "moreRows": false
@@ -3736,9 +4243,12 @@
                 }
               ]
             ],
+            "planNotes": [
+              "UNPAIRED"
+            ],
             "serverMs": [
-              0.1926945,
-              0.17548550000000002
+              0.2505985,
+              0.24951600000000002
             ],
             "rowsExamined": [
               7.0,
@@ -3783,9 +4293,12 @@
                 }
               ]
             ],
+            "planNotes": [
+              "UNPAIRED"
+            ],
             "serverMs": [
-              0.18777749999999999,
-              0.2335505
+              0.1636055,
+              0.2566275
             ],
             "rowsExamined": [
               4.0,
@@ -3824,9 +4337,12 @@
                 }
               ]
             ],
+            "planNotes": [
+              "UNPAIRED"
+            ],
             "serverMs": [
-              0.2036325,
-              0.201883
+              0.17650749999999998,
+              0.17003249999999998
             ],
             "rowsExamined": [
               4.0,
@@ -3871,15 +4387,18 @@
                 }
               ]
             ],
+            "planNotes": [
+              "UNPAIRED"
+            ],
             "serverMs": [
-              0.1821735,
-              0.223446
+              0.291806,
+              0.6463955
             ],
             "rowsExamined": [
               14.0,
               14.0
             ],
-            "wins": 2,
+            "wins": 3,
             "recommended": false,
             "regression": false,
             "moreRows": false
@@ -3912,15 +4431,18 @@
                 }
               ]
             ],
+            "planNotes": [
+              "UNPAIRED"
+            ],
             "serverMs": [
-              0.25884250000000003,
-              0.2225915
+              0.3787925,
+              0.2982855
             ],
             "rowsExamined": [
               14.0,
               14.0
             ],
-            "wins": 5,
+            "wins": 4,
             "recommended": false,
             "regression": false,
             "moreRows": false
@@ -3969,21 +4491,24 @@
                 }
               ]
             ],
+            "planNotes": [
+              "UNPAIRED"
+            ],
             "serverMs": [
-              0.2839275,
-              0.318199
+              0.334814,
+              0.7106975
             ],
             "rowsExamined": [
               16.0,
               16.0
             ],
-            "wins": 4,
+            "wins": 2,
             "recommended": false,
             "regression": false,
             "moreRows": false
           },
           "compare": {
-            "reason": "TOO_FEW_PAIRED_WINS",
+            "reason": "BELOW_TIME_THRESHOLD",
             "plans": [
               [
                 {
@@ -4020,15 +4545,18 @@
                 }
               ]
             ],
+            "planNotes": [
+              "UNPAIRED"
+            ],
             "serverMs": [
-              0.344888,
-              0.2273415
+              0.3959055,
+              0.307769
             ],
             "rowsExamined": [
               16.0,
               16.0
             ],
-            "wins": 5,
+            "wins": 7,
             "recommended": false,
             "regression": false,
             "moreRows": false
@@ -4078,15 +4606,20 @@
                 }
               ]
             ],
+            "planNotes": [
+              "FIRST_MATCH",
+              "MATERIALIZATION",
+              "UNPAIRED"
+            ],
             "serverMs": [
-              0.1930695,
-              0.230071
+              0.1845,
+              0.229032
             ],
             "rowsExamined": [
               6.0,
               3.0
             ],
-            "wins": 1,
+            "wins": 3,
             "recommended": false,
             "regression": false,
             "moreRows": false
@@ -4124,15 +4657,20 @@
                 }
               ]
             ],
+            "planNotes": [
+              "FIRST_MATCH",
+              "MATERIALIZATION",
+              "UNPAIRED"
+            ],
             "serverMs": [
-              0.20413199999999998,
-              0.2140705
+              0.195365,
+              0.3389265
             ],
             "rowsExamined": [
               6.0,
               3.0
             ],
-            "wins": 3,
+            "wins": 2,
             "recommended": false,
             "regression": false,
             "moreRows": false
@@ -4206,15 +4744,20 @@
                 }
               ]
             ],
+            "planNotes": [
+              "FIRST_MATCH",
+              "MATERIALIZATION",
+              "UNPAIRED"
+            ],
             "serverMs": [
-              0.2594475,
-              0.2075075
+              0.2624615,
+              0.246757
             ],
             "rowsExamined": [
               4.0,
               6.0
             ],
-            "wins": 5,
+            "wins": 7,
             "recommended": false,
             "regression": false,
             "moreRows": true
@@ -4252,15 +4795,20 @@
                 }
               ]
             ],
+            "planNotes": [
+              "FIRST_MATCH",
+              "MATERIALIZATION",
+              "UNPAIRED"
+            ],
             "serverMs": [
-              0.1935485,
-              0.2342785
+              0.264533,
+              0.241035
             ],
             "rowsExamined": [
               4.0,
               6.0
             ],
-            "wins": 2,
+            "wins": 4,
             "recommended": false,
             "regression": false,
             "moreRows": true
@@ -4309,15 +4857,18 @@
                 }
               ]
             ],
+            "planNotes": [
+              "UNPAIRED"
+            ],
             "serverMs": [
-              0.330679,
-              0.272155
+              0.48718249999999996,
+              0.2994115
             ],
             "rowsExamined": [
               14.0,
               7.0
             ],
-            "wins": 4,
+            "wins": 5,
             "recommended": false,
             "regression": false,
             "moreRows": false
@@ -4360,15 +4911,18 @@
                 }
               ]
             ],
+            "planNotes": [
+              "UNPAIRED"
+            ],
             "serverMs": [
-              0.207528,
-              0.2085075
+              0.2648565,
+              0.2601485
             ],
             "rowsExamined": [
               14.0,
               7.0
             ],
-            "wins": 3,
+            "wins": 4,
             "recommended": false,
             "regression": false,
             "moreRows": false
@@ -4412,9 +4966,13 @@
                 }
               ]
             ],
+            "planNotes": [
+              "MATERIALIZATION",
+              "UNPAIRED"
+            ],
             "serverMs": [
-              0.2853855,
-              50.276473499999994
+              0.33041,
+              52.6354175
             ],
             "rowsExamined": [
               14.0,
@@ -4458,9 +5016,13 @@
                 }
               ]
             ],
+            "planNotes": [
+              "MATERIALIZATION",
+              "UNPAIRED"
+            ],
             "serverMs": [
-              0.7232755,
-              69.3714635
+              0.4058775,
+              52.636248
             ],
             "rowsExamined": [
               14.0,
@@ -4495,15 +5057,18 @@
                 }
               ]
             ],
+            "planNotes": [
+              "SAME_ACCESS"
+            ],
             "serverMs": [
-              0.43689100000000003,
-              0.29278150000000003
+              0.171695,
+              0.1900705
             ],
             "rowsExamined": [
               8.0,
               8.0
             ],
-            "wins": 5,
+            "wins": 4,
             "recommended": false,
             "regression": false,
             "moreRows": false
@@ -4526,15 +5091,18 @@
                 }
               ]
             ],
+            "planNotes": [
+              "SAME_ACCESS"
+            ],
             "serverMs": [
-              0.255926,
-              0.30574
+              0.6137565,
+              0.669532
             ],
             "rowsExamined": [
               8.0,
               8.0
             ],
-            "wins": 2,
+            "wins": 3,
             "recommended": false,
             "regression": false,
             "moreRows": false
@@ -4563,21 +5131,24 @@
                 }
               ]
             ],
+            "planNotes": [
+              "SAME_ACCESS"
+            ],
             "serverMs": [
-              0.23211199999999999,
-              0.374159
+              0.1601735,
+              0.291221
             ],
             "rowsExamined": [
               7.0,
               7.0
             ],
-            "wins": 1,
+            "wins": 3,
             "recommended": false,
             "regression": false,
             "moreRows": false
           },
           "compare": {
-            "reason": "TOO_FEW_PAIRED_WINS",
+            "reason": "BELOW_TIME_THRESHOLD",
             "plans": [
               [
                 {
@@ -4594,15 +5165,18 @@
                 }
               ]
             ],
+            "planNotes": [
+              "SAME_ACCESS"
+            ],
             "serverMs": [
-              0.6107715,
-              0.4771835
+              0.305511,
+              0.189686
             ],
             "rowsExamined": [
               7.0,
               7.0
             ],
-            "wins": 5,
+            "wins": 7,
             "recommended": false,
             "regression": false,
             "moreRows": false
@@ -4631,9 +5205,12 @@
                 }
               ]
             ],
+            "planNotes": [
+              "SAME_ACCESS"
+            ],
             "serverMs": [
-              0.17556850000000002,
-              0.18379849999999998
+              0.1408185,
+              0.1471735
             ],
             "rowsExamined": [
               8.0,
@@ -4662,9 +5239,12 @@
                 }
               ]
             ],
+            "planNotes": [
+              "SAME_ACCESS"
+            ],
             "serverMs": [
-              0.7060455000000001,
-              0.5069140000000001
+              0.149768,
+              0.160061
             ],
             "rowsExamined": [
               8.0,
@@ -4699,9 +5279,12 @@
                 }
               ]
             ],
+            "planNotes": [
+              "SAME_ACCESS"
+            ],
             "serverMs": [
-              28.8233715,
-              13.633981
+              36.245436,
+              16.6872085
             ],
             "rowsExamined": [
               100000.0,
@@ -4730,9 +5313,12 @@
                 }
               ]
             ],
+            "planNotes": [
+              "SAME_ACCESS"
+            ],
             "serverMs": [
-              36.243987000000004,
-              18.401805500000002
+              25.0197225,
+              11.556125999999999
             ],
             "rowsExamined": [
               100000.0,
@@ -4936,6 +5522,167 @@
         "semi25": {
           "reason": "REFERENCE_ONLY",
           "tested": false
+        }
+      },
+      "semiAndControls": {
+        "duplicates": {
+          "reason": "TOO_FEW_PAIRED_WINS",
+          "plans": [
+            [
+              {
+                "access": "ALL",
+                "index": "NONE",
+                "materialized": true
+              },
+              {
+                "access": "ALL",
+                "index": "NONE",
+                "materialized": true
+              },
+              {
+                "access": "eq_ref",
+                "index": "SELECTED",
+                "materialized": false
+              }
+            ],
+            [
+              {
+                "access": "ALL",
+                "index": "NONE",
+                "materialized": true
+              },
+              {
+                "access": "index",
+                "index": "SELECTED",
+                "materialized": true
+              },
+              {
+                "access": "eq_ref",
+                "index": "SELECTED",
+                "materialized": false
+              }
+            ]
+          ],
+          "planNotes": [
+            "UNPAIRED"
+          ],
+          "serverMs": [
+            27.6981075,
+            65.869833
+          ],
+          "rowsExamined": [
+            100014.0,
+            7.0
+          ],
+          "wins": 0,
+          "recommended": false,
+          "regression": true,
+          "moreRows": false
+        },
+        "smallOuter": {
+          "reason": "TOO_FEW_PAIRED_WINS",
+          "plans": [
+            [
+              {
+                "access": "index",
+                "index": "SELECTED",
+                "materialized": false
+              },
+              {
+                "access": "ref",
+                "index": "SELECTED",
+                "materialized": false
+              }
+            ],
+            [
+              {
+                "access": "index",
+                "index": "SELECTED",
+                "materialized": false
+              },
+              {
+                "access": "ref",
+                "index": "SELECTED",
+                "materialized": true
+              },
+              {
+                "access": "index",
+                "index": "SELECTED",
+                "materialized": true
+              }
+            ]
+          ],
+          "planNotes": [
+            "FIRST_MATCH",
+            "MATERIALIZATION",
+            "UNPAIRED"
+          ],
+          "serverMs": [
+            0.268677,
+            63.442557
+          ],
+          "rowsExamined": [
+            6.0,
+            6.0
+          ],
+          "wins": 0,
+          "recommended": false,
+          "regression": true,
+          "moreRows": false
+        },
+        "noInnerIndex": {
+          "reason": "TOO_FEW_PAIRED_WINS",
+          "plans": [
+            [
+              {
+                "access": "index",
+                "index": "SELECTED",
+                "materialized": false
+              },
+              {
+                "access": "eq_ref",
+                "index": "SELECTED",
+                "materialized": true
+              },
+              {
+                "access": "ALL",
+                "index": "NONE",
+                "materialized": true
+              }
+            ],
+            [
+              {
+                "access": "index",
+                "index": "SELECTED",
+                "materialized": false
+              },
+              {
+                "access": "ref",
+                "index": "SELECTED",
+                "materialized": true
+              },
+              {
+                "access": "ALL",
+                "index": "NONE",
+                "materialized": true
+              }
+            ]
+          ],
+          "planNotes": [
+            "UNPAIRED"
+          ],
+          "serverMs": [
+            34.580404,
+            39.168950499999994
+          ],
+          "rowsExamined": [
+            100014.0,
+            6.0
+          ],
+          "wins": 3,
+          "recommended": false,
+          "regression": true,
+          "moreRows": false
         }
       }
     }

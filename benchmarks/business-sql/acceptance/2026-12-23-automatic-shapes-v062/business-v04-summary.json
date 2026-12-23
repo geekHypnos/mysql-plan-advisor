@@ -1,0 +1,2454 @@
+{
+  "jarSha256": "151b36b8ccfa187fcc3aeb353192275688211038c834b3b9637977beb890a2fe",
+  "baselineSha256": "6a2f527898559b6c24dc5478637774902dd1db3916bbdaeea5486666cb73e1a3",
+  "schemaSha256": "23939add231b16445d75e47cb1cd45f1475d31675c54f257f8f226ce09d51ede",
+  "casesSha256": "e4f223d5cfad22980bc66c684c434af4f5ed706f1c44f77bb80c2e321c86681c",
+  "syntheticOnly": true,
+  "weeklySavings": null,
+  "servers": {
+    "8.0.20": {
+      "controls": {
+        "three": {
+          "shape": "join3",
+          "oldShape": "join",
+          "oldReason": "UNSUPPORTED_ONLINE_SHAPE",
+          "resultRows": 5,
+          "equalResults": true,
+          "workload": {
+            "before": {
+              "plan": [
+                {
+                  "path": "root/nested_loop[0]/table",
+                  "access": "index"
+                },
+                {
+                  "path": "root/nested_loop[1]/table",
+                  "access": "ALL"
+                },
+                {
+                  "path": "root/nested_loop[2]/table",
+                  "access": "ALL"
+                }
+              ],
+              "rowsExamined": 12.0,
+              "serverMs": 1.1407805
+            },
+            "after": {
+              "plan": [
+                {
+                  "path": "root/nested_loop[0]/table",
+                  "access": "range"
+                },
+                {
+                  "path": "root/nested_loop[1]/table",
+                  "access": "ALL"
+                },
+                {
+                  "path": "root/nested_loop[2]/table",
+                  "access": "eq_ref"
+                }
+              ],
+              "rowsExamined": 13.0,
+              "serverMs": 1.1401345
+            },
+            "pairedRounds": 8,
+            "wins": 3,
+            "decision": "NO_GAIN",
+            "reason": "MORE_ROWS_EXAMINED"
+          },
+          "single": {
+            "before": {
+              "plan": [
+                {
+                  "path": "root/nested_loop[0]/table",
+                  "access": "index"
+                },
+                {
+                  "path": "root/nested_loop[1]/table",
+                  "access": "ALL"
+                },
+                {
+                  "path": "root/nested_loop[2]/table",
+                  "access": "ALL"
+                }
+              ],
+              "rowsExamined": 12.0,
+              "serverMs": 0.7308224999999999
+            },
+            "after": {
+              "plan": [
+                {
+                  "path": "root/nested_loop[0]/table",
+                  "access": "range"
+                },
+                {
+                  "path": "root/nested_loop[1]/table",
+                  "access": "ALL"
+                },
+                {
+                  "path": "root/nested_loop[2]/table",
+                  "access": "eq_ref"
+                }
+              ],
+              "rowsExamined": 13.0,
+              "serverMs": 0.6489715
+            },
+            "pairedRounds": 8,
+            "wins": 4,
+            "decision": "NO_GAIN",
+            "reason": "MORE_ROWS_EXAMINED"
+          }
+        },
+        "forward": {
+          "shape": "join3",
+          "oldShape": "join",
+          "oldReason": "UNSUPPORTED_ONLINE_SHAPE",
+          "rejection": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "detail": "ALIAS_NOT_VISIBLE"
+        },
+        "broken": {
+          "shape": "join3",
+          "oldShape": "join",
+          "oldReason": "UNSUPPORTED_ONLINE_SHAPE",
+          "rejection": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "detail": "SHAPE_UNSUPPORTED"
+        },
+        "four": {
+          "shape": "join3",
+          "oldShape": "join",
+          "oldReason": "UNSUPPORTED_ONLINE_SHAPE",
+          "rejection": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "detail": "SHAPE_UNSUPPORTED"
+        },
+        "schema": {
+          "shape": "join3",
+          "oldShape": "join",
+          "oldReason": "UNSUPPORTED_ONLINE_SHAPE",
+          "rejection": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "detail": "SHAPE_UNSUPPORTED"
+        },
+        "comma": {
+          "shape": "join3",
+          "oldShape": "join",
+          "oldReason": "UNSUPPORTED_ONLINE_SHAPE",
+          "rejection": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "detail": "SHAPE_UNSUPPORTED"
+        },
+        "twice": {
+          "shape": "join3",
+          "oldShape": "join",
+          "oldReason": "UNSUPPORTED_ONLINE_SHAPE",
+          "rejection": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "detail": "SHAPE_UNSUPPORTED"
+        },
+        "unknown": {
+          "shape": "join3",
+          "oldShape": "join",
+          "oldReason": "UNSUPPORTED_ONLINE_SHAPE",
+          "rejection": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "detail": "ALIAS_NOT_VISIBLE"
+        },
+        "bare": {
+          "shape": "join3",
+          "oldShape": "join",
+          "oldReason": "UNSUPPORTED_ONLINE_SHAPE",
+          "rejection": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "detail": "COLUMN_NOT_BOUND"
+        },
+        "case": {
+          "shape": "join3",
+          "oldShape": "join",
+          "oldReason": "UNSUPPORTED_ONLINE_SHAPE",
+          "rejection": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "detail": "ALIAS_NOT_VISIBLE"
+        },
+        "expr": {
+          "shape": "join3",
+          "oldShape": "join",
+          "oldReason": "UNSUPPORTED_ONLINE_SHAPE",
+          "rejection": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "detail": "SHAPE_UNSUPPORTED"
+        },
+        "manager": {
+          "shape": "self",
+          "oldShape": "join",
+          "oldReason": "UNSUPPORTED_ONLINE_SHAPE",
+          "resultRows": 2,
+          "equalResults": true,
+          "workload": {
+            "before": {
+              "plan": [
+                {
+                  "path": "root/nested_loop[0]/table",
+                  "access": "ALL"
+                },
+                {
+                  "path": "root/nested_loop[1]/table",
+                  "access": "eq_ref"
+                }
+              ],
+              "rowsExamined": 6.0,
+              "serverMs": 0.332637
+            },
+            "after": {
+              "plan": [
+                {
+                  "path": "root/nested_loop[0]/table",
+                  "access": "ALL"
+                },
+                {
+                  "path": "root/nested_loop[1]/table",
+                  "access": "eq_ref"
+                }
+              ],
+              "rowsExamined": 7.0,
+              "serverMs": 0.40682050000000003
+            },
+            "pairedRounds": 8,
+            "wins": 2,
+            "decision": "NO_GAIN",
+            "reason": "MORE_ROWS_EXAMINED"
+          },
+          "single": {
+            "before": {
+              "plan": [
+                {
+                  "path": "root/nested_loop[0]/table",
+                  "access": "ALL"
+                },
+                {
+                  "path": "root/nested_loop[1]/table",
+                  "access": "eq_ref"
+                }
+              ],
+              "rowsExamined": 6.0,
+              "serverMs": 0.396431
+            },
+            "after": {
+              "plan": [
+                {
+                  "path": "root/nested_loop[0]/table",
+                  "access": "range"
+                },
+                {
+                  "path": "root/nested_loop[1]/table",
+                  "access": "eq_ref"
+                }
+              ],
+              "rowsExamined": 5.0,
+              "serverMs": 1.0298155
+            },
+            "pairedRounds": 8,
+            "wins": 1,
+            "decision": "NO_GAIN",
+            "reason": "TOO_FEW_PAIRED_WINS"
+          }
+        },
+        "merged": {
+          "shape": "self",
+          "oldShape": "join",
+          "oldReason": "UNSUPPORTED_ONLINE_SHAPE",
+          "rejection": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "detail": "ALIAS_NOT_VISIBLE"
+        },
+        "role": {
+          "shape": "self",
+          "oldShape": "join",
+          "oldReason": "UNSUPPORTED_ONLINE_SHAPE",
+          "rejection": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "detail": "DATE_OWNER_UNPROVEN"
+        },
+        "same": {
+          "shape": "self",
+          "oldShape": "join",
+          "oldReason": "UNSUPPORTED_ONLINE_SHAPE",
+          "rejection": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "detail": "SHAPE_UNSUPPORTED"
+        },
+        "selfouter": {
+          "shape": "self",
+          "oldShape": "join",
+          "oldReason": "UNSUPPORTED_ONLINE_SHAPE",
+          "rejection": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "detail": "SHAPE_UNSUPPORTED"
+        },
+        "unbound": {
+          "shape": "self",
+          "oldShape": "join",
+          "oldReason": "UNSUPPORTED_ONLINE_SHAPE",
+          "rejection": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "detail": "COLUMN_NOT_BOUND"
+        },
+        "left": {
+          "shape": "outer",
+          "oldShape": "join",
+          "oldReason": "UNSUPPORTED_ONLINE_SHAPE",
+          "resultRows": 6,
+          "equalResults": true,
+          "workload": {
+            "before": {
+              "plan": [
+                {
+                  "path": "root/nested_loop[0]/table",
+                  "access": "ALL"
+                },
+                {
+                  "path": "root/nested_loop[1]/table",
+                  "access": "ALL"
+                }
+              ],
+              "rowsExamined": 10.0,
+              "serverMs": 0.301222
+            },
+            "after": {
+              "plan": [
+                {
+                  "path": "root/nested_loop[0]/table",
+                  "access": "range"
+                },
+                {
+                  "path": "root/nested_loop[1]/table",
+                  "access": "ALL"
+                }
+              ],
+              "rowsExamined": 8.0,
+              "serverMs": 0.380743
+            },
+            "pairedRounds": 8,
+            "wins": 0,
+            "decision": "NO_GAIN",
+            "reason": "TOO_FEW_PAIRED_WINS"
+          },
+          "single": {
+            "before": {
+              "plan": [
+                {
+                  "path": "root/nested_loop[0]/table",
+                  "access": "ALL"
+                },
+                {
+                  "path": "root/nested_loop[1]/table",
+                  "access": "ALL"
+                }
+              ],
+              "rowsExamined": 10.0,
+              "serverMs": 0.500468
+            },
+            "after": {
+              "plan": [
+                {
+                  "path": "root/nested_loop[0]/table",
+                  "access": "range"
+                },
+                {
+                  "path": "root/nested_loop[1]/table",
+                  "access": "ALL"
+                }
+              ],
+              "rowsExamined": 8.0,
+              "serverMs": 0.8948240000000001
+            },
+            "pairedRounds": 8,
+            "wins": 2,
+            "decision": "NO_GAIN",
+            "reason": "TOO_FEW_PAIRED_WINS"
+          }
+        },
+        "right": {
+          "shape": "outer",
+          "oldShape": "join",
+          "oldReason": "UNSUPPORTED_ONLINE_SHAPE",
+          "resultRows": 6,
+          "equalResults": true,
+          "workload": {
+            "before": {
+              "plan": [
+                {
+                  "path": "root/nested_loop[0]/table",
+                  "access": "ALL"
+                },
+                {
+                  "path": "root/nested_loop[1]/table",
+                  "access": "ALL"
+                }
+              ],
+              "rowsExamined": 10.0,
+              "serverMs": 0.3940585
+            },
+            "after": {
+              "plan": [
+                {
+                  "path": "root/nested_loop[0]/table",
+                  "access": "range"
+                },
+                {
+                  "path": "root/nested_loop[1]/table",
+                  "access": "ALL"
+                }
+              ],
+              "rowsExamined": 8.0,
+              "serverMs": 0.505628
+            },
+            "pairedRounds": 8,
+            "wins": 3,
+            "decision": "NO_GAIN",
+            "reason": "TOO_FEW_PAIRED_WINS"
+          },
+          "single": {
+            "before": {
+              "plan": [
+                {
+                  "path": "root/nested_loop[0]/table",
+                  "access": "ALL"
+                },
+                {
+                  "path": "root/nested_loop[1]/table",
+                  "access": "ALL"
+                }
+              ],
+              "rowsExamined": 10.0,
+              "serverMs": 0.5127885
+            },
+            "after": {
+              "plan": [
+                {
+                  "path": "root/nested_loop[0]/table",
+                  "access": "range"
+                },
+                {
+                  "path": "root/nested_loop[1]/table",
+                  "access": "ALL"
+                }
+              ],
+              "rowsExamined": 8.0,
+              "serverMs": 0.754398
+            },
+            "pairedRounds": 8,
+            "wins": 0,
+            "decision": "NO_GAIN",
+            "reason": "TOO_FEW_PAIRED_WINS"
+          }
+        },
+        "nullable": {
+          "shape": "outer",
+          "oldShape": "join",
+          "oldReason": "UNSUPPORTED_ONLINE_SHAPE",
+          "rejection": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "detail": "DATE_OWNER_UNPROVEN"
+        },
+        "moved": {
+          "shape": "outer",
+          "oldShape": "join",
+          "oldReason": "UNSUPPORTED_ONLINE_SHAPE",
+          "rejection": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "detail": "SHAPE_UNSUPPORTED"
+        },
+        "or": {
+          "shape": "outer",
+          "oldShape": "join",
+          "oldReason": "UNSUPPORTED_ONLINE_SHAPE",
+          "rejection": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "detail": "SHAPE_UNSUPPORTED"
+        },
+        "mixed": {
+          "shape": "outer",
+          "oldShape": "join",
+          "oldReason": "UNSUPPORTED_ONLINE_SHAPE",
+          "rejection": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "detail": "SHAPE_UNSUPPORTED"
+        },
+        "twoleft": {
+          "shape": "outer",
+          "oldShape": "join",
+          "oldReason": "UNSUPPORTED_ONLINE_SHAPE",
+          "rejection": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "detail": "SHAPE_UNSUPPORTED"
+        },
+        "using": {
+          "shape": "outer",
+          "oldShape": "join",
+          "oldReason": "UNSUPPORTED_ONLINE_SHAPE",
+          "rejection": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "detail": "SHAPE_UNSUPPORTED"
+        },
+        "natural": {
+          "shape": "outer",
+          "oldShape": "join",
+          "oldReason": "UNSUPPORTED_ONLINE_SHAPE",
+          "rejection": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "detail": "SHAPE_UNSUPPORTED"
+        },
+        "correlated": {
+          "shape": "exists",
+          "oldShape": "semi",
+          "oldReason": "UNSUPPORTED_ONLINE_SHAPE",
+          "resultRows": 4,
+          "equalResults": true,
+          "workload": {
+            "before": {
+              "plan": [
+                {
+                  "path": "root/duplicates_removal/nested_loop[0]/table",
+                  "access": "ALL"
+                },
+                {
+                  "path": "root/duplicates_removal/nested_loop[1]/table",
+                  "access": "ALL"
+                }
+              ],
+              "rowsExamined": 10.0,
+              "serverMs": 0.6538555
+            },
+            "after": {
+              "plan": [
+                {
+                  "path": "root/nested_loop[0]/table",
+                  "access": "ALL"
+                },
+                {
+                  "path": "root/nested_loop[1]/table",
+                  "access": "ref"
+                },
+                {
+                  "path": "root/nested_loop[1]/table/materialized_from_subquery/query_block/grouping_operation/table",
+                  "access": "ALL"
+                }
+              ],
+              "rowsExamined": 10.0,
+              "serverMs": 0.9203915
+            },
+            "pairedRounds": 8,
+            "wins": 3,
+            "decision": "NO_GAIN",
+            "reason": "TOO_FEW_PAIRED_WINS"
+          },
+          "single": {
+            "before": {
+              "plan": [
+                {
+                  "path": "root/duplicates_removal/nested_loop[0]/table",
+                  "access": "ALL"
+                },
+                {
+                  "path": "root/duplicates_removal/nested_loop[1]/table",
+                  "access": "ALL"
+                }
+              ],
+              "rowsExamined": 10.0,
+              "serverMs": 0.5374125000000001
+            },
+            "after": {
+              "plan": [
+                {
+                  "path": "root/nested_loop[0]/table",
+                  "access": "ALL"
+                },
+                {
+                  "path": "root/nested_loop[1]/table",
+                  "access": "ref"
+                },
+                {
+                  "path": "root/nested_loop[1]/table/materialized_from_subquery/query_block/grouping_operation/table",
+                  "access": "ALL"
+                }
+              ],
+              "rowsExamined": 10.0,
+              "serverMs": 0.6898955
+            },
+            "pairedRounds": 8,
+            "wins": 5,
+            "decision": "NO_GAIN",
+            "reason": "TOO_FEW_PAIRED_WINS"
+          }
+        },
+        "duplicates": {
+          "shape": "exists",
+          "oldShape": "semi",
+          "oldReason": "UNSUPPORTED_ONLINE_SHAPE",
+          "resultRows": 4,
+          "equalResults": true,
+          "workload": {
+            "before": {
+              "plan": [
+                {
+                  "path": "root/duplicates_removal/nested_loop[0]/table",
+                  "access": "ALL"
+                },
+                {
+                  "path": "root/duplicates_removal/nested_loop[1]/table",
+                  "access": "ALL"
+                }
+              ],
+              "rowsExamined": 10.0,
+              "serverMs": 0.9040545
+            },
+            "after": {
+              "plan": [
+                {
+                  "path": "root/nested_loop[0]/table",
+                  "access": "ALL"
+                },
+                {
+                  "path": "root/nested_loop[1]/table",
+                  "access": "ref"
+                },
+                {
+                  "path": "root/nested_loop[1]/table/materialized_from_subquery/query_block/grouping_operation/table",
+                  "access": "ALL"
+                }
+              ],
+              "rowsExamined": 10.0,
+              "serverMs": 0.958966
+            },
+            "pairedRounds": 8,
+            "wins": 2,
+            "decision": "NO_GAIN",
+            "reason": "TOO_FEW_PAIRED_WINS"
+          },
+          "single": {
+            "before": {
+              "plan": [
+                {
+                  "path": "root/duplicates_removal/nested_loop[0]/table",
+                  "access": "ALL"
+                },
+                {
+                  "path": "root/duplicates_removal/nested_loop[1]/table",
+                  "access": "ALL"
+                }
+              ],
+              "rowsExamined": 10.0,
+              "serverMs": 0.6968175
+            },
+            "after": {
+              "plan": [
+                {
+                  "path": "root/nested_loop[0]/table",
+                  "access": "ALL"
+                },
+                {
+                  "path": "root/nested_loop[1]/table",
+                  "access": "ref"
+                },
+                {
+                  "path": "root/nested_loop[1]/table/materialized_from_subquery/query_block/grouping_operation/table",
+                  "access": "ALL"
+                }
+              ],
+              "rowsExamined": 10.0,
+              "serverMs": 1.3003784999999999
+            },
+            "pairedRounds": 8,
+            "wins": 2,
+            "decision": "NO_GAIN",
+            "reason": "TOO_FEW_PAIRED_WINS"
+          }
+        },
+        "not": {
+          "shape": "exists",
+          "oldShape": "semi",
+          "oldReason": "UNSUPPORTED_ONLINE_SHAPE",
+          "rejection": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "detail": "CORRELATION_UNSUPPORTED"
+        },
+        "notin": {
+          "shape": "exists",
+          "oldShape": "semi",
+          "oldReason": "UNSUPPORTED_ONLINE_SHAPE",
+          "rejection": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "detail": "CORRELATION_UNSUPPORTED"
+        },
+        "star": {
+          "shape": "exists",
+          "oldShape": "semi",
+          "oldReason": "UNSUPPORTED_ONLINE_SHAPE",
+          "rejection": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "detail": "CORRELATION_UNSUPPORTED"
+        },
+        "extra": {
+          "shape": "exists",
+          "oldShape": "semi",
+          "oldReason": "UNSUPPORTED_ONLINE_SHAPE",
+          "rejection": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "detail": "CORRELATION_UNSUPPORTED"
+        },
+        "multiple": {
+          "shape": "exists",
+          "oldShape": "semi",
+          "oldReason": "UNSUPPORTED_ONLINE_SHAPE",
+          "rejection": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "detail": "CORRELATION_UNSUPPORTED"
+        },
+        "neq": {
+          "shape": "exists",
+          "oldShape": "semi",
+          "oldReason": "UNSUPPORTED_ONLINE_SHAPE",
+          "rejection": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "detail": "CORRELATION_UNSUPPORTED"
+        },
+        "aggregate": {
+          "shape": "exists",
+          "oldShape": "semi",
+          "oldReason": "UNSUPPORTED_ONLINE_SHAPE",
+          "rejection": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "detail": "CORRELATION_UNSUPPORTED"
+        },
+        "limit": {
+          "shape": "exists",
+          "oldShape": "semi",
+          "oldReason": "UNSUPPORTED_ONLINE_SHAPE",
+          "rejection": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "detail": "CORRELATION_UNSUPPORTED"
+        },
+        "shadow": {
+          "shape": "exists",
+          "oldShape": "semi",
+          "oldReason": "UNSUPPORTED_ONLINE_SHAPE",
+          "rejection": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "detail": "CORRELATION_UNSUPPORTED"
+        },
+        "reserved": {
+          "shape": "exists",
+          "oldShape": "semi",
+          "oldReason": "UNSUPPORTED_ONLINE_SHAPE",
+          "rejection": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "detail": "CORRELATION_UNSUPPORTED"
+        },
+        "uncorrelated": {
+          "shape": "exists",
+          "oldShape": "semi",
+          "oldReason": "UNSUPPORTED_ONLINE_SHAPE",
+          "rejection": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "detail": "CORRELATION_UNSUPPORTED"
+        },
+        "nested": {
+          "shape": "exists",
+          "oldShape": "semi",
+          "oldReason": "UNSUPPORTED_ONLINE_SHAPE",
+          "rejection": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "detail": "CORRELATION_UNSUPPORTED"
+        }
+      },
+      "syntheticCoverage": {
+        "notRecommended": {
+          "three": "NO_GAIN",
+          "forward": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "broken": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "four": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "schema": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "comma": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "twice": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "unknown": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "bare": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "case": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "expr": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "manager": "NO_GAIN",
+          "merged": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "role": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "same": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "selfouter": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "unbound": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "left": "NO_GAIN",
+          "right": "NO_GAIN",
+          "nullable": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "moved": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "or": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "mixed": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "twoleft": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "using": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "natural": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "correlated": "NO_GAIN",
+          "duplicates": "NO_GAIN",
+          "not": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "notin": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "star": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "extra": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "multiple": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "neq": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "aggregate": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "limit": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "shadow": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "reserved": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "uncorrelated": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "nested": "SOURCE_OUTSIDE_COMPARE_SHAPE"
+        },
+        "importedTemplates": 40,
+        "importedSeconds": "3803.0",
+        "diagnosedTemplates": 40,
+        "diagnosedTemplatesShare": "1",
+        "diagnosedSeconds": "3803.0",
+        "diagnosedSecondsShare": "1",
+        "locatedTemplates": 40,
+        "locatedTemplatesShare": "1",
+        "locatedSeconds": "3803.0",
+        "locatedSecondsShare": "1",
+        "candidateTemplates": 6,
+        "candidateTemplatesShare": "0.15",
+        "candidateSeconds": "598.0",
+        "candidateSecondsShare": "0.1572442808309229555613988956",
+        "admittedTemplates": 6,
+        "admittedTemplatesShare": "0.15",
+        "admittedSeconds": "598.0",
+        "admittedSecondsShare": "0.1572442808309229555613988956",
+        "consistentTemplates": 6,
+        "consistentTemplatesShare": "0.15",
+        "consistentSeconds": "598.0",
+        "consistentSecondsShare": "0.1572442808309229555613988956",
+        "measuredTemplates": 6,
+        "measuredTemplatesShare": "0.15",
+        "measuredSeconds": "598.0",
+        "measuredSecondsShare": "0.1572442808309229555613988956",
+        "recommendedTemplates": 0,
+        "recommendedTemplatesShare": "0",
+        "recommendedSeconds": "0",
+        "recommendedSecondsShare": "0E+1"
+      },
+      "newlyMeasured": [
+        "correlated",
+        "duplicates",
+        "left",
+        "manager",
+        "right",
+        "three"
+      ],
+      "lost": [],
+      "mismatches": [],
+      "legacyWins": [
+        "date",
+        "empty",
+        "group:day",
+        "group:having",
+        "group:year"
+      ]
+    },
+    "8.0.44": {
+      "controls": {
+        "three": {
+          "shape": "join3",
+          "oldShape": "join",
+          "oldReason": "UNSUPPORTED_ONLINE_SHAPE",
+          "resultRows": 5,
+          "equalResults": true,
+          "workload": {
+            "before": {
+              "plan": [
+                {
+                  "path": "root/nested_loop[0]/table",
+                  "access": "ALL"
+                },
+                {
+                  "path": "root/nested_loop[1]/table",
+                  "access": "eq_ref"
+                },
+                {
+                  "path": "root/nested_loop[2]/table",
+                  "access": "ALL"
+                }
+              ],
+              "rowsExamined": 14.0,
+              "serverMs": 0.34597999999999995
+            },
+            "after": {
+              "plan": [
+                {
+                  "path": "root/nested_loop[0]/table",
+                  "access": "ALL"
+                },
+                {
+                  "path": "root/nested_loop[1]/table",
+                  "access": "range"
+                },
+                {
+                  "path": "root/nested_loop[2]/table",
+                  "access": "eq_ref"
+                }
+              ],
+              "rowsExamined": 13.0,
+              "serverMs": 0.41046499999999997
+            },
+            "pairedRounds": 8,
+            "wins": 1,
+            "decision": "NO_GAIN",
+            "reason": "TOO_FEW_PAIRED_WINS"
+          },
+          "single": {
+            "before": {
+              "plan": [
+                {
+                  "path": "root/nested_loop[0]/table",
+                  "access": "ALL"
+                },
+                {
+                  "path": "root/nested_loop[1]/table",
+                  "access": "eq_ref"
+                },
+                {
+                  "path": "root/nested_loop[2]/table",
+                  "access": "ALL"
+                }
+              ],
+              "rowsExamined": 14.0,
+              "serverMs": 0.7430495
+            },
+            "after": {
+              "plan": [
+                {
+                  "path": "root/nested_loop[0]/table",
+                  "access": "ALL"
+                },
+                {
+                  "path": "root/nested_loop[1]/table",
+                  "access": "range"
+                },
+                {
+                  "path": "root/nested_loop[2]/table",
+                  "access": "eq_ref"
+                }
+              ],
+              "rowsExamined": 13.0,
+              "serverMs": 0.8220885
+            },
+            "pairedRounds": 8,
+            "wins": 1,
+            "decision": "NO_GAIN",
+            "reason": "TOO_FEW_PAIRED_WINS"
+          }
+        },
+        "forward": {
+          "shape": "join3",
+          "oldShape": "join",
+          "oldReason": "UNSUPPORTED_ONLINE_SHAPE",
+          "rejection": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "detail": "ALIAS_NOT_VISIBLE"
+        },
+        "broken": {
+          "shape": "join3",
+          "oldShape": "join",
+          "oldReason": "UNSUPPORTED_ONLINE_SHAPE",
+          "rejection": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "detail": "SHAPE_UNSUPPORTED"
+        },
+        "four": {
+          "shape": "join3",
+          "oldShape": "join",
+          "oldReason": "UNSUPPORTED_ONLINE_SHAPE",
+          "rejection": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "detail": "SHAPE_UNSUPPORTED"
+        },
+        "schema": {
+          "shape": "join3",
+          "oldShape": "join",
+          "oldReason": "UNSUPPORTED_ONLINE_SHAPE",
+          "rejection": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "detail": "SHAPE_UNSUPPORTED"
+        },
+        "comma": {
+          "shape": "join3",
+          "oldShape": "join",
+          "oldReason": "UNSUPPORTED_ONLINE_SHAPE",
+          "rejection": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "detail": "SHAPE_UNSUPPORTED"
+        },
+        "twice": {
+          "shape": "join3",
+          "oldShape": "join",
+          "oldReason": "UNSUPPORTED_ONLINE_SHAPE",
+          "rejection": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "detail": "SHAPE_UNSUPPORTED"
+        },
+        "unknown": {
+          "shape": "join3",
+          "oldShape": "join",
+          "oldReason": "UNSUPPORTED_ONLINE_SHAPE",
+          "rejection": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "detail": "ALIAS_NOT_VISIBLE"
+        },
+        "bare": {
+          "shape": "join3",
+          "oldShape": "join",
+          "oldReason": "UNSUPPORTED_ONLINE_SHAPE",
+          "rejection": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "detail": "COLUMN_NOT_BOUND"
+        },
+        "case": {
+          "shape": "join3",
+          "oldShape": "join",
+          "oldReason": "UNSUPPORTED_ONLINE_SHAPE",
+          "rejection": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "detail": "ALIAS_NOT_VISIBLE"
+        },
+        "expr": {
+          "shape": "join3",
+          "oldShape": "join",
+          "oldReason": "UNSUPPORTED_ONLINE_SHAPE",
+          "rejection": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "detail": "SHAPE_UNSUPPORTED"
+        },
+        "manager": {
+          "shape": "self",
+          "oldShape": "join",
+          "oldReason": "UNSUPPORTED_ONLINE_SHAPE",
+          "resultRows": 2,
+          "equalResults": true,
+          "workload": {
+            "before": {
+              "plan": [
+                {
+                  "path": "root/nested_loop[0]/table",
+                  "access": "ALL"
+                },
+                {
+                  "path": "root/nested_loop[1]/table",
+                  "access": "eq_ref"
+                }
+              ],
+              "rowsExamined": 6.0,
+              "serverMs": 0.20394849999999998
+            },
+            "after": {
+              "plan": [
+                {
+                  "path": "root/nested_loop[0]/table",
+                  "access": "index"
+                },
+                {
+                  "path": "root/nested_loop[1]/table",
+                  "access": "range"
+                }
+              ],
+              "rowsExamined": 7.0,
+              "serverMs": 0.23953649999999999
+            },
+            "pairedRounds": 8,
+            "wins": 4,
+            "decision": "NO_GAIN",
+            "reason": "MORE_ROWS_EXAMINED"
+          },
+          "single": {
+            "before": {
+              "plan": [
+                {
+                  "path": "root/nested_loop[0]/table",
+                  "access": "ALL"
+                },
+                {
+                  "path": "root/nested_loop[1]/table",
+                  "access": "eq_ref"
+                }
+              ],
+              "rowsExamined": 6.0,
+              "serverMs": 0.24117650000000002
+            },
+            "after": {
+              "plan": [
+                {
+                  "path": "root/nested_loop[0]/table",
+                  "access": "index"
+                },
+                {
+                  "path": "root/nested_loop[1]/table",
+                  "access": "range"
+                }
+              ],
+              "rowsExamined": 7.0,
+              "serverMs": 0.47697500000000004
+            },
+            "pairedRounds": 8,
+            "wins": 1,
+            "decision": "NO_GAIN",
+            "reason": "MORE_ROWS_EXAMINED"
+          }
+        },
+        "merged": {
+          "shape": "self",
+          "oldShape": "join",
+          "oldReason": "UNSUPPORTED_ONLINE_SHAPE",
+          "rejection": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "detail": "ALIAS_NOT_VISIBLE"
+        },
+        "role": {
+          "shape": "self",
+          "oldShape": "join",
+          "oldReason": "UNSUPPORTED_ONLINE_SHAPE",
+          "rejection": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "detail": "DATE_OWNER_UNPROVEN"
+        },
+        "same": {
+          "shape": "self",
+          "oldShape": "join",
+          "oldReason": "UNSUPPORTED_ONLINE_SHAPE",
+          "rejection": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "detail": "SHAPE_UNSUPPORTED"
+        },
+        "selfouter": {
+          "shape": "self",
+          "oldShape": "join",
+          "oldReason": "UNSUPPORTED_ONLINE_SHAPE",
+          "rejection": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "detail": "SHAPE_UNSUPPORTED"
+        },
+        "unbound": {
+          "shape": "self",
+          "oldShape": "join",
+          "oldReason": "UNSUPPORTED_ONLINE_SHAPE",
+          "rejection": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "detail": "COLUMN_NOT_BOUND"
+        },
+        "left": {
+          "shape": "outer",
+          "oldShape": "join",
+          "oldReason": "UNSUPPORTED_ONLINE_SHAPE",
+          "resultRows": 6,
+          "equalResults": true,
+          "workload": {
+            "before": {
+              "plan": [
+                {
+                  "path": "root/nested_loop[0]/table",
+                  "access": "ALL"
+                },
+                {
+                  "path": "root/nested_loop[1]/table",
+                  "access": "ALL"
+                }
+              ],
+              "rowsExamined": 10.0,
+              "serverMs": 0.3396885
+            },
+            "after": {
+              "plan": [
+                {
+                  "path": "root/nested_loop[0]/table",
+                  "access": "range"
+                },
+                {
+                  "path": "root/nested_loop[1]/table",
+                  "access": "ALL"
+                }
+              ],
+              "rowsExamined": 8.0,
+              "serverMs": 0.4807425
+            },
+            "pairedRounds": 8,
+            "wins": 3,
+            "decision": "NO_GAIN",
+            "reason": "TOO_FEW_PAIRED_WINS"
+          },
+          "single": {
+            "before": {
+              "plan": [
+                {
+                  "path": "root/nested_loop[0]/table",
+                  "access": "ALL"
+                },
+                {
+                  "path": "root/nested_loop[1]/table",
+                  "access": "ALL"
+                }
+              ],
+              "rowsExamined": 10.0,
+              "serverMs": 0.238002
+            },
+            "after": {
+              "plan": [
+                {
+                  "path": "root/nested_loop[0]/table",
+                  "access": "range"
+                },
+                {
+                  "path": "root/nested_loop[1]/table",
+                  "access": "ALL"
+                }
+              ],
+              "rowsExamined": 8.0,
+              "serverMs": 0.2426295
+            },
+            "pairedRounds": 8,
+            "wins": 4,
+            "decision": "NO_GAIN",
+            "reason": "TOO_FEW_PAIRED_WINS"
+          }
+        },
+        "right": {
+          "shape": "outer",
+          "oldShape": "join",
+          "oldReason": "UNSUPPORTED_ONLINE_SHAPE",
+          "resultRows": 6,
+          "equalResults": true,
+          "workload": {
+            "before": {
+              "plan": [
+                {
+                  "path": "root/nested_loop[0]/table",
+                  "access": "ALL"
+                },
+                {
+                  "path": "root/nested_loop[1]/table",
+                  "access": "ALL"
+                }
+              ],
+              "rowsExamined": 10.0,
+              "serverMs": 0.4086525
+            },
+            "after": {
+              "plan": [
+                {
+                  "path": "root/nested_loop[0]/table",
+                  "access": "range"
+                },
+                {
+                  "path": "root/nested_loop[1]/table",
+                  "access": "ALL"
+                }
+              ],
+              "rowsExamined": 8.0,
+              "serverMs": 0.448638
+            },
+            "pairedRounds": 8,
+            "wins": 5,
+            "decision": "NO_GAIN",
+            "reason": "TOO_FEW_PAIRED_WINS"
+          },
+          "single": {
+            "before": {
+              "plan": [
+                {
+                  "path": "root/nested_loop[0]/table",
+                  "access": "ALL"
+                },
+                {
+                  "path": "root/nested_loop[1]/table",
+                  "access": "ALL"
+                }
+              ],
+              "rowsExamined": 10.0,
+              "serverMs": 0.3420505
+            },
+            "after": {
+              "plan": [
+                {
+                  "path": "root/nested_loop[0]/table",
+                  "access": "range"
+                },
+                {
+                  "path": "root/nested_loop[1]/table",
+                  "access": "ALL"
+                }
+              ],
+              "rowsExamined": 8.0,
+              "serverMs": 0.49885
+            },
+            "pairedRounds": 8,
+            "wins": 3,
+            "decision": "NO_GAIN",
+            "reason": "TOO_FEW_PAIRED_WINS"
+          }
+        },
+        "nullable": {
+          "shape": "outer",
+          "oldShape": "join",
+          "oldReason": "UNSUPPORTED_ONLINE_SHAPE",
+          "rejection": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "detail": "DATE_OWNER_UNPROVEN"
+        },
+        "moved": {
+          "shape": "outer",
+          "oldShape": "join",
+          "oldReason": "UNSUPPORTED_ONLINE_SHAPE",
+          "rejection": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "detail": "SHAPE_UNSUPPORTED"
+        },
+        "or": {
+          "shape": "outer",
+          "oldShape": "join",
+          "oldReason": "UNSUPPORTED_ONLINE_SHAPE",
+          "rejection": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "detail": "SHAPE_UNSUPPORTED"
+        },
+        "mixed": {
+          "shape": "outer",
+          "oldShape": "join",
+          "oldReason": "UNSUPPORTED_ONLINE_SHAPE",
+          "rejection": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "detail": "SHAPE_UNSUPPORTED"
+        },
+        "twoleft": {
+          "shape": "outer",
+          "oldShape": "join",
+          "oldReason": "UNSUPPORTED_ONLINE_SHAPE",
+          "rejection": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "detail": "SHAPE_UNSUPPORTED"
+        },
+        "using": {
+          "shape": "outer",
+          "oldShape": "join",
+          "oldReason": "UNSUPPORTED_ONLINE_SHAPE",
+          "rejection": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "detail": "SHAPE_UNSUPPORTED"
+        },
+        "natural": {
+          "shape": "outer",
+          "oldShape": "join",
+          "oldReason": "UNSUPPORTED_ONLINE_SHAPE",
+          "rejection": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "detail": "SHAPE_UNSUPPORTED"
+        },
+        "correlated": {
+          "shape": "exists",
+          "oldShape": "semi",
+          "oldReason": "UNSUPPORTED_ONLINE_SHAPE",
+          "resultRows": 4,
+          "equalResults": true,
+          "workload": {
+            "before": {
+              "plan": [
+                {
+                  "path": "root/duplicates_removal/nested_loop[0]/table",
+                  "access": "ALL"
+                },
+                {
+                  "path": "root/duplicates_removal/nested_loop[1]/table",
+                  "access": "ALL"
+                }
+              ],
+              "rowsExamined": 10.0,
+              "serverMs": 0.4361175
+            },
+            "after": {
+              "plan": [
+                {
+                  "path": "root/nested_loop[0]/table",
+                  "access": "ALL"
+                },
+                {
+                  "path": "root/nested_loop[1]/table",
+                  "access": "ref"
+                },
+                {
+                  "path": "root/nested_loop[1]/table/materialized_from_subquery/query_block/grouping_operation/table",
+                  "access": "ALL"
+                }
+              ],
+              "rowsExamined": 10.0,
+              "serverMs": 0.38119749999999997
+            },
+            "pairedRounds": 8,
+            "wins": 4,
+            "decision": "NO_GAIN",
+            "reason": "TOO_FEW_PAIRED_WINS"
+          },
+          "single": {
+            "before": {
+              "plan": [
+                {
+                  "path": "root/duplicates_removal/nested_loop[0]/table",
+                  "access": "ALL"
+                },
+                {
+                  "path": "root/duplicates_removal/nested_loop[1]/table",
+                  "access": "ALL"
+                }
+              ],
+              "rowsExamined": 10.0,
+              "serverMs": 0.2635275
+            },
+            "after": {
+              "plan": [
+                {
+                  "path": "root/nested_loop[0]/table",
+                  "access": "ALL"
+                },
+                {
+                  "path": "root/nested_loop[1]/table",
+                  "access": "ref"
+                },
+                {
+                  "path": "root/nested_loop[1]/table/materialized_from_subquery/query_block/grouping_operation/table",
+                  "access": "ALL"
+                }
+              ],
+              "rowsExamined": 10.0,
+              "serverMs": 0.293814
+            },
+            "pairedRounds": 8,
+            "wins": 5,
+            "decision": "NO_GAIN",
+            "reason": "TOO_FEW_PAIRED_WINS"
+          }
+        },
+        "duplicates": {
+          "shape": "exists",
+          "oldShape": "semi",
+          "oldReason": "UNSUPPORTED_ONLINE_SHAPE",
+          "resultRows": 4,
+          "equalResults": true,
+          "workload": {
+            "before": {
+              "plan": [
+                {
+                  "path": "root/duplicates_removal/nested_loop[0]/table",
+                  "access": "ALL"
+                },
+                {
+                  "path": "root/duplicates_removal/nested_loop[1]/table",
+                  "access": "ALL"
+                }
+              ],
+              "rowsExamined": 10.0,
+              "serverMs": 0.29003650000000003
+            },
+            "after": {
+              "plan": [
+                {
+                  "path": "root/nested_loop[0]/table",
+                  "access": "ALL"
+                },
+                {
+                  "path": "root/nested_loop[1]/table",
+                  "access": "ref"
+                },
+                {
+                  "path": "root/nested_loop[1]/table/materialized_from_subquery/query_block/grouping_operation/table",
+                  "access": "ALL"
+                }
+              ],
+              "rowsExamined": 10.0,
+              "serverMs": 0.347375
+            },
+            "pairedRounds": 8,
+            "wins": 4,
+            "decision": "NO_GAIN",
+            "reason": "TOO_FEW_PAIRED_WINS"
+          },
+          "single": {
+            "before": {
+              "plan": [
+                {
+                  "path": "root/duplicates_removal/nested_loop[0]/table",
+                  "access": "ALL"
+                },
+                {
+                  "path": "root/duplicates_removal/nested_loop[1]/table",
+                  "access": "ALL"
+                }
+              ],
+              "rowsExamined": 10.0,
+              "serverMs": 0.2602235
+            },
+            "after": {
+              "plan": [
+                {
+                  "path": "root/nested_loop[0]/table",
+                  "access": "ALL"
+                },
+                {
+                  "path": "root/nested_loop[1]/table",
+                  "access": "ref"
+                },
+                {
+                  "path": "root/nested_loop[1]/table/materialized_from_subquery/query_block/grouping_operation/table",
+                  "access": "ALL"
+                }
+              ],
+              "rowsExamined": 10.0,
+              "serverMs": 0.37559149999999997
+            },
+            "pairedRounds": 8,
+            "wins": 2,
+            "decision": "NO_GAIN",
+            "reason": "TOO_FEW_PAIRED_WINS"
+          }
+        },
+        "not": {
+          "shape": "exists",
+          "oldShape": "semi",
+          "oldReason": "UNSUPPORTED_ONLINE_SHAPE",
+          "rejection": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "detail": "CORRELATION_UNSUPPORTED"
+        },
+        "notin": {
+          "shape": "exists",
+          "oldShape": "semi",
+          "oldReason": "UNSUPPORTED_ONLINE_SHAPE",
+          "rejection": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "detail": "CORRELATION_UNSUPPORTED"
+        },
+        "star": {
+          "shape": "exists",
+          "oldShape": "semi",
+          "oldReason": "UNSUPPORTED_ONLINE_SHAPE",
+          "rejection": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "detail": "CORRELATION_UNSUPPORTED"
+        },
+        "extra": {
+          "shape": "exists",
+          "oldShape": "semi",
+          "oldReason": "UNSUPPORTED_ONLINE_SHAPE",
+          "rejection": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "detail": "CORRELATION_UNSUPPORTED"
+        },
+        "multiple": {
+          "shape": "exists",
+          "oldShape": "semi",
+          "oldReason": "UNSUPPORTED_ONLINE_SHAPE",
+          "rejection": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "detail": "CORRELATION_UNSUPPORTED"
+        },
+        "neq": {
+          "shape": "exists",
+          "oldShape": "semi",
+          "oldReason": "UNSUPPORTED_ONLINE_SHAPE",
+          "rejection": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "detail": "CORRELATION_UNSUPPORTED"
+        },
+        "aggregate": {
+          "shape": "exists",
+          "oldShape": "semi",
+          "oldReason": "UNSUPPORTED_ONLINE_SHAPE",
+          "rejection": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "detail": "CORRELATION_UNSUPPORTED"
+        },
+        "limit": {
+          "shape": "exists",
+          "oldShape": "semi",
+          "oldReason": "UNSUPPORTED_ONLINE_SHAPE",
+          "rejection": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "detail": "CORRELATION_UNSUPPORTED"
+        },
+        "shadow": {
+          "shape": "exists",
+          "oldShape": "semi",
+          "oldReason": "UNSUPPORTED_ONLINE_SHAPE",
+          "rejection": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "detail": "CORRELATION_UNSUPPORTED"
+        },
+        "reserved": {
+          "shape": "exists",
+          "oldShape": "semi",
+          "oldReason": "UNSUPPORTED_ONLINE_SHAPE",
+          "rejection": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "detail": "CORRELATION_UNSUPPORTED"
+        },
+        "uncorrelated": {
+          "shape": "exists",
+          "oldShape": "semi",
+          "oldReason": "UNSUPPORTED_ONLINE_SHAPE",
+          "rejection": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "detail": "CORRELATION_UNSUPPORTED"
+        },
+        "nested": {
+          "shape": "exists",
+          "oldShape": "semi",
+          "oldReason": "UNSUPPORTED_ONLINE_SHAPE",
+          "rejection": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "detail": "CORRELATION_UNSUPPORTED"
+        }
+      },
+      "syntheticCoverage": {
+        "notRecommended": {
+          "three": "NO_GAIN",
+          "forward": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "broken": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "four": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "schema": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "comma": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "twice": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "unknown": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "bare": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "case": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "expr": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "manager": "NO_GAIN",
+          "merged": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "role": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "same": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "selfouter": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "unbound": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "left": "NO_GAIN",
+          "right": "NO_GAIN",
+          "nullable": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "moved": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "or": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "mixed": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "twoleft": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "using": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "natural": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "correlated": "NO_GAIN",
+          "duplicates": "NO_GAIN",
+          "not": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "notin": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "star": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "extra": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "multiple": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "neq": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "aggregate": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "limit": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "shadow": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "reserved": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "uncorrelated": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "nested": "SOURCE_OUTSIDE_COMPARE_SHAPE"
+        },
+        "importedTemplates": 40,
+        "importedSeconds": "3803.0",
+        "diagnosedTemplates": 40,
+        "diagnosedTemplatesShare": "1",
+        "diagnosedSeconds": "3803.0",
+        "diagnosedSecondsShare": "1",
+        "locatedTemplates": 40,
+        "locatedTemplatesShare": "1",
+        "locatedSeconds": "3803.0",
+        "locatedSecondsShare": "1",
+        "candidateTemplates": 6,
+        "candidateTemplatesShare": "0.15",
+        "candidateSeconds": "598.0",
+        "candidateSecondsShare": "0.1572442808309229555613988956",
+        "admittedTemplates": 6,
+        "admittedTemplatesShare": "0.15",
+        "admittedSeconds": "598.0",
+        "admittedSecondsShare": "0.1572442808309229555613988956",
+        "consistentTemplates": 6,
+        "consistentTemplatesShare": "0.15",
+        "consistentSeconds": "598.0",
+        "consistentSecondsShare": "0.1572442808309229555613988956",
+        "measuredTemplates": 6,
+        "measuredTemplatesShare": "0.15",
+        "measuredSeconds": "598.0",
+        "measuredSecondsShare": "0.1572442808309229555613988956",
+        "recommendedTemplates": 0,
+        "recommendedTemplatesShare": "0",
+        "recommendedSeconds": "0",
+        "recommendedSecondsShare": "0E+1"
+      },
+      "newlyMeasured": [
+        "correlated",
+        "duplicates",
+        "left",
+        "manager",
+        "right",
+        "three"
+      ],
+      "lost": [],
+      "mismatches": [],
+      "legacyWins": [
+        "date",
+        "group:day",
+        "group:having",
+        "group:year"
+      ]
+    },
+    "8.4.4": {
+      "controls": {
+        "three": {
+          "shape": "join3",
+          "oldShape": "join",
+          "oldReason": "UNSUPPORTED_ONLINE_SHAPE",
+          "resultRows": 5,
+          "equalResults": true,
+          "workload": {
+            "before": {
+              "plan": [
+                {
+                  "path": "root/nested_loop[0]/table",
+                  "access": "index"
+                },
+                {
+                  "path": "root/nested_loop[1]/table",
+                  "access": "ALL"
+                },
+                {
+                  "path": "root/nested_loop[2]/table",
+                  "access": "ALL"
+                }
+              ],
+              "rowsExamined": 12.0,
+              "serverMs": 0.6993545
+            },
+            "after": {
+              "plan": [
+                {
+                  "path": "root/nested_loop[0]/table",
+                  "access": "index"
+                },
+                {
+                  "path": "root/nested_loop[1]/table",
+                  "access": "ALL"
+                },
+                {
+                  "path": "root/nested_loop[2]/table",
+                  "access": "range"
+                }
+              ],
+              "rowsExamined": 10.0,
+              "serverMs": 0.5979485
+            },
+            "pairedRounds": 8,
+            "wins": 5,
+            "decision": "NO_GAIN",
+            "reason": "TOO_FEW_PAIRED_WINS"
+          },
+          "single": {
+            "before": {
+              "plan": [
+                {
+                  "path": "root/nested_loop[0]/table",
+                  "access": "index"
+                },
+                {
+                  "path": "root/nested_loop[1]/table",
+                  "access": "ALL"
+                },
+                {
+                  "path": "root/nested_loop[2]/table",
+                  "access": "ALL"
+                }
+              ],
+              "rowsExamined": 12.0,
+              "serverMs": 1.0746574999999998
+            },
+            "after": {
+              "plan": [
+                {
+                  "path": "root/nested_loop[0]/table",
+                  "access": "index"
+                },
+                {
+                  "path": "root/nested_loop[1]/table",
+                  "access": "ALL"
+                },
+                {
+                  "path": "root/nested_loop[2]/table",
+                  "access": "range"
+                }
+              ],
+              "rowsExamined": 10.0,
+              "serverMs": 0.7672995
+            },
+            "pairedRounds": 8,
+            "wins": 5,
+            "decision": "NO_GAIN",
+            "reason": "TOO_FEW_PAIRED_WINS"
+          }
+        },
+        "forward": {
+          "shape": "join3",
+          "oldShape": "join",
+          "oldReason": "UNSUPPORTED_ONLINE_SHAPE",
+          "rejection": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "detail": "ALIAS_NOT_VISIBLE"
+        },
+        "broken": {
+          "shape": "join3",
+          "oldShape": "join",
+          "oldReason": "UNSUPPORTED_ONLINE_SHAPE",
+          "rejection": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "detail": "SHAPE_UNSUPPORTED"
+        },
+        "four": {
+          "shape": "join3",
+          "oldShape": "join",
+          "oldReason": "UNSUPPORTED_ONLINE_SHAPE",
+          "rejection": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "detail": "SHAPE_UNSUPPORTED"
+        },
+        "schema": {
+          "shape": "join3",
+          "oldShape": "join",
+          "oldReason": "UNSUPPORTED_ONLINE_SHAPE",
+          "rejection": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "detail": "SHAPE_UNSUPPORTED"
+        },
+        "comma": {
+          "shape": "join3",
+          "oldShape": "join",
+          "oldReason": "UNSUPPORTED_ONLINE_SHAPE",
+          "rejection": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "detail": "SHAPE_UNSUPPORTED"
+        },
+        "twice": {
+          "shape": "join3",
+          "oldShape": "join",
+          "oldReason": "UNSUPPORTED_ONLINE_SHAPE",
+          "rejection": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "detail": "SHAPE_UNSUPPORTED"
+        },
+        "unknown": {
+          "shape": "join3",
+          "oldShape": "join",
+          "oldReason": "UNSUPPORTED_ONLINE_SHAPE",
+          "rejection": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "detail": "ALIAS_NOT_VISIBLE"
+        },
+        "bare": {
+          "shape": "join3",
+          "oldShape": "join",
+          "oldReason": "UNSUPPORTED_ONLINE_SHAPE",
+          "rejection": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "detail": "COLUMN_NOT_BOUND"
+        },
+        "case": {
+          "shape": "join3",
+          "oldShape": "join",
+          "oldReason": "UNSUPPORTED_ONLINE_SHAPE",
+          "rejection": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "detail": "ALIAS_NOT_VISIBLE"
+        },
+        "expr": {
+          "shape": "join3",
+          "oldShape": "join",
+          "oldReason": "UNSUPPORTED_ONLINE_SHAPE",
+          "rejection": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "detail": "SHAPE_UNSUPPORTED"
+        },
+        "manager": {
+          "shape": "self",
+          "oldShape": "join",
+          "oldReason": "UNSUPPORTED_ONLINE_SHAPE",
+          "resultRows": 2,
+          "equalResults": true,
+          "workload": {
+            "before": {
+              "plan": [
+                {
+                  "path": "root/nested_loop[0]/table",
+                  "access": "ALL"
+                },
+                {
+                  "path": "root/nested_loop[1]/table",
+                  "access": "eq_ref"
+                }
+              ],
+              "rowsExamined": 6.0,
+              "serverMs": 1.424358
+            },
+            "after": {
+              "plan": [
+                {
+                  "path": "root/nested_loop[0]/table",
+                  "access": "index"
+                },
+                {
+                  "path": "root/nested_loop[1]/table",
+                  "access": "range"
+                }
+              ],
+              "rowsExamined": 7.0,
+              "serverMs": 0.7527925
+            },
+            "pairedRounds": 8,
+            "wins": 5,
+            "decision": "NO_GAIN",
+            "reason": "MORE_ROWS_EXAMINED"
+          },
+          "single": {
+            "before": {
+              "plan": [
+                {
+                  "path": "root/nested_loop[0]/table",
+                  "access": "ALL"
+                },
+                {
+                  "path": "root/nested_loop[1]/table",
+                  "access": "eq_ref"
+                }
+              ],
+              "rowsExamined": 6.0,
+              "serverMs": 0.36955899999999997
+            },
+            "after": {
+              "plan": [
+                {
+                  "path": "root/nested_loop[0]/table",
+                  "access": "ALL"
+                },
+                {
+                  "path": "root/nested_loop[1]/table",
+                  "access": "eq_ref"
+                }
+              ],
+              "rowsExamined": 7.0,
+              "serverMs": 0.7372624999999999
+            },
+            "pairedRounds": 8,
+            "wins": 2,
+            "decision": "NO_GAIN",
+            "reason": "MORE_ROWS_EXAMINED"
+          }
+        },
+        "merged": {
+          "shape": "self",
+          "oldShape": "join",
+          "oldReason": "UNSUPPORTED_ONLINE_SHAPE",
+          "rejection": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "detail": "ALIAS_NOT_VISIBLE"
+        },
+        "role": {
+          "shape": "self",
+          "oldShape": "join",
+          "oldReason": "UNSUPPORTED_ONLINE_SHAPE",
+          "rejection": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "detail": "DATE_OWNER_UNPROVEN"
+        },
+        "same": {
+          "shape": "self",
+          "oldShape": "join",
+          "oldReason": "UNSUPPORTED_ONLINE_SHAPE",
+          "rejection": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "detail": "SHAPE_UNSUPPORTED"
+        },
+        "selfouter": {
+          "shape": "self",
+          "oldShape": "join",
+          "oldReason": "UNSUPPORTED_ONLINE_SHAPE",
+          "rejection": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "detail": "SHAPE_UNSUPPORTED"
+        },
+        "unbound": {
+          "shape": "self",
+          "oldShape": "join",
+          "oldReason": "UNSUPPORTED_ONLINE_SHAPE",
+          "rejection": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "detail": "COLUMN_NOT_BOUND"
+        },
+        "left": {
+          "shape": "outer",
+          "oldShape": "join",
+          "oldReason": "UNSUPPORTED_ONLINE_SHAPE",
+          "resultRows": 6,
+          "equalResults": true,
+          "workload": {
+            "before": {
+              "plan": [
+                {
+                  "path": "root/nested_loop[0]/table",
+                  "access": "ALL"
+                },
+                {
+                  "path": "root/nested_loop[1]/table",
+                  "access": "ALL"
+                }
+              ],
+              "rowsExamined": 10.0,
+              "serverMs": 0.6251885
+            },
+            "after": {
+              "plan": [
+                {
+                  "path": "root/nested_loop[0]/table",
+                  "access": "ALL"
+                },
+                {
+                  "path": "root/nested_loop[1]/table",
+                  "access": "ALL"
+                }
+              ],
+              "rowsExamined": 8.0,
+              "serverMs": 0.9368034999999999
+            },
+            "pairedRounds": 8,
+            "wins": 4,
+            "decision": "NO_GAIN",
+            "reason": "TOO_FEW_PAIRED_WINS"
+          },
+          "single": {
+            "before": {
+              "plan": [
+                {
+                  "path": "root/nested_loop[0]/table",
+                  "access": "ALL"
+                },
+                {
+                  "path": "root/nested_loop[1]/table",
+                  "access": "ALL"
+                }
+              ],
+              "rowsExamined": 10.0,
+              "serverMs": 0.9515305000000001
+            },
+            "after": {
+              "plan": [
+                {
+                  "path": "root/nested_loop[0]/table",
+                  "access": "range"
+                },
+                {
+                  "path": "root/nested_loop[1]/table",
+                  "access": "ALL"
+                }
+              ],
+              "rowsExamined": 8.0,
+              "serverMs": 0.6765684999999999
+            },
+            "pairedRounds": 8,
+            "wins": 4,
+            "decision": "NO_GAIN",
+            "reason": "TOO_FEW_PAIRED_WINS"
+          }
+        },
+        "right": {
+          "shape": "outer",
+          "oldShape": "join",
+          "oldReason": "UNSUPPORTED_ONLINE_SHAPE",
+          "resultRows": 6,
+          "equalResults": true,
+          "workload": {
+            "before": {
+              "plan": [
+                {
+                  "path": "root/nested_loop[0]/table",
+                  "access": "ALL"
+                },
+                {
+                  "path": "root/nested_loop[1]/table",
+                  "access": "ALL"
+                }
+              ],
+              "rowsExamined": 10.0,
+              "serverMs": 1.0580235
+            },
+            "after": {
+              "plan": [
+                {
+                  "path": "root/nested_loop[0]/table",
+                  "access": "range"
+                },
+                {
+                  "path": "root/nested_loop[1]/table",
+                  "access": "ALL"
+                }
+              ],
+              "rowsExamined": 8.0,
+              "serverMs": 1.0406015
+            },
+            "pairedRounds": 8,
+            "wins": 3,
+            "decision": "NO_GAIN",
+            "reason": "TOO_FEW_PAIRED_WINS"
+          },
+          "single": {
+            "before": {
+              "plan": [
+                {
+                  "path": "root/nested_loop[0]/table",
+                  "access": "ALL"
+                },
+                {
+                  "path": "root/nested_loop[1]/table",
+                  "access": "ALL"
+                }
+              ],
+              "rowsExamined": 10.0,
+              "serverMs": 0.2825955
+            },
+            "after": {
+              "plan": [
+                {
+                  "path": "root/nested_loop[0]/table",
+                  "access": "range"
+                },
+                {
+                  "path": "root/nested_loop[1]/table",
+                  "access": "ALL"
+                }
+              ],
+              "rowsExamined": 8.0,
+              "serverMs": 0.4091925
+            },
+            "pairedRounds": 8,
+            "wins": 4,
+            "decision": "NO_GAIN",
+            "reason": "TOO_FEW_PAIRED_WINS"
+          }
+        },
+        "nullable": {
+          "shape": "outer",
+          "oldShape": "join",
+          "oldReason": "UNSUPPORTED_ONLINE_SHAPE",
+          "rejection": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "detail": "DATE_OWNER_UNPROVEN"
+        },
+        "moved": {
+          "shape": "outer",
+          "oldShape": "join",
+          "oldReason": "UNSUPPORTED_ONLINE_SHAPE",
+          "rejection": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "detail": "SHAPE_UNSUPPORTED"
+        },
+        "or": {
+          "shape": "outer",
+          "oldShape": "join",
+          "oldReason": "UNSUPPORTED_ONLINE_SHAPE",
+          "rejection": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "detail": "SHAPE_UNSUPPORTED"
+        },
+        "mixed": {
+          "shape": "outer",
+          "oldShape": "join",
+          "oldReason": "UNSUPPORTED_ONLINE_SHAPE",
+          "rejection": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "detail": "SHAPE_UNSUPPORTED"
+        },
+        "twoleft": {
+          "shape": "outer",
+          "oldShape": "join",
+          "oldReason": "UNSUPPORTED_ONLINE_SHAPE",
+          "rejection": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "detail": "SHAPE_UNSUPPORTED"
+        },
+        "using": {
+          "shape": "outer",
+          "oldShape": "join",
+          "oldReason": "UNSUPPORTED_ONLINE_SHAPE",
+          "rejection": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "detail": "SHAPE_UNSUPPORTED"
+        },
+        "natural": {
+          "shape": "outer",
+          "oldShape": "join",
+          "oldReason": "UNSUPPORTED_ONLINE_SHAPE",
+          "rejection": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "detail": "SHAPE_UNSUPPORTED"
+        },
+        "correlated": {
+          "shape": "exists",
+          "oldShape": "semi",
+          "oldReason": "UNSUPPORTED_ONLINE_SHAPE",
+          "resultRows": 4,
+          "equalResults": true,
+          "workload": {
+            "before": {
+              "plan": [
+                {
+                  "path": "root/duplicates_removal/nested_loop[0]/table",
+                  "access": "ALL"
+                },
+                {
+                  "path": "root/duplicates_removal/nested_loop[1]/table",
+                  "access": "ALL"
+                }
+              ],
+              "rowsExamined": 10.0,
+              "serverMs": 0.45017700000000005
+            },
+            "after": {
+              "plan": [
+                {
+                  "path": "root/nested_loop[0]/table",
+                  "access": "ALL"
+                },
+                {
+                  "path": "root/nested_loop[1]/table",
+                  "access": "ref"
+                },
+                {
+                  "path": "root/nested_loop[1]/table/materialized_from_subquery/query_block/grouping_operation/table",
+                  "access": "ALL"
+                }
+              ],
+              "rowsExamined": 10.0,
+              "serverMs": 0.646091
+            },
+            "pairedRounds": 8,
+            "wins": 4,
+            "decision": "NO_GAIN",
+            "reason": "TOO_FEW_PAIRED_WINS"
+          },
+          "single": {
+            "before": {
+              "plan": [
+                {
+                  "path": "root/duplicates_removal/nested_loop[0]/table",
+                  "access": "ALL"
+                },
+                {
+                  "path": "root/duplicates_removal/nested_loop[1]/table",
+                  "access": "ALL"
+                }
+              ],
+              "rowsExamined": 10.0,
+              "serverMs": 0.9082875
+            },
+            "after": {
+              "plan": [
+                {
+                  "path": "root/nested_loop[0]/table",
+                  "access": "ALL"
+                },
+                {
+                  "path": "root/nested_loop[1]/table",
+                  "access": "ref"
+                },
+                {
+                  "path": "root/nested_loop[1]/table/materialized_from_subquery/query_block/grouping_operation/table",
+                  "access": "ALL"
+                }
+              ],
+              "rowsExamined": 10.0,
+              "serverMs": 0.689333
+            },
+            "pairedRounds": 8,
+            "wins": 7,
+            "decision": "NO_GAIN",
+            "reason": "BELOW_TIME_THRESHOLD"
+          }
+        },
+        "duplicates": {
+          "shape": "exists",
+          "oldShape": "semi",
+          "oldReason": "UNSUPPORTED_ONLINE_SHAPE",
+          "resultRows": 4,
+          "equalResults": true,
+          "workload": {
+            "before": {
+              "plan": [
+                {
+                  "path": "root/duplicates_removal/nested_loop[0]/table",
+                  "access": "ALL"
+                },
+                {
+                  "path": "root/duplicates_removal/nested_loop[1]/table",
+                  "access": "ALL"
+                }
+              ],
+              "rowsExamined": 10.0,
+              "serverMs": 0.8693679999999999
+            },
+            "after": {
+              "plan": [
+                {
+                  "path": "root/nested_loop[0]/table",
+                  "access": "ALL"
+                },
+                {
+                  "path": "root/nested_loop[1]/table",
+                  "access": "ref"
+                },
+                {
+                  "path": "root/nested_loop[1]/table/materialized_from_subquery/query_block/grouping_operation/table",
+                  "access": "ALL"
+                }
+              ],
+              "rowsExamined": 10.0,
+              "serverMs": 0.694216
+            },
+            "pairedRounds": 8,
+            "wins": 5,
+            "decision": "NO_GAIN",
+            "reason": "TOO_FEW_PAIRED_WINS"
+          },
+          "single": {
+            "before": {
+              "plan": [
+                {
+                  "path": "root/duplicates_removal/nested_loop[0]/table",
+                  "access": "ALL"
+                },
+                {
+                  "path": "root/duplicates_removal/nested_loop[1]/table",
+                  "access": "ALL"
+                }
+              ],
+              "rowsExamined": 10.0,
+              "serverMs": 0.300411
+            },
+            "after": {
+              "plan": [
+                {
+                  "path": "root/nested_loop[0]/table",
+                  "access": "ALL"
+                },
+                {
+                  "path": "root/nested_loop[1]/table",
+                  "access": "ref"
+                },
+                {
+                  "path": "root/nested_loop[1]/table/materialized_from_subquery/query_block/grouping_operation/table",
+                  "access": "ALL"
+                }
+              ],
+              "rowsExamined": 10.0,
+              "serverMs": 0.269169
+            },
+            "pairedRounds": 8,
+            "wins": 4,
+            "decision": "NO_GAIN",
+            "reason": "TOO_FEW_PAIRED_WINS"
+          }
+        },
+        "not": {
+          "shape": "exists",
+          "oldShape": "semi",
+          "oldReason": "UNSUPPORTED_ONLINE_SHAPE",
+          "rejection": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "detail": "CORRELATION_UNSUPPORTED"
+        },
+        "notin": {
+          "shape": "exists",
+          "oldShape": "semi",
+          "oldReason": "UNSUPPORTED_ONLINE_SHAPE",
+          "rejection": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "detail": "CORRELATION_UNSUPPORTED"
+        },
+        "star": {
+          "shape": "exists",
+          "oldShape": "semi",
+          "oldReason": "UNSUPPORTED_ONLINE_SHAPE",
+          "rejection": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "detail": "CORRELATION_UNSUPPORTED"
+        },
+        "extra": {
+          "shape": "exists",
+          "oldShape": "semi",
+          "oldReason": "UNSUPPORTED_ONLINE_SHAPE",
+          "rejection": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "detail": "CORRELATION_UNSUPPORTED"
+        },
+        "multiple": {
+          "shape": "exists",
+          "oldShape": "semi",
+          "oldReason": "UNSUPPORTED_ONLINE_SHAPE",
+          "rejection": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "detail": "CORRELATION_UNSUPPORTED"
+        },
+        "neq": {
+          "shape": "exists",
+          "oldShape": "semi",
+          "oldReason": "UNSUPPORTED_ONLINE_SHAPE",
+          "rejection": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "detail": "CORRELATION_UNSUPPORTED"
+        },
+        "aggregate": {
+          "shape": "exists",
+          "oldShape": "semi",
+          "oldReason": "UNSUPPORTED_ONLINE_SHAPE",
+          "rejection": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "detail": "CORRELATION_UNSUPPORTED"
+        },
+        "limit": {
+          "shape": "exists",
+          "oldShape": "semi",
+          "oldReason": "UNSUPPORTED_ONLINE_SHAPE",
+          "rejection": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "detail": "CORRELATION_UNSUPPORTED"
+        },
+        "shadow": {
+          "shape": "exists",
+          "oldShape": "semi",
+          "oldReason": "UNSUPPORTED_ONLINE_SHAPE",
+          "rejection": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "detail": "CORRELATION_UNSUPPORTED"
+        },
+        "reserved": {
+          "shape": "exists",
+          "oldShape": "semi",
+          "oldReason": "UNSUPPORTED_ONLINE_SHAPE",
+          "rejection": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "detail": "CORRELATION_UNSUPPORTED"
+        },
+        "uncorrelated": {
+          "shape": "exists",
+          "oldShape": "semi",
+          "oldReason": "UNSUPPORTED_ONLINE_SHAPE",
+          "rejection": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "detail": "CORRELATION_UNSUPPORTED"
+        },
+        "nested": {
+          "shape": "exists",
+          "oldShape": "semi",
+          "oldReason": "UNSUPPORTED_ONLINE_SHAPE",
+          "rejection": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "detail": "CORRELATION_UNSUPPORTED"
+        }
+      },
+      "syntheticCoverage": {
+        "notRecommended": {
+          "three": "NO_GAIN",
+          "forward": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "broken": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "four": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "schema": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "comma": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "twice": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "unknown": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "bare": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "case": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "expr": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "manager": "NO_GAIN",
+          "merged": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "role": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "same": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "selfouter": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "unbound": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "left": "NO_GAIN",
+          "right": "NO_GAIN",
+          "nullable": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "moved": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "or": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "mixed": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "twoleft": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "using": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "natural": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "correlated": "NO_GAIN",
+          "duplicates": "NO_GAIN",
+          "not": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "notin": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "star": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "extra": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "multiple": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "neq": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "aggregate": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "limit": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "shadow": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "reserved": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "uncorrelated": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "nested": "SOURCE_OUTSIDE_COMPARE_SHAPE"
+        },
+        "importedTemplates": 40,
+        "importedSeconds": "3803.0",
+        "diagnosedTemplates": 40,
+        "diagnosedTemplatesShare": "1",
+        "diagnosedSeconds": "3803.0",
+        "diagnosedSecondsShare": "1",
+        "locatedTemplates": 40,
+        "locatedTemplatesShare": "1",
+        "locatedSeconds": "3803.0",
+        "locatedSecondsShare": "1",
+        "candidateTemplates": 6,
+        "candidateTemplatesShare": "0.15",
+        "candidateSeconds": "598.0",
+        "candidateSecondsShare": "0.1572442808309229555613988956",
+        "admittedTemplates": 6,
+        "admittedTemplatesShare": "0.15",
+        "admittedSeconds": "598.0",
+        "admittedSecondsShare": "0.1572442808309229555613988956",
+        "consistentTemplates": 6,
+        "consistentTemplatesShare": "0.15",
+        "consistentSeconds": "598.0",
+        "consistentSecondsShare": "0.1572442808309229555613988956",
+        "measuredTemplates": 6,
+        "measuredTemplatesShare": "0.15",
+        "measuredSeconds": "598.0",
+        "measuredSecondsShare": "0.1572442808309229555613988956",
+        "recommendedTemplates": 0,
+        "recommendedTemplatesShare": "0",
+        "recommendedSeconds": "0",
+        "recommendedSecondsShare": "0E+1"
+      },
+      "newlyMeasured": [
+        "correlated",
+        "duplicates",
+        "left",
+        "manager",
+        "right",
+        "three"
+      ],
+      "lost": [],
+      "mismatches": [],
+      "legacyWins": [
+        "date",
+        "empty",
+        "group:day",
+        "group:having",
+        "group:year"
+      ]
+    }
+  }
+}

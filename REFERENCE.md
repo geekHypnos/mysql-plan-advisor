@@ -52,6 +52,8 @@ GROUP BY state HAVING state IN ('GA','TX') ORDER BY state;
 
 在 `optimization.baseline` 和 `optimization.candidates[0]` 下对照 `accessPlan`、`rowsExaminedMedian` 和 `serverMsMedian`。计划块编号仅属于各自计划，不能按序号配对。估算行数不是实际检查行。预热一对，正式八对；结果相同且非空、至少六次获胜、中位耗时至少减少 1 ms 且 10%、检查行中位数不增加才可推荐。没有候选时看 `verification.detailCode` 或 `optimization.skips`，计量不足时看各轮原因。单条私有报告读取 `_private.candidateSql[0]`，批量在对应 `items[]` 下读取。请使用新文件。
 
+候选中的 `soarRule` 标识固定版规则，`planNotes` 和文本使用相同的提示码。原计划有 FirstMatch 时标 `FIRST_MATCH`；仅候选观察到物化时标 `MATERIALIZATION`。只有能够配对、块号明确相同、访问方式和实际选键相同才标 `SAME_ACCESS`。无法可靠配对时标 `UNPAIRED`，分别查看两侧证据。这些提示不参与推荐打分。
+
 <a id="dual-index"></a>
 ### v0.6.1：只读双库对照 / Read-only index comparison
 

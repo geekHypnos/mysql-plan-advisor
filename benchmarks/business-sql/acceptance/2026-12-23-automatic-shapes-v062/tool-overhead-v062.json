@@ -14,7 +14,7 @@
   "templates": 63,
   "jarSha256": {
     "baseline": "da908a8c3de2ca7e4914f1d70da70a39137a27376585f02b2852563ebee6cbc8",
-    "candidate": "9265eaaabab15f98ea083efc90316e80e801b143235f44dbe9305ed4853219db"
+    "candidate": "151b36b8ccfa187fcc3aeb353192275688211038c834b3b9637977beb890a2fe"
   },
   "warmupPasses": 5,
   "measuredPasses": 16,
@@ -1663,120 +1663,120 @@
       "rounds": [
         {
           "baseline": {
-            "astP50Ns": 529083,
-            "astP95Ns": 1312875,
-            "batchNs": 36791895,
-            "reviewP50Ns": 491750,
-            "reviewP95Ns": 1205208,
-            "peakRssBytes": 101531648
+            "astP50Ns": 158125,
+            "astP95Ns": 281042,
+            "batchNs": 13132083,
+            "reviewP50Ns": 201333,
+            "reviewP95Ns": 321625,
+            "peakRssBytes": 101449728
           },
           "candidate": {
-            "astP50Ns": 290708,
-            "astP95Ns": 836333,
-            "batchNs": 41257177,
-            "reviewP50Ns": 542333,
-            "reviewP95Ns": 1420583,
-            "peakRssBytes": 101367808
+            "astP50Ns": 157667,
+            "astP95Ns": 283875,
+            "batchNs": 13051692,
+            "reviewP50Ns": 200167,
+            "reviewP95Ns": 322584,
+            "peakRssBytes": 101384192
           }
         },
         {
           "candidate": {
-            "astP50Ns": 208667,
-            "astP95Ns": 586541,
-            "batchNs": 28856440,
-            "reviewP50Ns": 277250,
-            "reviewP95Ns": 1120875,
-            "peakRssBytes": 102121472
+            "astP50Ns": 158458,
+            "astP95Ns": 294750,
+            "batchNs": 12991117,
+            "reviewP50Ns": 201042,
+            "reviewP95Ns": 312333,
+            "peakRssBytes": 101318656
           },
           "baseline": {
-            "astP50Ns": 432625,
-            "astP95Ns": 1394875,
-            "batchNs": 61647695,
-            "reviewP50Ns": 542208,
-            "reviewP95Ns": 2461083,
-            "peakRssBytes": 101728256
+            "astP50Ns": 158792,
+            "astP95Ns": 292458,
+            "batchNs": 13021114,
+            "reviewP50Ns": 200292,
+            "reviewP95Ns": 312708,
+            "peakRssBytes": 101842944
           }
         },
         {
           "baseline": {
-            "astP50Ns": 357375,
-            "astP95Ns": 1316292,
-            "batchNs": 32215117,
-            "reviewP50Ns": 385000,
-            "reviewP95Ns": 1181750,
-            "peakRssBytes": 102187008
+            "astP50Ns": 160042,
+            "astP95Ns": 300084,
+            "batchNs": 12885481,
+            "reviewP50Ns": 198917,
+            "reviewP95Ns": 313667,
+            "peakRssBytes": 103071744
           },
           "candidate": {
-            "astP50Ns": 351375,
-            "astP95Ns": 722666,
-            "batchNs": 30586658,
-            "reviewP50Ns": 439542,
-            "reviewP95Ns": 895458,
-            "peakRssBytes": 101810176
+            "astP50Ns": 156417,
+            "astP95Ns": 286250,
+            "batchNs": 12939854,
+            "reviewP50Ns": 199834,
+            "reviewP95Ns": 313208,
+            "peakRssBytes": 101138432
           }
         },
         {
           "candidate": {
-            "astP50Ns": 318459,
-            "astP95Ns": 806833,
-            "batchNs": 33063799,
-            "reviewP50Ns": 415916,
-            "reviewP95Ns": 1062708,
+            "astP50Ns": 158291,
+            "astP95Ns": 288458,
+            "batchNs": 13016013,
+            "reviewP50Ns": 196833,
+            "reviewP95Ns": 323417,
             "peakRssBytes": 101761024
           },
           "baseline": {
-            "astP50Ns": 178292,
-            "astP95Ns": 506167,
-            "batchNs": 17525950,
-            "reviewP50Ns": 232084,
-            "reviewP95Ns": 571042,
-            "peakRssBytes": 102072320
+            "astP50Ns": 155750,
+            "astP95Ns": 295083,
+            "batchNs": 13110184,
+            "reviewP50Ns": 196250,
+            "reviewP95Ns": 313542,
+            "peakRssBytes": 101875712
           }
         },
         {
           "baseline": {
-            "astP50Ns": 183833,
-            "astP95Ns": 555750,
-            "batchNs": 17646734,
-            "reviewP50Ns": 226292,
-            "reviewP95Ns": 590958,
-            "peakRssBytes": 101466112
+            "astP50Ns": 158792,
+            "astP95Ns": 294042,
+            "batchNs": 12954979,
+            "reviewP50Ns": 198625,
+            "reviewP95Ns": 318833,
+            "peakRssBytes": 101564416
           },
           "candidate": {
-            "astP50Ns": 175833,
-            "astP95Ns": 530875,
-            "batchNs": 27834515,
-            "reviewP50Ns": 261917,
-            "reviewP95Ns": 1212209,
-            "peakRssBytes": 101548032
+            "astP50Ns": 163666,
+            "astP95Ns": 367416,
+            "batchNs": 13022460,
+            "reviewP50Ns": 199708,
+            "reviewP95Ns": 322959,
+            "peakRssBytes": 101892096
           }
         }
       ],
       "medians": {
         "baseline": {
-          "astP50Ns": 357375,
-          "astP95Ns": 1312875,
-          "batchNs": 32215117,
-          "reviewP50Ns": 385000,
-          "reviewP95Ns": 1181750,
-          "peakRssBytes": 101728256
+          "astP50Ns": 158792,
+          "astP95Ns": 294042,
+          "batchNs": 13021114,
+          "reviewP50Ns": 198917,
+          "reviewP95Ns": 313667,
+          "peakRssBytes": 101842944
         },
         "candidate": {
-          "astP50Ns": 290708,
-          "astP95Ns": 722666,
-          "batchNs": 30586658,
-          "reviewP50Ns": 415916,
-          "reviewP95Ns": 1120875,
-          "peakRssBytes": 101761024
+          "astP50Ns": 158291,
+          "astP95Ns": 288458,
+          "batchNs": 13016013,
+          "reviewP50Ns": 199834,
+          "reviewP95Ns": 322584,
+          "peakRssBytes": 101384192
         }
       },
       "changePct": {
-        "astP50Ns": -18.655,
-        "astP95Ns": -44.955,
-        "batchNs": -5.055,
-        "reviewP50Ns": 8.03,
-        "reviewP95Ns": -5.151,
-        "peakRssBytes": 0.032
+        "astP50Ns": -0.316,
+        "astP95Ns": -1.899,
+        "batchNs": -0.039,
+        "reviewP50Ns": 0.461,
+        "reviewP95Ns": 2.843,
+        "peakRssBytes": -0.45
       },
       "exceeded": []
     }
@@ -1784,12 +1784,12 @@
   "passed": true,
   "baselineVersion": "v0.6.1",
   "indexSummary": {
-    "rounds": 200,
-    "warmup": 100,
-    "templates": 50,
     "keys": 10,
-    "p50Ns": 147750,
-    "p95Ns": 422250,
-    "scope": "MERGE_AND_JSON_ONLY"
+    "templates": 50,
+    "warmup": 100,
+    "rounds": 200,
+    "scope": "MERGE_AND_JSON_ONLY",
+    "p95Ns": 246750,
+    "p50Ns": 127333
   }
 }

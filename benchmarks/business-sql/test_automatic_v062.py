@@ -11,7 +11,7 @@ def sample():
         return dict(serverMsMedian=ms,rowsExaminedMedian=5,
                     rounds=[dict(rowsExamined=5,serverMs=ms,reasonCode=None) for _ in range(8)],
                     accessPlan=[dict(path='root/table',indexRole='NONE')])
-    trial=dict(side(8),admitted=True,equalResults=True,edits=[dict(rule='OR_EQ_TO_IN')],id='C1')
+    trial=dict(side(8),soarRule="or2in",planNotes=[],pairing="FIELD_COMPARISON",admitted=True,equalResults=True,edits=[dict(rule='OR_EQ_TO_IN')],id='C1')
     return dict(resultRows=2,comparison='TYPED_UNORDERED_MULTISET',counterScope='STATEMENT',warmupRounds=1,
                 baseline=side(10),candidates=[trial],decision=dict(status='RECOMMENDED',winner='C1',scores=[dict(wins=8,reasonCode='QUALIFIED')]),
                 order=[[0,1],[0,1],[1,0],[0,1],[0,1],[1,0],[0,1],[1,0],[1,0]])
@@ -24,6 +24,7 @@ class AutomaticGate(unittest.TestCase):
     def test_recompute(self):
         self.assertTrue(self.evaluate(sample())['recommended'])
         for corrupt in (lambda o:o['decision'].update(winner='C2'),lambda o:o.update(resultRows=0),
+                        lambda o:o['candidates'][0].update(planNotes=['MATERIALIZATION']),
                         lambda o:o['decision']['scores'][0].update(wins=7),
                         lambda o:o['baseline']['rounds'].pop(),lambda o:o['order'][2].reverse(),
                         lambda o:o['candidates'][0].update(equalResults=False),

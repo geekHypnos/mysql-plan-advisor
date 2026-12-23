@@ -76,6 +76,8 @@ The 82 statement families are counted separately. Of the other 188 items, 183 ha
 
 ## v0.6.2 development: test three SOAR rewrites against MySQL
 
+[Three-version validation and remaining gaps](benchmarks/business-sql/acceptance/2026-12-23-automatic-shapes-v062/README.md)
+
 Add one `--auto-shape` to the single-query comparison above or to `workload --mode compare`:
 
 |Shape|SOAR rule|What changes|

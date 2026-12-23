@@ -76,6 +76,8 @@ WHERE created_at >= '2024-02-29' AND created_at < '2024-03-01';
 
 ## v0.6.2 开发版：把三类 SOAR 改写交给真库验证
 
+[三版本验收与未覆盖项](benchmarks/business-sql/acceptance/2026-12-23-automatic-shapes-v062/README.md)
+
 在上面的单条比较命令或 `workload --mode compare` 中加一个 `--auto-shape`：
 
 |形态|对应规则|比较内容|

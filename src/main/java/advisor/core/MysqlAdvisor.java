@@ -393,7 +393,7 @@ public final class MysqlAdvisor {
         private final AnalyzeOptions options;
         private final AutomaticShape extension;
         // One fixed business target per source. Physical table equality alone loses roles and join edges.
-        private volatile String issuedBusinessSql;
+        private String issuedBusinessSql;
         private Connection issuedOn;
         private SqlRules.Matches boundMatches;
         /** Restrict a multi-choice comparison to edits on the proven leading column. */
@@ -419,7 +419,7 @@ public final class MysqlAdvisor {
         private PreparedAnalysis(ParsedQuery parsed,AnalyzeOptions options,AutomaticShape extension){
             this.parsed=parsed;this.options=Objects.requireNonNull(options);this.extension=extension;
         }
-        public String explainGenerated(Connection c,String sql)throws SQLException{
+        public synchronized String explainGenerated(Connection c,String sql)throws SQLException{
             try{
                 if(extension!=null && extension.business() && (issuedBusinessSql==null ||
                         !statement(sql).equals(issuedBusinessSql)))throw SelectGuard.unsupported();
@@ -432,7 +432,7 @@ public final class MysqlAdvisor {
                 if(!parsed.physicalTables().equals(target.physicalTables()))throw SelectGuard.unsupported();
                 return ExplainReader.read(c,target);
             }catch(SQLException | RuntimeException failure){
-                issuedBusinessSql=null;
+                issuedBusinessSql=null;issuedOn=null;
                 throw failure;
             }
         }
@@ -447,8 +447,8 @@ public final class MysqlAdvisor {
             return TraditionalPlanCapture.read(c,parsed,rules,capture);
         }
         /** Planning only: the caller must establish date integrity separately in the same snapshot. */
-        public AutomaticAnalysis inspectAutomatic(Connection c,boolean validDates)throws SQLException{
-            issuedBusinessSql=null;
+        public synchronized AutomaticAnalysis inspectAutomatic(Connection c,boolean validDates)throws SQLException{
+            issuedBusinessSql=null;issuedOn=null;
             if(extension!=null && !extension.confirm(c))throw new IllegalArgumentException(extension.proofFailure());
             String json=ExplainReader.read(c,parsed);
             var md=MetadataReader.read(c,parsed.physicalTables(),parsed.ast().getGroupBy()!=null);
@@ -492,8 +492,8 @@ public final class MysqlAdvisor {
         public PlannedAnalysis inspect(Connection c) throws SQLException{
             return inspect(c,null);
         }
-        public PlannedAnalysis inspect(Connection c,List<IndexEvidence> evidence)throws SQLException{
-            issuedBusinessSql=null;
+        public synchronized PlannedAnalysis inspect(Connection c,List<IndexEvidence> evidence)throws SQLException{
+            issuedBusinessSql=null;issuedOn=null;
             return analyzeWithPlan(c,parsed,options,evidence);
         }
     }

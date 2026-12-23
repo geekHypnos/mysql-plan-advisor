@@ -204,9 +204,51 @@ final class AutomaticReport {
                     "index_subquery","range","index","ALL").contains(type))entry.put("access",type);
         }
     }
+    enum PlanNote {
+        FIRST_MATCH("原计划已使用 FirstMatch 半连接。"),
+        MATERIALIZATION("仅候选观察到物化，可能增加物化成本。"),
+        SAME_ACCESS("可比节点的访问方式与选键一致，未观察到访问路径改善。"),
+        UNPAIRED("计划不能可靠配对，仅并列展示，不分摊整句检查行数。");
+        final String message;
+        PlanNote(String message){this.message=message;}
+    }
+    private static boolean observed(JsonNode plan,String flag){
+        for(var access:plan)if(access.path(flag).booleanValue())return true;
+        return false;
+    }
+    static void explainAccess(JsonNode before,ObjectNode candidate,PlanComparison.Mode mode){
+        var after=candidate.path("accessPlan");
+        var notes=candidate.putArray("planNotes");
+        if(observed(before,"firstMatch"))notes.add(PlanNote.FIRST_MATCH.name());
+        if(!before.isEmpty() && !observed(before,"materialized") && observed(after,"materialized"))
+            notes.add(PlanNote.MATERIALIZATION.name());
+        if(mode==PlanComparison.Mode.SIDE_BY_SIDE)notes.add(PlanNote.UNPAIRED.name());
+        else if(before.size()==1 && after.size()==1){
+            var a=before.get(0);var b=after.get(0);
+            // Compare actual keys before removing their names, never just SELECTED vs SELECTED.
+            if(a.path("queryBlock").isIntegralNumber() && a.path("queryBlock").equals(b.path("queryBlock"))
+                    && a.path("access").isTextual() && a.path("access").equals(b.path("access"))
+                    && !"UNKNOWN".equals(a.path("indexRole").asText("UNKNOWN"))
+                    && a.path("indexRole").equals(b.path("indexRole")) && a.path("index").equals(b.path("index")))
+                notes.add(PlanNote.SAME_ACCESS.name());
+        }
+        String rule=candidate.at("/edits/0/rule").asText();
+        switch(rule){
+            case "OR_EQ_TO_IN" -> candidate.put("soarRule","or2in");
+            case "POSITIVE_IN_SEMIJOIN" -> candidate.put("soarRule","sub2join");
+            case "GROUP_KEY_IN_PUSH" -> candidate.put("soarRule","having");
+        }
+    }
     private static ObjectNode side(JsonNode source){
         var result=fields(source,"id","admitted","status","reasonCode","equalResults","rowsExaminedMedian","serverMsMedian","pairing");
         accesses(source,result,"accessPlan");
+        String soar=source.path("soarRule").asText();
+        if(Set.of("having","or2in","sub2join").contains(soar))result.put("soarRule",soar);
+        if(source.has("planNotes")){
+            var notes=result.putArray("planNotes");
+            for(var note:source.path("planNotes"))for(var allowed:PlanNote.values())
+                if(allowed.name().equals(note.textValue()))notes.add(allowed.name());
+        }
         if(source.has("rounds")){
             var rounds=result.putArray("rounds");
             for(var r:source.path("rounds"))rounds.add(fields(r,"rowsExamined","serverMs","reasonCode"));
@@ -413,6 +455,10 @@ final class AutomaticReport {
             String id=c.path("id").asText();
             if(direct)out.printf("%s SQL：%s%n",id,item.at("/_private/candidateSql/"+pos).asText());
             side(id,c,out);
+            if(c.has("soarRule"))out.printf("%s SOAR %s [%s] %s%n",id,c.path("soarRule").asText(),
+                    c.at("/edits/0/rule").asText(),c.at("/edits/0/span"));
+            for(var note:c.path("planNotes"))for(var allowed:PlanNote.values())
+                if(allowed.name().equals(note.textValue()))out.printf("[%s] %s%n",allowed,allowed.message);
             pos++;
         }
         for(var row:decision.path("scores"))out.printf("%s [%s] 配对胜次 %s；耗时变化 %s ms，检查行数变化 %s%n",

@@ -114,7 +114,10 @@ final class AutomaticComparison {
             var row=(ObjectNode)opt.path("candidates").get(i-1);
             row.put("admitted",true).put("pairing",diff.mode().name()).put("pairingReason",diff.reason());
             row.set("accessPlan",WorkloadOnline.accesses(after));
-            if(expanded)AutomaticReport.annotate(row.get("accessPlan"),JSON.readTree(after));
+            if(expanded){
+                AutomaticReport.annotate(row.get("accessPlan"),JSON.readTree(after));
+                AutomaticReport.explainAccess(item.get("originalPlan"),row,diff.mode());
+            }
             if(include)item.withObjectProperty("_private").withArray("optimizedPlans").add(JSON.readTree(after));
         }
         checkpoint.set(item.deepCopy());

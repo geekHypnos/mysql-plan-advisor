@@ -56,6 +56,9 @@ def metrics(item,r):
     require(trial['edits'][0]['rule']==RULES[r['rule']] and trial['id']=='C1','rule')
     require((opt['comparison']=='TYPED_ORDERED_ROWS')==r['id'].startswith('go'),'order')
     require('_private' not in item and 'sql' not in item,'private data')
+    notes=trial['planNotes']
+    require(trial['soarRule']==r['rule'] and isinstance(notes,list) and
+            set(notes)<={'FIRST_MATCH','MATERIALIZATION','SAME_ACCESS','UNPAIRED'},'plan note')
     plans=[]
     for side in (original,trial):
         plan=[]
@@ -69,6 +72,10 @@ def metrics(item,r):
             require(access in ('ALL','index','ref','eq_ref','const','system','range','index_merge',
                                 'ref_or_null','unique_subquery','index_subquery','UNKNOWN'),'access')
             plan.append(dict(access=access,index=node['indexRole'],materialized=node.get('materialized') is True))
+    before_mat,after_mat=[any(n['materialized'] for n in plan) for plan in plans]
+    require(('MATERIALIZATION' in notes)==(bool(plans[0]) and after_mat and not before_mat),'bad materialization')
+    require(('UNPAIRED' in notes)==(trial['pairing']=='SIDE_BY_SIDE'),'bad pairing')
+    require('UNPAIRED' not in notes or 'SAME_ACCESS' not in notes,'unproven path comparison')
     status=verify(opt,suppress_empty=True)
     wins=sum(a['serverMs']<b['serverMs'] for a,b in zip(trial['rounds'],original['rounds'],strict=True))
     require(opt['decision']['scores'][0]['wins']==wins,'paired wins')
@@ -77,7 +84,7 @@ def metrics(item,r):
     reason=('MORE_ROWS_EXAMINED' if scans[1]>scans[0] else 'TOO_FEW_PAIRED_WINS' if wins<6 else
             'BELOW_TIME_THRESHOLD' if before-after<1 or after>before*.9 else 'QUALIFIED')
     require(opt['decision']['scores'][0]['reasonCode']==reason,'score reason')
-    return dict(reason=reason if opt['resultRows'] else 'EMPTY_RESULT',plans=plans,serverMs=[before,after],rowsExamined=scans,wins=wins,recommended=status=='RECOMMENDED',
+    return dict(reason=reason if opt['resultRows'] else 'EMPTY_RESULT',plans=plans,planNotes=notes,serverMs=[before,after],rowsExamined=scans,wins=wins,recommended=status=='RECOMMENDED',
                 regression=after-before>=1 and after>=1.1*before,moreRows=scans[1]>scans[0])
 
 
@@ -158,7 +165,15 @@ def version(folder,rows,jar):
             out[r['id']]=dict(reason=r['reason'],tested=False)
         else:
             out[r['id']]['tested']=True
-    return UUID(meta['runId']),dict(summary=summary,observed=out)
+    template=next(r for r in rows if r['id']=='semiAnd')
+    distributions={}
+    for scenario in ('duplicates','smallOuter','noInnerIndex'):
+        saved=read(folder/(scenario+'-private.json'))
+        require(digest(saved['sql'])==template['sha256'] and
+                saved['_private']['candidateSql']==read(folder/'semiAnd-private.json')['_private']['candidateSql'],
+                'distribution SQL drift')
+        distributions[scenario]=metrics(read(folder/(scenario+'.json')),template)
+    return UUID(meta['runId']),dict(summary=summary,observed=out,semiAndControls=distributions)
 
 
 def main():
