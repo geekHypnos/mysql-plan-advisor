@@ -1,0 +1,13 @@
+id	shape	structure	labels	oracle
+go720	orKeys	or720	country_id:INTEGER	1;2;3;3
+go734	orKeys	or734	country_id:INTEGER	1;11;12;13;2;3;3;NULL
+go738	orKeys	or738	country_id:INTEGER	1;10;11;12;13;14;2;3;3;NULL
+go742	orKeys	or738	country_id:INTEGER	1;10;11;12;13;14;2;3;3;NULL
+go746	orKeys	or738	country_id:INTEGER	1;10;11;12;13;14;2;3;3;NULL
+semi1	semiKeys	plain	id:INTEGER	1;1;2
+semi2	semiKeys	plain	id:INTEGER	1;1;2
+semi4	semiKeys	plain	x:INTEGER	1;1;2
+semi17	semiKeys	plain	id:INTEGER	1;1;2
+semi9	semiKeys	or	id:INTEGER	1;1;2
+semi12	semiKeys	in	id:INTEGER	1;1;2
+semi25	semiKeys	or	id:INTEGER	1;1;2

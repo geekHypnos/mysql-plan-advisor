@@ -1,0 +1,39 @@
+import csv
+import sys
+import unittest
+from collections import Counter
+from pathlib import Path
+
+BASE = Path(__file__).resolve().parent
+sys.path.insert(0,str(BASE/'parity'))
+import effective_v063 as gate
+
+
+class EffectiveTest(unittest.TestCase):
+    def setUp(self):
+        s = gate.pinned
+        self.rows = s.summary(s.history(),'base')['historicalLedger']
+        self.audit = dict(commit=s.COMMIT,soarSha256=s.REBUILT,jarSha256='candidate',
+                          cases=[dict(rule=k,positive=p,problems=[]) for k in gate.pairs.PAIRS for p in (True,False)])
+
+    def test_identity_and_no_historical_promotion(self):
+        rows = gate.classify(self.rows,self.audit,'candidate')
+        self.assertEqual(len(rows),183)
+        self.assertTrue(all(r['status']=='INSUFFICIENT' for r in rows if r['source']=='HISTORICAL'))
+        with self.assertRaises(ValueError):
+            gate.classify(self.rows,self.audit,'base')
+        self.audit['cases'].append(self.audit['cases'][0])
+        with self.assertRaises(ValueError):
+            gate.classify(self.rows,self.audit,'candidate')
+
+    def test_frozen_input_groups(self):
+        def read(v):
+            return list(csv.DictReader((BASE/'auto-optimize'/('automatic-v'+v+'.tsv')).read_text().splitlines(),delimiter='\t'))
+        cases = [r for r in read('062') if r['source']!='synthetic']
+        self.assertEqual(len({r['id'] for r in cases}),58)
+        self.assertEqual(sorted(Counter(r['source'] for r in cases).values()),[13,20,25])
+        self.assertEqual(Counter(r['expected'] for r in cases).most_common(),[('UNTESTED',39),('SOURCE_OUTSIDE_COMPARE_SHAPE',11),('MEASURED',8)])
+        delta=read('063')
+        self.assertEqual({r['id'] for r in delta},set('go720 go734 go738 go742 go746 semi1 semi2 semi4 semi9 semi12 semi17 semi25'.split()))
+        self.assertEqual(len(delta),12)
+        self.assertEqual(len({r['structure'] for r in delta}),6)

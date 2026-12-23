@@ -147,8 +147,10 @@ def groups(isolated):
         yield [c for c in PAIRS if c in UNMASKED], "SUB.001"
 
 
-def audit(binary, jar, java, isolated=False):
-    if sha(binary)!=BINARY:
+def audit(binary, jar, java, isolated=False, *, rebuilt=False):
+    from oracle_rewrites import REBUILT
+    expected = REBUILT if rebuilt else BINARY
+    if sha(binary)!=expected:
         raise ValueError("wrong SOAR binary")
     build=sha(jar)
     rows=[]
@@ -186,7 +188,7 @@ def audit(binary, jar, java, isolated=False):
                 rows.append(dict(rule=rule,flags=flags,positive=i%2==0,sql=sql,upstream=rules,
                     workload=sorted(actual),locations=locations,problems=problems))
     if sha(jar)!=build: raise ValueError('JAR changed')
-    return dict(commit=COMMIT,jarSha256=build,soarSha256=BINARY,liveMysql=False,pairs=len(PAIRS),cases=rows)
+    return dict(commit=COMMIT,jarSha256=build,soarSha256=expected,liveMysql=False,pairs=len(PAIRS),cases=rows)
 
 
 if __name__=='__main__':
