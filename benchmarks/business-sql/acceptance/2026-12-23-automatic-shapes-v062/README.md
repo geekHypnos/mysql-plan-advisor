@@ -1,6 +1,6 @@
-# v0.6.2 候选版：SOAR 三条路径与完整回归
+# v0.6.2：SOAR 三条路径与完整回归
 
-2026-12-23 · **全量回归和证据复核通过，尚未发布**。[逐例脱敏读数](automatic-v062-summary.json) · [冻结样本](../../auto-optimize/automatic-v062.tsv) · [设计](../../../../docs/superpowers/specs/2026-12-22-automatic-shapes-v062.md)
+2026-12-23 · **全量回归和证据复核通过，已发布**。[逐例脱敏读数](automatic-v062-summary.json) · [冻结样本](../../auto-optimize/automatic-v062.tsv) · [设计](../../../../docs/superpowers/specs/2026-12-22-automatic-shapes-v062.md)
 
 测试对象为同一源码快照、同一打包构建，对照已归档 v0.6.1。Java 源码、JAR、基线与夹具摘要见 JSON。只读命令使用外盘独立 mysqlqa 中的临时 MySQL；均为合成数据，不代表业务流量或预期收益。没有给业务表建索引或修改应用查询。
 

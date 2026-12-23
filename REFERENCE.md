@@ -2,6 +2,8 @@
 
 [简体中文](README.md) · [English](README.en.md)
 
+[v0.6.2 验收](benchmarks/business-sql/acceptance/2026-12-23-automatic-shapes-v062/README.md)：JOIN、子查询、分组改写及真库对照。[GitHub Release](https://github.com/geekHypnos/mysql-plan-advisor/releases/tag/v0.6.2)。
+
 [v0.6.1 验收](benchmarks/business-sql/acceptance/2026-12-22-readonly-index-compare/README.md)：单条 SQL 双库只读对照。[GitHub Release](https://github.com/geekHypnos/mysql-plan-advisor/releases/tag/v0.6.1)。
 
 [v0.6.0 本地验收](benchmarks/business-sql/acceptance/2026-12-15-index-v06/README.md)：跨模板索引归并、隔离四格读对照与单连接写成本。[GitHub Release](https://github.com/geekHypnos/mysql-plan-advisor/releases/tag/v0.6.0)。
@@ -35,7 +37,7 @@
 程序分别尝试 DATE 半开区间、同列 OR 转 IN、两者组合。读取 optimization.decision：RECOMMENDED 才有唯一 winner；TIE、NO_GAIN、INCONCLUSIVE、RESULT_MISMATCH、NO_ELIGIBLE_CANDIDATE 均不指定赢家。批量报告不展示 SQL 正文；按同条私有报告内 _private.candidatePaths[winner] 对 **_private 对象** 解析 JSON Pointer。旧形态单条报告直接含 SQL；下列新形态只把原文和完整候选写入 --save-json 指定的私有新文件。不要公开上传这些原始报告。
 
 <a id="automatic-shapes"></a>
-### v0.6.2 开发版：SOAR 重点改写的单库实测
+### v0.6.2：SOAR 重点改写的单库实测
 
 在本节开头两个在线命令的 `--auto-optimize` 后加 `--auto-shape joinKeys`、`--auto-shape semiKeys` 或 `--auto-shape groupFilter`，每次只选一种。保留隔离只读声明；不与双库、回放混用。批量使用有实值和独立授权的样本，`--top` 为 1–10。示例（每条单独保存）：
 

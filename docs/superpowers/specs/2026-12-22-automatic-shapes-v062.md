@@ -1,6 +1,6 @@
 # MySQL Plan Advisor v0.6.2 设计：优先补齐 SOAR 改写的自动验证
 
-2026-12-22 · 按第二轮审核修订，三条 P0 路径已实现并通过全量回归，尚未发布。基线 [v0.6.1](https://github.com/geekHypnos/mysql-plan-advisor/tree/v0.6.1)（b00ca1b）。[实施计划](../plans/2026-12-22-automatic-shapes-v062.md) · [上版验收](../../../benchmarks/business-sql/acceptance/2026-12-22-readonly-index-compare/README.md)
+2026-12-22 · 按第二轮审核修订，三条 P0 路径已实现并通过全量回归，已发布。基线 [v0.6.1](https://github.com/geekHypnos/mysql-plan-advisor/tree/v0.6.1)（b00ca1b）。[实施计划](../plans/2026-12-22-automatic-shapes-v062.md) · [上版验收](../../../benchmarks/business-sql/acceptance/2026-12-22-readonly-index-compare/README.md)
 
 ## 1. 交付目标与覆盖口径
 

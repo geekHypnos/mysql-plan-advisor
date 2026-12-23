@@ -1,6 +1,6 @@
 # MySQL Plan Advisor
 
-**简体中文** · [English](README.en.md) · [v0.6.1](https://github.com/geekHypnos/mysql-plan-advisor/releases/tag/v0.6.1) · [CLI & SDK](REFERENCE.md)
+**简体中文** · [English](README.en.md) · [v0.6.2](https://github.com/geekHypnos/mysql-plan-advisor/releases/tag/v0.6.2) · [CLI & SDK](REFERENCE.md)
 
 用 Java CLI 或 SDK 找出最值得优化的 MySQL 查询。按累计耗时排序，结合 SQL 语法树和执行计划定位问题。对支持的查询，程序可以生成改写 SQL，在隔离库比较结果、检查行数和耗时，并解释为什么推荐或跳过某个方案。
 
@@ -74,7 +74,7 @@ WHERE created_at >= '2024-02-29' AND created_at < '2024-03-01';
 
 82 类语句单独统计。其余 188 项中，183 项有 workload 入口。能审核不等于能安全执行改写，也不代表实际建议相同。历史每版 64 个索引场景中，物理建议 38 同、24 异、2 个上游报错。
 
-## v0.6.2 开发版：把三类 SOAR 改写交给真库验证
+## v0.6.2：把三类 SOAR 改写交给真库验证
 
 [三版本验收与未覆盖项](benchmarks/business-sql/acceptance/2026-12-23-automatic-shapes-v062/README.md)
 
@@ -127,7 +127,7 @@ String plan = sdk.explain(connection, sql);
 
 ## 验证范围与参考资料
 
-v0.6.1 在 MySQL 8.0.20、8.0.44 和 8.4.4 上完成验收。合成实验不代表生产收益。GitHub Release 提供源码，不附带 JAR。
+v0.6.2 在 MySQL 8.0.20、8.0.44 和 8.4.4 上完成验收。合成实验不代表生产收益。GitHub Release 提供源码，不附带 JAR。
 
 - [完整 CLI 与 SDK 参考手册（中英文混排）](REFERENCE.md)
 - [三版本验收报告](benchmarks/business-sql/acceptance/2026-12-15-index-v06/README.md) · [JSON](benchmarks/business-sql/acceptance/2026-12-15-index-v06/index-v06-summary.json)
