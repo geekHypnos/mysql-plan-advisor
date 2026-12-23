@@ -52,8 +52,8 @@ def replay(jar,java,soar=None):
                 if case!='concatCollision' and shape(fixed[case][code]['DDL'])!=(target,want):raise ValueError('fixed formatter mismatch')
             if len(fixed[case])!=(1 if case=='concatCollision' else len(expected)):raise ValueError(case)
         if soar is not None:
-            from oracle_rewrites import sha,BINARY
-            if sha(soar)!=BINARY:raise ValueError('unexpected SOAR parser')
+            from oracle_rewrites import sha,BINARY,REBUILT
+            if sha(soar) not in (BINARY,REBUILT):raise ValueError('unexpected SOAR parser')
             raw=subprocess.check_output([java,'-cp',os.pathsep.join((d,str(jar))),'advisor.cli.IndexFormatReplay','--escaped'],text=True,timeout=20)
             table,=json.loads(raw)['catalogIndexAdvice']['tables']
             action,=table['actions']; ddl=action['ddlPreview']

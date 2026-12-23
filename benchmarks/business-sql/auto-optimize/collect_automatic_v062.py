@@ -272,7 +272,8 @@ def main():
         import effective_v063
         require(a.effective is not None,'missing diagnostic evidence')
         result.update(runId=str(next(iter(runs.values()))[0]),deltaSha256=sha(DELTA),fixtureSha256=sha(FIXTURE))
-        result['effective']=effective_v063.attach_rewrites(read(a.effective),oracle,result)
+        metadata=effective_v063.metadata_controls(a.runs.parent/'metadata-rewrite',jar)
+        result['effective']=effective_v063.attach_rewrites(read(a.effective),oracle,result,metadata)
     save(a.output,result)
 
 

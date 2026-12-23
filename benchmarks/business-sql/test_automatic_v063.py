@@ -48,3 +48,21 @@ class EffectiveTest(unittest.TestCase):
         self.audit['cases'].pop()
         with self.assertRaises(ValueError):
             gate.classify(self.rows,self.audit,'candidate')
+
+    def test_transcripts_cannot_promote_or_replace_current_cli(self):
+        rows=gate.classify(self.rows,self.audit,'candidate')
+        for row in rows:
+            if row['source']=='HISTORICAL' and row['category']!='rewrites':
+                row.update(source='CURRENT_UNIT',status='PARTIAL',reference='test')
+        report=dict(rows=rows,counts=Counter(r['status'] for r in rows),
+                    soarSha256=gate.pinned.REBUILT,excluded=sorted(gate.EXCLUDED))
+        gate.validate_controls(report,self.rows)
+        for row in (next(r for r in rows if r['status']==status) for status in ('VERIFIED','PARTIAL','INSUFFICIENT')):
+            for source in ('HISTORICAL','NONE','CURRENT_UNIT','CURRENT_MYSQL'):
+                if row['source']==source:
+                    continue
+                previous=row['source']
+                row['source']=source
+                with self.assertRaises(ValueError):
+                    gate.validate_controls(report,self.rows)
+                row['source']=previous
