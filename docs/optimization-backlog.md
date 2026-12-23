@@ -4,9 +4,9 @@
 
 基线：[双版本验收](../benchmarks/business-sql/acceptance/2026-12-12-ddl-locations/README.md) · [逐项对照](../benchmarks/business-sql/acceptance/2026-12-12-ddl-locations/evidence-index.json)。下表保留原始差距，最新状态以本页进度表为准。P0 为自动优化主线，P1 为独立数据与发布能力，P2 为按需平台化。编号稳定，后续每项用“状态、提交、通过的测试、报告、剩余限制”更新，未验收不划掉。
 
-## v0.6.2 自动改写与真库验证（待审核，未实施）
+## v0.6.2 优先补 SOAR 自动验证（已修订，待复审，未实施）
 
-[详细设计](superpowers/specs/2026-12-22-automatic-shapes-v062.md) · [实施计划 T21–T26](superpowers/plans/2026-12-22-automatic-shapes-v062.md)。优先扩展复合键 INNER JOIN 日期过滤、带过滤的相关 EXISTS、分组键范围下推。单库 compare 与已授权 workload 共用证据；暂不放开双库新形态、多参数或全表校验。以每版新增完整可测模板数验收，不以枚举数量或强制提速验收。
+[详细设计](superpowers/specs/2026-12-22-automatic-shapes-v062.md) · [实施计划 T21–T26](superpowers/plans/2026-12-22-automatic-shapes-v062.md)。按固定 SOAR c12ae96 逐项复核，优先把 or2in、sub2join、having 从预览或字典候选推进到自动签发和单库实测。58 条重点输入逐例说明，7 条原文锚点必须实测；每版至少 12 个新增模板，其中至少 9 个对应该三条规则。复合 JOIN 日期、正向 EXISTS 和分组范围扩展独立计数。入口、参考行为、结果一致、实测收益分开报告；不扩大双库/多参数、不新增通用优化器。
 
 ## v0.6.0 本地验收通过（T11–T14）
 
