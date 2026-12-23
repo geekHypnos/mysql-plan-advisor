@@ -274,7 +274,7 @@ final class WorkloadOnline {
                     item.set("verification",stage("NOT_ATTEMPTED",compare?"OUTSIDE_COMPARE_WHITELIST":"ANALYZE_ONLY",
                         compare?"结果形态不在执行白名单内；保留计划和已有候选。":"分析模式不运行代表 SQL 或候选。"));
                     return item;
-                });
+                },null,automatic && family.expanded());
                 items.set(i,measured);
                 if(summary!=null)summary.accept(t.checksum(),capture.facts,capture);
                 if("RESULT_MISMATCH".equals(measured.at("/verification/reasonCode").asText()) ||

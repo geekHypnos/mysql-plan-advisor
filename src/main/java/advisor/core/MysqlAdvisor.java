@@ -394,6 +394,7 @@ public final class MysqlAdvisor {
         private final AutomaticShape extension;
         // One fixed business target per source. Physical table equality alone loses roles and join edges.
         private volatile String issuedBusinessSql;
+        private Connection issuedOn;
         private SqlRules.Matches boundMatches;
         /** Restrict a multi-choice comparison to edits on the proven leading column. */
         public boolean editsColumn(OptimizationCandidates.Choice choice,String column){
@@ -422,6 +423,11 @@ public final class MysqlAdvisor {
             try{
                 if(extension!=null && extension.business() && (issuedBusinessSql==null ||
                         !statement(sql).equals(issuedBusinessSql)))throw SelectGuard.unsupported();
+                if(extension!=null && extension.expanded()){
+                    if(c!=issuedOn)throw SelectGuard.unsupported();
+                    issuedBusinessSql=null;
+                    issuedOn=null;
+                }
                 var target=extension==null?SelectGuard.parseForAnalysis(sql):extension.parseGenerated(sql);
                 if(!parsed.physicalTables().equals(target.physicalTables()))throw SelectGuard.unsupported();
                 return ExplainReader.read(c,target);
@@ -457,6 +463,14 @@ public final class MysqlAdvisor {
                 if(edit.rule().equals(GroupPush.RULE)){
                     findings.add(new Finding(edit.rule(),Finding.Severity.INFO,"分组键等值条件可在分组前过滤。",
                             List.of(Evidence.sql(edit.span(),"having_group_key",true,"predicate")),GroupPush.ADVICE));
+                }else if(extension!=null && extension.expanded() && findings.stream().noneMatch(f->f.code().equals(edit.rule()))){
+                    String message=switch(edit.rule()){
+                        case GroupFilter.RULE -> "分组前过滤精确文本键，保留完整分组。";
+                        case "OR_EQ_TO_IN" -> "连接后同列等值析取可合并为 IN。";
+                        default -> "正向 IN 可比较先过滤再去重的内键连接。";
+                    };
+                    findings.add(new Finding(edit.rule(),Finding.Severity.INFO,message,
+                            List.of(Evidence.sql(edit.span(),"predicate",true,"predicate")),"以结果核对和实测收益决定是否采用。"));
                 }else if(edit.rule().equals("POSITIVE_EXISTS_SEMIJOIN"))
                     findings.add(new Finding(edit.rule(),Finding.Severity.INFO,"单键相关 EXISTS 可比较内键去重连接。",
                         List.of(Evidence.sql(edit.span(),"correlated_equality",true,"predicate")),
@@ -465,8 +479,14 @@ public final class MysqlAdvisor {
                 report=new AnalysisReport(findings,report.indexCandidates(),report.rewriteCandidates(),report.warnings(),
                         report.indexSuffixOmissions(),report.comparisonOnlyIndexReferences());
             }
-            if(extension!=null && extension.business() && alternatives.choices().size()==1)
-                issuedBusinessSql=statement(alternatives.choices().getFirst().sql());
+            if(extension!=null && extension.business() && alternatives.choices().size()==1){
+                var sql=alternatives.choices().getFirst().sql();
+                if(extension.expanded()){
+                    if(!parsed.physicalTables().equals(extension.parseGenerated(sql).physicalTables()))throw SelectGuard.unsupported();
+                    issuedOn=c;
+                }
+                issuedBusinessSql=statement(sql);
+            }
             return new AutomaticAnalysis(new PlannedAnalysis(report,json,md.warnings().size()),alternatives);
         }
         public PlannedAnalysis inspect(Connection c) throws SQLException{

@@ -11,10 +11,13 @@ import static advisor.core.SelectGuard.*;
 
 /** Opt-in families. Source tokens must match the guard rendering before any connection is opened. */
 public final class AutomaticShape {
-    public enum Kind { rows,group,join,semi,page,join3,self,outer,exists,group2,page2;
-        public boolean business(){return this==join3 || this==self || this==outer || this==exists || this==group2 || this==page2;}
+    public enum Kind { rows,group,join,semi,page,join3,self,outer,exists,group2,page2,joinKeys,semiKeys,groupFilter;
+        public boolean expanded(){return this==joinKeys || this==semiKeys || this==groupFilter;}
+        public boolean business(){return expanded() || this==join3 || this==self || this==outer || this==exists || this==group2 || this==page2;}
     }
     public enum Issue {
+        FILTER_DOMAIN_UNPROVEN("请核对过滤列的整数类型、符号及常量范围。"),
+        GROUP_IN_UNPROVEN("仅支持精确 utf8mb4_0900_bin VARCHAR 分组键 IN、COUNT(*) 和可选的完整键升序。"),
         NO_MOVABLE_GROUP_KEY("只移动直接分组键，聚合条件保留在 HAVING。"),
         HAVING_SCOPE_UNSAFE("仅支持限定整数分组键等值及已投影 COUNT(*) 下限的合取。"),
         AGGREGATE_UNSUPPORTED("请按分组顺序投影直接键及独立 AS 标签的 COUNT 或 SUM。"),
@@ -54,6 +57,9 @@ public final class AutomaticShape {
     private Table right,dateOwner;
     private String key,innerKey,date,count;
     private boolean year;
+    private JoinKeys joinKeys;
+    private SemiKeys semiKeys;
+    private GroupFilter groupFilter;
     private GroupPush groupPush;
     private final List<String> projection=new ArrayList<>();
     private String generated,rule,requirement;
@@ -64,6 +70,14 @@ public final class AutomaticShape {
         if(compositePage!=null){
             left=table(q,true);
             refs.get(table()).addAll(compositePage.projection());
+            return;
+        }
+        if(kind.expanded()){
+            require(q.getFromItem() instanceof Table && q.getSelectItems().size()<=8);
+            left=(Table)q.getFromItem();
+            if(kind==Kind.joinKeys){joinKeys=new JoinKeys(query);refs.putAll(joinKeys.refs());}
+            else if(kind==Kind.semiKeys){semiKeys=new SemiKeys(query);refs.putAll(semiKeys.refs());}
+            else {groupFilter=new GroupFilter(query);refs.putAll(groupFilter.refs());}
             return;
         }
         boolean businessJoin=kind==Kind.join3 || kind==Kind.self || kind==Kind.outer;
@@ -126,13 +140,17 @@ public final class AutomaticShape {
         }catch(java.time.DateTimeException | IllegalArgumentException invalid){return false;}
     }
     ParsedQuery query(){return query;}
-    ParsedQuery parseGenerated(String sql){return groupPush==null?parseForAnalysis(sql):parseGroupPush(sql);}
+    ParsedQuery parseGenerated(String sql){
+        if(kind.expanded())require(sql.length()<=10000 && tokens(sql).size()<=512);
+        if(groupFilter!=null)return parseForGroupedHaving(sql);
+        return groupPush==null?parseForAnalysis(sql):parseGroupPush(sql);}
     public String table(){return left.getName();}
     public String planAlias(){return alias(left)==null?table():alias(left);}
     public String dateTable(){return dateOwner==null?null:dateOwner.getName();}
     public String dateColumn(){return date;}
     boolean business(){return kind.business();}
-    public boolean ordered(){return kind==Kind.page || kind==Kind.page2;}
+    public boolean expanded(){return kind.expanded();}
+    public boolean ordered(){return groupFilter!=null && query.ast().getOrderByElements()!=null || kind==Kind.page || kind==Kind.page2;}
     private static void require(boolean ok){if(!ok)throw unsupported();}
     private Table table(PlainSelect p,boolean alias){
         require(p.getFromItem() instanceof Table);
@@ -344,9 +362,12 @@ public final class AutomaticShape {
         var tables=new HashMap<String,CreateTable>();
         for(var entry:refs.entrySet()){
             String name=entry.getKey(),text=ddl.get(name);
-            if(text==null || !new CheckedRowQuery(name,entry.getValue(),null).definition(text))return Issue.COLUMN_NOT_BOUND;
+            if(text==null || !new CheckedRowQuery(name,entry.getValue(),null).definition(text,groupFilter==null?null:groupFilter.key()))return Issue.COLUMN_NOT_BOUND;
             tables.put(name,(CreateTable)OfflineInput.mutation(text));
         }
+        if(joinKeys!=null)return joinKeys.prove(tables);
+        if(semiKeys!=null)return semiKeys.prove(tables);
+        if(groupFilter!=null)return groupFilter.prove(tables.get(table()));
         var main=tables.get(table());
         if(groupPush!=null)return groupPush.prove(main);
         if(compositePage!=null){
@@ -389,6 +410,7 @@ public final class AutomaticShape {
             case join3,self,outer,exists -> "请核对持久 InnoDB 表、限定列、同类型同符号整数连接键和 DATETIME 日期列。";
             case page2 -> "未确认有界投影及覆盖完整唯一键的非空整数全序。";
             case page -> "未确认有界投影及非空整数单列唯一排序键；游标方案需客户端传入上页键。";
+            case groupFilter -> Issue.GROUP_IN_UNPROVEN.advice();
             case group2 -> Issue.GROUP_DOMAIN_UNPROVEN.advice();
             case group -> "未确认持久表、整数分组键、COUNT 列非空或日期列类型。";
             default -> "未确认两张持久 InnoDB 表、有界投影、两侧整数连接键或日期类型。";
@@ -399,6 +421,9 @@ public final class AutomaticShape {
     }
     OptimizationCandidates alternatives(SqlRules.Matches matches,MetadataReader md,boolean validDates,
                                         com.fasterxml.jackson.databind.JsonNode plan){
+        if(joinKeys!=null)return joinKeys.build(matches,md);
+        if(semiKeys!=null)return semiKeys.build(matches,md);
+        if(groupFilter!=null)return groupFilter.build(md);
         if(compositePage!=null)return compositePage.alternatives(pageProof,plan);
         if(groupPush!=null){
             var issue=definitionIssue(md.definitions());
@@ -426,7 +451,7 @@ public final class AutomaticShape {
         return new OptimizationCandidates(List.of(),List.of(new OptimizationCandidates.Skip("RANGE",null,
                 validDates?"RANGE_UNPROVEN":"DATE_INTEGRITY_UNKNOWN",warnings.isEmpty()?"未证明日期完整性或列归属，不改写。":warnings.getFirst())));
     }
-    private static OptimizationCandidates choice(String code,String sql,Evidence.Span span,int block,String reason){
+    static OptimizationCandidates choice(String code,String sql,Evidence.Span span,int block,String reason){
         var edit=new OptimizationCandidates.Edit(code,block,span);
         return new OptimizationCandidates(List.of(new OptimizationCandidates.Choice("C1",sql,List.of(edit),List.of(reason))),List.of());
     }

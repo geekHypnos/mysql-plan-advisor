@@ -74,6 +74,18 @@ WHERE created_at >= '2024-02-29' AND created_at < '2024-03-01';
 
 82 类语句单独统计。其余 188 项中，183 项有 workload 入口。能审核不等于能安全执行改写，也不代表实际建议相同。历史每版 64 个索引场景中，物理建议 38 同、24 异、2 个上游报错。
 
+## v0.6.2 开发版：把三类 SOAR 改写交给真库验证
+
+在上面的单条比较命令或 `workload --mode compare` 中加一个 `--auto-shape`：
+
+|形态|对应规则|比较内容|
+|---|---|---|
+|`joinKeys`|or2in|内连接 WHERE 中同一列的多个等值条件合并成 IN|
+|`semiKeys`|sub2join|正向 IN 子查询先过滤，再按内键去重后连接，保留外表重复行|
+|`groupFilter`|having|精确文本分组键的 IN 下推，保留原 WHERE 的括号和完整键升序|
+
+只在隔离只读库执行。每次最多 10 个模板，每个模板仅比较一个候选。空结果或计量不全不推荐。公开输出不含 SQL；获取完整改写见[示例和限制](REFERENCE.md#automatic-shapes)。这些是受限的自动验证路径，不代表 SOAR 所有参考改写都能安全执行。
+
 ## v0.6.1：加上索引以后，这条查询真的变快了吗？
 
 [本地验收与覆盖率](benchmarks/business-sql/acceptance/2026-12-22-readonly-index-compare/README.md)

@@ -56,6 +56,22 @@ final class TableUniqueness {
         }
         return null;
     }
+    static boolean fits(CreateTable table,String name,net.sf.jsqlparser.expression.Expression literal){
+        var domain=integerDomain(table,name);
+        return ConstantFilter.integer(literal).filter(n->fits(domain,n)).isPresent();
+    }
+    static boolean fits(String domain,java.math.BigInteger value){
+        if(domain==null || value.signum()<0)return false;
+        int bits=switch(domain.replace(" UNSIGNED","")){
+            case "TINYINT" -> 8;
+            case "SMALLINT" -> 16;
+            case "MEDIUMINT" -> 24;
+            case "INT" -> 32;
+            case "BIGINT" -> 64;
+            default -> -1;
+        };
+        return value.bitLength()<=(domain.endsWith(" UNSIGNED")?bits:bits-1);
+    }
     /** Equality for membership regrouping must have the same equivalence classes
      * as the join predicate. Never infer this for collated text, floating point or timestamps. */
     record MembershipDomain(String family,boolean notNull){}

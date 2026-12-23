@@ -96,3 +96,16 @@ python3 verify_fixed_projection.py dual-mysql/8.0.44-upstream-projected.json /pa
 当前构建的两套离线回放按功能键汇总于[离线验收余额表](acceptance-balance.json)；使用范围及复现方式见[实施记录](IMPLEMENTATION.md)。
 
 - `RecursiveCommonIndexIT`：确认 **mysqlqa** Docker 的虚拟数据盘在外盘后，设置已固定摘要的本机 `MPA_SOAR_ORACLE`，执行 `mvn -o -Pit -Dit.test=RecursiveCommonIndexIT verify`。没有设置变量时测试跳过，不能据此验收。每个 MySQL 版本分别使用来源和临时容器；合成 sakila 仅用于索引对照，不是完整 Sakila 性能基准。原样读取固定输入 47、48、66、67、69、73；另设非空索引建议阳性对照。比对程序保留索引名、列序、前缀长度和重复次数；上游错误、目录不完整或无法识别的 DDL 不算一致。逐条报告位于 `target/recursive-index/<version>/run-*/comparison.json`。
+
+## v0.6.2 固定改写离线门禁
+
+在仓库根运行，使用 [rebuild-oracle.sh](rebuild-oracle.sh) 产生的重建件，输出文件须不存在：
+
+```sh
+python3 benchmarks/business-sql/parity/soar_v062.py "$MPA_SOAR_ARCHIVE" "$MPA_SOAR_ORACLE" \
+  target/mysql-plan-advisor-0.1-SNAPSHOT.jar --output target/soar-v062.json
+```
+
+历史入口仍默认只接受原构建。新脚本核验归档、源码文件、Go 构建信息和重建件完整摘要，先按同一开关、双 DSN 关闭、无字典模式重放 90 条。逐项比对[原构建 stdout、退出码和分类](rewrite-cli-offline.json)，再对照[后续 Java 发布摘要](../acceptance/2026-12-12-ddl-locations/rewrite-inputs.json)。两份历史证据不是同一 Java 构建，不能互换。任一差异中止，不修改历史期望。
+
+另核对 23 项生命周期和 58 项显式兼容预览。前 13 项与 90 条重叠；其余来自 JOIN 20 条和子查询上下文 25 条。sub2join 使用冻结的带字典回调输出，重建件只负责 standard 格式化，不将无字典 CLI 当作该回调。inputSha256 一律为 SQL 数组的紧凑 JSON 摘要，不是实值授权散列。UNCHANGED 表示两侧均确认不改写，不能当成生成成功。historicalLedger 按分类和键核对 188 项，保留历史构建的观察；82 类语句审核另计。离线结果不代表当前构建的数据库语义、签发或性能验收。

@@ -30,7 +30,7 @@ final class AutomaticComparison {
             item=WorkloadDeadline.run(System.nanoTime()+TimeUnit.SECONDS.toNanos(120),factory,c->{
                 WorkloadOnline.target(c,target);
                 return run(c,source,sql,prepared,true,true,checkpoint,family);
-            });
+            },null,family.expanded());
             if(item.at("/verification/reasonCode").asText().equals("RESULT_MISMATCH"))exit=1;
         }catch(Exception failure){
             exit=1;
@@ -77,7 +77,7 @@ final class AutomaticComparison {
                           boolean compare,boolean include,AtomicReference<ObjectNode> checkpoint,AutomaticShape.Kind family)throws Exception{
         if(!compare)return AutomaticReport.planned(checkpoint.get(),prepared.inspectAutomatic(c,false),include);
         try(var s=c.createStatement()){
-            s.setQueryTimeout(6);
+            s.setQueryTimeout(family.expanded()?5:6);
             s.execute("SET SESSION TRANSACTION ISOLATION LEVEL REPEATABLE READ");
             s.execute("START TRANSACTION WITH CONSISTENT SNAPSHOT, READ ONLY");
             try{
@@ -88,7 +88,7 @@ final class AutomaticComparison {
     }
 
     static boolean restricted(AutomaticShape.Kind family){
-        return family!=null && Set.of("group2","page2").contains(family.name());
+        return family!=null && (family.expanded() || family==AutomaticShape.Kind.group2 || family==AutomaticShape.Kind.page2);
     }
     record Plan(ObjectNode item,List<String> queries,boolean ordered){}
     static Plan planInSnapshot(Connection c,Statement s,CheckedRowQuery source,String sql,MysqlAdvisor.PreparedAnalysis prepared,
@@ -106,12 +106,15 @@ final class AutomaticComparison {
         if(choices.isEmpty())return null;
         var queries=admitted(c,source,sql,choices);
         String before=analysis.baseline().originalPlanJson();
+        boolean expanded=prepared.extension()!=null && prepared.extension().expanded();
+        if(expanded)AutomaticReport.annotate(item.get("originalPlan"),JSON.readTree(before));
         for(int i=1;i<queries.size();i++){
             String after=prepared.explainGenerated(c,queries.get(i));
             var diff=new MysqlAdvisor().comparePlans(before,after);
             var row=(ObjectNode)opt.path("candidates").get(i-1);
             row.put("admitted",true).put("pairing",diff.mode().name()).put("pairingReason",diff.reason());
             row.set("accessPlan",WorkloadOnline.accesses(after));
+            if(expanded)AutomaticReport.annotate(row.get("accessPlan"),JSON.readTree(after));
             if(include)item.withObjectProperty("_private").withArray("optimizedPlans").add(JSON.readTree(after));
         }
         checkpoint.set(item.deepCopy());

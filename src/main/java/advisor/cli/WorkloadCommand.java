@@ -16,7 +16,7 @@ import java.util.concurrent.Callable;
 @Command(name="workload",mixinStandardHelpOptions=true,description="按导入报告中的累计耗时排序并逐条审核；默认无 JDBC。")
 final class WorkloadCommand implements Callable<Integer>{
     @Option(names="--control-facts",description="显示固定控制语句的意图和位置，不执行。") boolean controlFacts;
-    @Option(names="--auto-shape",description="仅限自动 compare：rows/group/join/semi/page/join3/self/outer/exists/group2/page2") advisor.core.AutomaticShape.Kind family;
+    @Option(names="--auto-shape",description="仅限自动 compare：rows/group/join/semi/page/join3/self/outer/exists/group2/page2/joinKeys/semiKeys/groupFilter") advisor.core.AutomaticShape.Kind family;
     @Option(names="--auto-optimize",description="自动选择受限 SQL 候选；仅 compare 在隔离只读库实测。") boolean automatic;
     @Option(names="--replay-file",description="自动 compare：每个入选模板另给一条独立授权样本，最多前五组。") Path replayFile;
     @Option(names="--digest",required=true) Path input;
@@ -76,6 +76,7 @@ final class WorkloadCommand implements Callable<Integer>{
                 || orderedDdl!=null || profiling || traditional || trace || maxSampleRows!=null || indexPage!=null || indexAdvice)){
             err.println("--auto-optimize 不与显式改写、独立审核、研究性采样及可选会话观测组合。");return 2;
         }
+        if(family!=null && family.expanded() && top>10){err.println("此自动形态要求 --top ≤ 10");return 2;}
         if(top<1||top>100){err.println("--top 必须在 1–100 之间");return 2;}
         if(soarAdapter!=null && (!soarAdapter.isAbsolute() || !Files.isRegularFile(soarAdapter) || !Files.isExecutable(soarAdapter))){
             err.println("--soar-offline-adapter 需要可信的可执行文件绝对路径");return 2;

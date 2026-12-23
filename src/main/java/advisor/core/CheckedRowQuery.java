@@ -89,7 +89,8 @@ public final class CheckedRowQuery {
         }
         return ddl.equals(MetadataReader.persistentDefinition(c,new String[]{table}));
     }
-    boolean definition(String ddl){
+    boolean definition(String ddl){return definition(ddl,null);}
+    boolean definition(String ddl,String exactTextKey){
         try{
             if(!ddl.startsWith("CREATE TABLE ")||ddl.contains("/*!")||!(OfflineInput.mutation(ddl) instanceof CreateTable d)||!TableUniqueness.innodb(d)
                     ||!TableUniqueness.unquote(d.getTable().getName()).equals(table))return false;
@@ -97,6 +98,10 @@ public final class CheckedRowQuery {
             for(var col:SelectGuard.list(d.getColumnDefinitions())){
                 var specs=SelectGuard.list(col.getColumnSpecs());if(specs.stream().anyMatch(x->"GENERATED".equalsIgnoreCase(x)||"AS".equalsIgnoreCase(x)))return false;
                 String type=col.getColDataType().toString().toUpperCase(Locale.ROOT).replace(" ","");
+                // SHOW CREATE can include the charset in the type itself. Only groupFilter
+                // proves the corresponding column collation from dictionary metadata.
+                if(exactTextKey!=null && exactTextKey.equals(TableUniqueness.unquote(col.getColumnName())))
+                    type=type.replaceFirst("CHARACTERSETUTF8MB4$","");
                 if(dateColumn!=null && dateColumn.equalsIgnoreCase(TableUniqueness.unquote(col.getColumnName()))
                         && !type.startsWith("DATETIME"))return false;
                 if(type.matches("(?:TINYINT|SMALLINT|MEDIUMINT|INT|INTEGER|BIGINT)(?:\\([0-9]{1,2}\\))?(?:UNSIGNED)?|DATE|DATETIME(?:\\([0-6]\\))?|TIMESTAMP(?:\\([0-6]\\))?|(?:VAR)?CHAR\\((?:[1-9]|[1-5][0-9]|6[0-4])\\)"))

@@ -155,6 +155,32 @@ final class AutomaticReport {
         if(source.hasNonNull("span"))result.set("span",fields(source.get("span"),"start","end"));
         return result;
     }
+    // Follow only paths emitted by JsonPlanParser. Never infer block identity from array order.
+    static void annotate(JsonNode plan,JsonNode document){
+        for(var raw:plan){
+            var row=(ObjectNode)raw;
+            var node=document.path("query_block");
+            var block=node.path("select_id");
+            boolean materialized=false,temporary=false;
+            for(String part:row.path("path").asText().split("/")){
+                if(part.equals("root"))continue;
+                int i=part.indexOf('[');
+                if(i<0)node=node.path(part);
+                else node=node.path(part.substring(0,i)).path(Integer.parseInt(part.substring(i+1,part.length()-1)));
+                if(part.equals("query_block"))block=node.path("select_id");
+                materialized|=part.equals("materialized_from_subquery");
+                temporary|=node.path("using_temporary_table").isBoolean() && node.path("using_temporary_table").booleanValue();
+            }
+            row.put("queryBlock","UNKNOWN");
+            if(block.isIntegralNumber() && block.canConvertToInt() && block.intValue()>0)row.put("queryBlock",block.intValue());
+            String key=node.path("key").textValue();
+            row.put("indexRole",key!=null && !key.isBlank()?"SELECTED":
+                    !node.has("key") && "ALL".equals(node.path("access_type").textValue())?"NONE":"UNKNOWN");
+            if(materialized || node.path("materialized_from_subquery").path("query_block").isObject())row.put("materialized",true);
+            if(temporary)row.put("temporary",true);
+            if(node.path("first_match").isTextual() && !node.path("first_match").textValue().isBlank())row.put("firstMatch",true);
+        }
+    }
     private static void accesses(JsonNode source,ObjectNode result,String key){
         if(!source.has(key))return;
         var plan=result.putArray(key);
@@ -162,6 +188,17 @@ final class AutomaticReport {
             var entry=plan.addObject();
             String path=access.path("path").asText();
             if(path.matches("root[/a-z_0-9\\[\\]]+"))entry.put("path",path);
+            if(access.has("indexRole")){
+                var role=access.path("indexRole").textValue();
+                entry.put("indexRole","SELECTED".equals(role)||"NONE".equals(role)?role:"UNKNOWN");
+                var block=access.path("queryBlock");
+                if(block.isIntegralNumber() && block.canConvertToInt() && block.intValue()>0)entry.put("queryBlock",block.intValue());
+                else entry.put("queryBlock","UNKNOWN");
+                var estimate=access.path("estimatedRowsPerScan");
+                if(estimate.isIntegralNumber() && estimate.canConvertToLong() && estimate.longValue()>=0)entry.put("estimatedRowsPerScan",estimate.longValue());
+                for(String flag:List.of("materialized","temporary","firstMatch"))
+                    if(access.path(flag).isBoolean() && access.path(flag).booleanValue())entry.put(flag,true);
+            }
             String type=access.path("access").asText();
             if(Set.of("system","const","eq_ref","ref","fulltext","ref_or_null","index_merge","unique_subquery",
                     "index_subquery","range","index","ALL").contains(type))entry.put("access",type);
@@ -186,6 +223,7 @@ final class AutomaticReport {
         for(var issue:AutomaticShape.Issue.values())if(issue.name().equals(detail))
             return result.put("explanation",issue.advice());
         return result.put("explanation",switch(source.path("reasonCode").asText()){
+            case "UNATTRIBUTED_COUNTERS"->"无法将计数归属到本次执行，请检查 Performance Schema 历史记录。";
             case "ALREADY_COVERED"->"原计划已用覆盖索引按序取页，不再额外回表。";
             case "COUNTERS_PERMISSION_DENIED"->"无法读取语句计数，保留结果对照但不推荐。";
             case "RESULT_WARNING"->"查询产生警告，已停止本次比较。";

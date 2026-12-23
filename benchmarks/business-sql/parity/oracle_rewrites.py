@@ -12,6 +12,18 @@ from replay_rewrites import COMMIT, digest, signature
 ARCHIVE = "6ceedf9131802e8c9ead51996caf7876217a2db3a83e069321ca8b7d724898c6"
 BINARY = "a07b4750e2b5f9a650b8876f98eaa4787ebd4bfabdc60e520124ec157bc1469c"
 
+REBUILT = "2efbeb651897daae038f73f126c28c5a128c5eb1905b6799b3ea3ecc35891d5d"
+REBUILD_NAME = "archive-c12ae96-go1266"
+BUILDS = {"historical": BINARY, REBUILD_NAME: REBUILT}
+
+
+def require_binary(binary, build):
+    actual = sha(binary)
+    if actual != BUILDS.get(build):
+        raise ValueError("fixed SOAR build mismatch")
+    return actual
+
+
 def compare(left, right):
     if left == right: return "EXACT"
     a, b = signature(left), signature(right)
@@ -28,14 +40,21 @@ def main():
     p.add_argument("--java", default="java")
     p.add_argument("--output", required=True, type=Path)
     args = p.parse_args()
-    if sha(args.archive) != ARCHIVE or sha(args.soar) != BINARY:
+    report = audit(args.archive, args.soar, args.jar, args.java)
+    args.output.write_text(json.dumps(report,ensure_ascii=False,indent=1)+"\n")
+    print(report["counts"])
+
+
+def audit(archive, soar, jar, java, *, build="historical"):
+    binary_hash = require_binary(soar, build)
+    if sha(archive) != ARCHIVE:
         raise ValueError("fixed upstream provenance mismatch")
-    jar_hash = sha(args.jar)
+    jar_hash = sha(jar)
     records = {}
     def observe(i, c, names, status, steps, candidates):
         query = c.sql[0] if len(c.sql)==1 else ";\n".join(s.rstrip().removesuffix(";") for s in c.sql)+";"
         with tempfile.TemporaryDirectory() as work:
-            proc = subprocess.run([str(args.soar.resolve()), "-online-dsn=", "-test-dsn=",
+            proc = subprocess.run([str(soar.resolve()), "-online-dsn=", "-test-dsn=",
                 "-report-type=rewrite", "-rewrite-rules="+",".join(names), "-query", query],
                 cwd=work, capture_output=True, timeout=30, check=False)
         out = proc.stdout.decode().strip()
@@ -50,15 +69,15 @@ def main():
         records[i] = dict(line=c.line, callback=c.function, rules=list(names), inputSha256=digest(c.sql),
             upstreamVsInput=upstream, exitCode=proc.returncode, fixedStdout=out,
             localReason=status, localSteps=steps, candidateSql=candidates, comparison=result)
-    run(args.archive,args.jar,args.java,observe)
+    run(archive,jar,java,observe)
     rows=[records[i] for i in range(90)]
-    if len(records)!=90 or len(set(r["line"] for r in rows))!=90 or sha(args.jar)!=jar_hash:
+    if len(records)!=90 or len(set(r["line"] for r in rows))!=90 or sha(jar)!=jar_hash:
         raise ValueError("incomplete replay or build changed")
     counts=dict(sorted(Counter(r["comparison"] for r in rows).items()))
-    args.output.write_text(json.dumps(dict(commit=COMMIT, archiveSha256=ARCHIVE,soarBinarySha256=BINARY,
+    return dict(commit=COMMIT, archiveSha256=ARCHIVE, soarBinarySha256=binary_hash,
         jarSha256=jar_hash, mode="offline; isolated cwd; explicit per-fixture rules; no fixture metadata",
-        counts=counts,fixtures=rows),ensure_ascii=False,indent=1)+"\n")
-    print(counts)
+        counts=counts, fixtures=rows)
+
 
 if __name__=="__main__":
     main()

@@ -4,13 +4,12 @@ import json
 import subprocess
 import tempfile
 from pathlib import Path
-from oracle_rewrites import BINARY, COMMIT, compare, sha
+from oracle_rewrites import COMMIT, compare, require_binary, sha
 from replay_workload_rewrites import run_cases
 from replay_rewrites import Case
 
-def audit(binary, jar, java, joins=False):
-    if sha(binary) != BINARY:
-        raise ValueError("wrong pinned SOAR")
+def audit(binary, jar, java, joins=False, *, soar_build="historical"):
+    binary_hash = require_binary(binary, soar_build)
     build = sha(jar)
     name, count = ("or-join", 20) if joins else ("or-write", 26)
     lines = (Path(__file__).parent / f"direct/{name}-cases.txt").read_text().splitlines()
@@ -47,7 +46,7 @@ def audit(binary, jar, java, joins=False):
     run_cases(cases, jar, java, observe, extra_consent={'or2in'})
     if sha(jar) != build or len(rows) != len(cases):
         raise ValueError("mixed or incomplete replay")
-    return dict(commit=COMMIT, soarSha256=BINARY, jarSha256=build, executed=False,
+    return dict(commit=COMMIT, soarSha256=binary_hash, jarSha256=build, executed=False,
                 matched=sum(r["matched"] for r in rows), rows=rows)
 
 def check_join_effects(report):

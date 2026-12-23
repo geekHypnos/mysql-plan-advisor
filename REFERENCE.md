@@ -34,6 +34,24 @@
 
 程序分别尝试 DATE 半开区间、同列 OR 转 IN、两者组合。读取 optimization.decision：RECOMMENDED 才有唯一 winner；TIE、NO_GAIN、INCONCLUSIVE、RESULT_MISMATCH、NO_ELIGIBLE_CANDIDATE 均不指定赢家。批量报告不展示 SQL 正文；按同条私有报告内 _private.candidatePaths[winner] 对 **_private 对象** 解析 JSON Pointer。旧形态单条报告直接含 SQL；下列新形态只把原文和完整候选写入 --save-json 指定的私有新文件。不要公开上传这些原始报告。
 
+<a id="automatic-shapes"></a>
+### v0.6.2 开发版：SOAR 重点改写的单库实测
+
+在本节开头两个在线命令的 `--auto-optimize` 后加 `--auto-shape joinKeys`、`--auto-shape semiKeys` 或 `--auto-shape groupFilter`，每次只选一种。保留隔离只读声明；不与双库、回放混用。批量使用有实值和独立授权的样本，`--top` 为 1–10。示例（每条单独保存）：
+
+```sql
+SELECT x.id FROM t x JOIN u y ON x.id=y.id WHERE x.id=1 OR x.id=2;
+SELECT id FROM t WHERE id IN (SELECT id FROM u WHERE id=1);
+SELECT state,COUNT(*) FROM Drivers WHERE col=1 OR col1=2
+GROUP BY state HAVING state IN ('GA','TX') ORDER BY state;
+```
+
+- `joinKeys` / `OR_EQ_TO_IN`：两到三张显式别名内连接表，直接列投影；仅改 WHERE 的一个完整同列等值 OR，不改 ON。连接键整数类型、符号一致。
+- `semiKeys` / `POSITIVE_IN_SEMIJOIN`：只接受整个 WHERE 为正向单键 IN，子查询限单表、直接整数键和受限过滤；拒绝相关引用和 NOT IN。不对外层做 DISTINCT。
+- `groupFilter` / `GROUP_KEY_IN_PUSH`：单表直接键、COUNT(*)，VARCHAR(1–64) 且 utf8mb4_0900_bin；仅简单 ASCII 字符串。旧 WHERE 为空、单个整数等值或两个等值的 OR。只允许无排序或完整键升序，无 LIMIT。
+
+在 `optimization.baseline` 和 `optimization.candidates[0]` 下对照 `accessPlan`、`rowsExaminedMedian` 和 `serverMsMedian`。计划块编号仅属于各自计划，不能按序号配对。估算行数不是实际检查行。预热一对，正式八对；结果相同且非空、至少六次获胜、中位耗时至少减少 1 ms 且 10%、检查行中位数不增加才可推荐。没有候选时看 `verification.detailCode` 或 `optimization.skips`，计量不足时看各轮原因。单条私有报告读取 `_private.candidateSql[0]`，批量在对应 `items[]` 下读取。请使用新文件。
+
 <a id="dual-index"></a>
 ### v0.6.1：只读双库对照 / Read-only index comparison
 

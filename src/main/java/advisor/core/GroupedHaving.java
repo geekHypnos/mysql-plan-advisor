@@ -43,7 +43,7 @@ final class GroupedHaving {
                 typed.stream().allMatch(StringValue.class::isInstance)))throw unsupported();
         return values;
     }
-    private static boolean exactText(String type,MetadataReader.TextDomain text){
+    static boolean exactText(String type,MetadataReader.TextDomain text){
         return Set.of("binary","varbinary").contains(type) || Set.of("char","varchar").contains(type) && text!=null &&
                 "utf8mb4".equalsIgnoreCase(text.charset()) && "utf8mb4_0900_bin".equalsIgnoreCase(text.collation());
     }

@@ -12,7 +12,7 @@ import net.sf.jsqlparser.statement.select.*;
 /** Preserve row multiplicity and three-valued membership in a top-level WHERE conjunct. */
 final class MembershipJoin {
     private record JoinKey(Column outer,Column inner){}
-    private record Scope(Table table,Set<String> required){
+    record Scope(Table table,Set<String> required){
         Scope(Table t){this(t,new TreeSet<>(String.CASE_INSENSITIVE_ORDER));}
         String owner(){return SelectGuard.id(QueryScope.visibleName(table));}
         String reference(Column col){
@@ -303,7 +303,7 @@ final class MembershipJoin {
     private static boolean qualified(Column c,Scope scope){
         return c.getTable()!=null && scope.owner().equals(c.getTable().getFullyQualifiedName());
     }
-    private static String groupedKeys(Table table,String owner,String key,String extra,String filter){
+    static String groupedKeys(Table table,String owner,String key,String extra,String filter){
         return "(SELECT "+key+extra+" FROM "+table+(filter==null?"":" WHERE "+filter)+" GROUP BY "+key+") AS "+owner;
     }
     private static String where(List<String> filters){
@@ -316,7 +316,7 @@ final class MembershipJoin {
     private static Expression child(Expression e){
         return e instanceof ParenthesedExpressionList<?> l && l.size()==1 && l.getFirst() instanceof Expression inner?inner:null;
     }
-    private static void conjuncts(Expression e,List<Expression> out){
+    static void conjuncts(Expression e,List<Expression> out){
         if(e==null)throw unsupported();
         if(e instanceof AndExpression a){conjuncts(a.getLeftExpression(),out);conjuncts(a.getRightExpression(),out);}
         else if(child(e)!=null)conjuncts(child(e),out);
@@ -328,7 +328,7 @@ final class MembershipJoin {
         if(child(e)!=null)return "("+originalWhere(child(e),target,raw)+")";
         return SelectGuard.expr(e);
     }
-    private static String filter(Expression e,Scope scope){
+    static String filter(Expression e,Scope scope){
         if(child(e)!=null)return "("+filter(child(e),scope)+")";
         if(e instanceof AndExpression || e instanceof OrExpression){
             var b=(BinaryExpression)e;

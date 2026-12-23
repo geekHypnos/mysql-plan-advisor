@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 import subprocess
 import tempfile
-from oracle_rewrites import COMMIT, BINARY, sha
+from oracle_rewrites import COMMIT, BUILDS, require_binary, sha
 
 DIRECT = Path(__file__).resolve().parent / "direct"
 PINS = {
@@ -25,10 +25,10 @@ def references():
     return rows
 
 
-def verify_recorded(preview, live, build, version):
+def verify_recorded(preview, live, build, version, *, soar_build="historical"):
     """Check reference semantics separately from the ordinary metadata-backed rewrite."""
     if (preview["jarSha256"] != build or live["jarSha256"] != build or live["mysql"] != version
-            or preview["formatterSha256"] != BINARY or preview["references"] != PINS
+            or soar_build not in BUILDS or preview["formatterSha256"] != BUILDS[soar_build] or preview["references"] != PINS
             or preview["commit"] != COMMIT or preview["executed"] is not False):
         raise ValueError("wrong subquery evidence")
     outcomes = {"equal": [], "different": [], "1052": [], "1054": []}
@@ -70,9 +70,8 @@ def verify_recorded(preview, live, build, version):
     return outcomes
 
 
-def audit(binary, jar, java):
-    if sha(binary) != BINARY:
-        raise ValueError("wrong formatter")
+def audit(binary, jar, java, *, soar_build="historical"):
+    binary_hash = require_binary(binary, soar_build)
     build = sha(jar)
     refs = references()
     classes = [dict(checksum=format(i,"016X"), attribute="fingerprint",fingerprint="synthetic",query_count=1,
@@ -112,7 +111,7 @@ def audit(binary, jar, java):
             output.append(dict(line=i,changed=bool(texts),fixed=ref["fixed"],local=texts,step=step))
     if sha(jar) != build:
         raise ValueError("mixed build")
-    return dict(commit=COMMIT,jarSha256=build,formatterSha256=BINARY,references=PINS,executed=False,cases=output)
+    return dict(commit=COMMIT,jarSha256=build,formatterSha256=binary_hash,references=PINS,executed=False,cases=output)
 
 
 if __name__ == '__main__':

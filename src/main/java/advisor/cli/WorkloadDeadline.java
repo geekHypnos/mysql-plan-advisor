@@ -10,7 +10,7 @@ import java.util.concurrent.atomic.*;
 final class WorkloadDeadline {
     interface Action<T>{T apply(Connection c)throws Exception;}
     interface PairAction<T>{T apply(Connection a,Connection b)throws Exception;}
-    private boolean paired;
+    private boolean paired,expanded;
     private final long end;
     private volatile boolean expired;
     private final AtomicReference<Connection> owned=new AtomicReference<>();
@@ -74,6 +74,12 @@ final class WorkloadDeadline {
                 Class<?> iface=stmt instanceof PreparedStatement?PreparedStatement.class:Statement.class;
                 return Proxy.newProxyInstance(iface.getClassLoader(),new Class<?>[]{iface},(proxy,method,args)->{
                     active=stmt;check(); // publish before admission; cancellation never waits for this driver's return
+                    if(expanded && method.getName().startsWith("execute")){
+                        long seconds=TimeUnit.NANOSECONDS.toSeconds(end-System.nanoTime());
+                        if(seconds<1)throw timeout();
+                        stmt.setQueryTimeout((int)Math.min(5,seconds));
+                        check();
+                    }
                     if(paired && method.getName().startsWith("execute")){
                         int seconds=stmt.getQueryTimeout();
                         if(seconds==0 || seconds>5)stmt.setQueryTimeout(5);
@@ -99,7 +105,10 @@ final class WorkloadDeadline {
         return run(end,factory,action,null);
     }
     static <T>T run(long end,VerificationConnectionFactory factory,Action<T> action,Budget budget)throws Exception{
-        var gate=new WorkloadDeadline(end,budget);gate.check();
+        return run(end,factory,action,budget,false);
+    }
+    static <T>T run(long end,VerificationConnectionFactory factory,Action<T> action,Budget budget,boolean expanded)throws Exception{
+        var gate=new WorkloadDeadline(end,budget);gate.expanded=expanded;gate.check();
         var job=new FutureTask<T>(()->{
             gate.check();Connection c=factory.open();gate.owned.set(c);
             try{gate.check();return action.apply(gate.gated(c));}

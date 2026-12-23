@@ -74,6 +74,18 @@ No. The table uses the [pinned SOAR comparison](benchmarks/business-sql/acceptan
 
 The 82 statement families are counted separately. Of the other 188 items, 183 have workload entry points. Audit support does not imply safe execution or identical recommendations. In the historical 64 index scenarios per version, physical advice matched in 38, differed in 24 and was not comparable in two upstream errors.
 
+## v0.6.2 development: test three SOAR rewrites against MySQL
+
+Add one `--auto-shape` to the single-query comparison above or to `workload --mode compare`:
+
+|Shape|SOAR rule|What changes|
+|---|---|---|
+|`joinKeys`|or2in|Merge equalities on the same column in an inner join's WHERE into IN.|
+|`semiKeys`|sub2join|Filter and deduplicate inner keys before joining, preserving outer duplicates.|
+|`groupFilter`|having|Push exact text key membership below grouping, preserving WHERE precedence and ascending key order.|
+
+Use an isolated read-only database. The limit is 10 templates, one candidate per template. Empty results or incomplete measurements cannot win. Public reports omit SQL. Use `--save-json` for a new private file, or `--include-sql --private-report` for workload. See [examples and limits](REFERENCE.md#automatic-shapes). These restricted paths do not imply every SOAR rewrite is safe to execute.
+
 ## v0.6.1: Did the extra index help this query?
 
 [Local acceptance and coverage](benchmarks/business-sql/acceptance/2026-12-22-readonly-index-compare/README.md)

@@ -1,0 +1,4943 @@
+{
+  "jarSha256": "9265eaaabab15f98ea083efc90316e80e801b143235f44dbe9305ed4853219db",
+  "javaSourceSha256": "991ac83bc7a335e6de8cc876b3fc5a640e7d2826879f3eb4e382d3402342618e",
+  "baseline": "da908a8c3de2ca7e4914f1d70da70a39137a27376585f02b2852563ebee6cbc8",
+  "fixture": "4e6d308c183601275c07477eba5c62686e26da498ccfb8c7cea5afe268a143cb",
+  "soar": "c12ae96ca63adac5eda38ca07b6d0fdf33a8552b",
+  "cases": {
+    "go218": {
+      "rule": "having",
+      "group": "upstream",
+      "preview": "STANDARD_EQUAL",
+      "template": "go218"
+    },
+    "go222": {
+      "rule": "having",
+      "group": "upstream",
+      "preview": "STANDARD_EQUAL",
+      "template": "go222"
+    },
+    "go226": {
+      "rule": "having",
+      "group": "upstream",
+      "preview": "STANDARD_EQUAL",
+      "template": "go226"
+    },
+    "go508": {
+      "rule": "sub2join",
+      "group": "upstream",
+      "preview": "STANDARD_EQUAL",
+      "template": "go508"
+    },
+    "go513": {
+      "rule": "sub2join",
+      "group": "upstream",
+      "preview": "STANDARD_EQUAL",
+      "template": "go513"
+    },
+    "go518": {
+      "rule": "sub2join",
+      "group": "upstream",
+      "preview": "UNCHANGED",
+      "template": "go518"
+    },
+    "go720": {
+      "rule": "or2in",
+      "group": "upstream",
+      "preview": "STANDARD_EQUAL",
+      "template": "go720"
+    },
+    "go725": {
+      "rule": "or2in",
+      "group": "upstream",
+      "preview": "UNCHANGED",
+      "template": "go725"
+    },
+    "go730": {
+      "rule": "or2in",
+      "group": "upstream",
+      "preview": "UNCHANGED",
+      "template": "go730"
+    },
+    "go734": {
+      "rule": "or2in",
+      "group": "upstream",
+      "preview": "STANDARD_EQUAL",
+      "template": "go734"
+    },
+    "go738": {
+      "rule": "or2in",
+      "group": "upstream",
+      "preview": "STANDARD_EQUAL",
+      "template": "go738"
+    },
+    "go742": {
+      "rule": "or2in",
+      "group": "upstream",
+      "preview": "STANDARD_EQUAL",
+      "template": "go742"
+    },
+    "go746": {
+      "rule": "or2in",
+      "group": "upstream",
+      "preview": "STANDARD_EQUAL",
+      "template": "go746"
+    },
+    "join1": {
+      "rule": "or2in",
+      "group": "history",
+      "preview": "STANDARD_EQUAL",
+      "template": "two-key-or"
+    },
+    "join2": {
+      "rule": "or2in",
+      "group": "history",
+      "preview": "UNCHANGED",
+      "template": "join2"
+    },
+    "join3": {
+      "rule": "or2in",
+      "group": "history",
+      "preview": "UNCHANGED",
+      "template": "join3"
+    },
+    "join4": {
+      "rule": "or2in",
+      "group": "history",
+      "preview": "STANDARD_EQUAL",
+      "template": "join4"
+    },
+    "join5": {
+      "rule": "or2in",
+      "group": "history",
+      "preview": "STANDARD_EQUAL",
+      "template": "join5"
+    },
+    "join6": {
+      "rule": "or2in",
+      "group": "history",
+      "preview": "STANDARD_EQUAL",
+      "template": "join6"
+    },
+    "join7": {
+      "rule": "or2in",
+      "group": "history",
+      "preview": "STANDARD_EQUAL",
+      "template": "join7"
+    },
+    "join8": {
+      "rule": "or2in",
+      "group": "history",
+      "preview": "STANDARD_EQUAL",
+      "template": "join8"
+    },
+    "join9": {
+      "rule": "or2in",
+      "group": "history",
+      "preview": "UNCHANGED",
+      "template": "join9"
+    },
+    "join10": {
+      "rule": "or2in",
+      "group": "history",
+      "preview": "STANDARD_EQUAL",
+      "template": "join10"
+    },
+    "join11": {
+      "rule": "or2in",
+      "group": "history",
+      "preview": "STANDARD_EQUAL",
+      "template": "join11"
+    },
+    "join12": {
+      "rule": "or2in",
+      "group": "history",
+      "preview": "STANDARD_EQUAL",
+      "template": "two-key-or"
+    },
+    "join13": {
+      "rule": "or2in",
+      "group": "history",
+      "preview": "STANDARD_EQUAL",
+      "template": "join13"
+    },
+    "join14": {
+      "rule": "or2in",
+      "group": "history",
+      "preview": "STANDARD_EQUAL",
+      "template": "join14"
+    },
+    "join15": {
+      "rule": "or2in",
+      "group": "history",
+      "preview": "STANDARD_EQUAL",
+      "template": "join15"
+    },
+    "join16": {
+      "rule": "or2in",
+      "group": "history",
+      "preview": "STANDARD_EQUAL",
+      "template": "join16"
+    },
+    "join17": {
+      "rule": "or2in",
+      "group": "history",
+      "preview": "UNCHANGED",
+      "template": "join17"
+    },
+    "join18": {
+      "rule": "or2in",
+      "group": "history",
+      "preview": "STANDARD_EQUAL",
+      "template": "join18"
+    },
+    "join19": {
+      "rule": "or2in",
+      "group": "history",
+      "preview": "STANDARD_EQUAL",
+      "template": "join19"
+    },
+    "join20": {
+      "rule": "or2in",
+      "group": "history",
+      "preview": "STANDARD_EQUAL",
+      "template": "join20"
+    },
+    "semi1": {
+      "rule": "sub2join",
+      "group": "history",
+      "preview": "STANDARD_EQUAL",
+      "template": "semi1"
+    },
+    "semi2": {
+      "rule": "sub2join",
+      "group": "history",
+      "preview": "STANDARD_EQUAL",
+      "template": "semi2"
+    },
+    "semi3": {
+      "rule": "sub2join",
+      "group": "history",
+      "preview": "STANDARD_EQUAL",
+      "template": "semi3"
+    },
+    "semi4": {
+      "rule": "sub2join",
+      "group": "history",
+      "preview": "STANDARD_EQUAL",
+      "template": "semi4"
+    },
+    "semi5": {
+      "rule": "sub2join",
+      "group": "history",
+      "preview": "STANDARD_EQUAL",
+      "template": "semi5"
+    },
+    "semi6": {
+      "rule": "sub2join",
+      "group": "history",
+      "preview": "STANDARD_EQUAL",
+      "template": "semi6"
+    },
+    "semi7": {
+      "rule": "sub2join",
+      "group": "history",
+      "preview": "STANDARD_EQUAL",
+      "template": "semi7"
+    },
+    "semi8": {
+      "rule": "sub2join",
+      "group": "history",
+      "preview": "STANDARD_EQUAL",
+      "template": "semi8"
+    },
+    "semi9": {
+      "rule": "sub2join",
+      "group": "history",
+      "preview": "STANDARD_EQUAL",
+      "template": "semi9"
+    },
+    "semi10": {
+      "rule": "sub2join",
+      "group": "history",
+      "preview": "STANDARD_EQUAL",
+      "template": "semi10"
+    },
+    "semi11": {
+      "rule": "sub2join",
+      "group": "history",
+      "preview": "STANDARD_EQUAL",
+      "template": "semi11"
+    },
+    "semi12": {
+      "rule": "sub2join",
+      "group": "history",
+      "preview": "STANDARD_EQUAL",
+      "template": "semi12"
+    },
+    "semi13": {
+      "rule": "sub2join",
+      "group": "history",
+      "preview": "STANDARD_EQUAL",
+      "template": "semi13"
+    },
+    "semi14": {
+      "rule": "sub2join",
+      "group": "history",
+      "preview": "STANDARD_EQUAL",
+      "template": "semi14"
+    },
+    "semi15": {
+      "rule": "sub2join",
+      "group": "history",
+      "preview": "STANDARD_EQUAL",
+      "template": "semi15"
+    },
+    "semi16": {
+      "rule": "sub2join",
+      "group": "history",
+      "preview": "UNCHANGED",
+      "template": "semi16"
+    },
+    "semi17": {
+      "rule": "sub2join",
+      "group": "history",
+      "preview": "STANDARD_EQUAL",
+      "template": "semi17"
+    },
+    "semi18": {
+      "rule": "sub2join",
+      "group": "history",
+      "preview": "STANDARD_EQUAL",
+      "template": "semi18"
+    },
+    "semi19": {
+      "rule": "sub2join",
+      "group": "history",
+      "preview": "STANDARD_EQUAL",
+      "template": "semi19"
+    },
+    "semi20": {
+      "rule": "sub2join",
+      "group": "history",
+      "preview": "STANDARD_EQUAL",
+      "template": "semi20"
+    },
+    "semi21": {
+      "rule": "sub2join",
+      "group": "history",
+      "preview": "STANDARD_EQUAL",
+      "template": "semi21"
+    },
+    "semi22": {
+      "rule": "sub2join",
+      "group": "history",
+      "preview": "STANDARD_EQUAL",
+      "template": "semi22"
+    },
+    "semi23": {
+      "rule": "sub2join",
+      "group": "history",
+      "preview": "STANDARD_EQUAL",
+      "template": "semi23"
+    },
+    "semi24": {
+      "rule": "sub2join",
+      "group": "history",
+      "preview": "STANDARD_EQUAL",
+      "template": "semi24"
+    },
+    "semi25": {
+      "rule": "sub2join",
+      "group": "history",
+      "preview": "STANDARD_EQUAL",
+      "template": "semi25"
+    },
+    "joinAnd": {
+      "rule": "or2in",
+      "group": "synthetic",
+      "preview": "NOT_APPLICABLE",
+      "template": "joinAnd"
+    },
+    "joinChain": {
+      "rule": "or2in",
+      "group": "synthetic",
+      "preview": "NOT_APPLICABLE",
+      "template": "joinChain"
+    },
+    "semiAnd": {
+      "rule": "sub2join",
+      "group": "synthetic",
+      "preview": "NOT_APPLICABLE",
+      "template": "semiAnd"
+    },
+    "groupBag": {
+      "rule": "having",
+      "group": "synthetic",
+      "preview": "NOT_APPLICABLE",
+      "template": "groupBag"
+    },
+    "desc": {
+      "rule": "having",
+      "group": "synthetic",
+      "preview": "NOT_APPLICABLE",
+      "template": "desc"
+    },
+    "ordinal": {
+      "rule": "having",
+      "group": "synthetic",
+      "preview": "NOT_APPLICABLE",
+      "template": "ordinal"
+    },
+    "limit": {
+      "rule": "having",
+      "group": "synthetic",
+      "preview": "NOT_APPLICABLE",
+      "template": "limit"
+    },
+    "rollup": {
+      "rule": "having",
+      "group": "synthetic",
+      "preview": "NOT_APPLICABLE",
+      "template": "rollup"
+    },
+    "notIn": {
+      "rule": "having",
+      "group": "synthetic",
+      "preview": "NOT_APPLICABLE",
+      "template": "notIn"
+    },
+    "expression": {
+      "rule": "having",
+      "group": "synthetic",
+      "preview": "NOT_APPLICABLE",
+      "template": "expression"
+    },
+    "semiOuter": {
+      "rule": "sub2join",
+      "group": "synthetic",
+      "preview": "NOT_APPLICABLE",
+      "template": "semiOuter"
+    }
+  },
+  "versions": {
+    "8.0.20": {
+      "summary": {
+        "or2in": {
+          "newStructures": 4,
+          "upstream": {
+            "total": 7,
+            "old": 0,
+            "untested": 7,
+            "rejected": 0,
+            "measured": 0,
+            "added": 0,
+            "nonempty": 0,
+            "recommended": 0,
+            "regressed": 0
+          },
+          "history": {
+            "total": 20,
+            "old": 0,
+            "untested": 12,
+            "rejected": 5,
+            "measured": 3,
+            "added": 3,
+            "nonempty": 3,
+            "recommended": 0,
+            "regressed": 0
+          },
+          "synthetic": {
+            "total": 2,
+            "old": 0,
+            "untested": 0,
+            "rejected": 0,
+            "measured": 2,
+            "added": 2,
+            "nonempty": 2,
+            "recommended": 0,
+            "regressed": 0
+          }
+        },
+        "sub2join": {
+          "newStructures": 4,
+          "upstream": {
+            "total": 3,
+            "old": 0,
+            "untested": 3,
+            "rejected": 0,
+            "measured": 0,
+            "added": 0,
+            "nonempty": 0,
+            "recommended": 0,
+            "regressed": 0
+          },
+          "history": {
+            "total": 25,
+            "old": 0,
+            "untested": 17,
+            "rejected": 6,
+            "measured": 2,
+            "added": 2,
+            "nonempty": 1,
+            "recommended": 0,
+            "regressed": 0
+          },
+          "synthetic": {
+            "total": 2,
+            "old": 0,
+            "untested": 0,
+            "rejected": 0,
+            "measured": 2,
+            "added": 2,
+            "nonempty": 2,
+            "recommended": 0,
+            "regressed": 1
+          }
+        },
+        "having": {
+          "newStructures": 4,
+          "upstream": {
+            "total": 3,
+            "old": 0,
+            "untested": 0,
+            "rejected": 0,
+            "measured": 3,
+            "added": 3,
+            "nonempty": 3,
+            "recommended": 0,
+            "regressed": 0
+          },
+          "history": {
+            "total": 0,
+            "old": 0,
+            "untested": 0,
+            "rejected": 0,
+            "measured": 0,
+            "added": 0,
+            "nonempty": 0,
+            "recommended": 0,
+            "regressed": 0
+          },
+          "synthetic": {
+            "total": 7,
+            "old": 0,
+            "untested": 0,
+            "rejected": 6,
+            "measured": 1,
+            "added": 1,
+            "nonempty": 1,
+            "recommended": 1,
+            "regressed": 0
+          }
+        }
+      },
+      "observed": {
+        "join1": {
+          "old": false,
+          "measured": true,
+          "empty": false,
+          "workload": {
+            "reason": "BELOW_TIME_THRESHOLD",
+            "plans": [
+              [
+                {
+                  "access": "ALL",
+                  "index": "NONE",
+                  "materialized": false
+                },
+                {
+                  "access": "eq_ref",
+                  "index": "SELECTED",
+                  "materialized": false
+                }
+              ],
+              [
+                {
+                  "access": "index",
+                  "index": "SELECTED",
+                  "materialized": false
+                },
+                {
+                  "access": "ALL",
+                  "index": "NONE",
+                  "materialized": false
+                }
+              ]
+            ],
+            "serverMs": [
+              1.592352,
+              1.401942
+            ],
+            "rowsExamined": [
+              7.0,
+              7.0
+            ],
+            "wins": 7,
+            "recommended": false,
+            "regression": false,
+            "moreRows": false
+          },
+          "compare": {
+            "reason": "TOO_FEW_PAIRED_WINS",
+            "plans": [
+              [
+                {
+                  "access": "ALL",
+                  "index": "NONE",
+                  "materialized": false
+                },
+                {
+                  "access": "eq_ref",
+                  "index": "SELECTED",
+                  "materialized": false
+                }
+              ],
+              [
+                {
+                  "access": "ALL",
+                  "index": "NONE",
+                  "materialized": false
+                },
+                {
+                  "access": "eq_ref",
+                  "index": "SELECTED",
+                  "materialized": false
+                }
+              ]
+            ],
+            "serverMs": [
+              1.1719784999999998,
+              1.2160229999999999
+            ],
+            "rowsExamined": [
+              7.0,
+              7.0
+            ],
+            "wins": 4,
+            "recommended": false,
+            "regression": false,
+            "moreRows": false
+          },
+          "tested": true
+        },
+        "join2": {
+          "old": false,
+          "measured": false,
+          "reason": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "tested": true
+        },
+        "join3": {
+          "old": false,
+          "measured": false,
+          "reason": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "tested": true
+        },
+        "join8": {
+          "old": false,
+          "measured": false,
+          "reason": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "tested": true
+        },
+        "join10": {
+          "old": false,
+          "measured": false,
+          "reason": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "tested": true
+        },
+        "join11": {
+          "old": false,
+          "measured": false,
+          "reason": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "tested": true
+        },
+        "join12": {
+          "old": false,
+          "measured": true,
+          "empty": false,
+          "workload": {
+            "reason": "TOO_FEW_PAIRED_WINS",
+            "plans": [
+              [
+                {
+                  "access": "ALL",
+                  "index": "NONE",
+                  "materialized": false
+                },
+                {
+                  "access": "eq_ref",
+                  "index": "SELECTED",
+                  "materialized": false
+                }
+              ],
+              [
+                {
+                  "access": "ALL",
+                  "index": "NONE",
+                  "materialized": false
+                },
+                {
+                  "access": "eq_ref",
+                  "index": "SELECTED",
+                  "materialized": false
+                }
+              ]
+            ],
+            "serverMs": [
+              1.6155815,
+              1.3499780000000001
+            ],
+            "rowsExamined": [
+              7.0,
+              7.0
+            ],
+            "wins": 4,
+            "recommended": false,
+            "regression": false,
+            "moreRows": false
+          },
+          "compare": {
+            "reason": "TOO_FEW_PAIRED_WINS",
+            "plans": [
+              [
+                {
+                  "access": "ALL",
+                  "index": "NONE",
+                  "materialized": false
+                },
+                {
+                  "access": "eq_ref",
+                  "index": "SELECTED",
+                  "materialized": false
+                }
+              ],
+              [
+                {
+                  "access": "ALL",
+                  "index": "NONE",
+                  "materialized": false
+                },
+                {
+                  "access": "eq_ref",
+                  "index": "SELECTED",
+                  "materialized": false
+                }
+              ]
+            ],
+            "serverMs": [
+              1.2106455,
+              1.1814355
+            ],
+            "rowsExamined": [
+              7.0,
+              7.0
+            ],
+            "wins": 5,
+            "recommended": false,
+            "regression": false,
+            "moreRows": false
+          },
+          "tested": true
+        },
+        "join14": {
+          "old": false,
+          "measured": true,
+          "empty": false,
+          "workload": {
+            "reason": "MORE_ROWS_EXAMINED",
+            "plans": [
+              [
+                {
+                  "access": "const",
+                  "index": "SELECTED",
+                  "materialized": false
+                },
+                {
+                  "access": "ALL",
+                  "index": "NONE",
+                  "materialized": false
+                }
+              ],
+              [
+                {
+                  "access": "range",
+                  "index": "SELECTED",
+                  "materialized": false
+                },
+                {
+                  "access": "ALL",
+                  "index": "NONE",
+                  "materialized": false
+                }
+              ]
+            ],
+            "serverMs": [
+              1.5018615,
+              1.2057985
+            ],
+            "rowsExamined": [
+              4.0,
+              5.0
+            ],
+            "wins": 5,
+            "recommended": false,
+            "regression": false,
+            "moreRows": true
+          },
+          "compare": {
+            "reason": "MORE_ROWS_EXAMINED",
+            "plans": [
+              [
+                {
+                  "access": "const",
+                  "index": "SELECTED",
+                  "materialized": false
+                },
+                {
+                  "access": "ALL",
+                  "index": "NONE",
+                  "materialized": false
+                }
+              ],
+              [
+                {
+                  "access": "range",
+                  "index": "SELECTED",
+                  "materialized": false
+                },
+                {
+                  "access": "ALL",
+                  "index": "NONE",
+                  "materialized": false
+                }
+              ]
+            ],
+            "serverMs": [
+              1.2030385,
+              1.6818
+            ],
+            "rowsExamined": [
+              4.0,
+              5.0
+            ],
+            "wins": 1,
+            "recommended": false,
+            "regression": false,
+            "moreRows": true
+          },
+          "tested": true
+        },
+        "joinAnd": {
+          "old": false,
+          "measured": true,
+          "empty": false,
+          "workload": {
+            "reason": "TOO_FEW_PAIRED_WINS",
+            "plans": [
+              [
+                {
+                  "access": "ALL",
+                  "index": "NONE",
+                  "materialized": false
+                },
+                {
+                  "access": "eq_ref",
+                  "index": "SELECTED",
+                  "materialized": false
+                }
+              ],
+              [
+                {
+                  "access": "ALL",
+                  "index": "NONE",
+                  "materialized": false
+                },
+                {
+                  "access": "eq_ref",
+                  "index": "SELECTED",
+                  "materialized": false
+                }
+              ]
+            ],
+            "serverMs": [
+              1.7741924999999998,
+              1.4388965
+            ],
+            "rowsExamined": [
+              14.0,
+              14.0
+            ],
+            "wins": 3,
+            "recommended": false,
+            "regression": false,
+            "moreRows": false
+          },
+          "compare": {
+            "reason": "TOO_FEW_PAIRED_WINS",
+            "plans": [
+              [
+                {
+                  "access": "ALL",
+                  "index": "NONE",
+                  "materialized": false
+                },
+                {
+                  "access": "eq_ref",
+                  "index": "SELECTED",
+                  "materialized": false
+                }
+              ],
+              [
+                {
+                  "access": "ALL",
+                  "index": "NONE",
+                  "materialized": false
+                },
+                {
+                  "access": "eq_ref",
+                  "index": "SELECTED",
+                  "materialized": false
+                }
+              ]
+            ],
+            "serverMs": [
+              1.5195165,
+              1.3138155
+            ],
+            "rowsExamined": [
+              14.0,
+              14.0
+            ],
+            "wins": 5,
+            "recommended": false,
+            "regression": false,
+            "moreRows": false
+          },
+          "tested": true
+        },
+        "joinChain": {
+          "old": false,
+          "measured": true,
+          "empty": false,
+          "workload": {
+            "reason": "TOO_FEW_PAIRED_WINS",
+            "plans": [
+              [
+                {
+                  "access": "ALL",
+                  "index": "NONE",
+                  "materialized": false
+                },
+                {
+                  "access": "range",
+                  "index": "SELECTED",
+                  "materialized": false
+                },
+                {
+                  "access": "eq_ref",
+                  "index": "SELECTED",
+                  "materialized": false
+                }
+              ],
+              [
+                {
+                  "access": "ALL",
+                  "index": "NONE",
+                  "materialized": false
+                },
+                {
+                  "access": "range",
+                  "index": "SELECTED",
+                  "materialized": false
+                },
+                {
+                  "access": "eq_ref",
+                  "index": "SELECTED",
+                  "materialized": false
+                }
+              ]
+            ],
+            "serverMs": [
+              1.548278,
+              1.890761
+            ],
+            "rowsExamined": [
+              16.0,
+              16.0
+            ],
+            "wins": 3,
+            "recommended": false,
+            "regression": false,
+            "moreRows": false
+          },
+          "compare": {
+            "reason": "TOO_FEW_PAIRED_WINS",
+            "plans": [
+              [
+                {
+                  "access": "ALL",
+                  "index": "NONE",
+                  "materialized": false
+                },
+                {
+                  "access": "range",
+                  "index": "SELECTED",
+                  "materialized": false
+                },
+                {
+                  "access": "eq_ref",
+                  "index": "SELECTED",
+                  "materialized": false
+                }
+              ],
+              [
+                {
+                  "access": "ALL",
+                  "index": "NONE",
+                  "materialized": false
+                },
+                {
+                  "access": "range",
+                  "index": "SELECTED",
+                  "materialized": false
+                },
+                {
+                  "access": "eq_ref",
+                  "index": "SELECTED",
+                  "materialized": false
+                }
+              ]
+            ],
+            "serverMs": [
+              1.886205,
+              1.978316
+            ],
+            "rowsExamined": [
+              16.0,
+              16.0
+            ],
+            "wins": 3,
+            "recommended": false,
+            "regression": false,
+            "moreRows": false
+          },
+          "tested": true
+        },
+        "semi3": {
+          "old": false,
+          "measured": false,
+          "reason": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "tested": true
+        },
+        "semi6": {
+          "old": false,
+          "measured": true,
+          "empty": true,
+          "workload": {
+            "reason": "EMPTY_RESULT",
+            "plans": [
+              [
+                {
+                  "access": "ALL",
+                  "index": "NONE",
+                  "materialized": false
+                },
+                {
+                  "access": "ALL",
+                  "index": "NONE",
+                  "materialized": false
+                }
+              ],
+              [
+                {
+                  "access": "ALL",
+                  "index": "NONE",
+                  "materialized": false
+                },
+                {
+                  "access": "ref",
+                  "index": "SELECTED",
+                  "materialized": true
+                },
+                {
+                  "access": "ALL",
+                  "index": "NONE",
+                  "materialized": true
+                }
+              ]
+            ],
+            "serverMs": [
+              2.0701910000000003,
+              1.9417665
+            ],
+            "rowsExamined": [
+              6.0,
+              3.0
+            ],
+            "wins": 6,
+            "recommended": false,
+            "regression": false,
+            "moreRows": false
+          },
+          "compare": {
+            "reason": "EMPTY_RESULT",
+            "plans": [
+              [
+                {
+                  "access": "ALL",
+                  "index": "NONE",
+                  "materialized": false
+                },
+                {
+                  "access": "ALL",
+                  "index": "NONE",
+                  "materialized": false
+                }
+              ],
+              [
+                {
+                  "access": "ALL",
+                  "index": "NONE",
+                  "materialized": false
+                },
+                {
+                  "access": "ref",
+                  "index": "SELECTED",
+                  "materialized": true
+                },
+                {
+                  "access": "ALL",
+                  "index": "NONE",
+                  "materialized": true
+                }
+              ]
+            ],
+            "serverMs": [
+              1.3515175,
+              1.6430555
+            ],
+            "rowsExamined": [
+              6.0,
+              3.0
+            ],
+            "wins": 2,
+            "recommended": false,
+            "regression": false,
+            "moreRows": false
+          },
+          "tested": true
+        },
+        "semi7": {
+          "old": false,
+          "measured": false,
+          "reason": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "tested": true
+        },
+        "semi9": {
+          "old": false,
+          "measured": false,
+          "reason": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "tested": true
+        },
+        "semi10": {
+          "old": false,
+          "measured": false,
+          "reason": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "tested": true
+        },
+        "semi11": {
+          "old": false,
+          "measured": false,
+          "reason": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "tested": true
+        },
+        "semi15": {
+          "old": false,
+          "measured": false,
+          "reason": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "tested": true
+        },
+        "semi22": {
+          "old": false,
+          "measured": true,
+          "empty": false,
+          "workload": {
+            "reason": "TOO_FEW_PAIRED_WINS",
+            "plans": [
+              [
+                {
+                  "access": "ALL",
+                  "index": "NONE",
+                  "materialized": false
+                },
+                {
+                  "access": "ALL",
+                  "index": "NONE",
+                  "materialized": false
+                }
+              ],
+              [
+                {
+                  "access": "system",
+                  "index": "UNKNOWN",
+                  "materialized": true
+                },
+                {
+                  "access": "ALL",
+                  "index": "NONE",
+                  "materialized": true
+                },
+                {
+                  "access": "ALL",
+                  "index": "NONE",
+                  "materialized": false
+                }
+              ]
+            ],
+            "serverMs": [
+              1.8245909999999999,
+              1.8141325
+            ],
+            "rowsExamined": [
+              6.0,
+              6.0
+            ],
+            "wins": 4,
+            "recommended": false,
+            "regression": false,
+            "moreRows": false
+          },
+          "compare": {
+            "reason": "TOO_FEW_PAIRED_WINS",
+            "plans": [
+              [
+                {
+                  "access": "ALL",
+                  "index": "NONE",
+                  "materialized": false
+                },
+                {
+                  "access": "ALL",
+                  "index": "NONE",
+                  "materialized": false
+                }
+              ],
+              [
+                {
+                  "access": "system",
+                  "index": "UNKNOWN",
+                  "materialized": true
+                },
+                {
+                  "access": "ALL",
+                  "index": "NONE",
+                  "materialized": true
+                },
+                {
+                  "access": "ALL",
+                  "index": "NONE",
+                  "materialized": false
+                }
+              ]
+            ],
+            "serverMs": [
+              0.9830159999999999,
+              1.147901
+            ],
+            "rowsExamined": [
+              6.0,
+              6.0
+            ],
+            "wins": 2,
+            "recommended": false,
+            "regression": false,
+            "moreRows": false
+          },
+          "tested": true
+        },
+        "semiAnd": {
+          "old": false,
+          "measured": true,
+          "empty": false,
+          "workload": {
+            "reason": "TOO_FEW_PAIRED_WINS",
+            "plans": [
+              [
+                {
+                  "access": "ALL",
+                  "index": "NONE",
+                  "materialized": true
+                },
+                {
+                  "access": "ALL",
+                  "index": "NONE",
+                  "materialized": true
+                },
+                {
+                  "access": "eq_ref",
+                  "index": "SELECTED",
+                  "materialized": false
+                }
+              ],
+              [
+                {
+                  "access": "ALL",
+                  "index": "NONE",
+                  "materialized": true
+                },
+                {
+                  "access": "index",
+                  "index": "SELECTED",
+                  "materialized": true
+                },
+                {
+                  "access": "eq_ref",
+                  "index": "SELECTED",
+                  "materialized": false
+                }
+              ]
+            ],
+            "serverMs": [
+              1.735503,
+              1.6539355
+            ],
+            "rowsExamined": [
+              14.0,
+              7.0
+            ],
+            "wins": 4,
+            "recommended": false,
+            "regression": false,
+            "moreRows": false
+          },
+          "compare": {
+            "reason": "TOO_FEW_PAIRED_WINS",
+            "plans": [
+              [
+                {
+                  "access": "ALL",
+                  "index": "NONE",
+                  "materialized": true
+                },
+                {
+                  "access": "ALL",
+                  "index": "NONE",
+                  "materialized": true
+                },
+                {
+                  "access": "eq_ref",
+                  "index": "SELECTED",
+                  "materialized": false
+                }
+              ],
+              [
+                {
+                  "access": "ALL",
+                  "index": "NONE",
+                  "materialized": true
+                },
+                {
+                  "access": "index",
+                  "index": "SELECTED",
+                  "materialized": true
+                },
+                {
+                  "access": "eq_ref",
+                  "index": "SELECTED",
+                  "materialized": false
+                }
+              ]
+            ],
+            "serverMs": [
+              1.7904565,
+              2.4529325
+            ],
+            "rowsExamined": [
+              14.0,
+              7.0
+            ],
+            "wins": 2,
+            "recommended": false,
+            "regression": false,
+            "moreRows": false
+          },
+          "tested": true
+        },
+        "semiOuter": {
+          "old": false,
+          "measured": true,
+          "empty": false,
+          "workload": {
+            "reason": "MORE_ROWS_EXAMINED",
+            "plans": [
+              [
+                {
+                  "access": "range",
+                  "index": "SELECTED",
+                  "materialized": false
+                },
+                {
+                  "access": "eq_ref",
+                  "index": "SELECTED",
+                  "materialized": false
+                }
+              ],
+              [
+                {
+                  "access": "index",
+                  "index": "SELECTED",
+                  "materialized": false
+                },
+                {
+                  "access": "ref",
+                  "index": "SELECTED",
+                  "materialized": true
+                },
+                {
+                  "access": "range",
+                  "index": "SELECTED",
+                  "materialized": true
+                }
+              ]
+            ],
+            "serverMs": [
+              1.3828545,
+              154.72797500000001
+            ],
+            "rowsExamined": [
+              14.0,
+              15.0
+            ],
+            "wins": 0,
+            "recommended": false,
+            "regression": true,
+            "moreRows": true
+          },
+          "compare": {
+            "reason": "MORE_ROWS_EXAMINED",
+            "plans": [
+              [
+                {
+                  "access": "range",
+                  "index": "SELECTED",
+                  "materialized": false
+                },
+                {
+                  "access": "eq_ref",
+                  "index": "SELECTED",
+                  "materialized": false
+                }
+              ],
+              [
+                {
+                  "access": "index",
+                  "index": "SELECTED",
+                  "materialized": false
+                },
+                {
+                  "access": "ref",
+                  "index": "SELECTED",
+                  "materialized": true
+                },
+                {
+                  "access": "range",
+                  "index": "SELECTED",
+                  "materialized": true
+                }
+              ]
+            ],
+            "serverMs": [
+              1.52492,
+              125.385413
+            ],
+            "rowsExamined": [
+              14.0,
+              15.0
+            ],
+            "wins": 0,
+            "recommended": false,
+            "regression": true,
+            "moreRows": true
+          },
+          "tested": true
+        },
+        "go218": {
+          "old": false,
+          "measured": true,
+          "empty": false,
+          "workload": {
+            "reason": "BELOW_TIME_THRESHOLD",
+            "plans": [
+              [
+                {
+                  "access": "ALL",
+                  "index": "NONE",
+                  "materialized": false
+                }
+              ],
+              [
+                {
+                  "access": "ALL",
+                  "index": "NONE",
+                  "materialized": false
+                }
+              ]
+            ],
+            "serverMs": [
+              1.6915300000000002,
+              1.058308
+            ],
+            "rowsExamined": [
+              13.0,
+              10.0
+            ],
+            "wins": 6,
+            "recommended": false,
+            "regression": false,
+            "moreRows": false
+          },
+          "compare": {
+            "reason": "TOO_FEW_PAIRED_WINS",
+            "plans": [
+              [
+                {
+                  "access": "ALL",
+                  "index": "NONE",
+                  "materialized": false
+                }
+              ],
+              [
+                {
+                  "access": "ALL",
+                  "index": "NONE",
+                  "materialized": false
+                }
+              ]
+            ],
+            "serverMs": [
+              1.1047045,
+              1.2335025
+            ],
+            "rowsExamined": [
+              13.0,
+              10.0
+            ],
+            "wins": 4,
+            "recommended": false,
+            "regression": false,
+            "moreRows": false
+          },
+          "tested": true
+        },
+        "go222": {
+          "old": false,
+          "measured": true,
+          "empty": false,
+          "workload": {
+            "reason": "TOO_FEW_PAIRED_WINS",
+            "plans": [
+              [
+                {
+                  "access": "ALL",
+                  "index": "NONE",
+                  "materialized": false
+                }
+              ],
+              [
+                {
+                  "access": "ALL",
+                  "index": "NONE",
+                  "materialized": false
+                }
+              ]
+            ],
+            "serverMs": [
+              0.7689170000000001,
+              1.2720485
+            ],
+            "rowsExamined": [
+              9.0,
+              8.0
+            ],
+            "wins": 1,
+            "recommended": false,
+            "regression": false,
+            "moreRows": false
+          },
+          "compare": {
+            "reason": "BELOW_TIME_THRESHOLD",
+            "plans": [
+              [
+                {
+                  "access": "ALL",
+                  "index": "NONE",
+                  "materialized": false
+                }
+              ],
+              [
+                {
+                  "access": "ALL",
+                  "index": "NONE",
+                  "materialized": false
+                }
+              ]
+            ],
+            "serverMs": [
+              1.568769,
+              1.292942
+            ],
+            "rowsExamined": [
+              9.0,
+              8.0
+            ],
+            "wins": 7,
+            "recommended": false,
+            "regression": false,
+            "moreRows": false
+          },
+          "tested": true
+        },
+        "go226": {
+          "old": false,
+          "measured": true,
+          "empty": false,
+          "workload": {
+            "reason": "TOO_FEW_PAIRED_WINS",
+            "plans": [
+              [
+                {
+                  "access": "ALL",
+                  "index": "NONE",
+                  "materialized": false
+                }
+              ],
+              [
+                {
+                  "access": "ALL",
+                  "index": "NONE",
+                  "materialized": false
+                }
+              ]
+            ],
+            "serverMs": [
+              1.3549695,
+              0.870318
+            ],
+            "rowsExamined": [
+              11.0,
+              10.0
+            ],
+            "wins": 4,
+            "recommended": false,
+            "regression": false,
+            "moreRows": false
+          },
+          "compare": {
+            "reason": "TOO_FEW_PAIRED_WINS",
+            "plans": [
+              [
+                {
+                  "access": "ALL",
+                  "index": "NONE",
+                  "materialized": false
+                }
+              ],
+              [
+                {
+                  "access": "ALL",
+                  "index": "NONE",
+                  "materialized": false
+                }
+              ]
+            ],
+            "serverMs": [
+              1.608457,
+              1.5303285
+            ],
+            "rowsExamined": [
+              11.0,
+              10.0
+            ],
+            "wins": 4,
+            "recommended": false,
+            "regression": false,
+            "moreRows": false
+          },
+          "tested": true
+        },
+        "groupBag": {
+          "old": false,
+          "measured": true,
+          "empty": false,
+          "workload": {
+            "reason": "QUALIFIED",
+            "plans": [
+              [
+                {
+                  "access": "ALL",
+                  "index": "NONE",
+                  "materialized": false
+                }
+              ],
+              [
+                {
+                  "access": "ALL",
+                  "index": "NONE",
+                  "materialized": false
+                }
+              ]
+            ],
+            "serverMs": [
+              69.69532050000001,
+              26.994481
+            ],
+            "rowsExamined": [
+              100003.0,
+              100002.0
+            ],
+            "wins": 8,
+            "recommended": true,
+            "regression": false,
+            "moreRows": false
+          },
+          "compare": {
+            "reason": "QUALIFIED",
+            "plans": [
+              [
+                {
+                  "access": "ALL",
+                  "index": "NONE",
+                  "materialized": false
+                }
+              ],
+              [
+                {
+                  "access": "ALL",
+                  "index": "NONE",
+                  "materialized": false
+                }
+              ]
+            ],
+            "serverMs": [
+              51.0328095,
+              20.026045500000002
+            ],
+            "rowsExamined": [
+              100003.0,
+              100002.0
+            ],
+            "wins": 8,
+            "recommended": true,
+            "regression": false,
+            "moreRows": false
+          },
+          "tested": true
+        },
+        "desc": {
+          "old": false,
+          "measured": false,
+          "reason": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "tested": true
+        },
+        "ordinal": {
+          "old": false,
+          "measured": false,
+          "reason": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "tested": true
+        },
+        "limit": {
+          "old": false,
+          "measured": false,
+          "reason": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "tested": true
+        },
+        "rollup": {
+          "old": false,
+          "measured": false,
+          "reason": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "tested": true
+        },
+        "notIn": {
+          "old": false,
+          "measured": false,
+          "reason": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "tested": true
+        },
+        "expression": {
+          "old": false,
+          "measured": false,
+          "reason": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "tested": true
+        },
+        "go508": {
+          "reason": "REFERENCE_ONLY",
+          "tested": false
+        },
+        "go513": {
+          "reason": "REFERENCE_ONLY",
+          "tested": false
+        },
+        "go518": {
+          "reason": "REFERENCE_ONLY",
+          "tested": false
+        },
+        "go720": {
+          "reason": "REFERENCE_ONLY",
+          "tested": false
+        },
+        "go725": {
+          "reason": "REFERENCE_ONLY",
+          "tested": false
+        },
+        "go730": {
+          "reason": "REFERENCE_ONLY",
+          "tested": false
+        },
+        "go734": {
+          "reason": "REFERENCE_ONLY",
+          "tested": false
+        },
+        "go738": {
+          "reason": "REFERENCE_ONLY",
+          "tested": false
+        },
+        "go742": {
+          "reason": "REFERENCE_ONLY",
+          "tested": false
+        },
+        "go746": {
+          "reason": "REFERENCE_ONLY",
+          "tested": false
+        },
+        "join4": {
+          "reason": "REFERENCE_ONLY",
+          "tested": false
+        },
+        "join5": {
+          "reason": "REFERENCE_ONLY",
+          "tested": false
+        },
+        "join6": {
+          "reason": "REFERENCE_ONLY",
+          "tested": false
+        },
+        "join7": {
+          "reason": "REFERENCE_ONLY",
+          "tested": false
+        },
+        "join9": {
+          "reason": "REFERENCE_ONLY",
+          "tested": false
+        },
+        "join13": {
+          "reason": "REFERENCE_ONLY",
+          "tested": false
+        },
+        "join15": {
+          "reason": "REFERENCE_ONLY",
+          "tested": false
+        },
+        "join16": {
+          "reason": "REFERENCE_ONLY",
+          "tested": false
+        },
+        "join17": {
+          "reason": "REFERENCE_ONLY",
+          "tested": false
+        },
+        "join18": {
+          "reason": "REFERENCE_ONLY",
+          "tested": false
+        },
+        "join19": {
+          "reason": "REFERENCE_ONLY",
+          "tested": false
+        },
+        "join20": {
+          "reason": "REFERENCE_ONLY",
+          "tested": false
+        },
+        "semi1": {
+          "reason": "REFERENCE_ONLY",
+          "tested": false
+        },
+        "semi2": {
+          "reason": "REFERENCE_ONLY",
+          "tested": false
+        },
+        "semi4": {
+          "reason": "REFERENCE_ONLY",
+          "tested": false
+        },
+        "semi5": {
+          "reason": "REFERENCE_ONLY",
+          "tested": false
+        },
+        "semi8": {
+          "reason": "REFERENCE_ONLY",
+          "tested": false
+        },
+        "semi12": {
+          "reason": "REFERENCE_ONLY",
+          "tested": false
+        },
+        "semi13": {
+          "reason": "REFERENCE_ONLY",
+          "tested": false
+        },
+        "semi14": {
+          "reason": "REFERENCE_ONLY",
+          "tested": false
+        },
+        "semi16": {
+          "reason": "REFERENCE_ONLY",
+          "tested": false
+        },
+        "semi17": {
+          "reason": "REFERENCE_ONLY",
+          "tested": false
+        },
+        "semi18": {
+          "reason": "REFERENCE_ONLY",
+          "tested": false
+        },
+        "semi19": {
+          "reason": "REFERENCE_ONLY",
+          "tested": false
+        },
+        "semi20": {
+          "reason": "REFERENCE_ONLY",
+          "tested": false
+        },
+        "semi21": {
+          "reason": "REFERENCE_ONLY",
+          "tested": false
+        },
+        "semi23": {
+          "reason": "REFERENCE_ONLY",
+          "tested": false
+        },
+        "semi24": {
+          "reason": "REFERENCE_ONLY",
+          "tested": false
+        },
+        "semi25": {
+          "reason": "REFERENCE_ONLY",
+          "tested": false
+        }
+      }
+    },
+    "8.0.44": {
+      "summary": {
+        "or2in": {
+          "newStructures": 4,
+          "upstream": {
+            "total": 7,
+            "old": 0,
+            "untested": 7,
+            "rejected": 0,
+            "measured": 0,
+            "added": 0,
+            "nonempty": 0,
+            "recommended": 0,
+            "regressed": 0
+          },
+          "history": {
+            "total": 20,
+            "old": 0,
+            "untested": 12,
+            "rejected": 5,
+            "measured": 3,
+            "added": 3,
+            "nonempty": 3,
+            "recommended": 0,
+            "regressed": 0
+          },
+          "synthetic": {
+            "total": 2,
+            "old": 0,
+            "untested": 0,
+            "rejected": 0,
+            "measured": 2,
+            "added": 2,
+            "nonempty": 2,
+            "recommended": 0,
+            "regressed": 0
+          }
+        },
+        "sub2join": {
+          "newStructures": 4,
+          "upstream": {
+            "total": 3,
+            "old": 0,
+            "untested": 3,
+            "rejected": 0,
+            "measured": 0,
+            "added": 0,
+            "nonempty": 0,
+            "recommended": 0,
+            "regressed": 0
+          },
+          "history": {
+            "total": 25,
+            "old": 0,
+            "untested": 17,
+            "rejected": 6,
+            "measured": 2,
+            "added": 2,
+            "nonempty": 1,
+            "recommended": 0,
+            "regressed": 0
+          },
+          "synthetic": {
+            "total": 2,
+            "old": 0,
+            "untested": 0,
+            "rejected": 0,
+            "measured": 2,
+            "added": 2,
+            "nonempty": 2,
+            "recommended": 0,
+            "regressed": 1
+          }
+        },
+        "having": {
+          "newStructures": 4,
+          "upstream": {
+            "total": 3,
+            "old": 0,
+            "untested": 0,
+            "rejected": 0,
+            "measured": 3,
+            "added": 3,
+            "nonempty": 3,
+            "recommended": 0,
+            "regressed": 0
+          },
+          "history": {
+            "total": 0,
+            "old": 0,
+            "untested": 0,
+            "rejected": 0,
+            "measured": 0,
+            "added": 0,
+            "nonempty": 0,
+            "recommended": 0,
+            "regressed": 0
+          },
+          "synthetic": {
+            "total": 7,
+            "old": 0,
+            "untested": 0,
+            "rejected": 6,
+            "measured": 1,
+            "added": 1,
+            "nonempty": 1,
+            "recommended": 1,
+            "regressed": 0
+          }
+        }
+      },
+      "observed": {
+        "join1": {
+          "old": false,
+          "measured": true,
+          "empty": false,
+          "workload": {
+            "reason": "TOO_FEW_PAIRED_WINS",
+            "plans": [
+              [
+                {
+                  "access": "ALL",
+                  "index": "NONE",
+                  "materialized": false
+                },
+                {
+                  "access": "eq_ref",
+                  "index": "SELECTED",
+                  "materialized": false
+                }
+              ],
+              [
+                {
+                  "access": "index",
+                  "index": "SELECTED",
+                  "materialized": false
+                },
+                {
+                  "access": "ALL",
+                  "index": "NONE",
+                  "materialized": false
+                }
+              ]
+            ],
+            "serverMs": [
+              0.18917499999999998,
+              0.22715649999999998
+            ],
+            "rowsExamined": [
+              7.0,
+              7.0
+            ],
+            "wins": 3,
+            "recommended": false,
+            "regression": false,
+            "moreRows": false
+          },
+          "compare": {
+            "reason": "TOO_FEW_PAIRED_WINS",
+            "plans": [
+              [
+                {
+                  "access": "ALL",
+                  "index": "NONE",
+                  "materialized": false
+                },
+                {
+                  "access": "eq_ref",
+                  "index": "SELECTED",
+                  "materialized": false
+                }
+              ],
+              [
+                {
+                  "access": "ALL",
+                  "index": "NONE",
+                  "materialized": false
+                },
+                {
+                  "access": "eq_ref",
+                  "index": "SELECTED",
+                  "materialized": false
+                }
+              ]
+            ],
+            "serverMs": [
+              0.164653,
+              0.2205725
+            ],
+            "rowsExamined": [
+              7.0,
+              7.0
+            ],
+            "wins": 4,
+            "recommended": false,
+            "regression": false,
+            "moreRows": false
+          },
+          "tested": true
+        },
+        "join2": {
+          "old": false,
+          "measured": false,
+          "reason": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "tested": true
+        },
+        "join3": {
+          "old": false,
+          "measured": false,
+          "reason": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "tested": true
+        },
+        "join8": {
+          "old": false,
+          "measured": false,
+          "reason": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "tested": true
+        },
+        "join10": {
+          "old": false,
+          "measured": false,
+          "reason": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "tested": true
+        },
+        "join11": {
+          "old": false,
+          "measured": false,
+          "reason": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "tested": true
+        },
+        "join12": {
+          "old": false,
+          "measured": true,
+          "empty": false,
+          "workload": {
+            "reason": "TOO_FEW_PAIRED_WINS",
+            "plans": [
+              [
+                {
+                  "access": "ALL",
+                  "index": "NONE",
+                  "materialized": false
+                },
+                {
+                  "access": "eq_ref",
+                  "index": "SELECTED",
+                  "materialized": false
+                }
+              ],
+              [
+                {
+                  "access": "ALL",
+                  "index": "NONE",
+                  "materialized": false
+                },
+                {
+                  "access": "eq_ref",
+                  "index": "SELECTED",
+                  "materialized": false
+                }
+              ]
+            ],
+            "serverMs": [
+              0.191842,
+              0.2394895
+            ],
+            "rowsExamined": [
+              7.0,
+              7.0
+            ],
+            "wins": 4,
+            "recommended": false,
+            "regression": false,
+            "moreRows": false
+          },
+          "compare": {
+            "reason": "BELOW_TIME_THRESHOLD",
+            "plans": [
+              [
+                {
+                  "access": "ALL",
+                  "index": "NONE",
+                  "materialized": false
+                },
+                {
+                  "access": "eq_ref",
+                  "index": "SELECTED",
+                  "materialized": false
+                }
+              ],
+              [
+                {
+                  "access": "ALL",
+                  "index": "NONE",
+                  "materialized": false
+                },
+                {
+                  "access": "eq_ref",
+                  "index": "SELECTED",
+                  "materialized": false
+                }
+              ]
+            ],
+            "serverMs": [
+              0.271866,
+              0.2698665
+            ],
+            "rowsExamined": [
+              7.0,
+              7.0
+            ],
+            "wins": 6,
+            "recommended": false,
+            "regression": false,
+            "moreRows": false
+          },
+          "tested": true
+        },
+        "join14": {
+          "old": false,
+          "measured": true,
+          "empty": false,
+          "workload": {
+            "reason": "MORE_ROWS_EXAMINED",
+            "plans": [
+              [
+                {
+                  "access": "const",
+                  "index": "SELECTED",
+                  "materialized": false
+                },
+                {
+                  "access": "ALL",
+                  "index": "NONE",
+                  "materialized": false
+                }
+              ],
+              [
+                {
+                  "access": "range",
+                  "index": "SELECTED",
+                  "materialized": false
+                },
+                {
+                  "access": "ALL",
+                  "index": "NONE",
+                  "materialized": false
+                }
+              ]
+            ],
+            "serverMs": [
+              0.337015,
+              0.30022150000000003
+            ],
+            "rowsExamined": [
+              4.0,
+              5.0
+            ],
+            "wins": 3,
+            "recommended": false,
+            "regression": false,
+            "moreRows": true
+          },
+          "compare": {
+            "reason": "MORE_ROWS_EXAMINED",
+            "plans": [
+              [
+                {
+                  "access": "const",
+                  "index": "SELECTED",
+                  "materialized": false
+                },
+                {
+                  "access": "ALL",
+                  "index": "NONE",
+                  "materialized": false
+                }
+              ],
+              [
+                {
+                  "access": "range",
+                  "index": "SELECTED",
+                  "materialized": false
+                },
+                {
+                  "access": "ALL",
+                  "index": "NONE",
+                  "materialized": false
+                }
+              ]
+            ],
+            "serverMs": [
+              0.1888205,
+              0.17732
+            ],
+            "rowsExamined": [
+              4.0,
+              5.0
+            ],
+            "wins": 4,
+            "recommended": false,
+            "regression": false,
+            "moreRows": true
+          },
+          "tested": true
+        },
+        "joinAnd": {
+          "old": false,
+          "measured": true,
+          "empty": false,
+          "workload": {
+            "reason": "TOO_FEW_PAIRED_WINS",
+            "plans": [
+              [
+                {
+                  "access": "ALL",
+                  "index": "NONE",
+                  "materialized": false
+                },
+                {
+                  "access": "eq_ref",
+                  "index": "SELECTED",
+                  "materialized": false
+                }
+              ],
+              [
+                {
+                  "access": "ALL",
+                  "index": "NONE",
+                  "materialized": false
+                },
+                {
+                  "access": "eq_ref",
+                  "index": "SELECTED",
+                  "materialized": false
+                }
+              ]
+            ],
+            "serverMs": [
+              0.28197150000000004,
+              0.301118
+            ],
+            "rowsExamined": [
+              14.0,
+              14.0
+            ],
+            "wins": 5,
+            "recommended": false,
+            "regression": false,
+            "moreRows": false
+          },
+          "compare": {
+            "reason": "TOO_FEW_PAIRED_WINS",
+            "plans": [
+              [
+                {
+                  "access": "ALL",
+                  "index": "NONE",
+                  "materialized": false
+                },
+                {
+                  "access": "eq_ref",
+                  "index": "SELECTED",
+                  "materialized": false
+                }
+              ],
+              [
+                {
+                  "access": "ALL",
+                  "index": "NONE",
+                  "materialized": false
+                },
+                {
+                  "access": "eq_ref",
+                  "index": "SELECTED",
+                  "materialized": false
+                }
+              ]
+            ],
+            "serverMs": [
+              0.20334249999999998,
+              0.188071
+            ],
+            "rowsExamined": [
+              14.0,
+              14.0
+            ],
+            "wins": 5,
+            "recommended": false,
+            "regression": false,
+            "moreRows": false
+          },
+          "tested": true
+        },
+        "joinChain": {
+          "old": false,
+          "measured": true,
+          "empty": false,
+          "workload": {
+            "reason": "TOO_FEW_PAIRED_WINS",
+            "plans": [
+              [
+                {
+                  "access": "ALL",
+                  "index": "NONE",
+                  "materialized": false
+                },
+                {
+                  "access": "range",
+                  "index": "SELECTED",
+                  "materialized": false
+                },
+                {
+                  "access": "eq_ref",
+                  "index": "SELECTED",
+                  "materialized": false
+                }
+              ],
+              [
+                {
+                  "access": "ALL",
+                  "index": "NONE",
+                  "materialized": false
+                },
+                {
+                  "access": "range",
+                  "index": "SELECTED",
+                  "materialized": false
+                },
+                {
+                  "access": "eq_ref",
+                  "index": "SELECTED",
+                  "materialized": false
+                }
+              ]
+            ],
+            "serverMs": [
+              0.41966499999999995,
+              0.4699585
+            ],
+            "rowsExamined": [
+              16.0,
+              16.0
+            ],
+            "wins": 4,
+            "recommended": false,
+            "regression": false,
+            "moreRows": false
+          },
+          "compare": {
+            "reason": "TOO_FEW_PAIRED_WINS",
+            "plans": [
+              [
+                {
+                  "access": "ALL",
+                  "index": "NONE",
+                  "materialized": false
+                },
+                {
+                  "access": "range",
+                  "index": "SELECTED",
+                  "materialized": false
+                },
+                {
+                  "access": "eq_ref",
+                  "index": "SELECTED",
+                  "materialized": false
+                }
+              ],
+              [
+                {
+                  "access": "ALL",
+                  "index": "NONE",
+                  "materialized": false
+                },
+                {
+                  "access": "range",
+                  "index": "SELECTED",
+                  "materialized": false
+                },
+                {
+                  "access": "eq_ref",
+                  "index": "SELECTED",
+                  "materialized": false
+                }
+              ]
+            ],
+            "serverMs": [
+              0.37453749999999997,
+              0.3265345
+            ],
+            "rowsExamined": [
+              16.0,
+              16.0
+            ],
+            "wins": 5,
+            "recommended": false,
+            "regression": false,
+            "moreRows": false
+          },
+          "tested": true
+        },
+        "semi3": {
+          "old": false,
+          "measured": false,
+          "reason": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "tested": true
+        },
+        "semi6": {
+          "old": false,
+          "measured": true,
+          "empty": true,
+          "workload": {
+            "reason": "EMPTY_RESULT",
+            "plans": [
+              [
+                {
+                  "access": "ALL",
+                  "index": "NONE",
+                  "materialized": false
+                },
+                {
+                  "access": "ALL",
+                  "index": "NONE",
+                  "materialized": false
+                }
+              ],
+              [
+                {
+                  "access": "ALL",
+                  "index": "NONE",
+                  "materialized": false
+                },
+                {
+                  "access": "ref",
+                  "index": "SELECTED",
+                  "materialized": true
+                },
+                {
+                  "access": "ALL",
+                  "index": "NONE",
+                  "materialized": true
+                }
+              ]
+            ],
+            "serverMs": [
+              0.201925,
+              0.2177385
+            ],
+            "rowsExamined": [
+              6.0,
+              3.0
+            ],
+            "wins": 5,
+            "recommended": false,
+            "regression": false,
+            "moreRows": false
+          },
+          "compare": {
+            "reason": "EMPTY_RESULT",
+            "plans": [
+              [
+                {
+                  "access": "ALL",
+                  "index": "NONE",
+                  "materialized": false
+                },
+                {
+                  "access": "ALL",
+                  "index": "NONE",
+                  "materialized": false
+                }
+              ],
+              [
+                {
+                  "access": "ALL",
+                  "index": "NONE",
+                  "materialized": false
+                },
+                {
+                  "access": "ref",
+                  "index": "SELECTED",
+                  "materialized": true
+                },
+                {
+                  "access": "ALL",
+                  "index": "NONE",
+                  "materialized": true
+                }
+              ]
+            ],
+            "serverMs": [
+              0.28071999999999997,
+              0.329347
+            ],
+            "rowsExamined": [
+              6.0,
+              3.0
+            ],
+            "wins": 2,
+            "recommended": false,
+            "regression": false,
+            "moreRows": false
+          },
+          "tested": true
+        },
+        "semi7": {
+          "old": false,
+          "measured": false,
+          "reason": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "tested": true
+        },
+        "semi9": {
+          "old": false,
+          "measured": false,
+          "reason": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "tested": true
+        },
+        "semi10": {
+          "old": false,
+          "measured": false,
+          "reason": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "tested": true
+        },
+        "semi11": {
+          "old": false,
+          "measured": false,
+          "reason": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "tested": true
+        },
+        "semi15": {
+          "old": false,
+          "measured": false,
+          "reason": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "tested": true
+        },
+        "semi22": {
+          "old": false,
+          "measured": true,
+          "empty": false,
+          "workload": {
+            "reason": "MORE_ROWS_EXAMINED",
+            "plans": [
+              [
+                {
+                  "access": "ALL",
+                  "index": "NONE",
+                  "materialized": false
+                },
+                {
+                  "access": "ALL",
+                  "index": "NONE",
+                  "materialized": false
+                }
+              ],
+              [
+                {
+                  "access": "system",
+                  "index": "UNKNOWN",
+                  "materialized": true
+                },
+                {
+                  "access": "ALL",
+                  "index": "NONE",
+                  "materialized": true
+                },
+                {
+                  "access": "ALL",
+                  "index": "NONE",
+                  "materialized": false
+                }
+              ]
+            ],
+            "serverMs": [
+              0.1858205,
+              0.2093005
+            ],
+            "rowsExamined": [
+              4.0,
+              6.0
+            ],
+            "wins": 2,
+            "recommended": false,
+            "regression": false,
+            "moreRows": true
+          },
+          "compare": {
+            "reason": "MORE_ROWS_EXAMINED",
+            "plans": [
+              [
+                {
+                  "access": "ALL",
+                  "index": "NONE",
+                  "materialized": false
+                },
+                {
+                  "access": "ALL",
+                  "index": "NONE",
+                  "materialized": false
+                }
+              ],
+              [
+                {
+                  "access": "system",
+                  "index": "UNKNOWN",
+                  "materialized": true
+                },
+                {
+                  "access": "ALL",
+                  "index": "NONE",
+                  "materialized": true
+                },
+                {
+                  "access": "ALL",
+                  "index": "NONE",
+                  "materialized": false
+                }
+              ]
+            ],
+            "serverMs": [
+              0.44839399999999996,
+              0.241177
+            ],
+            "rowsExamined": [
+              4.0,
+              6.0
+            ],
+            "wins": 5,
+            "recommended": false,
+            "regression": false,
+            "moreRows": true
+          },
+          "tested": true
+        },
+        "semiAnd": {
+          "old": false,
+          "measured": true,
+          "empty": false,
+          "workload": {
+            "reason": "TOO_FEW_PAIRED_WINS",
+            "plans": [
+              [
+                {
+                  "access": "ALL",
+                  "index": "NONE",
+                  "materialized": true
+                },
+                {
+                  "access": "ALL",
+                  "index": "NONE",
+                  "materialized": true
+                },
+                {
+                  "access": "eq_ref",
+                  "index": "SELECTED",
+                  "materialized": false
+                }
+              ],
+              [
+                {
+                  "access": "ALL",
+                  "index": "NONE",
+                  "materialized": true
+                },
+                {
+                  "access": "index",
+                  "index": "SELECTED",
+                  "materialized": true
+                },
+                {
+                  "access": "eq_ref",
+                  "index": "SELECTED",
+                  "materialized": false
+                }
+              ]
+            ],
+            "serverMs": [
+              0.374474,
+              0.346452
+            ],
+            "rowsExamined": [
+              14.0,
+              7.0
+            ],
+            "wins": 4,
+            "recommended": false,
+            "regression": false,
+            "moreRows": false
+          },
+          "compare": {
+            "reason": "BELOW_TIME_THRESHOLD",
+            "plans": [
+              [
+                {
+                  "access": "ALL",
+                  "index": "NONE",
+                  "materialized": true
+                },
+                {
+                  "access": "ALL",
+                  "index": "NONE",
+                  "materialized": true
+                },
+                {
+                  "access": "eq_ref",
+                  "index": "SELECTED",
+                  "materialized": false
+                }
+              ],
+              [
+                {
+                  "access": "ALL",
+                  "index": "NONE",
+                  "materialized": true
+                },
+                {
+                  "access": "index",
+                  "index": "SELECTED",
+                  "materialized": true
+                },
+                {
+                  "access": "eq_ref",
+                  "index": "SELECTED",
+                  "materialized": false
+                }
+              ]
+            ],
+            "serverMs": [
+              0.2748445,
+              0.2806575
+            ],
+            "rowsExamined": [
+              14.0,
+              7.0
+            ],
+            "wins": 6,
+            "recommended": false,
+            "regression": false,
+            "moreRows": false
+          },
+          "tested": true
+        },
+        "semiOuter": {
+          "old": false,
+          "measured": true,
+          "empty": false,
+          "workload": {
+            "reason": "MORE_ROWS_EXAMINED",
+            "plans": [
+              [
+                {
+                  "access": "range",
+                  "index": "SELECTED",
+                  "materialized": false
+                },
+                {
+                  "access": "eq_ref",
+                  "index": "SELECTED",
+                  "materialized": false
+                }
+              ],
+              [
+                {
+                  "access": "index",
+                  "index": "SELECTED",
+                  "materialized": false
+                },
+                {
+                  "access": "ref",
+                  "index": "SELECTED",
+                  "materialized": true
+                },
+                {
+                  "access": "range",
+                  "index": "SELECTED",
+                  "materialized": true
+                }
+              ]
+            ],
+            "serverMs": [
+              0.40030849999999996,
+              57.3484035
+            ],
+            "rowsExamined": [
+              14.0,
+              15.0
+            ],
+            "wins": 0,
+            "recommended": false,
+            "regression": true,
+            "moreRows": true
+          },
+          "compare": {
+            "reason": "MORE_ROWS_EXAMINED",
+            "plans": [
+              [
+                {
+                  "access": "range",
+                  "index": "SELECTED",
+                  "materialized": false
+                },
+                {
+                  "access": "eq_ref",
+                  "index": "SELECTED",
+                  "materialized": false
+                }
+              ],
+              [
+                {
+                  "access": "index",
+                  "index": "SELECTED",
+                  "materialized": false
+                },
+                {
+                  "access": "ref",
+                  "index": "SELECTED",
+                  "materialized": true
+                },
+                {
+                  "access": "range",
+                  "index": "SELECTED",
+                  "materialized": true
+                }
+              ]
+            ],
+            "serverMs": [
+              0.357765,
+              57.0889295
+            ],
+            "rowsExamined": [
+              14.0,
+              15.0
+            ],
+            "wins": 0,
+            "recommended": false,
+            "regression": true,
+            "moreRows": true
+          },
+          "tested": true
+        },
+        "go218": {
+          "old": false,
+          "measured": true,
+          "empty": false,
+          "workload": {
+            "reason": "BELOW_TIME_THRESHOLD",
+            "plans": [
+              [
+                {
+                  "access": "ALL",
+                  "index": "NONE",
+                  "materialized": false
+                }
+              ],
+              [
+                {
+                  "access": "ALL",
+                  "index": "NONE",
+                  "materialized": false
+                }
+              ]
+            ],
+            "serverMs": [
+              0.24319749999999998,
+              0.24094749999999998
+            ],
+            "rowsExamined": [
+              8.0,
+              8.0
+            ],
+            "wins": 6,
+            "recommended": false,
+            "regression": false,
+            "moreRows": false
+          },
+          "compare": {
+            "reason": "BELOW_TIME_THRESHOLD",
+            "plans": [
+              [
+                {
+                  "access": "ALL",
+                  "index": "NONE",
+                  "materialized": false
+                }
+              ],
+              [
+                {
+                  "access": "ALL",
+                  "index": "NONE",
+                  "materialized": false
+                }
+              ]
+            ],
+            "serverMs": [
+              0.209717,
+              0.22690500000000002
+            ],
+            "rowsExamined": [
+              8.0,
+              8.0
+            ],
+            "wins": 6,
+            "recommended": false,
+            "regression": false,
+            "moreRows": false
+          },
+          "tested": true
+        },
+        "go222": {
+          "old": false,
+          "measured": true,
+          "empty": false,
+          "workload": {
+            "reason": "TOO_FEW_PAIRED_WINS",
+            "plans": [
+              [
+                {
+                  "access": "ALL",
+                  "index": "NONE",
+                  "materialized": false
+                }
+              ],
+              [
+                {
+                  "access": "ALL",
+                  "index": "NONE",
+                  "materialized": false
+                }
+              ]
+            ],
+            "serverMs": [
+              0.244197,
+              0.248718
+            ],
+            "rowsExamined": [
+              7.0,
+              7.0
+            ],
+            "wins": 2,
+            "recommended": false,
+            "regression": false,
+            "moreRows": false
+          },
+          "compare": {
+            "reason": "TOO_FEW_PAIRED_WINS",
+            "plans": [
+              [
+                {
+                  "access": "ALL",
+                  "index": "NONE",
+                  "materialized": false
+                }
+              ],
+              [
+                {
+                  "access": "ALL",
+                  "index": "NONE",
+                  "materialized": false
+                }
+              ]
+            ],
+            "serverMs": [
+              0.4081205,
+              0.25028
+            ],
+            "rowsExamined": [
+              7.0,
+              7.0
+            ],
+            "wins": 5,
+            "recommended": false,
+            "regression": false,
+            "moreRows": false
+          },
+          "tested": true
+        },
+        "go226": {
+          "old": false,
+          "measured": true,
+          "empty": false,
+          "workload": {
+            "reason": "TOO_FEW_PAIRED_WINS",
+            "plans": [
+              [
+                {
+                  "access": "ALL",
+                  "index": "NONE",
+                  "materialized": false
+                }
+              ],
+              [
+                {
+                  "access": "ALL",
+                  "index": "NONE",
+                  "materialized": false
+                }
+              ]
+            ],
+            "serverMs": [
+              0.23871799999999999,
+              0.1746525
+            ],
+            "rowsExamined": [
+              8.0,
+              8.0
+            ],
+            "wins": 5,
+            "recommended": false,
+            "regression": false,
+            "moreRows": false
+          },
+          "compare": {
+            "reason": "BELOW_TIME_THRESHOLD",
+            "plans": [
+              [
+                {
+                  "access": "ALL",
+                  "index": "NONE",
+                  "materialized": false
+                }
+              ],
+              [
+                {
+                  "access": "ALL",
+                  "index": "NONE",
+                  "materialized": false
+                }
+              ]
+            ],
+            "serverMs": [
+              0.207779,
+              0.156652
+            ],
+            "rowsExamined": [
+              8.0,
+              8.0
+            ],
+            "wins": 6,
+            "recommended": false,
+            "regression": false,
+            "moreRows": false
+          },
+          "tested": true
+        },
+        "groupBag": {
+          "old": false,
+          "measured": true,
+          "empty": false,
+          "workload": {
+            "reason": "QUALIFIED",
+            "plans": [
+              [
+                {
+                  "access": "ALL",
+                  "index": "NONE",
+                  "materialized": false
+                }
+              ],
+              [
+                {
+                  "access": "ALL",
+                  "index": "NONE",
+                  "materialized": false
+                }
+              ]
+            ],
+            "serverMs": [
+              28.516545999999998,
+              13.2903695
+            ],
+            "rowsExamined": [
+              100000.0,
+              100000.0
+            ],
+            "wins": 8,
+            "recommended": true,
+            "regression": false,
+            "moreRows": false
+          },
+          "compare": {
+            "reason": "QUALIFIED",
+            "plans": [
+              [
+                {
+                  "access": "ALL",
+                  "index": "NONE",
+                  "materialized": false
+                }
+              ],
+              [
+                {
+                  "access": "ALL",
+                  "index": "NONE",
+                  "materialized": false
+                }
+              ]
+            ],
+            "serverMs": [
+              26.170347,
+              11.520078999999999
+            ],
+            "rowsExamined": [
+              100000.0,
+              100000.0
+            ],
+            "wins": 8,
+            "recommended": true,
+            "regression": false,
+            "moreRows": false
+          },
+          "tested": true
+        },
+        "desc": {
+          "old": false,
+          "measured": false,
+          "reason": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "tested": true
+        },
+        "ordinal": {
+          "old": false,
+          "measured": false,
+          "reason": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "tested": true
+        },
+        "limit": {
+          "old": false,
+          "measured": false,
+          "reason": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "tested": true
+        },
+        "rollup": {
+          "old": false,
+          "measured": false,
+          "reason": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "tested": true
+        },
+        "notIn": {
+          "old": false,
+          "measured": false,
+          "reason": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "tested": true
+        },
+        "expression": {
+          "old": false,
+          "measured": false,
+          "reason": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "tested": true
+        },
+        "go508": {
+          "reason": "REFERENCE_ONLY",
+          "tested": false
+        },
+        "go513": {
+          "reason": "REFERENCE_ONLY",
+          "tested": false
+        },
+        "go518": {
+          "reason": "REFERENCE_ONLY",
+          "tested": false
+        },
+        "go720": {
+          "reason": "REFERENCE_ONLY",
+          "tested": false
+        },
+        "go725": {
+          "reason": "REFERENCE_ONLY",
+          "tested": false
+        },
+        "go730": {
+          "reason": "REFERENCE_ONLY",
+          "tested": false
+        },
+        "go734": {
+          "reason": "REFERENCE_ONLY",
+          "tested": false
+        },
+        "go738": {
+          "reason": "REFERENCE_ONLY",
+          "tested": false
+        },
+        "go742": {
+          "reason": "REFERENCE_ONLY",
+          "tested": false
+        },
+        "go746": {
+          "reason": "REFERENCE_ONLY",
+          "tested": false
+        },
+        "join4": {
+          "reason": "REFERENCE_ONLY",
+          "tested": false
+        },
+        "join5": {
+          "reason": "REFERENCE_ONLY",
+          "tested": false
+        },
+        "join6": {
+          "reason": "REFERENCE_ONLY",
+          "tested": false
+        },
+        "join7": {
+          "reason": "REFERENCE_ONLY",
+          "tested": false
+        },
+        "join9": {
+          "reason": "REFERENCE_ONLY",
+          "tested": false
+        },
+        "join13": {
+          "reason": "REFERENCE_ONLY",
+          "tested": false
+        },
+        "join15": {
+          "reason": "REFERENCE_ONLY",
+          "tested": false
+        },
+        "join16": {
+          "reason": "REFERENCE_ONLY",
+          "tested": false
+        },
+        "join17": {
+          "reason": "REFERENCE_ONLY",
+          "tested": false
+        },
+        "join18": {
+          "reason": "REFERENCE_ONLY",
+          "tested": false
+        },
+        "join19": {
+          "reason": "REFERENCE_ONLY",
+          "tested": false
+        },
+        "join20": {
+          "reason": "REFERENCE_ONLY",
+          "tested": false
+        },
+        "semi1": {
+          "reason": "REFERENCE_ONLY",
+          "tested": false
+        },
+        "semi2": {
+          "reason": "REFERENCE_ONLY",
+          "tested": false
+        },
+        "semi4": {
+          "reason": "REFERENCE_ONLY",
+          "tested": false
+        },
+        "semi5": {
+          "reason": "REFERENCE_ONLY",
+          "tested": false
+        },
+        "semi8": {
+          "reason": "REFERENCE_ONLY",
+          "tested": false
+        },
+        "semi12": {
+          "reason": "REFERENCE_ONLY",
+          "tested": false
+        },
+        "semi13": {
+          "reason": "REFERENCE_ONLY",
+          "tested": false
+        },
+        "semi14": {
+          "reason": "REFERENCE_ONLY",
+          "tested": false
+        },
+        "semi16": {
+          "reason": "REFERENCE_ONLY",
+          "tested": false
+        },
+        "semi17": {
+          "reason": "REFERENCE_ONLY",
+          "tested": false
+        },
+        "semi18": {
+          "reason": "REFERENCE_ONLY",
+          "tested": false
+        },
+        "semi19": {
+          "reason": "REFERENCE_ONLY",
+          "tested": false
+        },
+        "semi20": {
+          "reason": "REFERENCE_ONLY",
+          "tested": false
+        },
+        "semi21": {
+          "reason": "REFERENCE_ONLY",
+          "tested": false
+        },
+        "semi23": {
+          "reason": "REFERENCE_ONLY",
+          "tested": false
+        },
+        "semi24": {
+          "reason": "REFERENCE_ONLY",
+          "tested": false
+        },
+        "semi25": {
+          "reason": "REFERENCE_ONLY",
+          "tested": false
+        }
+      }
+    },
+    "8.4.4": {
+      "summary": {
+        "or2in": {
+          "newStructures": 4,
+          "upstream": {
+            "total": 7,
+            "old": 0,
+            "untested": 7,
+            "rejected": 0,
+            "measured": 0,
+            "added": 0,
+            "nonempty": 0,
+            "recommended": 0,
+            "regressed": 0
+          },
+          "history": {
+            "total": 20,
+            "old": 0,
+            "untested": 12,
+            "rejected": 5,
+            "measured": 3,
+            "added": 3,
+            "nonempty": 3,
+            "recommended": 0,
+            "regressed": 0
+          },
+          "synthetic": {
+            "total": 2,
+            "old": 0,
+            "untested": 0,
+            "rejected": 0,
+            "measured": 2,
+            "added": 2,
+            "nonempty": 2,
+            "recommended": 0,
+            "regressed": 0
+          }
+        },
+        "sub2join": {
+          "newStructures": 4,
+          "upstream": {
+            "total": 3,
+            "old": 0,
+            "untested": 3,
+            "rejected": 0,
+            "measured": 0,
+            "added": 0,
+            "nonempty": 0,
+            "recommended": 0,
+            "regressed": 0
+          },
+          "history": {
+            "total": 25,
+            "old": 0,
+            "untested": 17,
+            "rejected": 6,
+            "measured": 2,
+            "added": 2,
+            "nonempty": 1,
+            "recommended": 0,
+            "regressed": 0
+          },
+          "synthetic": {
+            "total": 2,
+            "old": 0,
+            "untested": 0,
+            "rejected": 0,
+            "measured": 2,
+            "added": 2,
+            "nonempty": 2,
+            "recommended": 0,
+            "regressed": 1
+          }
+        },
+        "having": {
+          "newStructures": 4,
+          "upstream": {
+            "total": 3,
+            "old": 0,
+            "untested": 0,
+            "rejected": 0,
+            "measured": 3,
+            "added": 3,
+            "nonempty": 3,
+            "recommended": 0,
+            "regressed": 0
+          },
+          "history": {
+            "total": 0,
+            "old": 0,
+            "untested": 0,
+            "rejected": 0,
+            "measured": 0,
+            "added": 0,
+            "nonempty": 0,
+            "recommended": 0,
+            "regressed": 0
+          },
+          "synthetic": {
+            "total": 7,
+            "old": 0,
+            "untested": 0,
+            "rejected": 6,
+            "measured": 1,
+            "added": 1,
+            "nonempty": 1,
+            "recommended": 1,
+            "regressed": 0
+          }
+        }
+      },
+      "observed": {
+        "join1": {
+          "old": false,
+          "measured": true,
+          "empty": false,
+          "workload": {
+            "reason": "TOO_FEW_PAIRED_WINS",
+            "plans": [
+              [
+                {
+                  "access": "ALL",
+                  "index": "NONE",
+                  "materialized": false
+                },
+                {
+                  "access": "eq_ref",
+                  "index": "SELECTED",
+                  "materialized": false
+                }
+              ],
+              [
+                {
+                  "access": "index",
+                  "index": "SELECTED",
+                  "materialized": false
+                },
+                {
+                  "access": "ALL",
+                  "index": "NONE",
+                  "materialized": false
+                }
+              ]
+            ],
+            "serverMs": [
+              0.163756,
+              0.170569
+            ],
+            "rowsExamined": [
+              7.0,
+              7.0
+            ],
+            "wins": 3,
+            "recommended": false,
+            "regression": false,
+            "moreRows": false
+          },
+          "compare": {
+            "reason": "TOO_FEW_PAIRED_WINS",
+            "plans": [
+              [
+                {
+                  "access": "ALL",
+                  "index": "NONE",
+                  "materialized": false
+                },
+                {
+                  "access": "eq_ref",
+                  "index": "SELECTED",
+                  "materialized": false
+                }
+              ],
+              [
+                {
+                  "access": "ALL",
+                  "index": "NONE",
+                  "materialized": false
+                },
+                {
+                  "access": "eq_ref",
+                  "index": "SELECTED",
+                  "materialized": false
+                }
+              ]
+            ],
+            "serverMs": [
+              0.602001,
+              0.5753135
+            ],
+            "rowsExamined": [
+              7.0,
+              7.0
+            ],
+            "wins": 5,
+            "recommended": false,
+            "regression": false,
+            "moreRows": false
+          },
+          "tested": true
+        },
+        "join2": {
+          "old": false,
+          "measured": false,
+          "reason": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "tested": true
+        },
+        "join3": {
+          "old": false,
+          "measured": false,
+          "reason": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "tested": true
+        },
+        "join8": {
+          "old": false,
+          "measured": false,
+          "reason": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "tested": true
+        },
+        "join10": {
+          "old": false,
+          "measured": false,
+          "reason": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "tested": true
+        },
+        "join11": {
+          "old": false,
+          "measured": false,
+          "reason": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "tested": true
+        },
+        "join12": {
+          "old": false,
+          "measured": true,
+          "empty": false,
+          "workload": {
+            "reason": "TOO_FEW_PAIRED_WINS",
+            "plans": [
+              [
+                {
+                  "access": "ALL",
+                  "index": "NONE",
+                  "materialized": false
+                },
+                {
+                  "access": "eq_ref",
+                  "index": "SELECTED",
+                  "materialized": false
+                }
+              ],
+              [
+                {
+                  "access": "ALL",
+                  "index": "NONE",
+                  "materialized": false
+                },
+                {
+                  "access": "eq_ref",
+                  "index": "SELECTED",
+                  "materialized": false
+                }
+              ]
+            ],
+            "serverMs": [
+              0.184007,
+              0.192799
+            ],
+            "rowsExamined": [
+              7.0,
+              7.0
+            ],
+            "wins": 4,
+            "recommended": false,
+            "regression": false,
+            "moreRows": false
+          },
+          "compare": {
+            "reason": "TOO_FEW_PAIRED_WINS",
+            "plans": [
+              [
+                {
+                  "access": "ALL",
+                  "index": "NONE",
+                  "materialized": false
+                },
+                {
+                  "access": "eq_ref",
+                  "index": "SELECTED",
+                  "materialized": false
+                }
+              ],
+              [
+                {
+                  "access": "ALL",
+                  "index": "NONE",
+                  "materialized": false
+                },
+                {
+                  "access": "eq_ref",
+                  "index": "SELECTED",
+                  "materialized": false
+                }
+              ]
+            ],
+            "serverMs": [
+              0.1926945,
+              0.17548550000000002
+            ],
+            "rowsExamined": [
+              7.0,
+              7.0
+            ],
+            "wins": 4,
+            "recommended": false,
+            "regression": false,
+            "moreRows": false
+          },
+          "tested": true
+        },
+        "join14": {
+          "old": false,
+          "measured": true,
+          "empty": false,
+          "workload": {
+            "reason": "MORE_ROWS_EXAMINED",
+            "plans": [
+              [
+                {
+                  "access": "const",
+                  "index": "SELECTED",
+                  "materialized": false
+                },
+                {
+                  "access": "ALL",
+                  "index": "NONE",
+                  "materialized": false
+                }
+              ],
+              [
+                {
+                  "access": "range",
+                  "index": "SELECTED",
+                  "materialized": false
+                },
+                {
+                  "access": "ALL",
+                  "index": "NONE",
+                  "materialized": false
+                }
+              ]
+            ],
+            "serverMs": [
+              0.18777749999999999,
+              0.2335505
+            ],
+            "rowsExamined": [
+              4.0,
+              5.0
+            ],
+            "wins": 3,
+            "recommended": false,
+            "regression": false,
+            "moreRows": true
+          },
+          "compare": {
+            "reason": "MORE_ROWS_EXAMINED",
+            "plans": [
+              [
+                {
+                  "access": "const",
+                  "index": "SELECTED",
+                  "materialized": false
+                },
+                {
+                  "access": "ALL",
+                  "index": "NONE",
+                  "materialized": false
+                }
+              ],
+              [
+                {
+                  "access": "range",
+                  "index": "SELECTED",
+                  "materialized": false
+                },
+                {
+                  "access": "ALL",
+                  "index": "NONE",
+                  "materialized": false
+                }
+              ]
+            ],
+            "serverMs": [
+              0.2036325,
+              0.201883
+            ],
+            "rowsExamined": [
+              4.0,
+              5.0
+            ],
+            "wins": 4,
+            "recommended": false,
+            "regression": false,
+            "moreRows": true
+          },
+          "tested": true
+        },
+        "joinAnd": {
+          "old": false,
+          "measured": true,
+          "empty": false,
+          "workload": {
+            "reason": "TOO_FEW_PAIRED_WINS",
+            "plans": [
+              [
+                {
+                  "access": "ALL",
+                  "index": "NONE",
+                  "materialized": false
+                },
+                {
+                  "access": "eq_ref",
+                  "index": "SELECTED",
+                  "materialized": false
+                }
+              ],
+              [
+                {
+                  "access": "ALL",
+                  "index": "NONE",
+                  "materialized": false
+                },
+                {
+                  "access": "eq_ref",
+                  "index": "SELECTED",
+                  "materialized": false
+                }
+              ]
+            ],
+            "serverMs": [
+              0.1821735,
+              0.223446
+            ],
+            "rowsExamined": [
+              14.0,
+              14.0
+            ],
+            "wins": 2,
+            "recommended": false,
+            "regression": false,
+            "moreRows": false
+          },
+          "compare": {
+            "reason": "TOO_FEW_PAIRED_WINS",
+            "plans": [
+              [
+                {
+                  "access": "ALL",
+                  "index": "NONE",
+                  "materialized": false
+                },
+                {
+                  "access": "eq_ref",
+                  "index": "SELECTED",
+                  "materialized": false
+                }
+              ],
+              [
+                {
+                  "access": "ALL",
+                  "index": "NONE",
+                  "materialized": false
+                },
+                {
+                  "access": "eq_ref",
+                  "index": "SELECTED",
+                  "materialized": false
+                }
+              ]
+            ],
+            "serverMs": [
+              0.25884250000000003,
+              0.2225915
+            ],
+            "rowsExamined": [
+              14.0,
+              14.0
+            ],
+            "wins": 5,
+            "recommended": false,
+            "regression": false,
+            "moreRows": false
+          },
+          "tested": true
+        },
+        "joinChain": {
+          "old": false,
+          "measured": true,
+          "empty": false,
+          "workload": {
+            "reason": "TOO_FEW_PAIRED_WINS",
+            "plans": [
+              [
+                {
+                  "access": "ALL",
+                  "index": "NONE",
+                  "materialized": false
+                },
+                {
+                  "access": "range",
+                  "index": "SELECTED",
+                  "materialized": false
+                },
+                {
+                  "access": "eq_ref",
+                  "index": "SELECTED",
+                  "materialized": false
+                }
+              ],
+              [
+                {
+                  "access": "ALL",
+                  "index": "NONE",
+                  "materialized": false
+                },
+                {
+                  "access": "range",
+                  "index": "SELECTED",
+                  "materialized": false
+                },
+                {
+                  "access": "eq_ref",
+                  "index": "SELECTED",
+                  "materialized": false
+                }
+              ]
+            ],
+            "serverMs": [
+              0.2839275,
+              0.318199
+            ],
+            "rowsExamined": [
+              16.0,
+              16.0
+            ],
+            "wins": 4,
+            "recommended": false,
+            "regression": false,
+            "moreRows": false
+          },
+          "compare": {
+            "reason": "TOO_FEW_PAIRED_WINS",
+            "plans": [
+              [
+                {
+                  "access": "ALL",
+                  "index": "NONE",
+                  "materialized": false
+                },
+                {
+                  "access": "range",
+                  "index": "SELECTED",
+                  "materialized": false
+                },
+                {
+                  "access": "eq_ref",
+                  "index": "SELECTED",
+                  "materialized": false
+                }
+              ],
+              [
+                {
+                  "access": "ALL",
+                  "index": "NONE",
+                  "materialized": false
+                },
+                {
+                  "access": "range",
+                  "index": "SELECTED",
+                  "materialized": false
+                },
+                {
+                  "access": "eq_ref",
+                  "index": "SELECTED",
+                  "materialized": false
+                }
+              ]
+            ],
+            "serverMs": [
+              0.344888,
+              0.2273415
+            ],
+            "rowsExamined": [
+              16.0,
+              16.0
+            ],
+            "wins": 5,
+            "recommended": false,
+            "regression": false,
+            "moreRows": false
+          },
+          "tested": true
+        },
+        "semi3": {
+          "old": false,
+          "measured": false,
+          "reason": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "tested": true
+        },
+        "semi6": {
+          "old": false,
+          "measured": true,
+          "empty": true,
+          "workload": {
+            "reason": "EMPTY_RESULT",
+            "plans": [
+              [
+                {
+                  "access": "ALL",
+                  "index": "NONE",
+                  "materialized": false
+                },
+                {
+                  "access": "ALL",
+                  "index": "NONE",
+                  "materialized": false
+                }
+              ],
+              [
+                {
+                  "access": "ALL",
+                  "index": "NONE",
+                  "materialized": false
+                },
+                {
+                  "access": "ref",
+                  "index": "SELECTED",
+                  "materialized": true
+                },
+                {
+                  "access": "ALL",
+                  "index": "NONE",
+                  "materialized": true
+                }
+              ]
+            ],
+            "serverMs": [
+              0.1930695,
+              0.230071
+            ],
+            "rowsExamined": [
+              6.0,
+              3.0
+            ],
+            "wins": 1,
+            "recommended": false,
+            "regression": false,
+            "moreRows": false
+          },
+          "compare": {
+            "reason": "EMPTY_RESULT",
+            "plans": [
+              [
+                {
+                  "access": "ALL",
+                  "index": "NONE",
+                  "materialized": false
+                },
+                {
+                  "access": "ALL",
+                  "index": "NONE",
+                  "materialized": false
+                }
+              ],
+              [
+                {
+                  "access": "ALL",
+                  "index": "NONE",
+                  "materialized": false
+                },
+                {
+                  "access": "ref",
+                  "index": "SELECTED",
+                  "materialized": true
+                },
+                {
+                  "access": "ALL",
+                  "index": "NONE",
+                  "materialized": true
+                }
+              ]
+            ],
+            "serverMs": [
+              0.20413199999999998,
+              0.2140705
+            ],
+            "rowsExamined": [
+              6.0,
+              3.0
+            ],
+            "wins": 3,
+            "recommended": false,
+            "regression": false,
+            "moreRows": false
+          },
+          "tested": true
+        },
+        "semi7": {
+          "old": false,
+          "measured": false,
+          "reason": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "tested": true
+        },
+        "semi9": {
+          "old": false,
+          "measured": false,
+          "reason": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "tested": true
+        },
+        "semi10": {
+          "old": false,
+          "measured": false,
+          "reason": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "tested": true
+        },
+        "semi11": {
+          "old": false,
+          "measured": false,
+          "reason": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "tested": true
+        },
+        "semi15": {
+          "old": false,
+          "measured": false,
+          "reason": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "tested": true
+        },
+        "semi22": {
+          "old": false,
+          "measured": true,
+          "empty": false,
+          "workload": {
+            "reason": "MORE_ROWS_EXAMINED",
+            "plans": [
+              [
+                {
+                  "access": "ALL",
+                  "index": "NONE",
+                  "materialized": false
+                },
+                {
+                  "access": "ALL",
+                  "index": "NONE",
+                  "materialized": false
+                }
+              ],
+              [
+                {
+                  "access": "system",
+                  "index": "UNKNOWN",
+                  "materialized": true
+                },
+                {
+                  "access": "ALL",
+                  "index": "NONE",
+                  "materialized": true
+                },
+                {
+                  "access": "ALL",
+                  "index": "NONE",
+                  "materialized": false
+                }
+              ]
+            ],
+            "serverMs": [
+              0.2594475,
+              0.2075075
+            ],
+            "rowsExamined": [
+              4.0,
+              6.0
+            ],
+            "wins": 5,
+            "recommended": false,
+            "regression": false,
+            "moreRows": true
+          },
+          "compare": {
+            "reason": "MORE_ROWS_EXAMINED",
+            "plans": [
+              [
+                {
+                  "access": "ALL",
+                  "index": "NONE",
+                  "materialized": false
+                },
+                {
+                  "access": "ALL",
+                  "index": "NONE",
+                  "materialized": false
+                }
+              ],
+              [
+                {
+                  "access": "system",
+                  "index": "UNKNOWN",
+                  "materialized": true
+                },
+                {
+                  "access": "ALL",
+                  "index": "NONE",
+                  "materialized": true
+                },
+                {
+                  "access": "ALL",
+                  "index": "NONE",
+                  "materialized": false
+                }
+              ]
+            ],
+            "serverMs": [
+              0.1935485,
+              0.2342785
+            ],
+            "rowsExamined": [
+              4.0,
+              6.0
+            ],
+            "wins": 2,
+            "recommended": false,
+            "regression": false,
+            "moreRows": true
+          },
+          "tested": true
+        },
+        "semiAnd": {
+          "old": false,
+          "measured": true,
+          "empty": false,
+          "workload": {
+            "reason": "TOO_FEW_PAIRED_WINS",
+            "plans": [
+              [
+                {
+                  "access": "ALL",
+                  "index": "NONE",
+                  "materialized": true
+                },
+                {
+                  "access": "ALL",
+                  "index": "NONE",
+                  "materialized": true
+                },
+                {
+                  "access": "eq_ref",
+                  "index": "SELECTED",
+                  "materialized": false
+                }
+              ],
+              [
+                {
+                  "access": "ALL",
+                  "index": "NONE",
+                  "materialized": true
+                },
+                {
+                  "access": "index",
+                  "index": "SELECTED",
+                  "materialized": true
+                },
+                {
+                  "access": "eq_ref",
+                  "index": "SELECTED",
+                  "materialized": false
+                }
+              ]
+            ],
+            "serverMs": [
+              0.330679,
+              0.272155
+            ],
+            "rowsExamined": [
+              14.0,
+              7.0
+            ],
+            "wins": 4,
+            "recommended": false,
+            "regression": false,
+            "moreRows": false
+          },
+          "compare": {
+            "reason": "TOO_FEW_PAIRED_WINS",
+            "plans": [
+              [
+                {
+                  "access": "ALL",
+                  "index": "NONE",
+                  "materialized": true
+                },
+                {
+                  "access": "ALL",
+                  "index": "NONE",
+                  "materialized": true
+                },
+                {
+                  "access": "eq_ref",
+                  "index": "SELECTED",
+                  "materialized": false
+                }
+              ],
+              [
+                {
+                  "access": "ALL",
+                  "index": "NONE",
+                  "materialized": true
+                },
+                {
+                  "access": "index",
+                  "index": "SELECTED",
+                  "materialized": true
+                },
+                {
+                  "access": "eq_ref",
+                  "index": "SELECTED",
+                  "materialized": false
+                }
+              ]
+            ],
+            "serverMs": [
+              0.207528,
+              0.2085075
+            ],
+            "rowsExamined": [
+              14.0,
+              7.0
+            ],
+            "wins": 3,
+            "recommended": false,
+            "regression": false,
+            "moreRows": false
+          },
+          "tested": true
+        },
+        "semiOuter": {
+          "old": false,
+          "measured": true,
+          "empty": false,
+          "workload": {
+            "reason": "MORE_ROWS_EXAMINED",
+            "plans": [
+              [
+                {
+                  "access": "range",
+                  "index": "SELECTED",
+                  "materialized": false
+                },
+                {
+                  "access": "eq_ref",
+                  "index": "SELECTED",
+                  "materialized": false
+                }
+              ],
+              [
+                {
+                  "access": "index",
+                  "index": "SELECTED",
+                  "materialized": false
+                },
+                {
+                  "access": "ref",
+                  "index": "SELECTED",
+                  "materialized": true
+                },
+                {
+                  "access": "range",
+                  "index": "SELECTED",
+                  "materialized": true
+                }
+              ]
+            ],
+            "serverMs": [
+              0.2853855,
+              50.276473499999994
+            ],
+            "rowsExamined": [
+              14.0,
+              15.0
+            ],
+            "wins": 0,
+            "recommended": false,
+            "regression": true,
+            "moreRows": true
+          },
+          "compare": {
+            "reason": "MORE_ROWS_EXAMINED",
+            "plans": [
+              [
+                {
+                  "access": "range",
+                  "index": "SELECTED",
+                  "materialized": false
+                },
+                {
+                  "access": "eq_ref",
+                  "index": "SELECTED",
+                  "materialized": false
+                }
+              ],
+              [
+                {
+                  "access": "index",
+                  "index": "SELECTED",
+                  "materialized": false
+                },
+                {
+                  "access": "ref",
+                  "index": "SELECTED",
+                  "materialized": true
+                },
+                {
+                  "access": "range",
+                  "index": "SELECTED",
+                  "materialized": true
+                }
+              ]
+            ],
+            "serverMs": [
+              0.7232755,
+              69.3714635
+            ],
+            "rowsExamined": [
+              14.0,
+              15.0
+            ],
+            "wins": 0,
+            "recommended": false,
+            "regression": true,
+            "moreRows": true
+          },
+          "tested": true
+        },
+        "go218": {
+          "old": false,
+          "measured": true,
+          "empty": false,
+          "workload": {
+            "reason": "TOO_FEW_PAIRED_WINS",
+            "plans": [
+              [
+                {
+                  "access": "ALL",
+                  "index": "NONE",
+                  "materialized": false
+                }
+              ],
+              [
+                {
+                  "access": "ALL",
+                  "index": "NONE",
+                  "materialized": false
+                }
+              ]
+            ],
+            "serverMs": [
+              0.43689100000000003,
+              0.29278150000000003
+            ],
+            "rowsExamined": [
+              8.0,
+              8.0
+            ],
+            "wins": 5,
+            "recommended": false,
+            "regression": false,
+            "moreRows": false
+          },
+          "compare": {
+            "reason": "TOO_FEW_PAIRED_WINS",
+            "plans": [
+              [
+                {
+                  "access": "ALL",
+                  "index": "NONE",
+                  "materialized": false
+                }
+              ],
+              [
+                {
+                  "access": "ALL",
+                  "index": "NONE",
+                  "materialized": false
+                }
+              ]
+            ],
+            "serverMs": [
+              0.255926,
+              0.30574
+            ],
+            "rowsExamined": [
+              8.0,
+              8.0
+            ],
+            "wins": 2,
+            "recommended": false,
+            "regression": false,
+            "moreRows": false
+          },
+          "tested": true
+        },
+        "go222": {
+          "old": false,
+          "measured": true,
+          "empty": false,
+          "workload": {
+            "reason": "TOO_FEW_PAIRED_WINS",
+            "plans": [
+              [
+                {
+                  "access": "ALL",
+                  "index": "NONE",
+                  "materialized": false
+                }
+              ],
+              [
+                {
+                  "access": "ALL",
+                  "index": "NONE",
+                  "materialized": false
+                }
+              ]
+            ],
+            "serverMs": [
+              0.23211199999999999,
+              0.374159
+            ],
+            "rowsExamined": [
+              7.0,
+              7.0
+            ],
+            "wins": 1,
+            "recommended": false,
+            "regression": false,
+            "moreRows": false
+          },
+          "compare": {
+            "reason": "TOO_FEW_PAIRED_WINS",
+            "plans": [
+              [
+                {
+                  "access": "ALL",
+                  "index": "NONE",
+                  "materialized": false
+                }
+              ],
+              [
+                {
+                  "access": "ALL",
+                  "index": "NONE",
+                  "materialized": false
+                }
+              ]
+            ],
+            "serverMs": [
+              0.6107715,
+              0.4771835
+            ],
+            "rowsExamined": [
+              7.0,
+              7.0
+            ],
+            "wins": 5,
+            "recommended": false,
+            "regression": false,
+            "moreRows": false
+          },
+          "tested": true
+        },
+        "go226": {
+          "old": false,
+          "measured": true,
+          "empty": false,
+          "workload": {
+            "reason": "TOO_FEW_PAIRED_WINS",
+            "plans": [
+              [
+                {
+                  "access": "ALL",
+                  "index": "NONE",
+                  "materialized": false
+                }
+              ],
+              [
+                {
+                  "access": "ALL",
+                  "index": "NONE",
+                  "materialized": false
+                }
+              ]
+            ],
+            "serverMs": [
+              0.17556850000000002,
+              0.18379849999999998
+            ],
+            "rowsExamined": [
+              8.0,
+              8.0
+            ],
+            "wins": 3,
+            "recommended": false,
+            "regression": false,
+            "moreRows": false
+          },
+          "compare": {
+            "reason": "TOO_FEW_PAIRED_WINS",
+            "plans": [
+              [
+                {
+                  "access": "ALL",
+                  "index": "NONE",
+                  "materialized": false
+                }
+              ],
+              [
+                {
+                  "access": "ALL",
+                  "index": "NONE",
+                  "materialized": false
+                }
+              ]
+            ],
+            "serverMs": [
+              0.7060455000000001,
+              0.5069140000000001
+            ],
+            "rowsExamined": [
+              8.0,
+              8.0
+            ],
+            "wins": 4,
+            "recommended": false,
+            "regression": false,
+            "moreRows": false
+          },
+          "tested": true
+        },
+        "groupBag": {
+          "old": false,
+          "measured": true,
+          "empty": false,
+          "workload": {
+            "reason": "QUALIFIED",
+            "plans": [
+              [
+                {
+                  "access": "ALL",
+                  "index": "NONE",
+                  "materialized": false
+                }
+              ],
+              [
+                {
+                  "access": "ALL",
+                  "index": "NONE",
+                  "materialized": false
+                }
+              ]
+            ],
+            "serverMs": [
+              28.8233715,
+              13.633981
+            ],
+            "rowsExamined": [
+              100000.0,
+              100000.0
+            ],
+            "wins": 8,
+            "recommended": true,
+            "regression": false,
+            "moreRows": false
+          },
+          "compare": {
+            "reason": "QUALIFIED",
+            "plans": [
+              [
+                {
+                  "access": "ALL",
+                  "index": "NONE",
+                  "materialized": false
+                }
+              ],
+              [
+                {
+                  "access": "ALL",
+                  "index": "NONE",
+                  "materialized": false
+                }
+              ]
+            ],
+            "serverMs": [
+              36.243987000000004,
+              18.401805500000002
+            ],
+            "rowsExamined": [
+              100000.0,
+              100000.0
+            ],
+            "wins": 8,
+            "recommended": true,
+            "regression": false,
+            "moreRows": false
+          },
+          "tested": true
+        },
+        "desc": {
+          "old": false,
+          "measured": false,
+          "reason": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "tested": true
+        },
+        "ordinal": {
+          "old": false,
+          "measured": false,
+          "reason": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "tested": true
+        },
+        "limit": {
+          "old": false,
+          "measured": false,
+          "reason": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "tested": true
+        },
+        "rollup": {
+          "old": false,
+          "measured": false,
+          "reason": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "tested": true
+        },
+        "notIn": {
+          "old": false,
+          "measured": false,
+          "reason": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "tested": true
+        },
+        "expression": {
+          "old": false,
+          "measured": false,
+          "reason": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+          "tested": true
+        },
+        "go508": {
+          "reason": "REFERENCE_ONLY",
+          "tested": false
+        },
+        "go513": {
+          "reason": "REFERENCE_ONLY",
+          "tested": false
+        },
+        "go518": {
+          "reason": "REFERENCE_ONLY",
+          "tested": false
+        },
+        "go720": {
+          "reason": "REFERENCE_ONLY",
+          "tested": false
+        },
+        "go725": {
+          "reason": "REFERENCE_ONLY",
+          "tested": false
+        },
+        "go730": {
+          "reason": "REFERENCE_ONLY",
+          "tested": false
+        },
+        "go734": {
+          "reason": "REFERENCE_ONLY",
+          "tested": false
+        },
+        "go738": {
+          "reason": "REFERENCE_ONLY",
+          "tested": false
+        },
+        "go742": {
+          "reason": "REFERENCE_ONLY",
+          "tested": false
+        },
+        "go746": {
+          "reason": "REFERENCE_ONLY",
+          "tested": false
+        },
+        "join4": {
+          "reason": "REFERENCE_ONLY",
+          "tested": false
+        },
+        "join5": {
+          "reason": "REFERENCE_ONLY",
+          "tested": false
+        },
+        "join6": {
+          "reason": "REFERENCE_ONLY",
+          "tested": false
+        },
+        "join7": {
+          "reason": "REFERENCE_ONLY",
+          "tested": false
+        },
+        "join9": {
+          "reason": "REFERENCE_ONLY",
+          "tested": false
+        },
+        "join13": {
+          "reason": "REFERENCE_ONLY",
+          "tested": false
+        },
+        "join15": {
+          "reason": "REFERENCE_ONLY",
+          "tested": false
+        },
+        "join16": {
+          "reason": "REFERENCE_ONLY",
+          "tested": false
+        },
+        "join17": {
+          "reason": "REFERENCE_ONLY",
+          "tested": false
+        },
+        "join18": {
+          "reason": "REFERENCE_ONLY",
+          "tested": false
+        },
+        "join19": {
+          "reason": "REFERENCE_ONLY",
+          "tested": false
+        },
+        "join20": {
+          "reason": "REFERENCE_ONLY",
+          "tested": false
+        },
+        "semi1": {
+          "reason": "REFERENCE_ONLY",
+          "tested": false
+        },
+        "semi2": {
+          "reason": "REFERENCE_ONLY",
+          "tested": false
+        },
+        "semi4": {
+          "reason": "REFERENCE_ONLY",
+          "tested": false
+        },
+        "semi5": {
+          "reason": "REFERENCE_ONLY",
+          "tested": false
+        },
+        "semi8": {
+          "reason": "REFERENCE_ONLY",
+          "tested": false
+        },
+        "semi12": {
+          "reason": "REFERENCE_ONLY",
+          "tested": false
+        },
+        "semi13": {
+          "reason": "REFERENCE_ONLY",
+          "tested": false
+        },
+        "semi14": {
+          "reason": "REFERENCE_ONLY",
+          "tested": false
+        },
+        "semi16": {
+          "reason": "REFERENCE_ONLY",
+          "tested": false
+        },
+        "semi17": {
+          "reason": "REFERENCE_ONLY",
+          "tested": false
+        },
+        "semi18": {
+          "reason": "REFERENCE_ONLY",
+          "tested": false
+        },
+        "semi19": {
+          "reason": "REFERENCE_ONLY",
+          "tested": false
+        },
+        "semi20": {
+          "reason": "REFERENCE_ONLY",
+          "tested": false
+        },
+        "semi21": {
+          "reason": "REFERENCE_ONLY",
+          "tested": false
+        },
+        "semi23": {
+          "reason": "REFERENCE_ONLY",
+          "tested": false
+        },
+        "semi24": {
+          "reason": "REFERENCE_ONLY",
+          "tested": false
+        },
+        "semi25": {
+          "reason": "REFERENCE_ONLY",
+          "tested": false
+        }
+      }
+    }
+  }
+}

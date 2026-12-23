@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 import subprocess
 import tempfile
-from oracle_rewrites import BINARY, COMMIT, compare, sha
+from oracle_rewrites import COMMIT, compare, require_binary, sha
 from replay_workload_rewrites import NAMES, RISK
 
 SAMPLES={
@@ -103,8 +103,9 @@ def validate(row):
     elif status not in ("EXACT","LEXICAL"):raise ValueError(("unexpected rewrite mismatch",rule))
 
 
-def audit(binary,jar,java):
-    if sha(binary)!=BINARY or set(NAMES.values())!=set(SAMPLES):raise ValueError("wrong binary or incomplete rules")
+def audit(binary,jar,java, *, soar_build="historical"):
+    binary_hash = require_binary(binary, soar_build)
+    if set(NAMES.values())!=set(SAMPLES):raise ValueError("wrong binary or incomplete rules")
     build=sha(jar)
     rows=[]
     for rule,sql in SAMPLES.items():
@@ -130,7 +131,7 @@ def audit(binary,jar,java):
             rows[-1]["withoutConsent"]=run(jar,java,rule,sql,True,consent=False)
         validate(rows[-1])
     if sha(jar)!=build:raise ValueError("JAR changed")
-    return dict(commit=COMMIT,jarSha256=build,soarSha256=BINARY,liveMysql=False,cases=rows)
+    return dict(commit=COMMIT,jarSha256=build,soarSha256=binary_hash,liveMysql=False,cases=rows)
 
 
 if __name__=="__main__":
