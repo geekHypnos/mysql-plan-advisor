@@ -6,7 +6,7 @@
 
 ## v0.6.2 优先补 SOAR 自动验证（已修订，待复审，未实施）
 
-[详细设计](superpowers/specs/2026-12-22-automatic-shapes-v062.md) · [实施计划 T21–T26](superpowers/plans/2026-12-22-automatic-shapes-v062.md)。按固定 SOAR c12ae96 逐项复核，优先把 or2in、sub2join、having 从预览或字典候选推进到自动签发和单库实测。58 条重点输入逐例说明，7 条原文锚点必须实测；每版至少 12 个新增模板，其中至少 9 个对应该三条规则。复合 JOIN 日期、正向 EXISTS 和分组范围扩展独立计数。入口、参考行为、结果一致、实测收益分开报告；不扩大双库/多参数、不新增通用优化器。
+[详细设计](superpowers/specs/2026-12-22-automatic-shapes-v062.md) · [实施计划 T21–T26](superpowers/plans/2026-12-22-automatic-shapes-v062.md)。以固定 SOAR c12ae96 的 or2in、sub2join、having 为发布主线。复用账本按 188 项更新能力差异，原例 13、历史扩展 45、新增业务结构 N 分列。7 个原文锚点必须实测，每版新增 ≥9 个 SOAR 路径结构且每规则 ≥3。12 个为争取目标；JOIN 日期、正向 EXISTS、整数分组范围可以延期，不冲抵 SOAR 缺口。不新增引擎、平台、组合枚举或双库形态。
 
 ## v0.6.0 本地验收通过（T11–T14）
 
