@@ -12,6 +12,7 @@ import static org.junit.jupiter.api.Assertions.*;
 class AutomaticShapesCliTest {
     @TempDir Path dir;
     private static final Map<AutomaticShape.Kind,String> CASES=Map.of(
+        AutomaticShape.Kind.orKeys,"select id from t where a=1 or b=2 or a=3",
         AutomaticShape.Kind.joinKeys,"select x.id from t x join u y on x.id=y.id where x.id=1 or x.id=2",
         AutomaticShape.Kind.semiKeys,"select id from t where id in (select id from u where id=1)",
         AutomaticShape.Kind.groupFilter,"select state,count(*) from t group by state having state in ('AA','BB') order by state");

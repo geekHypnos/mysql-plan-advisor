@@ -20,11 +20,11 @@ import static org.junit.jupiter.api.Assertions.*;
 /** Fixed inputs and independent typed oracles. Only the packaged commands select candidates. */
 class AutomaticShapesIT {
     private static final String RUN=UUID.randomUUID().toString();
-    private static final String OLD="da908a8c3de2ca7e4914f1d70da70a39137a27376585f02b2852563ebee6cbc8";
+    private static final String OLD="151b36b8ccfa187fcc3aeb353192275688211038c834b3b9637977beb890a2fe";
     private static final String SCHEMA="76b38d59b4a6bcf3a49bb77f24b05aa06b0174f317fa2100b65a56e38ad43d63";
     private static final String CASES="4e6d308c183601275c07477eba5c62686e26da498ccfb8c7cea5afe268a143cb";
     private static final Path DDL=BASE.resolve("automatic-v062.sql"), MANIFEST=BASE.resolve("automatic-v062.tsv");
-    private final String old=System.getenv("MPA_V061_JAR");
+    private final String old=System.getenv("MPA_V062_JAR");
     private Path run;
     private String url;
 
@@ -40,9 +40,20 @@ class AutomaticShapesIT {
         for(var row:M.readTree(Path.of("src/test/resources/fixtures/soar-rewrite-13.json").toFile()).required("cases"))
             originals.put(row.required("line").asInt(),row.required("original").asText());
         var tests=new ArrayList<Trial>();
+        var delta=new LinkedHashMap<String,String[]>();
+        for(var line:Files.readAllLines(BASE.resolve("automatic-v063.tsv")).stream().skip(1).toList()){
+            var fields=line.split("\t");
+            assertNull(delta.put(fields[0],fields));
+        }
         for(var row:Files.readAllLines(MANIFEST).stream().skip(1).toList()){
             var f=row.split("\t",-1);
-            if(f[9].equals("UNTESTED"))continue;
+            var extra=delta.remove(f[0]);
+            if(extra==null && f[9].equals("UNTESTED"))continue;
+            if(extra==null)f[8]=f[2];
+            else {
+            f[2]=extra[1];f[8]=f[2].equals("orKeys")?"default":"semi,semiKeys";
+            f[9]="MEASURED";f[10]=""+extra[4].split(";").length;f[11]=extra[3];f[12]=extra[4];
+            }
             int line=Integer.parseInt(f[5]);
             var sql=switch(f[4]){
                 case "synthetic" -> f[7];
@@ -54,13 +65,15 @@ class AutomaticShapesIT {
             assertEquals(f[6],hash(sql),f[0]);
             tests.add(new Trial(f[0],f[2],sql,f[8],f[9],f[10].equals("-")?-1:Integer.parseInt(f[10]),f[11],f[12]));
         }
-        assertEquals(30,tests.size());
+        assertTrue(delta.isEmpty());assertEquals(41,tests.size());
         return tests;
     }
 
     @ParameterizedTest @ValueSource(strings={"8.0.20","8.0.44","8.4.4"})
     void packagedShapes(String version)throws Exception{
-        assertNotNull(old,"MPA_V061_JAR must point at the verified archive");
+        boolean focused=Boolean.getBoolean("v063.focus");
+        org.junit.jupiter.api.Assumptions.assumeTrue(!focused || version.equals("8.0.44"));
+        assertNotNull(old,"MPA_V062_JAR must point at the verified archive");
         assertEquals(OLD,sha(Files.readAllBytes(Path.of(old))));
         var tests=trials();
         var imageName=IndexLabFixture.version(version);
@@ -72,25 +85,38 @@ class AutomaticShapesIT {
         if(version.endsWith(".20"))image.withCreateContainerCmdModifier(c->c.withPlatform("linux/amd64"));
         try(image){
             image.start();
-            run=Files.createDirectory(Files.createDirectories(Path.of("target","automatic-v062")).resolve(version),
+            run=Files.createDirectory(Files.createDirectories(Path.of("target","automatic-v063")).resolve(version),
                     java.nio.file.attribute.PosixFilePermissions.asFileAttribute(
                             java.nio.file.attribute.PosixFilePermissions.fromString("rwx------")));
             url="jdbc:mysql://"+image.getHost()+":"+image.getMappedPort(3306)+"/fixture";
             try(var root=DriverManager.getConnection(image.getJdbcUrl(),"root",image.getPassword());var admin=root.createStatement()){
                 seed(admin,version);
-                meta.put("baseRows",100000).put("scenarios",tests.size());
+                meta.put("delta",sha(Files.readAllBytes(BASE.resolve("automatic-v063.tsv"))))
+                        .put("fixture",sha(Files.readAllBytes(BASE.resolve("automatic-v063.sql"))))
+                        .put("focused",focused).put("baseRows",100000).put("scenarios",tests.size());
                 var results=meta.putObject("results");
                 try(var c=DriverManager.getConnection(url,"reader","fixture-pass");var reader=c.createStatement()){
-                    for(var shape:List.of("joinKeys","semiKeys","groupFilter"))
-                        matrix(admin,reader,shape,tests.stream().filter(t->t.shape.equals(shape)).toList(),results);
+                    if(!focused)for(var shape:List.of("joinKeys","semiKeys","groupFilter"))
+                        matrix(admin,reader,shape,tests.stream().filter(t->t.legacy.equals(shape)).toList(),results);
+                    for(var sql:Files.readAllLines(BASE.resolve("automatic-v063.sql")))admin.execute(sql);
+                    for(var shape:List.of("orKeys","semiKeys")){
+                        var delta=tests.stream().filter(t->t.shape.equals(shape) && !t.legacy.equals(shape)).toList();
+                        matrix(admin,reader,"extra-"+shape,delta,results);
+                        for(var test:delta)variants(admin,reader,test);
+                    }
                 }
-                // These controls run only after the frozen cases, never as new coverage.
-                for(String anchor:List.of("join1","semi22","go218"))
+                for(String anchor:List.of("go738","semi9"))
                     issuance(admin,tests.stream().filter(t->t.id.equals(anchor)).findFirst().orElseThrow());
-                distributions(admin,tests.stream().filter(t->t.id.equals("semiAnd")).findFirst().orElseThrow());
-                controls(admin,image.getPassword(),tests.stream().filter(t->t.id.equals("join1")).findFirst().orElseThrow(),meta.putObject("controls"));
-                try(var r=admin.executeQuery("SELECT COUNT(*) FROM performance_schema.threads WHERE PROCESSLIST_USER IN ('reader','excess')")){
-                    assertTrue(r.next());assertEquals(0,r.getInt(1));
+                if(!focused){
+                    // These controls run only after the frozen cases, never as new coverage.
+                    for(String anchor:List.of("join1","semi22","go218"))
+                        issuance(admin,tests.stream().filter(t->t.id.equals(anchor)).findFirst().orElseThrow());
+                    scale(admin,tests);
+                    distributions(admin,tests.stream().filter(t->t.id.equals("semiAnd")).findFirst().orElseThrow());
+                    controls(admin,image.getPassword(),tests.stream().filter(t->t.id.equals("join1")).findFirst().orElseThrow(),meta.putObject("controls"));
+                    try(var r=admin.executeQuery("SELECT COUNT(*) FROM performance_schema.threads WHERE PROCESSLIST_USER IN ('reader','excess')")){
+                        assertTrue(r.next());assertEquals(0,r.getInt(1));
+                    }
                 }
                 assertEquals(meta.required("jar").asText(),jarSha256());
                 assertEquals(OLD,sha(Files.readAllBytes(Path.of(old))));
@@ -113,7 +139,27 @@ class AutomaticShapesIT {
                 "('events_statements_current','events_statements_history','events_statements_history_long')");
     }
 
-    private void matrix(Statement admin,Statement reader,String shape,List<Trial> group,ObjectNode results)throws Exception{
+    private void variants(Statement admin,Statement reader,Trial test)throws Exception{
+        var candidate=M.readTree(run.resolve(test.id+"-private.json").toFile()).at("/_private/candidateSql/0").asText();
+        if(test.shape.equals("orKeys"))return;
+        admin.execute("INSERT INTO t2(id) VALUES(3)");
+        boolean filtered=test.id.equals("semi9") || test.id.equals("semi12") || test.id.equals("semi25");
+        for(String distribution:List.of("extra-key","empty","null-only")){
+            if(!distribution.equals("extra-key"))admin.execute("TRUNCATE t2");
+            if(distribution.equals("null-only"))admin.execute("INSERT INTO t2(id) VALUES(NULL)");
+            String bag=distribution.equals("extra-key")?(filtered?"1;1;2":"1;1;2;3"):"";
+            var expected=new Trial(test.id,test.shape,test.sql,test.legacy,test.expected,bag.isEmpty()?0:bag.split(";").length,test.labels,bag);
+            checkRows(reader,expected,test.sql);
+            checkRows(reader,expected,candidate);
+
+        }
+        admin.execute("INSERT INTO t2(id) VALUES(1),(1),(2)");
+    }
+
+    private void matrix(Statement admin,Statement reader,String batch,List<Trial> group,ObjectNode results)throws Exception{
+        String shape=group.getFirst().shape;
+        assertTrue(group.size()<=10 && group.stream().allMatch(t->t.shape.equals(shape) && t.legacy.equals(group.getFirst().legacy)));
+
         var input=M.createObjectNode();var classes=input.putArray("classes");
         var profile=M.createObjectNode().put("url",url).put("user","reader").put("sourceSchema","fixture");
         var samples=profile.putObject("samples");
@@ -122,22 +168,23 @@ class AutomaticShapesIT {
             add(classes,key,"fixture "+key,""+(100-classes.size()),1,test.sql);
             samples.putObject(key).put("schema","fixture").put("sha256",hash(test.sql));
         }
-        var digest=run.resolve(shape+"-digest.json");M.writeValue(digest.toFile(),input);
-        var cfg=run.resolve(shape+"-profile.json");M.writeValue(cfg.toFile(),profile);
+        var digest=run.resolve(batch+"-digest.json");M.writeValue(digest.toFile(),input);
+        var cfg=run.resolve(batch+"-profile.json");M.writeValue(cfg.toFile(),profile);
         var args=List.of("workload","--mode","compare","--isolated-readonly","--password-stdin","--top","10",
                 "--target-profile",cfg.toString(),"--digest",digest.toString());
         for(String legacy:group.getFirst().legacy.split(",")){
             var command=new ArrayList<>(args);
             if(!legacy.equals("default"))command.addAll(List.of("--auto-shape",legacy));
-            var baseline=packaged(old,run,shape+"-old-"+legacy,0,command.toArray(String[]::new));
+            var baseline=packaged(old,run,batch+"-old-"+legacy,0,command.toArray(String[]::new));
             assertEquals(group.size(),baseline.required("items").size());
             for(int i=0;i<group.size();i++)assertEquals(checksum(i),baseline.at("/items/"+i+"/checksum").asText());
         }
-        var priv=run.resolve(shape+"-private.json");
+
+        var priv=run.resolve(batch+"-private.json");
         var command=new ArrayList<>(args);
         command.addAll(List.of("--auto-shape",shape,"--include-sql","--private-report",priv.toString()));
         admin.execute("TRUNCATE TABLE performance_schema.events_statements_history_long");
-        var report=cli(run,shape,0,command.toArray(String[]::new));
+        var report=cli(run,batch,0,command.toArray(String[]::new));
         var publicItems=report.required("items");
         var privateItems=M.readTree(priv.toFile()).required("items");
         assertFalse(report.toString().contains("_private"));
@@ -187,7 +234,7 @@ class AutomaticShapesIT {
         assertFalse(item.has("sql")||item.has("_private"));
         var opt=item.required("optimization");
         assertEquals(1,opt.required("candidates").size(),test.id);
-        assertEquals(switch(test.shape){case "joinKeys"->"or2in";case "semiKeys"->"sub2join";default->"having";},
+        assertEquals(switch(test.shape){case "joinKeys","orKeys"->"or2in";case "semiKeys"->"sub2join";case "groupFilter"->"having";default->throw new AssertionError(test.shape);},
                 opt.at("/candidates/0/soarRule").asText());
         assertTrue(opt.at("/candidates/0/planNotes").isArray());
         assertEquals(test.rows,opt.required("resultRows").asInt(),test.id);
@@ -220,14 +267,27 @@ class AutomaticShapesIT {
 
     // Cross-check CLI order and readings from the administrator, never archive result rows.
     private static void audit(Statement admin,String source,String candidate,JsonNode opt)throws SQLException{
-        int seen=0;long thread=-1;
+        // Match only the actual statement sent by the executor (one terminal delimiter removed).
+        source=source.strip().replaceFirst(";$","").stripTrailing();
+        candidate=candidate.strip().replaceFirst(";$","").stripTrailing();
+        // Different originals can render the same Q1. Attribute by the unique Q0 session first.
+        int seen=0;
+        long thread;
+        try(var q=admin.getConnection().prepareStatement("SELECT DISTINCT THREAD_ID FROM "+
+                "performance_schema.events_statements_history_long WHERE BINARY SQL_TEXT=BINARY ?")){
+            q.setString(1,source);
+            try(var ids=q.executeQuery()){
+                assertTrue(ids.next());
+                thread=ids.getLong(1);
+                assertFalse(ids.next());
+            }
+        }
         try(var r=admin.executeQuery("SELECT THREAD_ID,SQL_TEXT,ROWS_EXAMINED,TIMER_WAIT "+
                 "FROM performance_schema.events_statements_history_long ORDER BY THREAD_ID,EVENT_ID")){
             while(r.next()){
                 String sql=r.getString(2);
                 if(!source.equals(sql)&&!candidate.equals(sql))continue;
-                if(seen==0)thread=r.getLong(1);
-                assertEquals(thread,r.getLong(1));
+                if(thread!=r.getLong(1))continue;
                 assertTrue(seen<18);
                 int round=seen/2,slot=source.equals(sql)?0:1;
                 assertEquals(slot,opt.path("order").get(round).get(seen%2).asInt());
@@ -264,6 +324,31 @@ class AutomaticShapesIT {
                 assertThrows(IllegalArgumentException.class,()->prepared.explainGenerated(reader,candidate));
             }finally{admin.execute("DROP TEMPORARY TABLE "+name);}
             reader.rollback();
+        }
+    }
+
+    private void scale(Statement admin,List<Trial> tests)throws Exception{
+        assertEquals(100000,admin.executeUpdate("INSERT INTO city SELECT 99,NULL,99,99 FROM orders"));
+        assertEquals(100000,admin.executeUpdate("INSERT INTO t2(id) SELECT 1 FROM orders"));
+        for(String variant:List.of("scan","indexed")){
+            if(variant.equals("indexed")){
+                admin.execute("CREATE INDEX ix_a ON city(col1)");
+                admin.execute("CREATE INDEX ix_b ON city(col2)");
+                admin.execute("CREATE INDEX ix_id ON t2(id)");
+            }
+            admin.execute("ANALYZE TABLE city,t2");
+            for(String id:List.of("go738","semi9")){
+                var test=tests.stream().filter(t->t.id.equals(id)).findFirst().orElseThrow();
+                var name=id+"-"+variant;
+                var candidate=M.readTree(run.resolve(id+"-private.json").toFile()).at("/_private/candidateSql/0").asText();
+                checkRows(admin,test,test.sql);
+                checkRows(admin,test,candidate);
+                admin.execute("TRUNCATE TABLE performance_schema.events_statements_history_long");
+                var result=single(name,"reader",test.shape,test.sql,0);
+                complete(result,test);
+                assertEquals(candidate,M.readTree(run.resolve(name+"-private.json").toFile()).at("/_private/candidateSql/0").asText());
+                audit(admin,test.sql,candidate,result.required("optimization"));
+            }
         }
     }
 

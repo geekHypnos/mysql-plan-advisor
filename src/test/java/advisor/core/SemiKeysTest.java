@@ -71,4 +71,17 @@ class SemiKeysTest {
                 assertThrows(IllegalArgumentException.class,()->shape.verify(bad),bad);
         }
     }
+    @Test void integerTokensNeverWrap(){
+        for(String type:List.of("bigint","bigint unsigned")){
+            var ddl=Map.of("t1","CREATE TABLE t1(id "+type+") ENGINE=InnoDB",
+                    "t2","CREATE TABLE t2(id "+type+") ENGINE=InnoDB");
+            for(String n:List.of("9223372036854775806","9223372036854775807","9223372036854775808",
+                    "18446744073709551615","18446744073709551616")){
+                String sql="SELECT id FROM t1 WHERE id IN (SELECT id FROM t2 WHERE id IN (1,"+n+"))";
+                if(new java.math.BigInteger(n).bitLength()<=63)
+                    assertTrue(AutomaticShape.parse(AutomaticShape.Kind.semiKeys,sql).proven(ddl));
+                else assertThrows(IllegalArgumentException.class,()->AutomaticShape.parse(AutomaticShape.Kind.semiKeys,sql));
+            }
+        }
+    }
 }

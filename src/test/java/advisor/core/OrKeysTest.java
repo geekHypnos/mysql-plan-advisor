@@ -30,4 +30,22 @@ class OrKeysTest {
                 "a IN (1,3) OR b IN (1,2) LIMIT 1","a IN (1,3) OR b IN (1,2,2)"))
             assertThrows(IllegalArgumentException.class,()->shape.verify(HEAD+expr));
     }
+    @Test void eachColumnUsesItsOwnDomain(){
+        var tables=Map.of("t","CREATE TABLE t(id int, a tinyint, b tinyint unsigned) ENGINE=InnoDB");
+        assertTrue(AutomaticShape.parse(AutomaticShape.Kind.orKeys,HEAD+"a=127 or b=255 or b=255").proven(tables));
+        for(String bad:List.of("a=128 or b=255 or b=1","a=127 or b=256 or b=1","missing=1 or a=2 or a=3"))
+            assertFalse(AutomaticShape.parse(AutomaticShape.Kind.orKeys,HEAD+bad).proven(tables));
+    }
+    @Test void integerTokensNeverWrap(){
+        for(String type:List.of("bigint","bigint unsigned")){
+            var ddl=Map.of("t","CREATE TABLE t(id int, a "+type+") ENGINE=InnoDB");
+            for(String n:List.of("9223372036854775806","9223372036854775807","9223372036854775808",
+                    "18446744073709551615","18446744073709551616")){
+                String sql=HEAD+"a=1 or a="+n;
+                if(new java.math.BigInteger(n).bitLength()<=63)
+                    assertTrue(AutomaticShape.parse(AutomaticShape.Kind.orKeys,sql).proven(ddl));
+                else assertThrows(IllegalArgumentException.class,()->AutomaticShape.parse(AutomaticShape.Kind.orKeys,sql));
+            }
+        }
+    }
 }
