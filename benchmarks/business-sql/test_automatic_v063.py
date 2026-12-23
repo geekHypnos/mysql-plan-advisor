@@ -66,3 +66,11 @@ class EffectiveTest(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     gate.validate_controls(report,self.rows)
                 row['source']=previous
+
+    def test_already_measured_alias_is_not_a_new_structure(self):
+        sys.path.insert(0,str(BASE/'auto-optimize'))
+        from collect_automatic_v062 import new_templates
+        cases=[dict(id='semi17',template='plain'),dict(id='semi1',template='plain'),
+               dict(id='semi9',template='or'),dict(id='semi25',template='or')]
+        results={r['id']:dict(old=r['id']=='semi17',measured=True) for r in cases}
+        self.assertEqual(new_templates(cases,results),{'or'})

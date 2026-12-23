@@ -129,6 +129,12 @@ def previous(item, row=None):
     return True
 
 
+def new_templates(cases,out):
+    before={r['template'] for r in cases if out.get(r['id'],{}).get('old')}
+    after={r['template'] for r in cases if out.get(r['id'],{}).get('measured')}
+    return after-before
+
+
 def version(folder,rows,jar,v063=False):
     meta=read(folder/'meta.json')
     if v063:
@@ -187,6 +193,7 @@ def version(folder,rows,jar,v063=False):
         new=[r for r in cases if (v:=out.get(r['id'])) and not v['old'] and v['measured']]
         count=len({r['template'] for r in new})
         if v063:
+            count=len(new_templates(cases,out))
             require(all(out[r['id']]['measured'] for r in cases if r['expected']=='MEASURED'),'missing regression')
         else:
             require(any(int(r['scale'])>=100000 and int(r['rows']) for r in new),'scale')
