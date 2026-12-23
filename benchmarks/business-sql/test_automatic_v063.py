@@ -74,3 +74,43 @@ class EffectiveTest(unittest.TestCase):
                dict(id='semi9',template='or'),dict(id='semi25',template='or')]
         results={r['id']:dict(old=r['id']=='semi17',measured=True) for r in cases}
         self.assertEqual(new_templates(cases,results),{'or'})
+
+    def test_oracle_identity_and_incremental_rows(self):
+        import copy
+        sys.path.insert(0,str(BASE/'auto-optimize'))
+        import collect_automatic_v062 as collector
+        oracle=gate.pinned.summary(gate.pinned.history(),'build')
+        for mode in ('duplicate','wrong-source','missing','wrong-fingerprint'):
+            changed=copy.deepcopy(oracle)
+            focus=changed['focus']
+            if mode=='duplicate':
+                focus.append(focus[0])
+            elif mode=='wrong-source':
+                focus[0]['source']='synthetic'
+            elif mode=='missing':
+                focus.pop()
+            else:
+                focus[0]['inputSha256']='0'*64
+            with self.assertRaises((ValueError,KeyError)):
+                collector.manifest(changed)
+        rows=collector.manifest(oracle)
+        collector.expand(rows)
+        fixed=[r for r in rows if r['group']!='synthetic']
+        self.assertEqual(len(fixed),58)
+        self.assertEqual(Counter(r['source'] for r in fixed if r['expected']=='MEASURED'),
+                         {'rewrite_test.go':8,'or-join-cases.txt':3,'subquery-contexts.txt':9})
+        self.assertEqual(sum(r['expected']!='UNTESTED' for r in rows),41)
+
+    def test_legacy_order_alone_is_not_measurement(self):
+        sys.path.insert(0,str(BASE/'auto-optimize'))
+        import collect_automatic_v062 as collector
+        from test_automatic_v062 import sample
+        row=dict(rule='or2in',rows='2')
+        self.assertTrue(collector.previous(dict(optimization=sample()),row))
+        for key,value in [('edits',[dict(rule='OTHER')]),('rounds',[]),('equalResults',False)]:
+            opt=sample()
+            opt['candidates'][0][key]=value
+            with self.assertRaises(ValueError):
+                collector.previous(dict(optimization=opt),row)
+        with self.assertRaises(ValueError):
+            collector.previous(dict(verification=dict(reasonCode='TIMEOUT')),row)
