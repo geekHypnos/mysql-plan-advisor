@@ -1,6 +1,7 @@
 package advisor.core;
 
 import java.util.*;
+import java.math.BigDecimal;
 import java.util.regex.Pattern;
 
 /** Parse saved mysql batch TSV, bordered or vertical CLI output without JDBC. */
@@ -90,11 +91,9 @@ final class TraditionalPlanReader {
                     add(findings,path,"ESTIMATED_ROWS","rows",count,"rows/scan","每次扫描的预计行数达到筛查阈值。");
             }
             if(!missing(row.get("filtered"))){
-                double pct;
-                try{pct=Double.parseDouble(row.get("filtered"));}catch(NumberFormatException ex){throw invalid(path+"/filtered");}
-                if(!Double.isFinite(pct) || pct<0 || pct>100)throw invalid(path+"/filtered");
-                if(highFiltered(options,leading,pct))
-                    add(findings,path,"HIGH_FILTERED","filtered",pct,"percent","预计保留比例达到筛查阈值，不代表独立的性能问题。");
+                var pct=JsonPlanParser.percent(row.get("filtered"),path+"/filtered");
+                if(!leading && options.maxFiltered()>0.001 && pct.compareTo(BigDecimal.valueOf(options.maxFiltered()))>=0)
+                    add(findings,path,"HIGH_FILTERED","filtered",pct.doubleValue(),"percent","预计保留比例达到筛查阈值，不代表独立的性能问题。");
             }
             rows.add(row);
         }

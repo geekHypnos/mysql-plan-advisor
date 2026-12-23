@@ -45,4 +45,16 @@ class ImplicitComparisonTest {
         var r=new MysqlAdvisor().analyzeExplain("select id from t where d=10","{\"query_block\":{\"message\":\"test\"}}");
         assertFalse(r.findings().stream().anyMatch(f->CODE.equals(f.code())));
     }
+
+    @ParameterizedTest @ValueSource(strings={"d BETWEEN 1 AND 9","d NOT BETWEEN 1 AND 9"})
+    void rangeReportsOneConversionAtTheWholePredicate(String condition){
+        var sql="SELECT id FROM t WHERE "+condition;
+        var report=YearRangeRewriteTest.report(sql,"varchar");
+        var hits=report.findings().stream().filter(f->CODE.equals(f.code())).toList();
+        assertEquals(1,hits.size());
+        var span=hits.getFirst().evidence().getFirst().span();
+        assertEquals(condition,sql.substring(span.start(),span.end()));
+        assertTrue(report.indexCandidates().isEmpty());
+        assertFalse(YearRangeRewriteTest.report(sql,"int").findings().stream().anyMatch(f->CODE.equals(f.code())));
+    }
 }

@@ -42,4 +42,12 @@ class OrToInTest {
         for(String rhs:List.of("select id from t","1,VERSION()","1,'2'","1,?"))
             assertThrows(IllegalArgumentException.class,()->SelectGuard.parseOnline("select id from t where id in ("+rhs+")"));
     }
+
+    @Test void mixedDomainOrNeverProducesIn(){
+        for(String type:List.of("int","varchar")){
+            var r=report("SELECT id FROM t WHERE id=1 OR id='02'",type);
+            assertTrue(r.rewriteCandidates().isEmpty());
+            assertTrue(r.findings().stream().anyMatch(f->f.code().equals("ARG.008")));
+        }
+    }
 }

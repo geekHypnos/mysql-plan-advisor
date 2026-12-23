@@ -9,7 +9,7 @@ import static advisor.core.ExplainPlan.Operator.*;
 // cost_info or other extension objects are not execution-plan children.
 final class JsonPlanParser {
     private static final ObjectMapper JSON = new ObjectMapper()
-        .enable(DeserializationFeature.FAIL_ON_TRAILING_TOKENS, DeserializationFeature.FAIL_ON_READING_DUP_TREE_KEY);
+        .enable(DeserializationFeature.USE_BIG_DECIMAL_FOR_FLOATS, DeserializationFeature.FAIL_ON_TRAILING_TOKENS, DeserializationFeature.FAIL_ON_READING_DUP_TREE_KEY);
     private static final Map<String,ExplainPlan.Operator> OPERATORS = Map.ofEntries(
         Map.entry("query_block",QUERY_BLOCK), Map.entry("table",TABLE), Map.entry("nested_loop",NESTED_LOOP),
         Map.entry("ordering_operation",ORDERING), Map.entry("grouping_operation",GROUPING),
@@ -111,11 +111,14 @@ final class JsonPlanParser {
     private static Optional<Double> filtered(JsonNode n,String p) {
         var v=n.get("filtered");
         if(v==null || v.isNull())return Optional.empty();
+        return Optional.of(percent(v.asText(),p+"/filtered").doubleValue());
+    }
+    static java.math.BigDecimal percent(String value,String path){
         try {
-            double d=Double.parseDouble(v.asText());
-            if(!Double.isFinite(d) || d<0 || d>100)throw invalid(p+"/filtered");
-            return Optional.of(d);
-        } catch(NumberFormatException ex){throw invalid(p+"/filtered");}
+            var pct=new java.math.BigDecimal(value);
+            if(pct.signum()<0 || pct.compareTo(java.math.BigDecimal.valueOf(100))>0)throw invalid(path);
+            return pct;
+        } catch(NumberFormatException ex){throw invalid(path);}
     }
     private static IllegalArgumentException invalid(String path) {
         return new IllegalArgumentException("Invalid or unsupported EXPLAIN node: "+path);

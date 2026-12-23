@@ -250,12 +250,15 @@ def version(folder,rows,jar,v063=False):
 
 def main():
     parser=argparse.ArgumentParser()
-    parser.add_argument('--v063',action='store_true')
+    version_flags=parser.add_mutually_exclusive_group()
+    version_flags.add_argument('--v063',action='store_true')
+    version_flags.add_argument('--v064',action='store_true',help='check v0.6.3 measured IDs on the same IT fixtures')
     parser.add_argument('--effective',type=Path,help='isolated CLI pair evidence for this JAR')
     parser.add_argument('--soar-only',action='store_true')
     for key in ('soar','runs','output'):
         parser.add_argument('--'+key,type=Path,required=key=='output')
     a=parser.parse_args()
+    if a.v064: a.v063=True
     if a.soar_only:
         oracle=soar_v062.collect(Path(os.environ['MPA_SOAR_ARCHIVE']),Path(os.environ['MPA_SOAR_ORACLE']),JAR)
         manifest(oracle)
@@ -277,10 +280,27 @@ def main():
                        versions={k:p[1] for k,p in runs.items()})
     if a.v063:
         import effective_v063
-        require(a.effective is not None,'missing diagnostic evidence')
+        require(a.v064 or a.effective is not None,'missing diagnostic evidence')
         result.update(runId=str(next(iter(runs.values()))[0]),deltaSha256=sha(DELTA),fixtureSha256=sha(FIXTURE))
         metadata=effective_v063.metadata_controls(a.runs.parent/'metadata-rewrite',jar)
-        result['effective']=effective_v063.attach_rewrites(read(a.effective),oracle,result,metadata)
+        if a.v064:
+            old=effective_v063.baseline64()
+            effective_v063.retain64(old,result)
+            report=effective_v063.offline64(Path(os.environ['MPA_SOAR_ORACLE']),JAR,
+                Path(os.environ['MPA_V063_JAR']),Path(os.environ['MPA_SOAR_ARCHIVE']))
+            require(report['jarSha256']==jar,'mixed offline and online builds')
+            for row in report['rows']:
+                key=row['key']
+                if key in metadata:
+                    row['metadata']=dict(source='CURRENT_MYSQL',mode='preview only',lines=metadata[key])
+                prior=old[row['category'],key].get('automatic')
+                if prior:
+                    row['automatic']=dict(source='CURRENT_MYSQL',reference='versions.*.observed',
+                        measured=prior['measured'],modes=['compare','workload'],versions=sorted(runs))
+            report['liveMysql']=True
+            result['effective']=report
+        else:
+            result['effective']=effective_v063.attach_rewrites(read(a.effective),oracle,result,metadata)
     save(a.output,result)
 
 

@@ -2,6 +2,8 @@
 
 **简体中文** · [English](README.en.md) · [v0.6.3](https://github.com/geekHypnos/mysql-plan-advisor/releases/tag/v0.6.3) · [CLI & SDK](REFERENCE.md)
 
+[v0.6.4 开发记录](benchmarks/business-sql/acceptance/2026-12-23-soar-effective-v064/README.md)：范围比较诊断与计划阈值修复。真库验收未完成，当前发布版仍是 v0.6.3。
+
 用 Java CLI 或 SDK 找出最值得优化的 MySQL 查询。按累计耗时排序，结合 SQL 语法树和执行计划定位问题。对支持的查询，程序可以生成改写 SQL，在隔离库比较结果、检查行数和耗时，并解释为什么推荐或跳过某个方案。
 
 ## 快速开始：不需要数据库

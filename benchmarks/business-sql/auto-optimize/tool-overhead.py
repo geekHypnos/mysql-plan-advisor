@@ -111,12 +111,14 @@ def baseline_version(path):
         return 'v0.6.2'
     if sha == 'da908a8c3de2ca7e4914f1d70da70a39137a27376585f02b2852563ebee6cbc8':
         return 'v0.6.1'
+    if sha == '89737985befe1367d5af072c5fb8c63894478e65bcd953e06304b24a27c6f7e9':
+        return 'v0.6.3'
     return 'legacy'
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--baseline-version', choices=['legacy', 'v0.5.0', 'v0.6.0', 'v0.6.1', 'v0.6.2'])
+    parser.add_argument('--baseline-version', choices=['legacy', 'v0.5.0', 'v0.6.0', 'v0.6.1', 'v0.6.2', 'v0.6.3'])
     for name in ('baseline', 'candidate', 'output'):
         parser.add_argument('--' + name, required=True, type=Path)
     args = parser.parse_args()
@@ -152,6 +154,8 @@ def main():
                 frozen = HERE.parent/'acceptance/2026-12-22-readonly-index-compare/tool-overhead-v061.json'
             if version == 'v0.6.2':
                 frozen = HERE.parent/'acceptance/2026-12-23-automatic-shapes-v062/tool-overhead-v062.json'
+            if version == 'v0.6.3':
+                frozen = HERE.parent/'acceptance/2026-12-23-automatic-v063/tool-overhead-v063.json'
             prior = json.loads(frozen.read_text())
             if coverage['baseline'] != prior['coverage']['candidate'] or prior['corpusSha256'] != report['corpusSha256']:
                 raise ValueError(f'{version} coverage or corpus differs from the archived controls')

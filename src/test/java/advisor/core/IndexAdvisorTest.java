@@ -119,4 +119,20 @@ class IndexAdvisorTest {
         var cs=candidates("select * from t w,t x,t y,t z where w.id=1 and x.a=2 and y.b=3 and z.c=4 and z.b=1 and z.a=1 and z.id=1",List.of());
         assertEquals(3,cs.size());assertTrue(cs.stream().allMatch(c->c.columns().size()<=3));
     }
+
+    @Test void lookupSideFollowsJoinDirectionNotTextOrder(){
+        for(String predicate:List.of("USING(id)","ON y.id=x.id")){
+            for(String kind:List.of("LEFT","RIGHT","INNER")){
+                var keys=candidates("SELECT x.a FROM t x "+kind+" JOIN u y "+predicate,List.of());
+                var expected=switch(kind){
+                    case "LEFT" -> Set.of("u");
+                    case "RIGHT" -> Set.of("t");
+                    default -> Set.of("t","u");
+                };
+                assertEquals(expected,new HashSet<>(keys.stream().map(IndexCandidate::table).toList()),kind+predicate);
+                assertEquals(expected.size(),keys.size());
+                keys.forEach(k->assertEquals(List.of("id"),k.columns()));
+            }
+        }
+    }
 }

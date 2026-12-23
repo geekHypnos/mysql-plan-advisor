@@ -107,4 +107,11 @@ class JsonPlanParserTest {
     }
     @ParameterizedTest @ValueSource(strings={"{","{}", "[]","{\"query_block\":{}}","{\"query_block\":{\"unknown\":1}}","{\"query_block\":{\"nested_loop\":{}}}","{\"query_block\":{\"table\":{\"table_name\":\"a\",\"filtered\":\"abc\"}}}","{\"query_block\":{\"message\":\"No tables used\"}} {}"})
     void rejectsInvalidOrUnsupported(String json){assertThrows(IllegalArgumentException.class,()->JsonPlanParser.parse(json));}
+
+    @Test void filteredRejectsOutOfBoundsBeforeRoundingAndJavaOnlySyntax(){
+        for(String bad:java.util.List.of("100.000000000000001","80d","0x1.4p6")){
+            String json="{\"query_block\":{\"table\":{\"table_name\":\"t\",\"filtered\":\""+bad+"\"}}}";
+            assertThrows(IllegalArgumentException.class,()->JsonPlanParser.parse(json),bad);
+        }
+    }
 }

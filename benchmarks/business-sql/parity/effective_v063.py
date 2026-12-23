@@ -200,10 +200,156 @@ def attach_rewrites(report, oracle, measured, metadata):
     return report
 
 
+
+# v0.6.4 offline audit. No external status file is accepted for promotion.
+BASE64 = pinned.HERE.parent/'acceptance/2026-12-23-automatic-v063/automatic-v063-summary.json'
+OFFLINE64 = {
+    'P15': ('IGNORE_BLACKLIST_REPLAY','ignore-blacklist.json','29e9800d784dad67c6f36615b9c8c6039e8954eebde1b5cb43573c74690a60bf'),
+    'P16': ('CONFLICT_SET_REPLAY','conflict-sets.json','a0341f5368b4d279ec432ce5d5af218c12b29c246bb9060cae0a20797027cd1c'),
+    'P19': ('DIRECT_GROUP_CALLBACK_REPLAY','group-results.json','1eb1f5b9d17ace387b27bee7b58712f5c5312ec6165ab6025a18a7bde4eb28b9'),
+}
+
+
+def baseline64():
+    if pinned.sha(BASE64)!='8e7f266c226e03dd04eb3214d7b7b58e25b8dcf8c94a6a3b2f2e433278727cc2':
+        raise ValueError('v0.6.3 archive changed')
+    doc=json.loads(BASE64.read_text())
+    ledger=pinned.summary(pinned.history(),doc['jarSha256'])['historicalLedger']
+    expected={(r['category'],r['key']) for r in ledger if r['entry']=='workload'}
+    rows=doc['effective']['rows']
+    baseline={(r['category'],r['key']):r for r in rows}
+    partial=Counter(r['category'] for r in rows if r['status']=='PARTIAL')
+    if (len(rows)!=183 or len(baseline)!=183 or set(baseline)!=expected or
+            partial!=dict(diagnostics=7,indexes=21,dispatch=19,rewrites=20) or doc['soar']!=pinned.COMMIT):
+        raise ValueError('effective identity drift')
+    return baseline
+
+
+def delta64(old, rows, passed=frozenset()):
+    if len(rows)!=len(old) or {(r['category'],r['key']) for r in rows}!=set(old):
+        raise ValueError('duplicate or missing identity')
+    total=dict.fromkeys(('VERIFIED','PARTIAL','MISSING','INSUFFICIENT'),0)
+    remaining=total.copy()
+    for r in rows:
+        identity=r['category'],r['key']
+        previous=old[identity]['status']
+        status=r['status']
+        if previous=='VERIFIED' and (status!='VERIFIED' or r['source']!='CURRENT_CLI' or r.get('differences')!=[]):
+            raise ValueError('regression: '+r['key'])
+        if previous=='PARTIAL':
+            if status=='VERIFIED' and (identity not in passed or r['source']!='CURRENT_CLI' or
+                    r['category']!='dispatch' or r['key'] not in OFFLINE64 or
+                    r['reference']!='direct/'+OFFLINE64[r['key']][1]):
+                raise ValueError('missing packaged replay: '+r['key'])
+            remaining[status]+=1
+        total[status]+=1
+    return dict(total=total,remaining=remaining)
+
+
+def retain64(old,measured):
+    """Check the original identities, not just a total across versions or commands."""
+    import math
+    if set(measured['versions'])!={'8.0.20','8.0.44','8.4.4'}:
+        raise ValueError('incomplete server matrix')
+    for row in old.values():
+        for key in row.get('automatic',{}).get('measured',[]):
+            case=measured['cases'].get(key,{})
+            if case.get('rule')!=row['key'] or case.get('group')=='synthetic':
+                raise ValueError('replaced control: '+key)
+            for version in measured['versions'].values():
+                obs=version['observed'].get(key,{})
+                for mode in ('compare','workload'):
+                    metrics=obs.get(mode,{})
+                    if not obs.get('measured') or len(metrics.get('plans',[]))!=2:
+                        raise ValueError('missing control: '+key+'/'+mode)
+                    for field in ('serverMs','rowsExamined'):
+                        values=metrics.get(field,[])
+                        if len(values)!=2 or not all(type(v) in (int,float) and math.isfinite(v) and v>=0 for v in values):
+                            raise ValueError('missing metric: '+key+'/'+mode+'/'+field)
+
+
+def ddl_tokens64(sql):
+    # Only the eight pinned CREATE TABLE cases: t1 is a table, not a function call.
+    from replay_rewrites import signature
+    tokens=signature(sql)
+    if not tokens or any(t.startswith(("'",'"','`')) or t==';' for t in tokens):
+        raise ValueError('unexpected DDL fixture')
+    if tokens[:4]==('CREATE','TABLE','t1','<gap-before-call>'):
+        return tokens[:3]+tokens[4:]
+    return tokens
+
+
+def ddl64(report,archive,jar):
+    """Fixed Go test expectations, not live DDL or observed Go callback results."""
+    import replay_workload_rewrites as rw
+    if pinned.sha(archive)!=pinned.ARCHIVE or pinned.sha(jar)!=report['jarSha256']:
+        raise ValueError('DDL fixture identity')
+    expected={'innodb':[350,354],'autoincrement':[371,375],'intwidth':[392,396,400,404]}
+    cases=[c for c in rw.read_cases(archive)[0] if len(c.rules)==1 and rw.NAMES[c.rules[0]] in expected]
+    seen=defaultdict(list)
+    def observe(i,c,names,status,steps,actual):
+        key,=names
+        want,=c.want
+        output,=actual or c.sql
+        if ddl_tokens64(output)!=ddl_tokens64(want) or bool(actual)!=(c.line not in (375,404)):
+            raise ValueError('DDL preview differs at line '+str(c.line))
+        seen[key].append(c.line)
+    rw.run_cases(cases,jar,'java',observe)
+    if seen!=expected or pinned.sha(jar)!=report['jarSha256']:
+        raise ValueError('incomplete DDL controls')
+    for row in report['rows']:
+        if row['category']=='rewrites' and row['key'] in seen:
+            if row.get('lifecycle')!='NO_OUTPUT':
+                raise ValueError('recheck fixed CLI output')
+            row.update(status='PARTIAL',fixedTestLines=seen[row['key']],
+                       mode='offline preview vs ast/rewrite_test.go; fixed CLI silent')
+
+
+def offline64(binary,jar,previous,archive):
+    old=baseline64()
+    build=pinned.sha(jar)
+    if (pinned.sha(previous)!=json.loads(BASE64.read_text())['jarSha256'] or
+            build==pinned.sha(previous) or pinned.sha(archive)!=pinned.ARCHIVE):
+        raise ValueError('wrong baseline, archive or candidate')
+    for _,name,digest in OFFLINE64.values():
+        if pinned.sha(pinned.HERE/'direct'/name)!=digest:
+            raise ValueError('changed reference: '+name)
+    report=remaining_controls(direct_controls(collect(binary,jar),jar),jar,binary)
+    life=pinned.check_rewrite_lifecycle.audit(binary,jar,'java',soar_build=pinned.REBUILD_NAME)
+    if build!=report['jarSha256'] or build!=life['jarSha256'] or build!=pinned.sha(jar):
+        raise ValueError('mixed replay builds')
+    comparisons={c['rule']:c['comparison'] for c in life['cases']}
+    passed=set()
+    for r in report['rows']:
+        key=r['key']
+        if r['category']=='rewrites':
+            result=comparisons[key]
+            r.update(source='CURRENT_CLI',mode='offline lifecycle',reference='check_rewrite_lifecycle.audit:'+key,
+                     lifecycle=result,action='REVIEW_OTHER_MODES',
+                     status='INSUFFICIENT' if result=='NO_OUTPUT' else 'PARTIAL')
+        if r['category']=='dispatch' and key in OFFLINE64:
+            replay,name,_=OFFLINE64[key]
+            if r['reference']!='effective_v063.direct_controls:'+replay or r['source']!='CURRENT_UNIT':
+                raise ValueError('missing callback or workload evidence: '+key)
+            passed.add(('dispatch',key))
+            r.update(source='CURRENT_CLI',mode='offline workload + fixed controls',status='VERIFIED',
+                     reference='direct/'+name,action='EVIDENCE_ONLY')
+        r['previous']=old[r['category'],key]['status']
+    if passed!={('dispatch',key) for key in OFFLINE64}:
+        raise ValueError('incomplete dispatch replay')
+    report['liveMysql']=False
+    ddl64(report,archive,jar)
+    report['counts']=delta64(old,report['rows'],passed)
+    return report
+
+
 if __name__=='__main__':
     import sys
     jar=Path(sys.argv[1]).resolve()
-    if len(sys.argv)==3:
+    if sys.argv[2:]==['--offline-v064']:
+        report=offline64(Path(os.environ['MPA_SOAR_ORACLE']),jar,
+                         Path(os.environ['MPA_V063_JAR']),Path(os.environ['MPA_SOAR_ARCHIVE']))
+    elif len(sys.argv)==3:
         report=direct_controls(json.loads(Path(sys.argv[2]).read_text()),jar)
         remaining_controls(report,jar,Path(os.environ['MPA_SOAR_ORACLE']))
     else:

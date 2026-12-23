@@ -74,4 +74,12 @@ class TraditionalPlanTest {
         assertEquals(List.of("NO_REF"),plan.reviewTableAccesses(disabled).stream().map(Finding::code).toList());
         assertTrue(sdk.parseExplain("{\"query_block\":{\"message\":\"No tables used\"}}").reviewTableAccesses(disabled).isEmpty());
     }
+
+    @Test void filteredDoesNotRoundUpOrAcceptJavaLiterals(){
+        String input=header+"\nSIMPLE\tt\tref\ta.id\t9\t";
+        var opts=new TraditionalPlan.Options(Set.of(),Set.of(),0,80);
+        assertTrue(sdk.inspectTraditionalPlan(input+"79.999999999999999\t",opts).findings().isEmpty());
+        for(String invalid:List.of("100.000000000000001","80d","0x1.4p6"))
+            assertThrows(IllegalArgumentException.class,()->sdk.inspectTraditionalPlan(input+invalid+"\t",opts));
+    }
 }

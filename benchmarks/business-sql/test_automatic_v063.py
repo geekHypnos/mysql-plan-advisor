@@ -114,3 +114,53 @@ class EffectiveTest(unittest.TestCase):
                 collector.previous(dict(optimization=opt),row)
         with self.assertRaises(ValueError):
             collector.previous(dict(verification=dict(reasonCode='TIMEOUT')),row)
+
+class Effective64Test(unittest.TestCase):
+    def test_contract(self):
+        baseline = gate.baseline64()
+        self.assertEqual(183,len(baseline))
+        self.assertEqual(Counter(diagnostics=7,rewrites=20,indexes=21,dispatch=19),
+            Counter(cat for (cat,key),row in baseline.items() if row['status']=='PARTIAL'))
+
+    def test_reject_mixed_or_incomplete(self):
+        old=gate.baseline64()
+        rows=[dict(r) for r in old.values()]
+        for bad in (rows[:-1],rows+[rows[0]],rows[1:]+[rows[1]]):
+            with self.assertRaises(ValueError):
+                gate.delta64(old,bad)
+        partial=next(r for r in rows if r['status']=='PARTIAL')
+        partial['status']='VERIFIED'
+        with self.assertRaises(ValueError):
+            gate.delta64(old,rows)
+        partial['status']='INSUFFICIENT'
+        counts=gate.delta64(old,rows)
+        self.assertEqual(1,counts['total']['INSUFFICIENT'])
+        self.assertEqual(0,counts['remaining']['VERIFIED'])
+        next(r for r in rows if r['status']=='VERIFIED')['status']='PARTIAL'
+        with self.assertRaises(ValueError):
+            gate.delta64(old,rows)
+
+    def test_frozen_measurements_require_both_routes_and_all_servers(self):
+        import json
+        doc=json.loads(gate.BASE64.read_text())
+        old=gate.baseline64()
+        gate.retain64(old,doc)
+        server=doc['versions']['8.4.4']
+        case=server['observed']['go218']
+        case['workload']['rowsExamined']=[0,0]
+        gate.retain64(old,doc)
+        case['workload']['rowsExamined']=[0,None]
+        with self.assertRaises(ValueError):
+            gate.retain64(old,doc)
+        del doc['versions']['8.4.4']
+        with self.assertRaises(ValueError):
+            gate.retain64(old,doc)
+
+    def test_fixed_ddl_tokens_are_not_generic_sql_normalization(self):
+        self.assertEqual(gate.ddl_tokens64('create table t1 (id bigint(20))'),
+                         gate.ddl_tokens64('CREATE TABLE t1(id BIGINT(20));'))
+        self.assertNotEqual(gate.ddl_tokens64('INT(10)'),gate.ddl_tokens64('INT(11)'))
+        self.assertNotEqual(gate.ddl_tokens64('T1'),gate.ddl_tokens64('t1'))
+        for invalid in ("COMMENT 'x'",'x;DROP','/* hint */'):
+            with self.assertRaises(ValueError):
+                gate.ddl_tokens64(invalid)

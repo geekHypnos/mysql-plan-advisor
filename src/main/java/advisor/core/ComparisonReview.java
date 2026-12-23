@@ -13,7 +13,11 @@ final class ComparisonReview {
     enum Mode { STANDARD, LITERAL_FAMILIES }
     static void inspect(QueryFacts.Predicate fact,Map<Column,MetadataReader.BoundColumn> cols,List<Finding> out,Mode mode){
         Expression p=fact.expression();
-        if(p instanceof InExpression in && in.getLeftExpression() instanceof Column c &&
+        if(p instanceof Between range && range.getLeftExpression() instanceof Column c){
+            var col=cols.get(c);
+            if(!literal(range,fact.block(),col,range.getBetweenExpressionStart(),out,mode))
+                literal(range,fact.block(),col,range.getBetweenExpressionEnd(),out,mode);
+        }else if(p instanceof InExpression in && in.getLeftExpression() instanceof Column c &&
                 in.getRightExpression() instanceof ParenthesedExpressionList<?> values && !values.isEmpty()){
             // One finding per predicate. A mixed list is not classified by its first element.
             if(values.stream().allMatch(ComparisonLiteral::listMember))

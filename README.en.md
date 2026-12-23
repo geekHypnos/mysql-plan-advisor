@@ -2,6 +2,8 @@
 
 [简体中文](README.md) · **English** · [v0.6.3](https://github.com/geekHypnos/mysql-plan-advisor/releases/tag/v0.6.3) · [CLI & SDK](REFERENCE.md)
 
+[v0.6.4 development notes](benchmarks/business-sql/acceptance/2026-12-23-soar-effective-v064/README.md): range comparison diagnostics and plan threshold fixes. Live validation is pending; v0.6.3 remains the released version.
+
 Find the MySQL queries worth optimizing first. This Java CLI and SDK ranks query templates by total time and uses the SQL syntax tree and execution plan to diagnose problems. For supported queries, it generates rewrites, compares results, rows examined and timings on an isolated server, and explains why it recommends or skips a candidate.
 
 ## Quick start without a database
