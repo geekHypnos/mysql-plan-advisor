@@ -1,0 +1,203 @@
+{
+  "publicSample": {
+    "imported": 29,
+    "seconds": "21656.188422",
+    "topCalls": 226331714,
+    "reasons": {
+      "NOT_SELECTED": 9,
+      "NO_SAMPLE": 20
+    },
+    "weeklySavings": null
+  },
+  "jarSha256": "89737985befe1367d5af072c5fb8c63894478e65bcd953e06304b24a27c6f7e9",
+  "javaSourceSha256": "bfc117f81f7f9cda90eae7de9d653636541a85f831e735e81e78c5d4aa810ef0",
+  "integrationTests": 45,
+  "legacyIntegrationTests": 36,
+  "automaticShapesTests": 3,
+  "dualIndexTests": 3,
+  "indexMatrixTests": 3,
+  "gates": {
+    "8.0.20": {
+      "syntheticControls": 23,
+      "measured": 16,
+      "verdicts": {
+        "RECOMMENDED": 5,
+        "NO_GAIN": 11
+      },
+      "unavailable": {
+        "indexed": "NO_MATCH",
+        "placeholder": "UNBOUND_PARAMETER",
+        "overflow": "RESULT_BUDGET_EXCEEDED",
+        "unknown": "METADATA_REQUIRED",
+        "counters": "COUNTERS_PERMISSION_DENIED",
+        "group:nullable": "SHAPE_PROOF_MISSING",
+        "page:tied": "SHAPE_PROOF_MISSING"
+      },
+      "safety": [
+        "RESULT_MISMATCH",
+        "ORDER_DIFFERENCE",
+        "TIMEOUT",
+        "TEMPORARY_SHADOW"
+      ],
+      "indexTrials": 14
+    },
+    "8.0.44": {
+      "syntheticControls": 23,
+      "measured": 16,
+      "verdicts": {
+        "NO_GAIN": 13,
+        "RECOMMENDED": 3
+      },
+      "unavailable": {
+        "indexed": "NO_MATCH",
+        "placeholder": "UNBOUND_PARAMETER",
+        "overflow": "RESULT_BUDGET_EXCEEDED",
+        "unknown": "METADATA_REQUIRED",
+        "counters": "COUNTERS_PERMISSION_DENIED",
+        "group:nullable": "SHAPE_PROOF_MISSING",
+        "page:tied": "SHAPE_PROOF_MISSING"
+      },
+      "safety": [
+        "RESULT_MISMATCH",
+        "ORDER_DIFFERENCE",
+        "TIMEOUT",
+        "TEMPORARY_SHADOW"
+      ],
+      "indexTrials": 14
+    },
+    "8.4.4": {
+      "syntheticControls": 23,
+      "measured": 16,
+      "verdicts": {
+        "RECOMMENDED": 5,
+        "NO_GAIN": 11
+      },
+      "unavailable": {
+        "indexed": "NO_MATCH",
+        "placeholder": "UNBOUND_PARAMETER",
+        "overflow": "RESULT_BUDGET_EXCEEDED",
+        "unknown": "METADATA_REQUIRED",
+        "counters": "COUNTERS_PERMISSION_DENIED",
+        "group:nullable": "SHAPE_PROOF_MISSING",
+        "page:tied": "SHAPE_PROOF_MISSING"
+      },
+      "safety": [
+        "RESULT_MISMATCH",
+        "ORDER_DIFFERENCE",
+        "TIMEOUT",
+        "TEMPORARY_SHADOW"
+      ],
+      "indexTrials": "NOT_ASSESSED"
+    }
+  },
+  "cli": {
+    "8.0.20": {
+      "exits": {
+        "inspect": 0,
+        "analyze": 0,
+        "verify": 0,
+        "timeout": 1
+      },
+      "predicateSpan": {
+        "start": 26,
+        "end": 44
+      },
+      "runtimePath": "root",
+      "estimatedRowsPerLoop": 100.0,
+      "actualRowsPerLoop": 0,
+      "loops": 1
+    },
+    "8.0.44": {
+      "exits": {
+        "inspect": 0,
+        "analyze": 0,
+        "verify": 0,
+        "timeout": 1
+      },
+      "predicateSpan": {
+        "start": 26,
+        "end": 44
+      },
+      "runtimePath": "root",
+      "estimatedRowsPerLoop": 100.0,
+      "actualRowsPerLoop": 0,
+      "loops": 1
+    },
+    "8.4.4": {
+      "exits": {
+        "inspect": 0,
+        "analyze": 0,
+        "verify": 0,
+        "timeout": 1
+      },
+      "predicateSpan": {
+        "start": 26,
+        "end": 44
+      },
+      "runtimePath": "root",
+      "estimatedRowsPerLoop": 100.0,
+      "actualRowsPerLoop": 0,
+      "loops": 1
+    }
+  },
+  "compatibility844": "PASSED",
+  "syntheticDate": {
+    "8.0.20": {
+      "before": {
+        "access": "index",
+        "index": "ix_created_at",
+        "path": "root/table",
+        "rowsExaminedMedian": 12000.0,
+        "serverMsMedian": 2.0534480000000004
+      },
+      "after": {
+        "access": "range",
+        "index": "ix_created_at",
+        "path": "root/table",
+        "rowsExaminedMedian": 2.0,
+        "serverMsMedian": 0.285396
+      },
+      "equalResults": true,
+      "pairedRounds": 8,
+      "decision": "RECOMMENDED"
+    },
+    "8.0.44": {
+      "before": {
+        "access": "index",
+        "index": "ix_created_at",
+        "path": "root/table",
+        "rowsExaminedMedian": 12000.0,
+        "serverMsMedian": 1.262912
+      },
+      "after": {
+        "access": "range",
+        "index": "ix_created_at",
+        "path": "root/table",
+        "rowsExaminedMedian": 2.0,
+        "serverMsMedian": 0.27183250000000003
+      },
+      "equalResults": true,
+      "pairedRounds": 8,
+      "decision": "NO_GAIN"
+    },
+    "8.4.4": {
+      "before": {
+        "access": "index",
+        "index": "ix_created_at",
+        "path": "root/table",
+        "rowsExaminedMedian": 12000.0,
+        "serverMsMedian": 1.6082394999999998
+      },
+      "after": {
+        "access": "range",
+        "index": "ix_created_at",
+        "path": "root/table",
+        "rowsExaminedMedian": 2.0,
+        "serverMsMedian": 0.280881
+      },
+      "equalResults": true,
+      "pairedRounds": 8,
+      "decision": "RECOMMENDED"
+    }
+  }
+}
