@@ -3,6 +3,7 @@ package advisor.core;
 import java.util.*;
 import advisor.core.MembershipJoin.Scope;
 import net.sf.jsqlparser.expression.*;
+import net.sf.jsqlparser.expression.operators.conditional.OrExpression;
 import net.sf.jsqlparser.expression.operators.relational.*;
 import net.sf.jsqlparser.schema.*;
 import net.sf.jsqlparser.statement.create.table.CreateTable;
@@ -15,7 +16,8 @@ final class SemiKeys {
     private final Scope outer,inner;
     private final Column left,right;
     private final List<String> projection=new ArrayList<>();
-    private final List<Expression> terms=new ArrayList<>();
+    private record Condition(Column column,List<Expression> values){}
+    private final List<Condition> conditions=new ArrayList<>();
     private final String filter;
     private final Evidence.Span span;
 
@@ -40,15 +42,40 @@ final class SemiKeys {
         right=column(q.getSelectItem(0).getExpression());
         outer.reference(left);
         inner.reference(right);
-        MembershipJoin.conjuncts(q.getWhere(),terms);
-        require(terms.size()<=2);
-        for(var term:terms){
-            require(term instanceof EqualsTo || term instanceof GreaterThan || term instanceof GreaterThanEquals);
-            var test=(BinaryExpression)term;
-            require(test.getLeftExpression() instanceof Column && ConstantFilter.integer(test.getRightExpression()).isPresent());
+        var where=q.getWhere();
+        if(where instanceof ParenthesedExpressionList<?> wrapped && wrapped.size()==1)where=wrapped.getFirst();
+        if(where instanceof OrExpression or){
+            equality(or.getLeftExpression());
+            equality(or.getRightExpression());
+        }else if(where instanceof InExpression list){
+            require(!list.isNot() && list.getRightExpression() instanceof ParenthesedExpressionList<?>);
+            var values=(ParenthesedExpressionList<?>)list.getRightExpression();
+            require(values.size()>=2 && values.size()<=16);
+            keyFilter(list.getLeftExpression(),new ArrayList<>(values));
+        }else if(where!=null){
+            var terms=new ArrayList<Expression>();
+            MembershipJoin.conjuncts(where,terms);
+            require(terms.size()<=2);
+            for(var term:terms){
+                require(term instanceof EqualsTo || term instanceof GreaterThan || term instanceof GreaterThanEquals);
+                var test=(BinaryExpression)term;
+                require(ConstantFilter.integer(test.getRightExpression()).isPresent());
+                conditions.add(new Condition(column(test.getLeftExpression()),List.of(test.getRightExpression())));
+            }
         }
-        filter=MembershipJoin.filter(q.getWhere(),inner);
+        filter=where==null?null:MembershipJoin.filter(where,inner);
         span=new Evidence.Span(ParsedQuery.span(left).start(),ParsedQuery.span(sub).end());
+    }
+    private void equality(Expression e){
+        require(e instanceof EqualsTo);
+        var eq=(EqualsTo)e;
+        keyFilter(eq.getLeftExpression(),List.of(eq.getRightExpression()));
+    }
+    private void keyFilter(Expression ref,List<Expression> values){
+        var col=column(ref);
+        require(inner.reference(col).equalsIgnoreCase(inner.reference(right)));
+        require(values.stream().allMatch(v->ConstantFilter.integer(v).isPresent()));
+        conditions.add(new Condition(col,values));
     }
     private static void require(boolean ok){if(!ok)throw new Invalid(Issue.SHAPE_UNSUPPORTED);}
     private static Column column(Expression e){
@@ -60,7 +87,7 @@ final class SemiKeys {
                 p.getLimit()==null && p.getOffset()==null;
     }
     private static Scope scope(PlainSelect p){
-        require(unrestricted(p) && p.getGroupBy()==null && list(p.getJoins()).isEmpty() && p.getWhere()!=null &&
+        require(unrestricted(p) && p.getGroupBy()==null && list(p.getJoins()).isEmpty() &&
                 p.getFromItem() instanceof Table t && t.getSchemaName()==null);
         var scope=new Scope((Table)p.getFromItem());
         require(!scope.owner().equalsIgnoreCase("mpa_keys") && !scope.table().getName().equalsIgnoreCase("mpa_keys"));
@@ -77,11 +104,9 @@ final class SemiKeys {
         var b=tables.get(inner.table().getName());
         var type=TableUniqueness.integerDomain(a,left.getColumnName());
         if(type==null || !type.equals(TableUniqueness.integerDomain(b,right.getColumnName())))return Issue.KEY_DOMAIN_MISMATCH;
-        for(var term:terms){
-            var test=(BinaryExpression)term;
-            if(!TableUniqueness.fits(b,column(test.getLeftExpression()).getColumnName(),test.getRightExpression()))
+        for(var condition:conditions)for(var value:condition.values())
+            if(!TableUniqueness.fits(b,condition.column().getColumnName(),value))
                 return Issue.FILTER_DOMAIN_UNPROVEN;
-        }
         return null;
     }
     OptimizationCandidates build(SqlRules.Matches matches,MetadataReader md){
@@ -111,15 +136,12 @@ final class SemiKeys {
                 && q.getSelectItems().size()==1 && key.equals(q.getSelectItem(0).toString()) &&
                 q.getGroupBy()!=null && q.getGroupBy().getGroupByExpressionList().size()==1 &&
                 key.equals(q.getGroupBy().getGroupByExpressionList().getFirst().toString()));
-        var actual=new ArrayList<Expression>();
-        MembershipJoin.conjuncts(q.getWhere(),actual);
-        require(actual.size()==terms.size());
-        for(int i=0;i<actual.size();i++){
-            var src=(BinaryExpression)terms.get(i);
-            var name=column(src.getLeftExpression()).getColumnName();
-            require(actual.get(i) instanceof BinaryExpression dst && src.getClass()==dst.getClass() &&
-                    (inner.owner()+"."+name).equals(dst.getLeftExpression().toString()) &&
-                    src.getRightExpression().toString().equals(dst.getRightExpression().toString()));
+        // The source filter is rendered from the checked, qualified AST, never copied from SQL.
+        // Require exact qualified operands and operator/list order in the reparsed derived table.
+        if(filter==null)require(q.getWhere()==null);
+        else {
+            require(q.getWhere()!=null && q.getWhere().toString().equals(filter));
+            require(MembershipJoin.filter(q.getWhere(),new Scope(inner.table())).equals(filter));
         }
     }
 }
