@@ -29,6 +29,10 @@ class SemiKeysTest {
                 var target=build(parse(sql));
                 assertTrue(target.startsWith("SELECT t1.id FROM t1 INNER JOIN (SELECT t2.id FROM t2 WHERE t2.id "+(i+1==6?"> 2":"= 1")+" GROUP BY t2.id)"));
                 assertTrue(target.endsWith("ON t1.id = mpa_keys.id"));
+            }else if(Set.of(1,2,4,9,12,17,25).contains(i+1)){
+                var candidate=build(parse(sql));
+                assertTrue(candidate.contains(" GROUP BY "));
+                assertEquals(Set.of(9,12,25).contains(i+1),candidate.contains(" WHERE "));
             }else reject(sql);
         }
     }
@@ -53,5 +57,18 @@ class SemiKeysTest {
         for(String key:List.of("int unsigned","bigint","varchar(6)"))
             assertNotNull(parse(SQL).prove(Map.of("t1",DDL.get("t1"),"t2",table("t2",key))));
         assertEquals(AutomaticShape.Issue.FILTER_DOMAIN_UNPROVEN,parse(SQL.replace("active=1","active=128")).prove(DDL));
+    }
+    @Test void positiveMembership(){
+        String prefix="SELECT id FROM t1 WHERE id IN (SELECT id FROM t2 WHERE ";
+        for(String expr:List.of("id IN (1)","id IN (1,NULL)","id NOT IN (1,2)","active IN (1,2)",
+                "id=1 OR active=2","id=1 OR t1.id=2","id=1 OR id>2","id IN ("+"1,".repeat(16)+"2)"))
+            reject(prefix+expr+")");
+        for(String expr:List.of("id=1 OR id=2","id IN (1,2)","id IN ("+"1,".repeat(15)+"2)")){
+            var shape=parse(prefix+expr+")");
+            var target=build(shape);
+            for(String bad:List.of(target.replace(" GROUP BY t2.id",""),target.replace("2 GROUP","3 GROUP").replace("2) GROUP","3) GROUP"),
+                    target.replace("t2.id","t1.id"),target.replace(" WHERE "," WHERE t2.id=2 AND ")))
+                assertThrows(IllegalArgumentException.class,()->shape.verify(bad),bad);
+        }
     }
 }
