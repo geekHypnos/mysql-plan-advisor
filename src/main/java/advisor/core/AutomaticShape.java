@@ -11,11 +11,12 @@ import static advisor.core.SelectGuard.*;
 
 /** Opt-in families. Source tokens must match the guard rendering before any connection is opened. */
 public final class AutomaticShape {
-    public enum Kind { rows,group,join,semi,page,join3,self,outer,exists,group2,page2,joinKeys,semiKeys,groupFilter;
-        public boolean expanded(){return this==joinKeys || this==semiKeys || this==groupFilter;}
+    public enum Kind { rows,group,join,semi,page,join3,self,outer,exists,group2,page2,joinKeys,semiKeys,groupFilter,orKeys;
+        public boolean expanded(){return this==orKeys || this==joinKeys || this==semiKeys || this==groupFilter;}
         public boolean business(){return expanded() || this==join3 || this==self || this==outer || this==exists || this==group2 || this==page2;}
     }
     public enum Issue {
+        OR_SCOPE_LIMIT("当前仅比较单表最多两列的 2–16 个列等于非负整数条件，至少一列重复；不代表其他写法不等价。"),
         FILTER_DOMAIN_UNPROVEN("请核对过滤列的整数类型、符号及常量范围。"),
         GROUP_IN_UNPROVEN("仅支持精确 utf8mb4_0900_bin VARCHAR 分组键 IN、COUNT(*) 和可选的完整键升序。"),
         NO_MOVABLE_GROUP_KEY("只移动直接分组键，聚合条件保留在 HAVING。"),
@@ -57,6 +58,7 @@ public final class AutomaticShape {
     private Table right,dateOwner;
     private String key,innerKey,date,count;
     private boolean year;
+    private OrKeys orKeys;
     private JoinKeys joinKeys;
     private SemiKeys semiKeys;
     private GroupFilter groupFilter;
@@ -77,7 +79,9 @@ public final class AutomaticShape {
             left=(Table)q.getFromItem();
             if(kind==Kind.joinKeys){joinKeys=new JoinKeys(query);refs.putAll(joinKeys.refs());}
             else if(kind==Kind.semiKeys){semiKeys=new SemiKeys(query);refs.putAll(semiKeys.refs());}
-            else {groupFilter=new GroupFilter(query);refs.putAll(groupFilter.refs());}
+            else if(kind==Kind.orKeys){orKeys=new OrKeys(query);refs.putAll(orKeys.refs());}
+            else if(kind==Kind.groupFilter){groupFilter=new GroupFilter(query);refs.putAll(groupFilter.refs());}
+            else throw unsupported();
             return;
         }
         boolean businessJoin=kind==Kind.join3 || kind==Kind.self || kind==Kind.outer;
@@ -365,6 +369,7 @@ public final class AutomaticShape {
             if(text==null || !new CheckedRowQuery(name,entry.getValue(),null).definition(text,groupFilter==null?null:groupFilter.key()))return Issue.COLUMN_NOT_BOUND;
             tables.put(name,(CreateTable)OfflineInput.mutation(text));
         }
+        if(orKeys!=null)return orKeys.prove(tables.get(table()));
         if(joinKeys!=null)return joinKeys.prove(tables);
         if(semiKeys!=null)return semiKeys.prove(tables);
         if(groupFilter!=null)return groupFilter.prove(tables.get(table()));
@@ -410,11 +415,16 @@ public final class AutomaticShape {
             case join3,self,outer,exists -> "请核对持久 InnoDB 表、限定列、同类型同符号整数连接键和 DATETIME 日期列。";
             case page2 -> "未确认有界投影及覆盖完整唯一键的非空整数全序。";
             case page -> "未确认有界投影及非空整数单列唯一排序键；游标方案需客户端传入上页键。";
+            case orKeys -> Issue.OR_SCOPE_LIMIT.advice();
             case groupFilter -> Issue.GROUP_IN_UNPROVEN.advice();
             case group2 -> Issue.GROUP_DOMAIN_UNPROVEN.advice();
             case group -> "未确认持久表、整数分组键、COUNT 列非空或日期列类型。";
             default -> "未确认两张持久 InnoDB 表、有界投影、两侧整数连接键或日期类型。";
         };
+    }
+    OptimizationCandidates fromReport(SqlRules.Matches matches,MetadataReader md,boolean validDates,
+                                      com.fasterxml.jackson.databind.JsonNode plan,AnalysisReport report){
+        return orKeys!=null?orKeys.build(matches,report.rewriteCandidates()):alternatives(matches,md,validDates,plan);
     }
     OptimizationCandidates alternatives(SqlRules.Matches matches,MetadataReader md,boolean validDates){
         return alternatives(matches,md,validDates,null);

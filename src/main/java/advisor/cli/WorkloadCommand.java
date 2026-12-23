@@ -16,7 +16,7 @@ import java.util.concurrent.Callable;
 @Command(name="workload",mixinStandardHelpOptions=true,description="按导入报告中的累计耗时排序并逐条审核；默认无 JDBC。")
 final class WorkloadCommand implements Callable<Integer>{
     @Option(names="--control-facts",description="显示固定控制语句的意图和位置，不执行。") boolean controlFacts;
-    @Option(names="--auto-shape",description="仅限自动 compare：rows/group/join/semi/page/join3/self/outer/exists/group2/page2/joinKeys/semiKeys/groupFilter") advisor.core.AutomaticShape.Kind family;
+    @Option(names="--auto-shape",description="仅限自动 compare：rows/group/join/semi/page/join3/self/outer/exists/group2/page2/joinKeys/semiKeys/groupFilter/orKeys") advisor.core.AutomaticShape.Kind family;
     @Option(names="--auto-optimize",description="自动选择受限 SQL 候选；仅 compare 在隔离只读库实测。") boolean automatic;
     @Option(names="--replay-file",description="自动 compare：每个入选模板另给一条独立授权样本，最多前五组。") Path replayFile;
     @Option(names="--digest",required=true) Path input;

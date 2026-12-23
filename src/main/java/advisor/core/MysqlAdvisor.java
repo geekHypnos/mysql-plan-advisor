@@ -456,7 +456,7 @@ public final class MysqlAdvisor {
             var result=assess(parsed,JsonPlanParser.fromDocument(document,null),options,md);
             var report=result.report();
             boundMatches=result.matches();
-            var alternatives=extension!=null?extension.alternatives(result.matches(),md,validDates,document):
+            var alternatives=extension!=null?extension.fromReport(result.matches(),md,validDates,document,report):
                     OptimizationCandidates.generate(parsed,report,result.matches(),md,validDates);
             for(var choice:alternatives.choices())for(var edit:choice.edits()){
                 var findings=new ArrayList<>(report.findings());
@@ -466,8 +466,9 @@ public final class MysqlAdvisor {
                 }else if(extension!=null && extension.expanded() && findings.stream().noneMatch(f->f.code().equals(edit.rule()))){
                     String message=switch(edit.rule()){
                         case GroupFilter.RULE -> "分组前过滤精确文本键，保留完整分组。";
-                        case "OR_EQ_TO_IN" -> "连接后同列等值析取可合并为 IN。";
-                        default -> "正向 IN 可比较先过滤再去重的内键连接。";
+                        case "OR_EQ_TO_IN" -> "同列等值析取可按列合并为 IN。";
+                        case "POSITIVE_IN_SEMIJOIN" -> "正向 IN 可比较先过滤再去重的内键连接。";
+                        default -> throw SelectGuard.unsupported();
                     };
                     findings.add(new Finding(edit.rule(),Finding.Severity.INFO,message,
                             List.of(Evidence.sql(edit.span(),"predicate",true,"predicate")),"以结果核对和实测收益决定是否采用。"));
