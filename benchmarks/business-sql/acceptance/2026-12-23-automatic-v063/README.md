@@ -1,4 +1,4 @@
-# v0.6.3 候选版：SOAR 有效能力与自动实测
+# v0.6.3：SOAR 有效能力与自动实测
 
 固定 SOAR c12ae96ca63adac5eda38ca07b6d0fdf33a8552b，旧包 v0.6.2。使用同一候选构建、隔离合成数据；不是生产流量，不向业务库应用候选或索引。见[逐项、逐例和计量摘要](automatic-v063-summary.json)、[实施计划和复现命令](../../../../docs/superpowers/plans/2026-12-23-soar-automatic-v063.md)。
 
@@ -47,4 +47,4 @@ semi9 在内键大量重复时，候选虽减少报告的检查行数，耗时�
 
 [业务模板](business-v04-summary.json) · [分组及分页](group-page-v05-summary.json) · [索引四格实验](index-v06-summary.json) · [双库](dual-index-v061-summary.json) · [双库覆盖](coverage-v061.json)
 
-本版达到限定范围的候选验收要求，未创建版本标签或发布；不代表已经与 SOAR 全面等价。
+本版通过限定范围的验收；不代表已经与 SOAR 全面等价。

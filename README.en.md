@@ -1,6 +1,6 @@
 # MySQL Plan Advisor
 
-[简体中文](README.md) · **English** · [v0.6.2](https://github.com/geekHypnos/mysql-plan-advisor/releases/tag/v0.6.2) · [CLI & SDK](REFERENCE.md)
+[简体中文](README.md) · **English** · [v0.6.3](https://github.com/geekHypnos/mysql-plan-advisor/releases/tag/v0.6.3) · [CLI & SDK](REFERENCE.md)
 
 Find the MySQL queries worth optimizing first. This Java CLI and SDK ranks query templates by total time and uses the SQL syntax tree and execution plan to diagnose problems. For supported queries, it generates rewrites, compares results, rows examined and timings on an isolated server, and explains why it recommends or skips a candidate.
 
@@ -74,7 +74,10 @@ No. The table uses the [pinned SOAR comparison](benchmarks/business-sql/acceptan
 
 The 82 statement families are counted separately. Of the other 188 items, 183 have workload entry points. Audit support does not imply safe execution or identical recommendations. In the historical 64 index scenarios per version, physical advice matched in 38, differed in 24 and was not comparable in two upstream errors.
 
-## v0.6.3 candidate: grouped OR and positive IN trials
+## v0.6.3: grouped OR and positive IN trials
+
+
+[Acceptance report](benchmarks/business-sql/acceptance/2026-12-23-automatic-v063/README.md)
 
 Use `compare` or authorized `workload --mode compare` on an isolated read-only database with `--auto-optimize --isolated-readonly` and one explicit shape:
 
@@ -136,7 +139,7 @@ String plan = sdk.explain(connection, sql);
 
 ## Validation and reference
 
-v0.6.2 was tested against MySQL 8.0.20, 8.0.44 and 8.4.4. Synthetic measurements are not production forecasts. GitHub releases provide source code, not prebuilt JARs.
+v0.6.3 was tested against MySQL 8.0.20, 8.0.44 and 8.4.4. Synthetic measurements are not production forecasts. GitHub releases provide source code, not prebuilt JARs.
 
 - [Full CLI and SDK reference (Chinese and English)](REFERENCE.md)
 - [Validation report (Chinese)](benchmarks/business-sql/acceptance/2026-12-15-index-v06/README.md) · [JSON](benchmarks/business-sql/acceptance/2026-12-15-index-v06/index-v06-summary.json)
