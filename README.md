@@ -74,6 +74,15 @@ WHERE created_at >= '2024-02-29' AND created_at < '2024-03-01';
 
 82 类语句单独统计。其余 188 项中，183 项有 workload 入口。能审核不等于能安全执行改写，也不代表实际建议相同。历史每版 64 个索引场景中，物理建议 38 同、24 异、2 个上游报错。
 
+## v0.6.3 候选版：按列合并 OR，验证正向 IN
+
+在隔离只读库使用 `compare` 或授权的 `workload --mode compare`，显式加上 `--auto-optimize --isolated-readonly` 和一种形态：
+
+- `--auto-shape orKeys`：单表最多两列，按所属列合并等值条件；不会扩大默认 rows 的执行范围。
+- `--auto-shape semiKeys`：正向 IN 可无内层过滤，或使用同键两项等值 OR、整数 IN。先去重内键，不删除外层重复行。
+
+样本实测不等于已覆盖整条 SOAR 规则，结果一致也不保证更快。详见 [准入和报告](REFERENCE.md#v063)。
+
 ## v0.6.2：把三类 SOAR 改写交给真库验证
 
 [三版本验收与未覆盖项](benchmarks/business-sql/acceptance/2026-12-23-automatic-shapes-v062/README.md)

@@ -74,6 +74,15 @@ No. The table uses the [pinned SOAR comparison](benchmarks/business-sql/acceptan
 
 The 82 statement families are counted separately. Of the other 188 items, 183 have workload entry points. Audit support does not imply safe execution or identical recommendations. In the historical 64 index scenarios per version, physical advice matched in 38, differed in 24 and was not comparable in two upstream errors.
 
+## v0.6.3 candidate: grouped OR and positive IN trials
+
+Use `compare` or authorized `workload --mode compare` on an isolated read-only database with `--auto-optimize --isolated-readonly` and one explicit shape:
+
+- `--auto-shape orKeys`: group equalities by column on one table (up to two columns). Default rows behavior is unchanged.
+- `--auto-shape semiKeys`: positive membership with no inner filter, two same-key OR equalities or an integer IN list. Deduplicate inner keys, not outer rows.
+
+Matching results do not imply a speedup. A measured sample does not establish full SOAR rule parity.
+
 ## v0.6.2: test three SOAR rewrites against MySQL
 
 [Three-version validation and remaining gaps](benchmarks/business-sql/acceptance/2026-12-23-automatic-shapes-v062/README.md)

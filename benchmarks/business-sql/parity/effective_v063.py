@@ -50,6 +50,87 @@ def collect(binary, jar):
                 excluded=sorted(EXCLUDED),counts=Counter(r['status'] for r in rows),rows=rows)
 
 
+def direct_controls(report, jar):
+    """Replay the existing SDK/dictionary controls. Transcript tests are not current servers."""
+    import acceptance_balance as balance
+    from audit_release_rows import special_pairs
+    from direct import replay_candidates, replay_explain_failures, replay_observations
+    from direct import replay_parser_dispatch, replay_scratch_errors, replay_step_order
+    state=dict(jarSha256=report['jarSha256'],items=[dict(r,supplementedStatus=None) for r in report['rows']])
+    for replay in (balance.ordered_target_evidence,balance.domain_evidence,balance.fixed_group_key_evidence,
+                   balance.metadata_rule_evidence,balance.text_route_evidence,balance.noenv_evidence,
+                   balance.inventory_evidence,balance.candidate_evidence,balance.coverage_evidence,
+                   balance.width_evidence,balance.sampling_evidence,balance.index_names_evidence,
+                   balance.index_format_evidence,balance.screen_evidence,balance.glossary_evidence,
+                   balance.session_evidence,balance.ignore_evidence,balance.conflict_evidence,
+                   balance.direct_group_evidence):
+        state=replay(state,jar,'java')
+    if len(special_pairs(state))!=7:
+        raise ValueError('incomplete special controls')
+    for module,keys in ((replay_explain_failures,['P11']),(replay_observations,['P13','P14']),
+                        (replay_parser_dispatch,['P09']),(replay_scratch_errors,['P10']),
+                        (replay_step_order,['P18'])):
+        module.replay(jar,'java')
+        for row in state['items']:
+            if row['key'] in keys:
+                row['supplementedStatus']=module.__name__
+    for replay,keys in ((replay_candidates.replay_sources,['I06']),(replay_candidates.replay_suffixes,['I07','I08'])):
+        replay(jar,'java')
+        for row in state['items']:
+            if row['key'] in keys:
+                row['supplementedStatus']=replay.__name__
+    if pinned.sha(jar)!=state['jarSha256']:
+        raise ValueError('different direct control build')
+    for row,control in zip(report['rows'],state['items'],strict=True):
+        if (row['category'],row['key'])!=(control['category'],control['key']):
+            raise ValueError('reordered direct control')
+        if control['supplementedStatus']:
+            row.update(mode='direct control only',source='CURRENT_UNIT',status='PARTIAL',
+                       reference='effective_v063.direct_controls:'+control['supplementedStatus'],action='REVIEW_OTHER_MODES')
+    report['counts']=Counter(r['status'] for r in report['rows'])
+    return report
+
+
+def attach_rewrites(report, oracle, measured):
+    """A CLI lifecycle is not a database proof. Require both commands on every server."""
+    if not (report['jarSha256']==oracle['jarSha256']==measured['jarSha256'] and
+            report['commit']==oracle['commit']==measured['soar']==pinned.COMMIT and
+            set(measured['versions'])=={'8.0.20','8.0.44','8.4.4'}):
+        raise ValueError('cross-build or partial observations')
+    for row in report['rows']:
+        if row['category']!='rewrites':
+            continue
+        key=row['key']
+        row['lifecycle']=oracle['lifecycle'][key]
+        row.update(source='CURRENT_CLI',reference='check_rewrite_lifecycle.audit:'+key,mode='offline lifecycle')
+        if row['lifecycle']!='NO_LOCAL_CANDIDATE':
+            row.update(status='PARTIAL',action='REVIEW_OTHER_MODES')
+        if key not in ('or2in','sub2join','having'):
+            continue
+        fixed = {k for k,v in measured['cases'].items() if v['group']!='synthetic' and v['rule']==key}
+        completed = []
+        for name,version in measured['versions'].items():
+            observations=version['observed']
+            good={k for k in fixed if observations[k].get('measured') and all(
+                observations[k].get(mode,{}).get('serverMs') and observations[k][mode].get('rowsExamined')
+                for mode in ('compare','workload'))}
+            completed.append(good)
+        common=sorted(set.intersection(*completed))
+        if not common:
+            raise ValueError('no common trials')
+        row.update(status='PARTIAL',action='REVIEW_OTHER_MODES',
+                   automatic=dict(source='CURRENT_MYSQL',reference='automatic-v063-summary.json',
+                                  modes=['compare','workload'],versions=sorted(measured['versions']),
+                                  measured=common,fixed=len(fixed)))
+    report['counts']=Counter(r['status'] for r in report['rows'])
+    return report
+
+
 if __name__=='__main__':
     import sys
-    print(json.dumps(collect(Path(os.environ['MPA_SOAR_ORACLE']),Path(sys.argv[1])),indent=2))
+    jar=Path(sys.argv[1]).resolve()
+    if len(sys.argv)==3:
+        report=direct_controls(json.loads(Path(sys.argv[2]).read_text()),jar)
+    else:
+        report=collect(Path(os.environ['MPA_SOAR_ORACLE']),jar)
+    print(json.dumps(report,indent=2))

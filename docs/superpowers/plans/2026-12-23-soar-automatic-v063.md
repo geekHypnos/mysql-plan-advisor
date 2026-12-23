@@ -1,6 +1,6 @@
 # v0.6.3 实施计划：先核对 SOAR 有效能力，再补自动改写和真库验证
 
-2026-12-23 · 按第三轮审核修订，仅 T27 可先行，未开始实施。以[详细设计](../specs/2026-12-23-soar-automatic-v063.md)为准。基线 [v0.6.2](https://github.com/geekHypnos/mysql-plan-advisor/tree/v0.6.2)，目标是补有效行为缺口，不是增加规则、入口或测试数量。以下命令和文件是实施约定，未执行的新能力不能算已通过。
+2026-12-23 · 按第三轮审核修订，T27–T30 已执行，T31 同构建验收进行中。以[详细设计](../specs/2026-12-23-soar-automatic-v063.md)为准。基线 [v0.6.2](https://github.com/geekHypnos/mysql-plan-advisor/tree/v0.6.2)，目标是补有效行为缺口，不是增加规则、入口或测试数量。以下命令和文件是实施约定，未执行的新能力不能算已通过。
 
 **顺序**：T27 核对证据、冻结差异 → T27b 补齐有效能力 → 按需执行 T28 单表 OR、T29 正向 IN → T30 双入口与拒绝测试 → T31 三版本复算。每步先写失败测试、最小改动、跑相关回归并独立提交。T27 未过不做新入口。B = benchmarks/business-sql，A = B/auto-optimize，Java 包前缀 advisor。JDK 21+，沿用 Maven Wrapper、JSqlParser、JUnit、Jackson、Testcontainers；不新增生产依赖。
 
@@ -103,6 +103,8 @@ test "$(shasum -a 256 "$MPA_V062_JAR" | cut -d' ' -f1)" = 151b36b8ccfa187fcc3aeb
 ./mvnw -o package
 python3 -m unittest discover -s "$B"
 python3 -m unittest discover -s "$B/parity"
+python3 "$B/parity/effective_v063.py" "$J" > target/effective-v063.json
+python3 "$B/parity/effective_v063.py" "$J" target/effective-v063.json > target/direct-v063.json
 python3 "$A/collect_automatic_v062.py" --soar-only --output target/soar-v063.json
 ./mvnw -o -Pit test-compile failsafe:integration-test failsafe:verify
 python3 "$B/operations/evidence.py" > target/operations-v063-summary.json
@@ -111,7 +113,7 @@ python3 "$A/collect_group_page.py" --runs target/group-page-v05 --output target/
 python3 "$A/collect_index_v06.py" --runs target/index-v06 --output target/index-v06-summary.json
 python3 "$A/collect_dual_index.py" > target/dual-index-v061-summary.json
 python3 "$A/dual_coverage.py" > target/coverage-v061.json
-python3 "$A/collect_automatic_v062.py" --v063 --soar target/soar-v063.json --runs target/automatic-v063 --output target/automatic-v063-summary.json
+python3 "$A/collect_automatic_v062.py" --v063 --effective target/direct-v063.json --soar target/soar-v063.json --runs target/automatic-v063 --output target/automatic-v063-summary.json
 python3 "$A/tool-overhead.py" --baseline-version v0.6.2 --baseline "$MPA_V062_JAR" --candidate "$J" --output target/tool-overhead-v063.json
 ```
 
@@ -122,3 +124,9 @@ python3 "$A/tool-overhead.py" --baseline-version v0.6.2 --baseline "$MPA_V062_JA
 - 旧包 SHA 与 T31 一致；三版在相同小表上，go720 经默认 rows、semi17 经 semi 已有相应规则、结果一致及八对计量。其余四条 OR 默认入口为 COMPARISON_DOMAIN_UNPROVEN；其余六条正向子查询在 semi、semiKeys 未获准。按原 TSV 顺序关联校验和，不按增量 TSV 排序推断。
 - 冻结安全集合：原 8 条 MEASURED 加增量 TSV 的 12 条，原 11 条拒绝中去掉 semi9，另加 go508/513/518、go725/730 为本版准入负控，其余未证明。拒绝不表示 SQL 必然不安全。合成数据不计入分母。
 - 必修：or2in 多列签发（显式 orKeys，不能放宽默认 rows），sub2join 无过滤及同键 OR/IN（原 semiKeys）。仅补证据：go720、semi17、原锚点及静态诊断对照。其余只有历史证据的元数据、分派、索引和改写分支保留原编号，不凭入口改动；有可复现关键差异必须重新排期并阻断交付。
+
+### T28–T30 执行记录
+
+- OR 复用诊断报告的候选与绑定位置；显式 orKeys 不改变默认 rows。semiKeys 保留 AND，允许无过滤、同键 OR 和整数 IN。供 compare 与授权 workload 选择。
+- 8.0.44 定向验收：12 条双入口、同一候选、标签、类型和含重复及 NULL 的行袋；补做内表新增键、空表、全 NULL。预检单次签发、跨连接、遮蔽及篡改拒绝。首轮发现执行器去末尾分号，第二轮发现不同 Q0 生成相同 Q1；按真实执行文本和 Q0 唯一会话审计后通过。定向输出不拼入 T31。
+- 单独复现命令：已打包、专用环境与旧包确认后，运行 `./mvnw -o -Pit test-compile failsafe:integration-test failsafe:verify -Dit.test=AutomaticShapesIT -Dv063.focus=true`。定向与整轮使用不同的干净构建目录。

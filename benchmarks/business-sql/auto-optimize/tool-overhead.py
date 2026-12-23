@@ -107,6 +107,8 @@ def baseline_version(path):
         return 'v0.5.0'
     if sha == 'ab834a6e82a3ce83bf52e52073f10055e635b70897fd7bce0e821d897c684914':
         return 'v0.6.0'
+    if sha == '151b36b8ccfa187fcc3aeb353192275688211038c834b3b9637977beb890a2fe':
+        return 'v0.6.2'
     if sha == 'da908a8c3de2ca7e4914f1d70da70a39137a27376585f02b2852563ebee6cbc8':
         return 'v0.6.1'
     return 'legacy'
@@ -114,7 +116,7 @@ def baseline_version(path):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--baseline-version', choices=['legacy', 'v0.5.0', 'v0.6.0', 'v0.6.1'])
+    parser.add_argument('--baseline-version', choices=['legacy', 'v0.5.0', 'v0.6.0', 'v0.6.1', 'v0.6.2'])
     for name in ('baseline', 'candidate', 'output'):
         parser.add_argument('--' + name, required=True, type=Path)
     args = parser.parse_args()
@@ -148,6 +150,8 @@ def main():
                 frozen = HERE.parent/'acceptance/2026-12-15-index-v06/tool-overhead-v06.json'
             if version == 'v0.6.1':
                 frozen = HERE.parent/'acceptance/2026-12-22-readonly-index-compare/tool-overhead-v061.json'
+            if version == 'v0.6.2':
+                frozen = HERE.parent/'acceptance/2026-12-23-automatic-shapes-v062/tool-overhead-v062.json'
             prior = json.loads(frozen.read_text())
             if coverage['baseline'] != prior['coverage']['candidate'] or prior['corpusSha256'] != report['corpusSha256']:
                 raise ValueError(f'{version} coverage or corpus differs from the archived controls')

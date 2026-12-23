@@ -17,6 +17,9 @@ import soar_v062
 
 JAR = ROOT/'target/mysql-plan-advisor-0.1-SNAPSHOT.jar'
 BASE = 'da908a8c3de2ca7e4914f1d70da70a39137a27376585f02b2852563ebee6cbc8'
+BASE62 = '151b36b8ccfa187fcc3aeb353192275688211038c834b3b9637977beb890a2fe'
+DELTA = HERE/'automatic-v063.tsv'
+FIXTURE = HERE/'automatic-v063.sql'
 CASES = HERE/'automatic-v062.tsv'
 DDL = HERE/'automatic-v062.sql'
 RULES = dict(or2in='OR_EQ_TO_IN', sub2join='POSITIVE_IN_SEMIJOIN', having='GROUP_KEY_IN_PUSH')
@@ -48,13 +51,31 @@ def manifest(oracle):
     return rows
 
 
+def expand(rows):
+    extra = list(csv.DictReader(DELTA.read_text().splitlines(),delimiter='\t'))
+    delta = {r['id']:r for r in extra}
+    require(len(extra)==len(delta)==12 and set(delta)==set(
+        'go720 go734 go738 go742 go746 semi1 semi2 semi4 semi9 semi12 semi17 semi25'.split()),'delta identity')
+    for r in rows:
+        key=r['id']
+        r['batch']=r['shape']
+        r['legacy']=r['shape']
+        if key in delta:
+            v=delta.pop(key)
+            shape=v['shape']
+            require(shape==('orKeys' if r['rule']=='or2in' else 'semiKeys'),'wrong family')
+            r.update(batch='extra-'+shape,shape=shape,template=v['structure'],expected='MEASURED',
+                     rows=str(len(v['oracle'].split(';'))),legacy='default' if shape=='orKeys' else 'semi,semiKeys')
+    require(not delta,'missing frozen original')
+
+
 def metrics(item,r):
     opt=item['optimization']
     require(len(opt['candidates'])==1 and opt['resultRows']==int(r['rows']),'results')
     original=opt['baseline']
     trial=opt['candidates'][0]
     require(trial['edits'][0]['rule']==RULES[r['rule']] and trial['id']=='C1','rule')
-    require((opt['comparison']=='TYPED_ORDERED_ROWS')==r['id'].startswith('go'),'order')
+    require((opt['comparison']=='TYPED_ORDERED_ROWS')==(r['rule']=='having' and r['id'].startswith('go')),'order')
     require('_private' not in item and 'sql' not in item,'private data')
     notes=trial['planNotes']
     require(trial['soarRule']==r['rule'] and isinstance(notes,list) and
@@ -88,22 +109,33 @@ def metrics(item,r):
                 regression=after-before>=1 and after>=1.1*before,moreRows=scans[1]>scans[0])
 
 
-def previous(item):
+def previous(item, row=None):
     opt=item.get('optimization',{})
+    if row and not opt.get('order'):
+        reason=item['verification']['reasonCode']
+        require(reason in ('SOURCE_OUTSIDE_COMPARE_SHAPE','UNSUPPORTED_ONLINE_SHAPE','COMPARISON_DOMAIN_UNPROVEN'),
+                'indeterminate baseline')
+        return False
     if not opt.get('order'):
         require(item.get('verification',{}).get('reasonCode') in
                 ('SOURCE_OUTSIDE_COMPARE_SHAPE','UNSUPPORTED_ONLINE_SHAPE') and
                 opt.get('decision',{}).get('status')=='NO_ELIGIBLE_CANDIDATE','missing old evidence')
         return False
     verify(opt,suppress_empty=True)
+    if row:
+        require(opt['resultRows']==int(row['rows']) and any(
+            c.get('equalResults') is True and len(c.get('rounds',[]))==8 and
+            [e['rule'] for e in c['edits']]==[RULES[row['rule']]] for c in opt['candidates']),'wrong baseline candidate')
     return True
 
 
-def version(folder,rows,jar):
+def version(folder,rows,jar,v063=False):
     meta=read(folder/'meta.json')
+    if v063:
+        require(meta['focused'] is False and meta['delta']==sha(DELTA) and meta['fixture']==sha(FIXTURE),'wrong fixture')
     require(meta['version']==folder.name and meta['image']=='mysql:'+folder.name and meta['jar']==jar and
-            meta['baseline']==BASE and meta['cases']==sha(CASES) and meta['schema']==sha(DDL) and
-            meta['baseRows']==100000 and meta['seed']==1 and meta['scenarios']==30,'run mismatch')
+            meta['baseline']==(BASE62 if v063 else BASE) and meta['cases']==sha(CASES) and meta['schema']==sha(DDL) and
+            meta['baseRows']==100000 and meta['seed']==1 and meta['scenarios']==(41 if v063 else 30),'run mismatch')
     for key in ('shadowRejected','counterRevoked','excessiveGrantRejected','truncated','disconnected'):
         require(meta['controls'][key] is True,key)
     for name in ('revoked','truncated','disconnect','excess'):
@@ -115,18 +147,25 @@ def version(folder,rows,jar):
             require(control['optimization']['baseline']['rounds'][0]['reasonCode']==expected,name)
     observed=meta['results'].copy()
     out={}
-    for shape in ('joinKeys','semiKeys','groupFilter'):
-        group=[r for r in rows if r['shape']==shape and r['expected']!='UNTESTED']
+    batches=('joinKeys','semiKeys','groupFilter')
+    if v063:
+        batches+=('extra-orKeys','extra-semiKeys')
+    for shape in batches:
+        group=[r for r in rows if r.get('batch',r['shape'])==shape and r['expected']!='UNTESTED']
         public=read(folder/(shape+'.json'))['items']
         private=read(folder/(shape+'-private.json'))['items']
+        require(group and len({r['legacy'] for r in group})==1,'mixed baseline routes')
         old=[read(folder/(shape+'-old-'+s+'.json'))['items'] for s in group[0]['legacy'].split(',')]
         require(all(len(batch)==len(group)<=10 for batch in old),'old batch')
         for i,(r,item,secret) in enumerate(zip(group,public,private,strict=True)):
             key=r['id']
             checksum=f'{160+i:02X}'
             require(all(b[i]['checksum']==checksum for b in [public,private,*old]),'ranking')
-            baseline=[previous(b[i]) for b in old]
+            baseline=[previous(b[i],r if v063 else None) for b in old]
             entry=out[key]=dict(old=any(baseline),measured=False)
+            if v063:
+                entry['baselineRoutes']={route:('MEASURED' if ok else batch[i]['verification']['reasonCode'])
+                    for route,batch,ok in zip(r['legacy'].split(','),old,baseline,strict=True)}
             if r['expected']!='MEASURED':
                 require(item['verification']['reasonCode']==r['expected'] and not item['optimization'].get('order'),key)
                 entry['reason']=r['expected']
@@ -146,10 +185,13 @@ def version(folder,rows,jar):
     for rule in RULES:
         cases=[r for r in rows if r['rule']==rule]
         new=[r for r in cases if (v:=out.get(r['id'])) and not v['old'] and v['measured']]
-        require(any(int(r['scale'])>=100000 and int(r['rows']) for r in new),'scale')
         count=len({r['template'] for r in new})
-        require(count>=3 and any(v['rows']!='0' for v in new),rule)
-        require(any(r['expected']=='SOURCE_OUTSIDE_COMPARE_SHAPE' for r in cases),'negative fixture')
+        if v063:
+            require(all(out[r['id']]['measured'] for r in cases if r['expected']=='MEASURED'),'missing regression')
+        else:
+            require(any(int(r['scale'])>=100000 and int(r['rows']) for r in new),'scale')
+            require(count>=3 and any(v['rows']!='0' for v in new),rule)
+            require(any(r['expected']=='SOURCE_OUTSIDE_COMPARE_SHAPE' for r in cases),'negative fixture')
         summary[rule]=dict(newStructures=count)
         for group in ('upstream','history','synthetic'):
             ids=[r['id'] for r in cases if r['group']==group]
@@ -173,11 +215,36 @@ def version(folder,rows,jar):
                 saved['_private']['candidateSql']==read(folder/'semiAnd-private.json')['_private']['candidateSql'],
                 'distribution SQL drift')
         distributions[scenario]=metrics(read(folder/(scenario+'.json')),template)
-    return UUID(meta['runId']),dict(summary=summary,observed=out,semiAndControls=distributions)
+    report=dict(summary=summary,observed=out,semiAndControls=distributions)
+    if v063:
+        controls=report['scaleControls']={}
+        for key in ('go738','semi9'):
+            template=next(r for r in rows if r['id']==key)
+            for variant in ('scan','indexed'):
+                name=key+'-'+variant
+                saved=read(folder/(name+'-private.json'))
+                require(digest(saved['sql'])==template['sha256'] and
+                        saved['_private']['candidateSql']==read(folder/(key+'-private.json'))['_private']['candidateSql'],
+                        'scale SQL drift')
+                controls[name]=metrics(read(folder/(name+'.json')),template)
+        measured={r['id'] for r in rows if r['group']!='synthetic' and out[r['id']].get('measured')}
+        require(len(measured)==20,'incomplete frozen positive set')
+        fixed={r['id'] for r in rows if r['group']!='synthetic'}
+        limited={r['id'] for r in rows if r['group']!='synthetic' and r['expected']=='SOURCE_OUTSIDE_COMPARE_SHAPE'}
+        limited.update(('go508','go513','go518','go725','go730'))
+        safe={r['id'] for r in rows if r['group']!='synthetic' and r['expected']=='MEASURED'}
+        require(len(fixed)==58 and len(limited)==15 and not safe & limited and safe==measured,'safety set drift')
+        report['frozen']=dict(fixed=len(fixed),safe=len(safe),measured=len(measured),
+            limited=sorted(limited),unproven=sorted(fixed-safe-limited),
+            alreadyMeasured=sorted(k for k in measured if out[k]['old']),
+            newlyMeasured=sorted(k for k in measured if not out[k]['old']))
+    return UUID(meta['runId']),report
 
 
 def main():
     parser=argparse.ArgumentParser()
+    parser.add_argument('--v063',action='store_true')
+    parser.add_argument('--effective',type=Path,help='isolated CLI pair evidence for this JAR')
     parser.add_argument('--soar-only',action='store_true')
     for key in ('soar','runs','output'):
         parser.add_argument('--'+key,type=Path,required=key=='output')
@@ -193,12 +260,20 @@ def main():
     soar_v062.verify(oracle,JAR)
     rows=manifest(oracle)
     jar=sha(JAR)
-    runs={v:version(a.runs/v,rows,jar) for v in VERSIONS}
+    if a.v063:
+        expand(rows)
+    runs={v:version(a.runs/v,rows,jar,a.v063) for v in VERSIONS}
     require(len({pair[0] for pair in runs.values()})==1,'mixed runs')
-    save(a.output,dict(jarSha256=jar,javaSourceSha256=source_hash(JAR),baseline=BASE,fixture=sha(CASES),
+    result=dict(jarSha256=jar,javaSourceSha256=source_hash(JAR),baseline=BASE62 if a.v063 else BASE,fixture=sha(CASES),
                        soar=oracle['commit'],cases={r['id']:dict(rule=r['rule'],group=r['group'],
                            preview=r.get('preview','NOT_APPLICABLE'),template=r['template']) for r in rows},
-                       versions={k:p[1] for k,p in runs.items()}))
+                       versions={k:p[1] for k,p in runs.items()})
+    if a.v063:
+        import effective_v063
+        require(a.effective is not None,'missing diagnostic evidence')
+        result.update(runId=str(next(iter(runs.values()))[0]),deltaSha256=sha(DELTA),fixtureSha256=sha(FIXTURE))
+        result['effective']=effective_v063.attach_rewrites(read(a.effective),oracle,result)
+    save(a.output,result)
 
 
 if __name__=='__main__':

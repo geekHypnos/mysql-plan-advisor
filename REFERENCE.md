@@ -1381,3 +1381,12 @@ INSERT INTO stock (`sku`, `qty`) SELECT `s`.`sku`, `s`.`qty` FROM staging s;
 例如 `/rewriteVersions/0` 指向第一次生成的完整 SQL。跳过或拒绝一步不会推进
 版本。位置使用 UTF-16 的左闭右开区间，不能拿原 SQL 或脱敏后的 SQL 去切后续版本的位置。
 完整中间文本只在显式指定的私有报告中提供，公开报告中的指针不含 SQL 文本。
+
+## v0.6.3
+
+显式只读实测，不执行 DDL，也不自动替换业务 SQL。使用既有 compare 或授权 workload 的隔离库参数与 `--auto-optimize`，二选一：
+
+- `--auto-shape orKeys`：如 `SELECT id FROM t WHERE a=1 OR b=2 OR a=3` → `SELECT id FROM t WHERE a IN (1,3) OR b=2`。单表无别名直接投影；2–16 个列在左侧的整数等值，最多两列且至少一列重复。反向等值、混入源 IN、文本或 NULL 常量不在此入口范围，不代表无法诊断。
+- `--auto-shape semiKeys`：如 `SELECT id FROM t1 WHERE id IN (SELECT id FROM t2 WHERE id IN (1,2))`。外层 WHERE 只有正向单键 IN；同域同符号整数，内层可无过滤、使用原有简单合取、同键两项等值 OR 或 2–16 项非负整数 IN。拒绝 NOT IN、隐式相关、别名遮蔽及超域值。
+
+沿用单次签发和服务器计量限制。无损表示受原 SELECT 解析器限制，超出有符号 long 表示能力的值不强制改写，即使列为 BIGINT UNSIGNED。公开报告不包含 SQL；请按既有私有报告选项查看完整候选。

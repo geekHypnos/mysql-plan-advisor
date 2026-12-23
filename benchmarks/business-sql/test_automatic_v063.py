@@ -37,3 +37,14 @@ class EffectiveTest(unittest.TestCase):
         self.assertEqual({r['id'] for r in delta},set('go720 go734 go738 go742 go746 semi1 semi2 semi4 semi9 semi12 semi17 semi25'.split()))
         self.assertEqual(len(delta),12)
         self.assertEqual(len({r['structure'] for r in delta}),6)
+
+    def test_mismatched_provenance(self):
+        for field in ('commit','soarSha256','jarSha256'):
+            with self.assertRaises(ValueError):
+                gate.classify(self.rows,dict(self.audit,**{field:'old'}),'candidate')
+        self.audit['cases'][0]['problems']=['code or level difference']
+        rows=gate.classify(self.rows,self.audit,'candidate')
+        self.assertEqual(next(r['status'] for r in rows if r['key']==self.audit['cases'][0]['rule']),'PARTIAL')
+        self.audit['cases'].pop()
+        with self.assertRaises(ValueError):
+            gate.classify(self.rows,self.audit,'candidate')
