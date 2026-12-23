@@ -1,51 +1,68 @@
-# v0.6.3 实施计划：SOAR 多列 OR 与正向 IN 的自动验证
+# v0.6.3 实施计划：先核对 SOAR 有效能力，再补自动改写和真库验证
 
-2026-12-23 · 待审核，未开始编码。以[详细设计](../specs/2026-12-23-soar-automatic-v063.md)为准。基线 [v0.6.2](https://github.com/geekHypnos/mysql-plan-advisor/tree/v0.6.2)，目标为自动比较覆盖增量，不是新增 23 条规则。以下命令和文件是实施约定，未执行的新能力不能算已通过。
+2026-12-23 · 按审核修订，仅 T27 可先行，未开始实施。以[详细设计](../specs/2026-12-23-soar-automatic-v063.md)为准。基线 [v0.6.2](https://github.com/geekHypnos/mysql-plan-advisor/tree/v0.6.2)，目标是补有效行为缺口，不是增加规则、入口或测试数量。以下命令和文件是实施约定，未执行的新能力不能算已通过。
 
 **顺序**：T27 先跑旧包，冻结差异 → T28 单表 OR → T29 正向 IN → T30 双入口与拒绝测试 → T31 三版本复算。每步先写失败测试、最小改动、跑相关回归并独立提交。T27 未过不做新入口。B = benchmarks/business-sql，A = B/auto-optimize，Java 包前缀 advisor。JDK 21+，沿用 Maven Wrapper、JSqlParser、JUnit、Jackson、Testcontainers；不新增生产依赖。
 
-## T27 复测 58 个固定输入，先分清缺代码还是缺证据
+## T27 核对 183 项有效行为，冻结自动改写基线
+
+- [ ] 复用 B/parity/soar_v062.py 的 historicalLedger 与 current-entrypoints.csv、历史 release-rows.json 逐项对齐。按 category + key 验证 188 项唯一，列明 2 个未启用编号和 3 个空操作。有效集合 123 诊断、20 改写、21 索引、19 分派合计 183；82 类语句另表，注明 77 类有定位、5 类仅有限策略。
+- [ ] 先读既有证据，按[设计 §1](../specs/2026-12-23-soar-automatic-v063.md#1-要解决的缺口)生成四类状态及每项证据来源。只对有变化、差异或证据不足的项补最小正反例，不能把历史账本复制成“本版已测”。至少记录模式、实际入口、预期/实测、差异首例、下一步。只导出标识和脱敏摘要；复用原收集器，不建长期维护的第二份清单。
+- [ ] 排序：错误结果、误诊、错误表归属和能力回退优先；其次是固定上游有效但缺失的行为，其后才是项目扩展。确有更高优先级缺口时，先复审 T28/T29 的取舍，不追加平行项目。兼容预览与自动执行是两列；上游不安全做法只能在隔离参照中验证，不能为了对齐作为推荐执行。
 
 - [ ] 核对 [v0.6.2 逐例结果](../../../benchmarks/business-sql/acceptance/2026-12-23-automatic-shapes-v062/automatic-v062-summary.json) 的 SHA 与 MPA_V062_JAR。发布只提供源码，旧包须来自本地验收归档；若仍在 target，先验哈希并移存到不会被 clean 覆盖的本地归档位置，再配置环境变量，禁止入库；SHA 不符停止，不拿当前源码重新打包冒充。核实固定 SOAR 归档和重建件，沿用 B/parity/soar_v062.py 的提交、输入、开关、输出分类、23 项生命周期及原有摘要校验。离线只跑一次，不按 MySQL 版本重复跑。
 - [ ] 以 A/automatic-v062.tsv 为唯一原文目录。其 go720 等记录中的 joinKeys 是历史分组提示，不是单表执行入口，按新旧包分别路由。新增 A/automatic-v063.tsv 只记增量 id、预期入口/原因、结构 id、预期标签/类型/行袋与必要的合成变体；不复制原文。沿用 B/replay_rewrites.py 的固定源码提取逻辑读取 13 个 go 输入，不从文件名猜行号；尤其 725/730 不在现有同名 13 例 JSON 中。其余按两个 direct 文本逐行读取。区分紧凑 JSON 数组指纹和原 SQL UTF-8 授权散列；分号、空白和大小写原样核对。
 - [ ] 新增 B/test_automatic_v063.py，验证 13+20+25 唯一、原版 8/11/39、三来源不重计、混入合成行或少一例报错。go738/742/746 归一组，go734 独立；semi9/25 一组，semi12 独立；semi1/2/4/17 不以别名数量刷分。输出旧版已测、原未测但可测、旧版拒绝、缺证据及首个原因，缺计量不可填零。
-- [ ] 旧包基线：go OR 跑默认 rows，项目 JOIN 试 joinKeys 及原清单已有入口；semi 跑 semi、semiKeys，星号和否定保留明确拒绝；having 跑 groupFilter。按同形态最多 10 条分批，单独命令各自预算，不增加业务命令 Top 上限。用现有 AutomaticShapesIT 的打包 CLI 调用与隔离 MySQL 8.0.44 先预演；旧版 rows 可含 SQL 的输出仅留本地私有目录。无权、超时、故障不能标记为旧版不支持。T31 再按三版各自新旧结果计差集。
-- [ ] 沿用 A/automatic-v062.sql 原夹具。A/automatic-v063.sql 仅补 city(country_id INT, col INT, col1 TINYINT, col2 INT)，含 (1,1,1,9)、(2,NULL,9,2)、(3,2,3,1)、(3,2,3,1)、(4,NULL,NULL,NULL)、(5,8,9,9)、(NULL,7,1,NULL)。按列证明不同整数域。子查询沿用 t1、t2；单独变体增加外层重复、内层空集、全 NULL、混合多值，不覆盖历史行。
-- [ ] 独立手写期望：上述 city 的 go720 返回 [1,2,3,3]，go734、738、742、746 均为 [1,2,3,3,NULL]。另加仅 col1=3 命中且 col2 不匹配的变体，防止漏项被相同结果掩盖。原子查询夹具中 7 条正向目标都只返回 [1]；至少再测一个内层含 2 的数据集，区分漏值和重复放大。每条记录标签与 JDBC 类型。不得以候选自身输出生成期望。
+- [ ] **先定安全集合，再看运行结果。** 对每条固定原文预标可安全改写、应拒绝或待证明及依据；条件包括数据类型、SQL 模式、表定义和已知语义，不能按程序支持与否选样。冻结 S、负控和结构分组及其摘要。待证明单列，不得默认为负控；变更要留原清单、理由和前后两套统计。验收脚本需拒绝事后缩小分母、把入口计为等价、把未知计为新增、两入口相加及重排遗漏。
+- [ ] 旧包基线：go OR 跑默认 rows，项目 JOIN 试 joinKeys 及原清单已有入口；semi 跑 semi、semiKeys，星号和否定保留明确拒绝；having 跑 groupFilter。按同形态最多 10 条分批，单独命令各自预算，不增加业务命令 Top 上限。用现有 AutomaticShapesIT 的打包 CLI 调用与隔离 MySQL 8.0.44 先预演；旧版 rows 可含 SQL 的输出仅留本地私有目录。无权、超时、故障不能标记为旧版不支持。T31 再按三版各自新旧结果计差集。 对 go720、semi1、semi2、semi4、semi17 逐条记录旧入口命中、获准候选与计量；任一旧入口可测即记已有，不借旧版不认识新形态来制造差距。无共同比较条件的记未知。
+- [ ] 保留 A/automatic-v062.sql；A/automatic-v063.sql 新增 city(country_id INT, col INT, col1 TINYINT, col2 INT)。主夹具固定七行 (1,1,1,9)、(2,NULL,9,2)、(3,2,3,1) 两次、(4,NULL,NULL,NULL)、(5,8,9,9)、(NULL,7,1,NULL)，再直接加入下表六行（col 均为 NULL）。不把区分错误的行留作可选变体。
 
-**退出**：冻结 58 条去向和新增结构，列出已有路径是否可复用。若 go 原文或新增结构下限不成立，先复审，不临时换题。不得把拒绝改成成功、把旧版缺日志算作新能力。
+|country_id|col1|col2|专门检查|
+|---:|---:|---:|---|
+|10|3|99|漏掉 col1=3|
+|11|99|2|仅第二列命中|
+|12|1|2|两组均命中仍只返回一次|
+|13|NULL|2|左侧 UNKNOWN|
+|14|3|NULL|右侧 UNKNOWN|
+|15|NULL|NULL|两侧 UNKNOWN 不返回|
+
+- [ ] 无排序按行袋核对，独立预期 go720 → [1,2,3,3]，go734 → [1,2,3,3,11,12,13,NULL]，go738/742/746 → [1,2,3,3,10,11,12,13,14,NULL]。用错误候选删 col1=3、改 OR 为 AND 或互换两列常量，验证夹具能区分。
+- [ ] 历史 t1/t2 保留不动；对两包另跑必测分布：外键 [1,1,2,3,NULL]、内键 [1,1,2,NULL]，七条正向目标均期望 [1,1,2]。再追加内键 3：无过滤目标变为 [1,1,2,3]，OR/IN 过滤目标仍为 [1,1,2]；空内表和全 NULL 内表均为空。逐条核对列标签（含 semi4 的 x）、类型、重复数和 NULL，不用候选输出反推期望。
+
+**退出条件**：交付有效条目四状态及证据缺口、58 条新旧路由及原文/结构映射、预先冻结的 S 与负控、两项开发决策。旧版足够则只补测；仅缺证明或报告则原地修；确实缺少安全路径才开发。若旧包不可用或证据无法复核，暂停受影响任务。T27 未通过不得开始 T28/T29。
 
 ## T28 多列 OR：复用同一次规则匹配
 
-- [ ] 在 core/OrToInTest、OptimizationCandidatesTest、新增 OrKeysTest 先测五个原文。默认 rows 的既有同列行为不变；多列不能因本次更新在旧命令、双库或回放里静默执行。先确认 OrToIn.candidate 已生成哪些候选，缺的是类型证明、签发还是解析。
-- [ ] 新增包内 OrKeys，挂到 AutomaticShape.Kind.orKeys、expanded、构造预检、refs、definitionIssue、alternatives、parseGenerated。显式分支，不让现有 groupFilter 的兜底 else 接管新形态。仅对本形态复用 CheckedRowQuery 的持久定义与宽度保护；校验完整 WHERE 为纯等值 OR、直接投影、项数与列数限制。不得修改 OptimizationCandidates.sameInteger 让所有入口放行。
+- [ ] 在 core/OrToInTest、OptimizationCandidatesTest 先测五个原文。默认 rows 的既有同列行为不变；多列不能因本次更新在旧命令、双库或回放里静默执行。先确认 OrToIn.candidate 已生成哪些候选，缺的是类型证明、签发还是解析。
+- [ ] **条件分支**：只有 T27 证明既有受限入口不能满足需求，且会影响默认执行或隐私边界时，才新增一个显式 orKeys 和包内 OrKeys、OrKeysTest，挂到 AutomaticShape.Kind.orKeys、expanded、构造预检、refs、definitionIssue、alternatives、parseGenerated。显式分支，不让现有 groupFilter 的兜底 else 接管新形态。若不新增，跳过该枚举和分派改动。对需要补齐的路径复用 CheckedRowQuery 的持久定义与宽度保护；校验完整 WHERE 为纯等值 OR、直接投影、项数与列数限制。不得修改 OptimizationCandidates.sameInteger 让所有入口放行。
 - [ ] 从 inspectAutomatic 现有 SqlRules.Matches 取唯一匹配，复用 span 和已绑定的 Term；以 TableUniqueness.fits 逐列校验整数字面量，使用同一匹配的 OrToIn.candidate 或现有报告候选，不能两次生成。按首次出现列序复核 Q1 的每组列、原字面值与次数、单项保留、组间 OR、投影及尾部。若单表预检需要借用已有解析结果，避免再次解析 Q0。无证明只返回原因。
+- [ ] T28、T29 共用整数边界测试：取原 token 解析 BigInteger 后检查列域和 Q1 重新解析值。覆盖 9223372036854775806、9223372036854775807、9223372036854775808、18446744073709551615、18446744073709551616，分别用 BIGINT 与 BIGINT UNSIGNED。越界必须拒绝，域内但现有 long 路径不能无损往返时明确拒绝并记录缺口；不得截断、回绕或用浮点代替。
 - [ ] 边界：2/16/17 项、1/2/3 列、重复值、可空列、不同宽度、无重复列、未知域、TINYINT 127/128、UNSIGNED 255/256、负数、文本/数字混用、IS NULL、不等式、额外 AND、子查询、别名和多表。注入跨组挪值、漏列、OR 改 AND、增 LIMIT、改投影，均不能签发。go725/730 不执行候选。
-- [ ] 验证：`./mvnw -o -Dtest=OrKeysTest,OrToInTest,OptimizationCandidatesTest,JoinKeysTest,AutomaticShapeTest test`。通过后提交本步，不修改旧版冻结文件。
+- [ ] 验证：`./mvnw -o -Dtest=OrToInTest,OptimizationCandidatesTest,JoinKeysTest,AutomaticShapeTest test`。若新增 OrKeysTest，加入同一测试列表。通过后提交本步，不修改旧版冻结文件。
 
-## T29 semiKeys：只补三个内层形态
+## T29 正向 IN：按缺口扩展 semiKeys，复用 MembershipJoin
 
-- [ ] 更新 core/SemiKeysTest.fixedInputs 逐行表格：在原 #6/#22 上增加 #1/#2/#4/#9/#12/#17/#25；其他 16 条保持拒绝。#17 同时查旧 semi，若可测计旧能力。不要将 go508 的星号替换成 id 充作原例。
-- [ ] SemiKeys.scope 将外层 WHERE 必需与内层可缺分开；构造、prove、build、verify 四处同步处理空过滤。保留既有 AND 分支；仅增加同内键两等值 OR、同内键正向整数 IN。MembershipJoin.filter/groupedKeys 已有输出逻辑，优先直接复用，不拓宽兼容回调。不得对 NULL 调 conjuncts、对 IN 强转 BinaryExpression、把 OR 拆成 AND 或新做 OR→IN。
+- [ ] 在 SemiKeysTest.fixedInputs 保留原 #6/#22，按 T27 决策补 #9/#12/#25。#1/#2/#4/#17 优先用已能满足要求的旧入口做回归；仅未覆盖的无过滤形态需要扩展。分别断言各入口接受/拒绝及原因，不能硬编码七条都必须由 semiKeys 处理。go508 保留星号原文作为拒绝对照。
+- [ ] 若需补无过滤，SemiKeys.scope 将外层 WHERE 必需与内层可缺分开；构造、prove、build、verify 四处同步处理空过滤。所有新增过滤形态也须同步修改这四处。保留既有 AND 分支；仅增加同内键两等值 OR、同内键正向整数 IN。MembershipJoin.filter/groupedKeys 已有输出逻辑，优先直接复用，不拓宽兼容回调。不得对 NULL 调 conjuncts、对 IN 强转 BinaryExpression、把 OR 拆成 AND 或新做 OR→IN。
 - [ ] 分别检查内、外列真实存在及所属别名；源列与内键同域同符号，过滤每个常量在域内。Q1 按内键去重且唯一连接，外层不加 DISTINCT；无过滤 Q1 不得凭空增加过滤。用既有 SelectGuard 复解析，逐节点复核，严禁通过拼接未审查的原文片段回避校验。
-- [ ] 正反例：IN 长度 1/2/16/17、OR 值序颠倒、重复值、NULL、NOT IN、非同键、外层残余 AND、隐式相关、别名遮蔽、投影别名冲突、错误操作符、星号、聚合、LIMIT。注入漏 GROUP BY、过滤移到外层、改 ON、删值、改标签。双测外层重复与内层重复，不只检查行数。
+- [ ] 正反例：IN 长度 1/2/16/17、OR 值序颠倒、重复值、NULL、NOT IN、非同键、外层残余 AND、隐式相关、别名遮蔽、投影别名冲突、错误操作符、星号、聚合、LIMIT。双测外层重复与内层重复，不只检查行数。分别注入漏内层 GROUP BY、过滤移外层、OR 变 AND、删 IN 中一个值、改投影标签、内层列误绑外表及改错 ON 键。每项断言不发候选 EXPLAIN 和业务执行；对语法合法的错误 SQL，仅测试夹具另行核对差异，不能依赖结果碰巧相同放行。
 - [ ] 验证：`./mvnw -o -Dtest=SemiKeysTest,AutomaticShapeTest,GroupFilterTest,JoinKeysTest test`，另跑现有 MembershipJoin 相关测试。要求v0.6.2 已支持路径在三个 MySQL 版本均无退化。
 
 ## T30 双入口、报告和安全
 
-- [ ] 检查 cli/Main、WorkloadCommand、WorkloadTarget、AutomaticComparison、AutomaticReport、core/MysqlAdvisor 的枚举分派及帮助。确保 orKeys 和 semiKeys 都使用 expanded 受限路径，SOAR 名分别为 or2in、sub2join。本地规则码与诊断同源，不能将不认识的规则默认解释成半连接。旧 rows 默认语义、输出和 JDBC 请求数不变。
+- [ ] 检查 cli/Main、WorkloadCommand、WorkloadTarget、AutomaticComparison、AutomaticReport、core/MysqlAdvisor 的枚举分派及帮助。新开路径复用 expanded 的保护，orKeys 仅在 T27 决定新增时接入，旧路径保持原约定，SOAR 名分别为 or2in、sub2join。本地规则码与诊断同源，不能将不认识的规则默认解释成半连接。旧 rows 默认语义、输出和 JDBC 请求数不变。
 - [ ] 扩展 AutomaticShapesCliTest：同一实值经 compare、授权 workload 生成一致候选与位置；固定读数下决策一致。混合模板保持累计耗时排名，拒绝项不阻塞下一项。无授权、未绑定、伪造映射、跨库、锁语句、超长 SQL、Top 11、replay/dual 组合先拒绝；校验文本/JSON/错误输出不带哨兵，私有文件拒绝覆盖和符号链接。
 - [ ] 复用 AutomaticShapesIT.issuance 和代理 JDBC：未签发、篡改、另一连接、重复消费、临时表遮蔽、证明失效、断连均拒绝。核对无候选零业务执行、完整成功 18 次，超时不迟到提交，计数截断或过期无赢家。完整预算和判定沿用[设计 §3](../specs/2026-12-23-soar-automatic-v063.md#3-入口安全及报告)，不加二次全表比对。
 - [ ] 验证：`./mvnw -o -Dtest=AutomaticShapesCliTest,AutoOptimizeCliTest,AutomaticTrialsTest,WorkloadDeadlineTest,WorkloadCompareTest,DualIndexCliTest test`。CLI 错参退出 2、执行失败非零、完成但无收益不是错误；业务命令不得新增对 SOAR 二进制的依赖。
 
 ## T31 同构建真库验收及交付
 
-- [ ] 先修测试兼容点：原 AutomaticShapesIT 会断言 semi9 被拒绝。保留 0.6.2 历史 TSV/摘要与旧包预期，新包仅按增量清单覆盖该行；避免旧矩阵与新矩阵双计。同一批不得以首条记录的旧入口替代不同样本的基线。新增 city 与必要的 t1/t2 变体须在旧矩阵结束、变更数据分布前后明确隔离，确保两包读同一状态。
+- [ ] 先修测试兼容点：原 AutomaticShapesIT 会断言 semi9 被拒绝。保留 0.6.2 历史 TSV/摘要与旧包预期，新包仅在实现并验收该分支后按增量清单覆盖该行；避免旧矩阵与新矩阵双计。同一批不得以首条记录的旧入口替代不同样本的基线。新增 city 与必要的 t1/t2 变体须在旧矩阵结束、变更数据分布前后明确隔离，确保两包读同一状态。
 - [ ] 复用 AutomaticShapesIT 三版参数化套件、外盘预检、只读授权和管理员审计，不加容器编排或重复启动数据库。额外正例做小表人工行袋、空集、NULL、重复行和有界规模对照：city 加十万行不匹配值，t2 加十万重复键；另有索引/无索引实验仅用夹具管理员。约束每个结果不超过预算，变体按同结构计一次。首轮失败原样保存；必要时同构建整组三版重跑，禁止挑轮次或替换单例。
 - [ ] 在 A/collect_automatic_v062.py 上增量扩展，保留历史读取和既有断言；新版本输出独立路径。将固定 69 行、30 个已试、旧 SHA、go 前缀推断有序、旧包有 order 即全部视为成功等假设改为按版本清单检查。仅有完整轮次、结果一致且归属可靠才算旧/新可测；rows 若有多个候选，核对目标规则与实际签发，不借其他候选记功。
-- [ ] 复算 8 对原始计数、中位数、胜次、推荐、明显回退、误推荐，校验 runId、版本/镜像、JAR/源码/夹具摘要、原文与候选身份、两入口一致性。增加脚本反例：漏行、跨轮、重复结构、错列、错误 winner、调换来源、伪造扫描和客户端时间冒充。证据不完整不报收益；真实业务样本、固定输入和合成数据分别统计。
-- [ ] 每版至少 4 个新增非空结构，其中 2 个来自固定上游；12 个目标逐条完成两入口验证，旧 7 锚点与 13 正例不回退，合法拒绝保持，错误推荐为零。分列 13/20/25 的双向差集、未试、兼容预览、计量和原因。附原文与候选的脱敏计划、实测行数及服务器时间，不设最低推荐数。
-- [ ] 工具开销脚本追加 v0.6.2 归档身份与 [冻结报告](../../../benchmarks/business-sql/acceptance/2026-12-23-automatic-shapes-v062/tool-overhead-v062.json)；旧模板请求、覆盖与决策不退化。P95、批耗时、峰值 RSS 任一增加超过 15% 时整组复测并解释，仍超限阻断。更新中英文 README、REFERENCE、差距表、日期化验收报告及本计划；不推送或发布，另行确认。
+- [ ] 复算 8 对原始计数、中位数、胜次、推荐、明显回退、误推荐，校验 runId、版本/镜像、JAR/源码/夹具摘要、原文与候选身份、两入口一致性。增加脚本反例：漏行、跨轮、重复结构、错列、错误 winner、调换来源、伪造扫描和客户端时间冒充。证据不完整不报收益；真实业务样本、固定输入和合成数据分别统计。 每版按[设计 §4](../specs/2026-12-23-soar-automatic-v063.md#4-统计完成标准与止损)分别报告入口覆盖、上游原例、安全签发、签发后完整验证；双入口按交集统计。旧新双方可判定才算差集，单边未知、补测、误拒、安全拒绝、回退单列。
+- [ ] 对 5 条上游 OR、7 条正向 IN 逐例核验；与旧 8 条合并的证据目标为至少 20/58，不是新增 12 项 SOAR 能力。按 T27 冻结的结构和真实缺口验收；若旧版已经可测，必须保留回归，不能靠新增枚举、变体或多跑一版充数。保留旧 7 锚点及 13 条专项正例。无误签、误推荐或旧路径回退；每项未覆盖行为须附原因与处理计划。
+- [ ] 工具开销脚本追加 v0.6.2 归档身份与 [冻结报告](../../../benchmarks/business-sql/acceptance/2026-12-23-automatic-shapes-v062/tool-overhead-v062.json)；旧模板请求、覆盖与决策不退化。P95、批耗时、峰值 RSS 任一增加超过 15% 时整组复测并解释，仍超限阻断。更新中英文 README、REFERENCE、差距表、日期化验收报告及本计划；不推送或发布，另行确认。 禁止新增全局优化器、自动分派框架、成本模型、规则注册平台、数值解析系统或整套版本化验收脚本副本。
 
 ### 最终回归顺序（拟执行）
 
