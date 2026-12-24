@@ -25,6 +25,11 @@ public final class IndexNameHistory {
     private static final Pattern CREATE=Pattern.compile("(?i)\\s*CREATE\\s+TABLE\\s+"+T+"\\s*\\(");
     private static final Pattern TABLE_RENAME=pattern("ALTER\\s+TABLE\\s+"+T+"\\s+RENAME\\s+(?:(?:TO|AS)\\s+)?(?<dest>"+ID+")");
     private static final Pattern STANDALONE_RENAME=pattern("RENAME\\s+TABLE\\s+"+T+"\\s+TO\\s+(?<dest>"+ID+")");
+    private static final Pattern DROP_TABLE=pattern("DROP\\s+TABLE\\s+"+T);
+    static String droppedTable(String sql){
+        var m=DROP_TABLE.matcher(sql);
+        return m.matches()?bare(m.group("tbl")):null;
+    }
     record TableRename(String source,String destination){}
     static TableRename tableRename(String sql){
         var m=TABLE_RENAME.matcher(sql);
@@ -110,6 +115,12 @@ public final class IndexNameHistory {
                 if(duplicate!=null){rows.add(duplicate);failed=true;return;}
                 var keys=declared(table);if(keys!=null)state.put(target,keys);
                 rows.add(new Step(i,target,null,keys==null?"DDL_SHAPE_NOT_PROJECTED":"DECLARED_TABLE",null));return;
+            }
+            var dropped=droppedTable(sql);
+            if(dropped!=null){
+                failed=state.remove(dropped)==null;
+                rows.add(new Step(i,dropped,null,failed?"TABLE_NOT_DECLARED":"TABLE_DROPPED",null));
+                return;
             }
             var rename=tableRename(sql);
             if(rename!=null){

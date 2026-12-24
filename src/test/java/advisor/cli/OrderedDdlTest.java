@@ -211,4 +211,16 @@ class OrderedDdlTest {
         assertTrue(run(List.of("ALTER TABLE db.t ADD x INT","ALTER TABLE alt.t ADD x INT")).report.at("/orderedDdl/findings").isEmpty());
         assertEquals(2,run(List.of("ALTER TABLE t ADD x INT; DROP TABLE t")).exit);
     }
+    @Test void dropAndRecreateOnlyChangesTheProjectedCatalog()throws Exception{
+        var rows=List.of("CREATE TABLE t(a INT, KEY ix(a))","DROP TABLE t","CREATE TABLE t(a INT)");
+        var probe=dir.resolve("after-drop.json");
+        json.writeValue(probe.toFile(),Map.of("afterStatement",2,"query","SELECT a FROM t WHERE a=4"));
+        var result=run(rows,"--ordered-index-probe",probe.toString());
+        assertEquals(0,result.exit,result.text);
+        var ddl=result.report.at("/orderedDdl");
+        assertEquals("TABLE_DROPPED",ddl.at("/indexNameHistory/steps/1/reasonCode").asText());
+        assertEquals("CANDIDATE_GENERATED",ddl.at("/indexProbe/reasonCode").asText());
+        assertFalse(ddl.at("/indexProbe/executed").asBoolean(true));
+        assertFalse(ddl.has("scratchBuild"));
+    }
 }

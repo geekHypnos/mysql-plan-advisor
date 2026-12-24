@@ -120,6 +120,9 @@ class AutomaticShapesIT {
                         assertTrue(r.next());assertEquals(0,r.getInt(1));
                     }
                 }
+                try(var c=DriverManager.getConnection(url,"reader","fixture-pass")){
+                    EffectiveControls.verify(admin,c,meta.putObject("effective66"));
+                }
                 assertEquals(meta.required("jar").asText(),jarSha256());
                 assertEquals(OLD,sha(Files.readAllBytes(Path.of(old))));
                 M.writeValue(run.resolve("meta.json").toFile(),meta);

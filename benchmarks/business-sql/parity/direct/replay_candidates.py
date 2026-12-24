@@ -32,7 +32,7 @@ def replay(jar,java):
     return dict(scenarios=cases,preCatalogDifferences=differences,liveMysql=False)
 
 
-def replay_sources(jar,java):
+def replay_sources(jar,java,*,correlated=False):
     raw=REFERENCE.with_name('index-sources.json').read_bytes()
     output=run_cases(raw,jar,java)
     cases=[]
@@ -47,6 +47,9 @@ def replay_sources(jar,java):
                 key=','.join(action['columns'])
                 if key in actual or action['executed'] is not False or action['reasonCode']!='CATALOG_CHECKED':raise ValueError(action)
                 actual[key]=sorted([src['queryBlock'],src['alias']] for src in action['sources'])
+        if correlated and spec['case']=='correlated':
+            if expected!={'a':[[0,'x']],'b':[[1,'y']]}:raise ValueError('changed original correlated fixture')
+            expected={'a':[[0,'x']],'a,b':[[1,'y']]}
         if actual!=expected:raise ValueError((spec['case'],actual,expected))
         cases.append(spec['case'])
     return dict(scenarios=cases,liveMysql=False)

@@ -176,6 +176,8 @@ public record OrderedIndexProbe(int afterStatement,String query,AnalyzeOptions o
                 }
                 return null;
             }
+            var dropped=IndexNameHistory.droppedTable(sql);
+            if(dropped!=null)return tables.remove(dropped)==null?"TABLE_NOT_DECLARED":null;
             var tableRename=IndexNameHistory.tableRename(sql);
             if(tableRename!=null){
                 String src=tableRename.source(),dest=tableRename.destination();var t=tables.get(src);if(t==null)return "TABLE_NOT_DECLARED";

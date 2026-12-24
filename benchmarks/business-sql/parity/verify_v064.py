@@ -40,7 +40,7 @@ def read_run(root,suite,version,build,name='evidence.json'):
     return folder,doc
 
 
-def server(root,folder,version,build):
+def server(root,folder,version,build,correlated=False):
     def write(name,doc):
         (folder/f'{version}-{name}.json').write_text(json.dumps(doc))
     def load(path):
@@ -54,14 +54,14 @@ def server(root,folder,version,build):
         if suite=='unique-sampling':
             require(doc.get('fixedRowBudget'),'missing budget controls')
         if suite=='catalog-boundaries':
-            require(len(doc['indexEffects'])==25 and len(doc['aliasJoins'])==12,'missing physical checks')
+            require(len(doc['indexEffects'])==(26 if correlated else 25) and len(doc['aliasJoins'])==12,'missing physical checks')
         write('metadata-rewrites' if suite=='metadata-rewrite' else suite,doc)
         if suite=='fixed-soar-virtual':
             errors=load(run/'build-errors.json')
     for key in ('catalog','merge'):
         _,doc=read_run(root,'soar-parity',version,build,key+'-evidence.json')
         write('mergealter' if key=='merge' else key,doc)
-    indexes=check_indexes(folder,version,build,union=True,soar_build=REBUILD_NAME)
+    indexes=check_indexes(folder,version,build,union=True,soar_build=REBUILD_NAME,correlated=correlated)
     run,plans=read_run(root,'plan-dispatch',version,build)
     metadata_pairs(plans['metadataPairs'])
     check_race(plans['catalogChange'])
@@ -97,7 +97,7 @@ def server(root,folder,version,build):
     return indexes
 
 
-def audit(root,build):
+def audit(root,build,correlated=False):
     from oracle_rewrites import sha
     require(sha(root/'mysql-plan-advisor-0.1-SNAPSHOT.jar')==build,'JAR changed')
     with TemporaryDirectory() as d:
@@ -114,7 +114,7 @@ def audit(root,build):
                 'incomplete DDL callbacks')
         for key,sample in ddl['samples'].items():
             require(sample['negative'] and all(c['reason'] for c in sample['negative']),key)
-        indexes={v:server(root,folder,v,build) for v in VERSIONS}
+        indexes={v:server(root,folder,v,build,correlated) for v in VERSIONS}
         from check_metadata_rewrites import audit as check_metadata
         with redirect_stdout(StringIO()):
             check_metadata(Path(os.environ['MPA_SOAR_ARCHIVE']),folder,
@@ -153,7 +153,7 @@ def rewrite_check(row,observed):
     return evidence['source']
 
 
-def reconcile(root,report):
+def reconcile(root,report,*,correlated=False):
     """Run after fresh direct controls, not on a stored row/status file."""
     from collections import Counter
     from check_live_dispatch import SOURCES
@@ -162,7 +162,7 @@ def reconcile(root,report):
     rows=report['rows']
     require(len(rows)==183 and {(r['category'],r['key']) for r in rows}==set(old),'identity drift')
     require(report['liveMysql'] is False,'reused live report')
-    indexes,rewrites=audit(root,report['jarSha256'])
+    indexes,rewrites=audit(root,report['jarSha256'],correlated)
     # Each entry names an assertion already executed by server() or the packaged replay.
     # A display-only SOAR suggestion is never counted as a physical match.
     index_checks={
@@ -313,3 +313,94 @@ def assess65(root,result):
             counts[label][group]={k:tally[k] for k in ('VERIFIED','PARTIAL','MISSING','INSUFFICIENT')}
     report['counts']=counts
     report['previousVersion']='v0.6.4'
+
+
+def baseline66():
+    import csv
+    from oracle_rewrites import sha
+    here=Path(__file__).resolve().parent
+    path=here.parent/'acceptance/2026-12-24-soar-effective-v065/automatic-v065-summary.json'
+    require(sha(path)=='9910a3e62124a8dca67994c27c16039e495db9c6150e759a6db4599c3b957bd7','changed v065')
+    old=json.loads(path.read_text())
+    with (here/'current-entrypoints.csv').open() as f:
+        inventory=list(csv.reader(f))[1:]
+    excluded={('diagnostics','JOI.003'),('diagnostics','JOI.004'),
+              ('rewrites','innull'),('rewrites','join2sub'),('rewrites','or2union')}
+    rows=old['effective']['rows']
+    ids={(r['category'],r['key']) for r in rows}
+    require(len(inventory)==188 and len(rows)==len(ids)==183 and
+            ids|excluded=={tuple(r[:2]) for r in inventory} and not ids&excluded,'v065 identity')
+    partial={r['key'] for r in rows if r['effectiveStatus']=='PARTIAL'}
+    require(partial=={'I05','I06','I21','sub2join'} and
+            {r['key'] for r in rows if r['status']=='PARTIAL'}==partial|{
+                'I09','countstar','distinctstar','alwaystrue'},'v065 populations')
+    return old
+
+
+def check66(controls):
+    require(set(controls)=={*VERSIONS,'8.4.4'},'missing live version')
+    for v,c in controls.items():
+        require(c.get('membership')==['DIRECT','GROUPED','GROUPED'] and c.get('nullAndEmpty')==8,
+                (v,'uniqueness and NULL controls'))
+        require(c.get('catalog')==['NO_NEW_CANDIDATE']*4+[
+            'CANDIDATE_GENERATED','TABLE_NOT_DECLARED','CANDIDATE_GENERATED'],(v,'stale catalog'))
+        require(c.get('edges')==['qa_inner:a','qa_inner:b','qa_outer:a','qa_outer:b'],
+                (v,'unrelated edges'))
+        require(c.get('correlated')==['qa_inner:a,b'],(v,'correlation'))
+
+
+def assess66(root,result):
+    """Runs after the dual-version physical checks and the three live preview replays."""
+    from collections import Counter
+    from oracle_rewrites import sha
+    prior=baseline66()
+    require(sha(Path(os.environ['MPA_V065_JAR']))==prior['jarSha256'],'incorrect baseline JAR')
+    report=result['effective']
+    rows=report['rows']
+    old={(r['category'],r['key']):r for r in prior['effective']['rows']}
+    require(len(rows)==len(old) and {(r['category'],r['key']) for r in rows}==old.keys(),'identity')
+    require(report['liveMysql'] and report['jarSha256']==result['jarSha256'],'mixed run')
+    controls={}
+    for v,run in result['versions'].items():
+        meta=json.loads((root/'automatic-v063'/v/'meta.json').read_text())
+        require((meta['version'],meta['jar'],meta['runId'])==(v,result['jarSha256'],result['runId']),v)
+        controls[v]=meta['effective66']
+        for k,r in prior['versions'][v]['observed'].items():
+            if not r.get('measured'):continue
+            now=run['observed'][k]
+            require(now.get('measured') and all(now.get(m) for m in ('workload','compare')),(v,k))
+    check66(controls)
+    report['correlated116']={}
+    for v in VERSIONS:
+        _,catalog=read_run(root,'catalog-boundaries',v,result['jarSha256'],'comparison.json')
+        effect,=[r for r in catalog['indexEffects'] if r['ordinal']==116]
+        report['correlated116'][v]={side:{k:effect[side][k] for k in
+            ('resultRows','rowsExamined','serverMs')} for side in ('baseline','fixed','physical')}
+        evidence=report['indexChecks'][v]
+        require(evidence['aliasJoins']['comparisonOnly']==12 and
+                sum(evidence['indexEffects'].values())==26 and evidence['recursive-index']=={'MATCH':7},v)
+        require(report['indexRenameControl'][v]==['','ix:a','iy:a',''],v)
+    require(report['rewriteChecks']['sub2join']['fixedReferenceResults']==
+            prior['effective']['rewriteChecks']['sub2join']['fixedReferenceResults'],'changed reference')
+    proofs={
+        ('indexes','I05'):'201-212 physical alias assertions, per-edge keys and 26 isolated effects',
+        ('indexes','I06'):'114/115, recursive controls, local correlated key with filter on three versions',
+        ('indexes','I21'):'ordered known catalog, key lifecycle, rename, drop and recreate checkpoints',
+        ('rewrites','sub2join'):'28 SDK/workload previews with matching labels/types/bags; unique, NULL and empty controls; no automatic expansion'}
+    for row in rows:
+        ident=row['category'],row['key']
+        prev=old[ident]
+        require(row['status']==prev['status'] and row['effectiveStatus']==prev['effectiveStatus'],ident)
+        row['previousEffective']=prev['effectiveStatus']
+        if ident in proofs:
+            require(prev['effectiveStatus']=='PARTIAL' and row.get('control',{}).get('source')=='CURRENT_MYSQL',ident)
+            row.update(effectiveStatus='VERIFIED',scopeProof=proofs[ident],
+                       action='EVIDENCE_ONLY' if ident[0]=='rewrites' else 'EXTENDED_INDEX_REVIEW')
+        else:
+            row['action']='REGRESSION_CHECK'
+    report['previousVersion']='v0.6.5'
+    report['controls66']=controls
+    for name,field,before in [('compatibility','status','previous'),('effective','effectiveStatus','previousEffective')]:
+        for group in ('total','remaining'):
+            tally=Counter(r[field] for r in rows if group=='total' or r[before]=='PARTIAL')
+            report['counts'][name][group]={s:tally[s] for s in ('VERIFIED','PARTIAL','MISSING','INSUFFICIENT')}

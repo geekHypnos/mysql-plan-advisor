@@ -1355,6 +1355,10 @@ INSERT INTO stock (`sku`, `qty`) SELECT `s`.`sku`, `s`.`qty` FROM staging s;
 
 结果在 `orderedDdl.indexProbe`。它按声明顺序投影表、列和有序键，复用查询块列绑定和普通索引建议规则；不执行查询或 DDL，不回显查询原文。将检查点移到建索引之后，已覆盖的候选不再建议。只有可从输入证明的结构才参与审核；历史未声明、列绑定失败、不支持的 DDL 或失败的前提会分别报告。此输出以隔离 InnoDB 环境和先前 DDL 成功为前提，不含实际执行计划、扫描量或性能结论。
 
+**v0.6.6 的边界。** 单表、无库名前缀的 `DROP TABLE t` 只更新显式顺序历史：已声明的表返回 `TABLE_DROPPED`，之后同名 CREATE 不继承旧索引；未知表停止投影。多表、IF EXISTS、跨库删除不在此合同内，不扩展 scratch 执行权限。默认索引策略下，单个实例不同 ON 边的查找列分开，首条可用边可与本地过滤组合；不推断驱动表或最优顺序。相关子查询 WHERE 合取等值只使用已绑定的外层列作为参数，不以它为外层建键。例：`SELECT id FROM tickets WHERE EXISTS (SELECT 1 FROM peers WHERE peers.a=tickets.b)` 可提示内表 peers(a)，不是收益保证。
+
+`sub2join` 的元数据预览和自动实测仍是两条路径：完整唯一键覆盖的正向等值可直接连接，其他情况先过滤再按内键分组。NOT IN 必须区分 NULL 与空集。不要把预览当作已执行或已验证的生产优化。
+
 **未注册的分组函数（P19）：** `workload --digest digest.json --direct-groupbyconst --format json` 仅在离线模式复现 SOAR 直接函数移除纯字面量分组的行为。该选项不属于 `--soar-rewrite`，不会自动应用、实测或计为已优化。原 SQL 的证据区间位于 `directGroupByConst.locations`，完整预览仅写显式私有报告。删除按常量或投影序号分组可能改变返回行数。
 
 **在一次性库中验证有序 DDL 错误（可选）：**

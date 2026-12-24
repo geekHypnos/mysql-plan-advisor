@@ -1,6 +1,8 @@
 # MySQL Plan Advisor
 
-**简体中文** · [English](README.en.md) · [v0.6.5](https://github.com/geekHypnos/mysql-plan-advisor/releases/tag/v0.6.5) · [CLI & SDK](REFERENCE.md)
+**简体中文** · [English](README.en.md) · [v0.6.6](https://github.com/geekHypnos/mysql-plan-advisor/releases/tag/v0.6.6) · [CLI & SDK](REFERENCE.md)
+
+v0.6.6：分开不同 JOIN 边的索引候选，识别相关子查询内表查找列，离线跟踪同名表重建；未扩大自动执行权限。 [验收报告](benchmarks/business-sql/acceptance/2026-12-24-soar-effective-v066/README.md)
 
 [v0.6.5：单表整数过滤条件下的 COUNT 改写预览，不自动执行](benchmarks/business-sql/acceptance/2026-12-24-soar-effective-v065/README.md)
 

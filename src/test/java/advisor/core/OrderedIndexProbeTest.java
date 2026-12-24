@@ -59,4 +59,19 @@ class OrderedIndexProbeTest {
             else assertEquals("NO_NEW_CANDIDATE",r.reasonCode());
         }
     }
+    @Test void reusedNameNeverInheritsAnOldKey(){
+        var create="CREATE TABLE t(a INT, KEY ix(a))";
+        var probe=new OrderedIndexProbe(2,"SELECT a FROM t WHERE a=1",AnalyzeOptions.DEFAULT);
+        for(String change:List.of("RENAME TABLE t TO prev","DROP TABLE t")){
+            var history=List.of(create,change,"CREATE TABLE t(a INT)");
+            assertEquals("CANDIDATE_GENERATED",probe.review(history).reasonCode());
+            assertEquals("NO_NEW_CANDIDATE",new OrderedIndexProbe(0,probe.query(),probe.options()).review(history).reasonCode());
+        }
+        var conflict=probe.review(List.of(create,"CREATE TABLE prev(a INT)","RENAME TABLE t TO prev"));
+        assertEquals(2,conflict.stoppedAt());
+        assertTrue(conflict.candidates().isEmpty());
+        assertEquals(1,probe.review(List.of(create,"DROP TABLE other","CREATE TABLE other(a INT)")).stoppedAt());
+        for(String bad:List.of("DROP TABLE t,prev","DROP TABLE IF EXISTS t","DROP TABLE t; DELETE FROM t"))
+            assertThrows(OrderedDdlReview.UnsupportedStatement.class,()->probe.review(List.of(create,bad,create)));
+    }
 }

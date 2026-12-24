@@ -1,6 +1,8 @@
 # MySQL Plan Advisor
 
-[简体中文](README.md) · **English** · [v0.6.5](https://github.com/geekHypnos/mysql-plan-advisor/releases/tag/v0.6.5) · [CLI & SDK](REFERENCE.md)
+[简体中文](README.md) · **English** · [v0.6.6](https://github.com/geekHypnos/mysql-plan-advisor/releases/tag/v0.6.6) · [CLI & SDK](REFERENCE.md)
+
+v0.6.6: separate JOIN lookup edges, suggest local keys for correlated filters, and track offline table recreation. No expansion of automatic execution. [Acceptance report](benchmarks/business-sql/acceptance/2026-12-24-soar-effective-v066/README.md)
 
 [v0.6.5: preview COUNT rewrites for single-table integer filters without execution](benchmarks/business-sql/acceptance/2026-12-24-soar-effective-v065/README.md)
 

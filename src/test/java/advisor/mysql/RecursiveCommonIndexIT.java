@@ -324,6 +324,12 @@ class RecursiveCommonIndexIT {
             assertEquals("sakila.tickets",view.at("/tables/0/table").asText());
         }else assertFalse(row.has("fixedReferenceView"));
         switch(n){
+            case 116 -> {
+                assertEquals("MISMATCH",status);
+                assertEquals(Set.of("sakila.peers:1:peers:a"),keys);
+                assertTrue(row.required("upstreamIndexCases").isEmpty());
+                assertEquals(List.of("`sakila`.`peers` `idx_a` (`a`)"),jsonStrings(row.at("/comparison/extra")));
+            }
             case 148 -> {
                 assertEquals("MATCH",status);
                 assertEquals(Set.of("sakila.tickets:0:x:c,a","sakila.tickets:0:y:a,b"),keys);

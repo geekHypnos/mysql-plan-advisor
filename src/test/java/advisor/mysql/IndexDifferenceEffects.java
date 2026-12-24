@@ -49,7 +49,7 @@ final class IndexDifferenceEffects {
                     s.execute("DELETE FROM seed WHERE id>1000");
                 }
             }
-            assertEquals(25,effects.size());
+            assertEquals(26,effects.size()); // 25 frozen controls plus the correlated inner lookup (116)
         }
     }
 

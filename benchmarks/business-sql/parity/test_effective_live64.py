@@ -91,3 +91,22 @@ class LiveControls(unittest.TestCase):
         for invalid in ({}, {'8.0.20':{}}, {k:{'old':'CANDIDATE_GENERATED'} for k in ('8.0.20','8.0.44','8.4.4')}):
             with self.assertRaises(ValueError):
                 live.count_probes(invalid)
+
+    def test_66_population_and_incomplete_controls(self):
+        import verify_v064 as live
+        from collections import Counter
+        rows=live.baseline66()['effective']['rows']
+        self.assertEqual(Counter(r['status'] for r in rows),dict(VERIFIED=175,PARTIAL=8))
+        self.assertEqual(Counter(r['effectiveStatus'] for r in rows),dict(VERIFIED=179,PARTIAL=4))
+        one=dict(membership=['DIRECT','GROUPED','GROUPED'],nullAndEmpty=8,
+                 catalog=['NO_NEW_CANDIDATE']*4+['CANDIDATE_GENERATED','TABLE_NOT_DECLARED','CANDIDATE_GENERATED'],
+                 correlated=['qa_inner:a,b'],edges=['qa_inner:a','qa_inner:b','qa_outer:a','qa_outer:b'])
+        valid={v:one for v in (*live.VERSIONS,'8.4.4')}
+        live.check66(valid)
+        for v in valid:
+            with self.assertRaises(ValueError):
+                live.check66({k:c for k,c in valid.items() if k!=v})
+            for bad in [dict(membership=['DIRECT']*3),dict(nullAndEmpty=7),dict(catalog=one['catalog'][:-1]),
+                        dict(edges=['qa_outer:a,b']),dict(correlated=['qa_outer:id']),dict(correlated=['qa_inner:b'])]:
+                with self.assertRaises(ValueError):
+                    live.check66({**valid,v:{**one,**bad}})

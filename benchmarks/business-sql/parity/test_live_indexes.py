@@ -160,3 +160,19 @@ class LiveIndexesTest(unittest.TestCase):
             action["columns"] = ["a", "c", "b"]
             with self.assertRaises(ValueError):
                 alias_joins(new["aliasJoins"])
+
+    def test_correlated_case_requires_the_local_source_not_a_display_match(self):
+        data=json.loads((ROOT/'8.0.20-catalog-boundaries.json').read_text())
+        row=next(r for r in data['cases'] if r['ordinal']==116)
+        with self.assertRaises(ValueError):
+            matrix(data,True,correlated=True)
+        row['comparison'].update(status='MISMATCH',extra=['`sakila`.`peers` `idx_a` (`a`)'])
+        source=dict(queryBlock=1,alias='peers')
+        action=dict(columns=['a'],sources=[source],executed=False,type='ADD_INDEX')
+        row['catalogTables']=[dict(table='sakila.peers',actions=[action])]
+        self.assertEqual(5,matrix(data,True,correlated=True)['MISMATCH'])
+        with self.assertRaises(ValueError):
+            matrix(data,True)
+        source['queryBlock']=0
+        with self.assertRaises(ValueError):
+            matrix(data,True,correlated=True)

@@ -1295,3 +1295,12 @@ python3 benchmarks/business-sql/auto-optimize/collect_automatic_v062.py --v065 \
 ```
 
 effective.rows.status 为固定兼容结论，effectiveStatus 为限定任务结论。counts 下的 compatibility、effective 分别展示 total（183）和 remaining（原 8 项）。原合同发生新差异时停止复核，不自动改分。versions.*.business 的两个入口不可相加；原基准中的 old 与 newlyMeasured 仍指历史实验版本，不是 v065 增量。新增 COUNT 预览独立记录，不加入 58 条分母。
+
+### v0.6.6 — 有效合同与固定行为分开计量
+
+在 v0.6.5 验收环境另指定已核验的 MPA_V065_JAR；自动汇总入口使用
+`collect_automatic_v062.py --v066 --runs target/automatic-v063 --soar target/soar-v066.json --output target/automatic-v066-summary.json`。
+保留 v065 的原始四态，新增 previousEffective。旧语义的 25 个索引效果对照全部保留；
+第 116 条新增的 peers(a) 必须为块 1 的物理候选，实测为第 26 条且固定兼容仍记 MISMATCH。
+三版本 effective66 必须来自当前同一包、同一运行的非聚焦夹具。sub2join 只补等价证据，
+不把预览升级为自动收益；有序 DDL 仅推演已知结构，非完整虚拟环境。

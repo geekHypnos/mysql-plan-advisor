@@ -86,6 +86,8 @@ final class AlterMerger {
                     else if(in.take("VIEW"))view=true;
                     else if(in.take("TABLE")){if(in.take("IF")){in.need("NOT");in.need("EXISTS");}}
                     else{in.take("UNIQUE");in.need("INDEX");in.id();in.need("ON");}
+                }else if(IndexNameHistory.droppedTable(sql)!=null){
+                    in.need("DROP");in.need("TABLE");
                 }else{in.need("DROP");in.need("INDEX");in.id();in.need("ON");}
                 int begin=in.pos;
                 String target=bare(in.id()),name=target;

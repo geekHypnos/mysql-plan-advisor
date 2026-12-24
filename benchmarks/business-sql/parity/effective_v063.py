@@ -50,7 +50,7 @@ def collect(binary, jar):
                 excluded=sorted(EXCLUDED),counts=Counter(r['status'] for r in rows),rows=rows)
 
 
-def direct_controls(report, jar):
+def direct_controls(report, jar, *, correlated=False):
     """Replay the existing SDK/dictionary controls. Transcript tests are not current servers."""
     import acceptance_balance as balance
     from audit_release_rows import special_pairs
@@ -75,7 +75,10 @@ def direct_controls(report, jar):
             if row['key'] in keys:
                 row['supplementedStatus']=module.__name__
     for replay,keys in ((replay_candidates.replay_sources,['I06']),(replay_candidates.replay_suffixes,['I07','I08'])):
-        replay(jar,'java')
+        if replay is replay_candidates.replay_sources:
+            replay(jar,'java',correlated=correlated)
+        else:
+            replay(jar,'java')
         for row in state['items']:
             if row['key'] in keys:
                 row['supplementedStatus']=replay.__name__
@@ -305,7 +308,7 @@ def ddl64(report,archive,jar):
                        mode='offline preview vs ast/rewrite_test.go; fixed CLI silent')
 
 
-def offline64(binary,jar,previous,archive):
+def offline64(binary,jar,previous,archive,*,correlated=False):
     old=baseline64()
     build=pinned.sha(jar)
     if (pinned.sha(previous)!=json.loads(BASE64.read_text())['jarSha256'] or
@@ -314,7 +317,7 @@ def offline64(binary,jar,previous,archive):
     for _,name,digest in OFFLINE64.values():
         if pinned.sha(pinned.HERE/'direct'/name)!=digest:
             raise ValueError('changed reference: '+name)
-    report=remaining_controls(direct_controls(collect(binary,jar),jar),jar,binary)
+    report=remaining_controls(direct_controls(collect(binary,jar),jar,correlated=correlated),jar,binary)
     life=pinned.check_rewrite_lifecycle.audit(binary,jar,'java',soar_build=pinned.REBUILD_NAME)
     if build!=report['jarSha256'] or build!=life['jarSha256'] or build!=pinned.sha(jar):
         raise ValueError('mixed replay builds')

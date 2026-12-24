@@ -1,0 +1,1879 @@
+{
+  "java": "openjdk version \"25.0.5.1\" 2026-11-17\nOpenJDK Runtime Environment Homebrew (build 25.0.5.1)\nOpenJDK 64-Bit Server VM Homebrew (build 25.0.5.1, mixed mode, sharing)",
+  "os": "Darwin",
+  "arch": "arm64",
+  "flags": [
+    "-Xms128m",
+    "-Xmx128m",
+    "-XX:+UseSerialGC",
+    "-XX:ActiveProcessorCount=2",
+    "-XX:TieredStopAtLevel=1"
+  ],
+  "concurrency": 1,
+  "corpusSha256": "6c9916ca42b45155791532f33ffc1e047af50a2990226e0dd13dc4ca0cca01d6",
+  "templates": 63,
+  "jarSha256": {
+    "baseline": "f738e501521ba89c80a1d77933b4c0c86851be2e110ee4c29f0ba72f8a00ff3a",
+    "candidate": "ce4f0cff6a0b9a8d40911e70053be5275137aea7a2f9bb1ae3c39ecb2acbf148"
+  },
+  "warmupPasses": 5,
+  "measuredPasses": 16,
+  "scope": "batchNs: mean full reviewSql pass; peak RSS: entire timing JVM; coverage: synthetic JDBC only",
+  "idlePct": {
+    "before": [
+      81.97,
+      84.3,
+      80.6
+    ],
+    "after": [
+      75.48,
+      74.24,
+      77.2
+    ]
+  },
+  "coverage": {
+    "baseline": {
+      "business-v04/aggregate": {
+        "codes": [
+          "ALI.001",
+          "ALI.001",
+          "FUN.002",
+          "SUB.001",
+          "SUB.006"
+        ],
+        "diagnosed": true,
+        "jdbcRequests": 0,
+        "measured": false,
+        "reason": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+        "rules": []
+      },
+      "business-v04/bare": {
+        "codes": [
+          "ALI.001",
+          "ALI.001",
+          "ALI.001",
+          "FUN.001"
+        ],
+        "diagnosed": true,
+        "jdbcRequests": 0,
+        "measured": false,
+        "reason": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+        "rules": []
+      },
+      "business-v04/broken": {
+        "codes": [
+          "ALI.001",
+          "ALI.001",
+          "ALI.001",
+          "FUN.001"
+        ],
+        "diagnosed": true,
+        "jdbcRequests": 0,
+        "measured": false,
+        "reason": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+        "rules": []
+      },
+      "business-v04/case": {
+        "codes": [
+          "ALI.001",
+          "ALI.001",
+          "ALI.001",
+          "FUN.001"
+        ],
+        "diagnosed": true,
+        "jdbcRequests": 0,
+        "measured": false,
+        "reason": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+        "rules": []
+      },
+      "business-v04/comma": {
+        "codes": [
+          "ALI.001",
+          "ALI.001",
+          "ALI.001",
+          "FUN.001",
+          "JOI.001"
+        ],
+        "diagnosed": true,
+        "jdbcRequests": 0,
+        "measured": false,
+        "reason": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+        "rules": []
+      },
+      "business-v04/correlated": {
+        "codes": [
+          "ALI.001",
+          "ALI.001",
+          "SUB.001"
+        ],
+        "diagnosed": true,
+        "jdbcRequests": 82,
+        "measured": true,
+        "reason": "MEASURED",
+        "rules": [
+          "POSITIVE_EXISTS_SEMIJOIN"
+        ]
+      },
+      "business-v04/duplicates": {
+        "codes": [
+          "ALI.001",
+          "ALI.001",
+          "SUB.001"
+        ],
+        "diagnosed": true,
+        "jdbcRequests": 82,
+        "measured": true,
+        "reason": "MEASURED",
+        "rules": [
+          "POSITIVE_EXISTS_SEMIJOIN"
+        ]
+      },
+      "business-v04/expr": {
+        "codes": [
+          "ALI.001",
+          "ALI.001",
+          "ALI.001",
+          "FUN.001"
+        ],
+        "diagnosed": true,
+        "jdbcRequests": 0,
+        "measured": false,
+        "reason": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+        "rules": []
+      },
+      "business-v04/extra": {
+        "codes": [
+          "ALI.001",
+          "ALI.001",
+          "SUB.001"
+        ],
+        "diagnosed": true,
+        "jdbcRequests": 0,
+        "measured": false,
+        "reason": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+        "rules": []
+      },
+      "business-v04/forward": {
+        "codes": [
+          "ALI.001",
+          "ALI.001",
+          "ALI.001",
+          "FUN.001"
+        ],
+        "diagnosed": true,
+        "jdbcRequests": 0,
+        "measured": false,
+        "reason": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+        "rules": []
+      },
+      "business-v04/four": {
+        "codes": [
+          "ALI.001",
+          "ALI.001",
+          "ALI.001",
+          "ALI.001",
+          "FUN.001"
+        ],
+        "diagnosed": true,
+        "jdbcRequests": 0,
+        "measured": false,
+        "reason": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+        "rules": []
+      },
+      "business-v04/left": {
+        "codes": [
+          "ALI.001",
+          "ALI.001",
+          "FUN.001"
+        ],
+        "diagnosed": true,
+        "jdbcRequests": 83,
+        "measured": true,
+        "reason": "MEASURED",
+        "rules": [
+          "DATE_EQ_TO_RANGE"
+        ]
+      },
+      "business-v04/limit": {
+        "codes": [
+          "ALI.001",
+          "ALI.001",
+          "RES.002",
+          "SUB.001"
+        ],
+        "diagnosed": true,
+        "jdbcRequests": 0,
+        "measured": false,
+        "reason": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+        "rules": []
+      },
+      "business-v04/manager": {
+        "codes": [
+          "ALI.001",
+          "ALI.001",
+          "FUN.001",
+          "JOI.002"
+        ],
+        "diagnosed": true,
+        "jdbcRequests": 74,
+        "measured": true,
+        "reason": "MEASURED",
+        "rules": [
+          "DATE_EQ_TO_RANGE"
+        ]
+      },
+      "business-v04/merged": {
+        "codes": [
+          "ALI.001",
+          "ALI.001",
+          "FUN.001",
+          "JOI.002"
+        ],
+        "diagnosed": true,
+        "jdbcRequests": 0,
+        "measured": false,
+        "reason": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+        "rules": []
+      },
+      "business-v04/mixed": {
+        "codes": [
+          "ALI.001",
+          "ALI.001",
+          "ALI.001",
+          "FUN.001"
+        ],
+        "diagnosed": true,
+        "jdbcRequests": 0,
+        "measured": false,
+        "reason": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+        "rules": []
+      },
+      "business-v04/moved": {
+        "codes": [
+          "ALI.001",
+          "ALI.001",
+          "CLA.001"
+        ],
+        "diagnosed": true,
+        "jdbcRequests": 0,
+        "measured": false,
+        "reason": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+        "rules": []
+      },
+      "business-v04/multiple": {
+        "codes": [
+          "ALI.001",
+          "ALI.001",
+          "SUB.001"
+        ],
+        "diagnosed": true,
+        "jdbcRequests": 0,
+        "measured": false,
+        "reason": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+        "rules": []
+      },
+      "business-v04/natural": {
+        "codes": [
+          "ALI.001",
+          "ALI.001",
+          "FUN.001"
+        ],
+        "diagnosed": true,
+        "jdbcRequests": 0,
+        "measured": false,
+        "reason": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+        "rules": []
+      },
+      "business-v04/neq": {
+        "codes": [
+          "ALI.001",
+          "ALI.001",
+          "SUB.001"
+        ],
+        "diagnosed": true,
+        "jdbcRequests": 0,
+        "measured": false,
+        "reason": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+        "rules": []
+      },
+      "business-v04/nested": {
+        "codes": [
+          "ALI.001",
+          "ALI.001",
+          "ALI.001",
+          "CLA.001",
+          "SUB.001"
+        ],
+        "diagnosed": true,
+        "jdbcRequests": 0,
+        "measured": false,
+        "reason": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+        "rules": []
+      },
+      "business-v04/not": {
+        "codes": [
+          "ALI.001",
+          "ALI.001",
+          "SUB.001"
+        ],
+        "diagnosed": true,
+        "jdbcRequests": 0,
+        "measured": false,
+        "reason": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+        "rules": []
+      },
+      "business-v04/notin": {
+        "codes": [
+          "ALI.001",
+          "ALI.001",
+          "ARG.011",
+          "CLA.001",
+          "SUB.001"
+        ],
+        "diagnosed": true,
+        "jdbcRequests": 0,
+        "measured": false,
+        "reason": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+        "rules": []
+      },
+      "business-v04/nullable": {
+        "codes": [
+          "ALI.001",
+          "ALI.001",
+          "FUN.001"
+        ],
+        "diagnosed": true,
+        "jdbcRequests": 0,
+        "measured": false,
+        "reason": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+        "rules": []
+      },
+      "business-v04/or": {
+        "codes": [
+          "ALI.001",
+          "ALI.001",
+          "ARG.008",
+          "FUN.001"
+        ],
+        "diagnosed": true,
+        "jdbcRequests": 0,
+        "measured": false,
+        "reason": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+        "rules": []
+      },
+      "business-v04/reserved": {
+        "codes": [
+          "ALI.001",
+          "ALI.001",
+          "SUB.001"
+        ],
+        "diagnosed": true,
+        "jdbcRequests": 0,
+        "measured": false,
+        "reason": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+        "rules": []
+      },
+      "business-v04/right": {
+        "codes": [
+          "ALI.001",
+          "ALI.001",
+          "FUN.001"
+        ],
+        "diagnosed": true,
+        "jdbcRequests": 83,
+        "measured": true,
+        "reason": "MEASURED",
+        "rules": [
+          "DATE_EQ_TO_RANGE"
+        ]
+      },
+      "business-v04/role": {
+        "codes": [
+          "ALI.001",
+          "ALI.001",
+          "FUN.001",
+          "JOI.002"
+        ],
+        "diagnosed": true,
+        "jdbcRequests": 0,
+        "measured": false,
+        "reason": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+        "rules": []
+      },
+      "business-v04/same": {
+        "codes": [
+          "ALI.001",
+          "ALI.001",
+          "FUN.001",
+          "JOI.002"
+        ],
+        "diagnosed": true,
+        "jdbcRequests": 0,
+        "measured": false,
+        "reason": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+        "rules": []
+      },
+      "business-v04/schema": {
+        "codes": [
+          "ALI.001",
+          "ALI.001",
+          "ALI.001",
+          "FUN.001",
+          "JOI.008"
+        ],
+        "diagnosed": true,
+        "jdbcRequests": 0,
+        "measured": false,
+        "reason": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+        "rules": []
+      },
+      "business-v04/selfouter": {
+        "codes": [
+          "ALI.001",
+          "ALI.001",
+          "FUN.001",
+          "JOI.002"
+        ],
+        "diagnosed": true,
+        "jdbcRequests": 0,
+        "measured": false,
+        "reason": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+        "rules": []
+      },
+      "business-v04/shadow": {
+        "codes": [
+          "ALI.001",
+          "ALI.001",
+          "SUB.001"
+        ],
+        "diagnosed": true,
+        "jdbcRequests": 0,
+        "measured": false,
+        "reason": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+        "rules": []
+      },
+      "business-v04/star": {
+        "codes": [
+          "ALI.001",
+          "ALI.001",
+          "COL.001",
+          "SUB.001"
+        ],
+        "diagnosed": true,
+        "jdbcRequests": 0,
+        "measured": false,
+        "reason": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+        "rules": []
+      },
+      "business-v04/three": {
+        "codes": [
+          "ALI.001",
+          "ALI.001",
+          "ALI.001",
+          "FUN.001"
+        ],
+        "diagnosed": true,
+        "jdbcRequests": 92,
+        "measured": true,
+        "reason": "MEASURED",
+        "rules": [
+          "DATE_EQ_TO_RANGE"
+        ]
+      },
+      "business-v04/twice": {
+        "codes": [
+          "ALI.001",
+          "ALI.001",
+          "ALI.001",
+          "FUN.001",
+          "FUN.001"
+        ],
+        "diagnosed": true,
+        "jdbcRequests": 0,
+        "measured": false,
+        "reason": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+        "rules": []
+      },
+      "business-v04/twoleft": {
+        "codes": [
+          "ALI.001",
+          "ALI.001",
+          "ALI.001",
+          "FUN.001"
+        ],
+        "diagnosed": true,
+        "jdbcRequests": 0,
+        "measured": false,
+        "reason": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+        "rules": []
+      },
+      "business-v04/unbound": {
+        "codes": [
+          "ALI.001",
+          "ALI.001",
+          "FUN.001",
+          "JOI.002"
+        ],
+        "diagnosed": true,
+        "jdbcRequests": 0,
+        "measured": false,
+        "reason": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+        "rules": []
+      },
+      "business-v04/uncorrelated": {
+        "codes": [
+          "ALI.001",
+          "ALI.001",
+          "SUB.001"
+        ],
+        "diagnosed": true,
+        "jdbcRequests": 0,
+        "measured": false,
+        "reason": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+        "rules": []
+      },
+      "business-v04/unknown": {
+        "codes": [
+          "ALI.001",
+          "ALI.001",
+          "ALI.001",
+          "FUN.001"
+        ],
+        "diagnosed": true,
+        "jdbcRequests": 0,
+        "measured": false,
+        "reason": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+        "rules": []
+      },
+      "business-v04/using": {
+        "codes": [
+          "ALI.001",
+          "ALI.001",
+          "FUN.001"
+        ],
+        "diagnosed": true,
+        "jdbcRequests": 0,
+        "measured": false,
+        "reason": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+        "rules": []
+      },
+      "controls/bag": {
+        "codes": [
+          "ARG.008"
+        ],
+        "diagnosed": true,
+        "jdbcRequests": 73,
+        "measured": true,
+        "reason": "MEASURED",
+        "rules": [
+          "OR_EQ_TO_IN"
+        ]
+      },
+      "controls/both": {
+        "codes": [
+          "ARG.008",
+          "FUN.001"
+        ],
+        "diagnosed": true,
+        "jdbcRequests": 136,
+        "measured": true,
+        "reason": "MEASURED",
+        "rules": [
+          "DATE_EQ_TO_RANGE",
+          "OR_EQ_TO_IN"
+        ]
+      },
+      "controls/counters": {
+        "codes": [
+          "FUN.001"
+        ],
+        "diagnosed": true,
+        "jdbcRequests": 74,
+        "measured": false,
+        "reason": "INCOMPLETE_COUNTERS",
+        "rules": [
+          "DATE_EQ_TO_RANGE"
+        ]
+      },
+      "controls/date": {
+        "codes": [
+          "FUN.001"
+        ],
+        "diagnosed": true,
+        "jdbcRequests": 74,
+        "measured": true,
+        "reason": "MEASURED",
+        "rules": [
+          "DATE_EQ_TO_RANGE"
+        ]
+      },
+      "controls/empty": {
+        "codes": [
+          "FUN.001"
+        ],
+        "diagnosed": true,
+        "jdbcRequests": 74,
+        "measured": true,
+        "reason": "MEASURED",
+        "rules": [
+          "DATE_EQ_TO_RANGE"
+        ]
+      },
+      "controls/indexed": {
+        "codes": [],
+        "diagnosed": true,
+        "jdbcRequests": 14,
+        "measured": false,
+        "reason": "NO_MATCH",
+        "rules": []
+      },
+      "controls/or": {
+        "codes": [
+          "ARG.008"
+        ],
+        "diagnosed": true,
+        "jdbcRequests": 73,
+        "measured": true,
+        "reason": "MEASURED",
+        "rules": [
+          "OR_EQ_TO_IN"
+        ]
+      },
+      "controls/overflow": {
+        "codes": [
+          "ARG.008"
+        ],
+        "diagnosed": true,
+        "jdbcRequests": 21,
+        "measured": false,
+        "reason": "RESULT_BUDGET_EXCEEDED",
+        "rules": [
+          "OR_EQ_TO_IN"
+        ]
+      },
+      "controls/placeholder": {
+        "codes": [
+          "FUN.001"
+        ],
+        "diagnosed": true,
+        "jdbcRequests": 0,
+        "measured": false,
+        "reason": "UNBOUND_PARAMETER",
+        "rules": []
+      },
+      "controls/unindexed": {
+        "codes": [
+          "FUN.001"
+        ],
+        "diagnosed": true,
+        "jdbcRequests": 74,
+        "measured": true,
+        "reason": "MEASURED",
+        "rules": [
+          "DATE_EQ_TO_RANGE"
+        ]
+      },
+      "controls/unknown": {
+        "codes": [
+          "FUN.001"
+        ],
+        "diagnosed": true,
+        "jdbcRequests": 0
+      },
+      "extended/day": {
+        "codes": [
+          "CLA.008",
+          "FUN.001",
+          "FUN.002"
+        ],
+        "diagnosed": true,
+        "jdbcRequests": 74,
+        "measured": true,
+        "reason": "MEASURED",
+        "rules": [
+          "DATE_EQ_TO_RANGE"
+        ]
+      },
+      "extended/empty": {
+        "codes": [
+          "CLA.001",
+          "CLA.008",
+          "FUN.005"
+        ],
+        "diagnosed": true,
+        "jdbcRequests": 73,
+        "measured": true,
+        "reason": "MEASURED",
+        "rules": [
+          "COUNT_NOT_NULL"
+        ]
+      },
+      "extended/having": {
+        "codes": [
+          "CLA.001",
+          "CLA.008",
+          "CLA.013"
+        ],
+        "diagnosed": true,
+        "jdbcRequests": 73,
+        "measured": true,
+        "reason": "MEASURED",
+        "rules": [
+          "GROUP_KEY_HAVING"
+        ]
+      },
+      "extended/inner": {
+        "codes": [
+          "ALI.001",
+          "ALI.001",
+          "FUN.001"
+        ],
+        "diagnosed": true,
+        "jdbcRequests": 83,
+        "measured": true,
+        "reason": "MEASURED",
+        "rules": [
+          "DATE_EQ_TO_RANGE"
+        ]
+      },
+      "extended/nonnull": {
+        "codes": [
+          "CLA.001",
+          "CLA.008",
+          "FUN.005"
+        ],
+        "diagnosed": true,
+        "jdbcRequests": 73,
+        "measured": true,
+        "reason": "MEASURED",
+        "rules": [
+          "COUNT_NOT_NULL"
+        ]
+      },
+      "extended/nullable": {
+        "codes": [
+          "CLA.001",
+          "CLA.008",
+          "FUN.005"
+        ],
+        "diagnosed": true,
+        "jdbcRequests": 8,
+        "measured": false,
+        "reason": "SHAPE_PROOF_MISSING",
+        "rules": []
+      },
+      "extended/nulls": {
+        "codes": [
+          "CLA.001",
+          "CLA.008",
+          "FUN.005"
+        ],
+        "diagnosed": true,
+        "jdbcRequests": 73,
+        "measured": true,
+        "reason": "MEASURED",
+        "rules": [
+          "COUNT_NOT_NULL"
+        ]
+      },
+      "extended/page": {
+        "codes": [
+          "CLA.001"
+        ],
+        "diagnosed": true,
+        "jdbcRequests": 73,
+        "measured": true,
+        "reason": "MEASURED",
+        "rules": [
+          "DEFERRED_PAGE_JOIN"
+        ]
+      },
+      "extended/semi": {
+        "codes": [
+          "ALI.001",
+          "ALI.001",
+          "CLA.001",
+          "SUB.001"
+        ],
+        "diagnosed": true,
+        "jdbcRequests": 82,
+        "measured": true,
+        "reason": "MEASURED",
+        "rules": [
+          "POSITIVE_IN_SEMIJOIN"
+        ]
+      },
+      "extended/semi_null": {
+        "codes": [
+          "ALI.001",
+          "ALI.001",
+          "CLA.001",
+          "SUB.001"
+        ],
+        "diagnosed": true,
+        "jdbcRequests": 82,
+        "measured": true,
+        "reason": "MEASURED",
+        "rules": [
+          "POSITIVE_IN_SEMIJOIN"
+        ]
+      },
+      "extended/tied": {
+        "codes": [
+          "CLA.001"
+        ],
+        "diagnosed": true,
+        "jdbcRequests": 8,
+        "measured": false,
+        "reason": "SHAPE_PROOF_MISSING",
+        "rules": []
+      },
+      "extended/year": {
+        "codes": [
+          "CLA.008",
+          "FUN.001",
+          "FUN.002"
+        ],
+        "diagnosed": true,
+        "jdbcRequests": 74,
+        "measured": true,
+        "reason": "MEASURED",
+        "rules": [
+          "YEAR_EQ_TO_RANGE"
+        ]
+      }
+    },
+    "candidate": {
+      "business-v04/aggregate": {
+        "codes": [
+          "ALI.001",
+          "ALI.001",
+          "FUN.002",
+          "SUB.001",
+          "SUB.006"
+        ],
+        "diagnosed": true,
+        "jdbcRequests": 0,
+        "measured": false,
+        "reason": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+        "rules": []
+      },
+      "business-v04/bare": {
+        "codes": [
+          "ALI.001",
+          "ALI.001",
+          "ALI.001",
+          "FUN.001"
+        ],
+        "diagnosed": true,
+        "jdbcRequests": 0,
+        "measured": false,
+        "reason": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+        "rules": []
+      },
+      "business-v04/broken": {
+        "codes": [
+          "ALI.001",
+          "ALI.001",
+          "ALI.001",
+          "FUN.001"
+        ],
+        "diagnosed": true,
+        "jdbcRequests": 0,
+        "measured": false,
+        "reason": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+        "rules": []
+      },
+      "business-v04/case": {
+        "codes": [
+          "ALI.001",
+          "ALI.001",
+          "ALI.001",
+          "FUN.001"
+        ],
+        "diagnosed": true,
+        "jdbcRequests": 0,
+        "measured": false,
+        "reason": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+        "rules": []
+      },
+      "business-v04/comma": {
+        "codes": [
+          "ALI.001",
+          "ALI.001",
+          "ALI.001",
+          "FUN.001",
+          "JOI.001"
+        ],
+        "diagnosed": true,
+        "jdbcRequests": 0,
+        "measured": false,
+        "reason": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+        "rules": []
+      },
+      "business-v04/correlated": {
+        "codes": [
+          "ALI.001",
+          "ALI.001",
+          "SUB.001"
+        ],
+        "diagnosed": true,
+        "jdbcRequests": 82,
+        "measured": true,
+        "reason": "MEASURED",
+        "rules": [
+          "POSITIVE_EXISTS_SEMIJOIN"
+        ]
+      },
+      "business-v04/duplicates": {
+        "codes": [
+          "ALI.001",
+          "ALI.001",
+          "SUB.001"
+        ],
+        "diagnosed": true,
+        "jdbcRequests": 82,
+        "measured": true,
+        "reason": "MEASURED",
+        "rules": [
+          "POSITIVE_EXISTS_SEMIJOIN"
+        ]
+      },
+      "business-v04/expr": {
+        "codes": [
+          "ALI.001",
+          "ALI.001",
+          "ALI.001",
+          "FUN.001"
+        ],
+        "diagnosed": true,
+        "jdbcRequests": 0,
+        "measured": false,
+        "reason": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+        "rules": []
+      },
+      "business-v04/extra": {
+        "codes": [
+          "ALI.001",
+          "ALI.001",
+          "SUB.001"
+        ],
+        "diagnosed": true,
+        "jdbcRequests": 0,
+        "measured": false,
+        "reason": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+        "rules": []
+      },
+      "business-v04/forward": {
+        "codes": [
+          "ALI.001",
+          "ALI.001",
+          "ALI.001",
+          "FUN.001"
+        ],
+        "diagnosed": true,
+        "jdbcRequests": 0,
+        "measured": false,
+        "reason": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+        "rules": []
+      },
+      "business-v04/four": {
+        "codes": [
+          "ALI.001",
+          "ALI.001",
+          "ALI.001",
+          "ALI.001",
+          "FUN.001"
+        ],
+        "diagnosed": true,
+        "jdbcRequests": 0,
+        "measured": false,
+        "reason": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+        "rules": []
+      },
+      "business-v04/left": {
+        "codes": [
+          "ALI.001",
+          "ALI.001",
+          "FUN.001"
+        ],
+        "diagnosed": true,
+        "jdbcRequests": 83,
+        "measured": true,
+        "reason": "MEASURED",
+        "rules": [
+          "DATE_EQ_TO_RANGE"
+        ]
+      },
+      "business-v04/limit": {
+        "codes": [
+          "ALI.001",
+          "ALI.001",
+          "RES.002",
+          "SUB.001"
+        ],
+        "diagnosed": true,
+        "jdbcRequests": 0,
+        "measured": false,
+        "reason": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+        "rules": []
+      },
+      "business-v04/manager": {
+        "codes": [
+          "ALI.001",
+          "ALI.001",
+          "FUN.001",
+          "JOI.002"
+        ],
+        "diagnosed": true,
+        "jdbcRequests": 74,
+        "measured": true,
+        "reason": "MEASURED",
+        "rules": [
+          "DATE_EQ_TO_RANGE"
+        ]
+      },
+      "business-v04/merged": {
+        "codes": [
+          "ALI.001",
+          "ALI.001",
+          "FUN.001",
+          "JOI.002"
+        ],
+        "diagnosed": true,
+        "jdbcRequests": 0,
+        "measured": false,
+        "reason": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+        "rules": []
+      },
+      "business-v04/mixed": {
+        "codes": [
+          "ALI.001",
+          "ALI.001",
+          "ALI.001",
+          "FUN.001"
+        ],
+        "diagnosed": true,
+        "jdbcRequests": 0,
+        "measured": false,
+        "reason": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+        "rules": []
+      },
+      "business-v04/moved": {
+        "codes": [
+          "ALI.001",
+          "ALI.001",
+          "CLA.001"
+        ],
+        "diagnosed": true,
+        "jdbcRequests": 0,
+        "measured": false,
+        "reason": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+        "rules": []
+      },
+      "business-v04/multiple": {
+        "codes": [
+          "ALI.001",
+          "ALI.001",
+          "SUB.001"
+        ],
+        "diagnosed": true,
+        "jdbcRequests": 0,
+        "measured": false,
+        "reason": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+        "rules": []
+      },
+      "business-v04/natural": {
+        "codes": [
+          "ALI.001",
+          "ALI.001",
+          "FUN.001"
+        ],
+        "diagnosed": true,
+        "jdbcRequests": 0,
+        "measured": false,
+        "reason": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+        "rules": []
+      },
+      "business-v04/neq": {
+        "codes": [
+          "ALI.001",
+          "ALI.001",
+          "SUB.001"
+        ],
+        "diagnosed": true,
+        "jdbcRequests": 0,
+        "measured": false,
+        "reason": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+        "rules": []
+      },
+      "business-v04/nested": {
+        "codes": [
+          "ALI.001",
+          "ALI.001",
+          "ALI.001",
+          "CLA.001",
+          "SUB.001"
+        ],
+        "diagnosed": true,
+        "jdbcRequests": 0,
+        "measured": false,
+        "reason": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+        "rules": []
+      },
+      "business-v04/not": {
+        "codes": [
+          "ALI.001",
+          "ALI.001",
+          "SUB.001"
+        ],
+        "diagnosed": true,
+        "jdbcRequests": 0,
+        "measured": false,
+        "reason": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+        "rules": []
+      },
+      "business-v04/notin": {
+        "codes": [
+          "ALI.001",
+          "ALI.001",
+          "ARG.011",
+          "CLA.001",
+          "SUB.001"
+        ],
+        "diagnosed": true,
+        "jdbcRequests": 0,
+        "measured": false,
+        "reason": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+        "rules": []
+      },
+      "business-v04/nullable": {
+        "codes": [
+          "ALI.001",
+          "ALI.001",
+          "FUN.001"
+        ],
+        "diagnosed": true,
+        "jdbcRequests": 0,
+        "measured": false,
+        "reason": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+        "rules": []
+      },
+      "business-v04/or": {
+        "codes": [
+          "ALI.001",
+          "ALI.001",
+          "ARG.008",
+          "FUN.001"
+        ],
+        "diagnosed": true,
+        "jdbcRequests": 0,
+        "measured": false,
+        "reason": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+        "rules": []
+      },
+      "business-v04/reserved": {
+        "codes": [
+          "ALI.001",
+          "ALI.001",
+          "SUB.001"
+        ],
+        "diagnosed": true,
+        "jdbcRequests": 0,
+        "measured": false,
+        "reason": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+        "rules": []
+      },
+      "business-v04/right": {
+        "codes": [
+          "ALI.001",
+          "ALI.001",
+          "FUN.001"
+        ],
+        "diagnosed": true,
+        "jdbcRequests": 83,
+        "measured": true,
+        "reason": "MEASURED",
+        "rules": [
+          "DATE_EQ_TO_RANGE"
+        ]
+      },
+      "business-v04/role": {
+        "codes": [
+          "ALI.001",
+          "ALI.001",
+          "FUN.001",
+          "JOI.002"
+        ],
+        "diagnosed": true,
+        "jdbcRequests": 0,
+        "measured": false,
+        "reason": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+        "rules": []
+      },
+      "business-v04/same": {
+        "codes": [
+          "ALI.001",
+          "ALI.001",
+          "FUN.001",
+          "JOI.002"
+        ],
+        "diagnosed": true,
+        "jdbcRequests": 0,
+        "measured": false,
+        "reason": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+        "rules": []
+      },
+      "business-v04/schema": {
+        "codes": [
+          "ALI.001",
+          "ALI.001",
+          "ALI.001",
+          "FUN.001",
+          "JOI.008"
+        ],
+        "diagnosed": true,
+        "jdbcRequests": 0,
+        "measured": false,
+        "reason": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+        "rules": []
+      },
+      "business-v04/selfouter": {
+        "codes": [
+          "ALI.001",
+          "ALI.001",
+          "FUN.001",
+          "JOI.002"
+        ],
+        "diagnosed": true,
+        "jdbcRequests": 0,
+        "measured": false,
+        "reason": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+        "rules": []
+      },
+      "business-v04/shadow": {
+        "codes": [
+          "ALI.001",
+          "ALI.001",
+          "SUB.001"
+        ],
+        "diagnosed": true,
+        "jdbcRequests": 0,
+        "measured": false,
+        "reason": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+        "rules": []
+      },
+      "business-v04/star": {
+        "codes": [
+          "ALI.001",
+          "ALI.001",
+          "COL.001",
+          "SUB.001"
+        ],
+        "diagnosed": true,
+        "jdbcRequests": 0,
+        "measured": false,
+        "reason": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+        "rules": []
+      },
+      "business-v04/three": {
+        "codes": [
+          "ALI.001",
+          "ALI.001",
+          "ALI.001",
+          "FUN.001"
+        ],
+        "diagnosed": true,
+        "jdbcRequests": 92,
+        "measured": true,
+        "reason": "MEASURED",
+        "rules": [
+          "DATE_EQ_TO_RANGE"
+        ]
+      },
+      "business-v04/twice": {
+        "codes": [
+          "ALI.001",
+          "ALI.001",
+          "ALI.001",
+          "FUN.001",
+          "FUN.001"
+        ],
+        "diagnosed": true,
+        "jdbcRequests": 0,
+        "measured": false,
+        "reason": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+        "rules": []
+      },
+      "business-v04/twoleft": {
+        "codes": [
+          "ALI.001",
+          "ALI.001",
+          "ALI.001",
+          "FUN.001"
+        ],
+        "diagnosed": true,
+        "jdbcRequests": 0,
+        "measured": false,
+        "reason": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+        "rules": []
+      },
+      "business-v04/unbound": {
+        "codes": [
+          "ALI.001",
+          "ALI.001",
+          "FUN.001",
+          "JOI.002"
+        ],
+        "diagnosed": true,
+        "jdbcRequests": 0,
+        "measured": false,
+        "reason": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+        "rules": []
+      },
+      "business-v04/uncorrelated": {
+        "codes": [
+          "ALI.001",
+          "ALI.001",
+          "SUB.001"
+        ],
+        "diagnosed": true,
+        "jdbcRequests": 0,
+        "measured": false,
+        "reason": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+        "rules": []
+      },
+      "business-v04/unknown": {
+        "codes": [
+          "ALI.001",
+          "ALI.001",
+          "ALI.001",
+          "FUN.001"
+        ],
+        "diagnosed": true,
+        "jdbcRequests": 0,
+        "measured": false,
+        "reason": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+        "rules": []
+      },
+      "business-v04/using": {
+        "codes": [
+          "ALI.001",
+          "ALI.001",
+          "FUN.001"
+        ],
+        "diagnosed": true,
+        "jdbcRequests": 0,
+        "measured": false,
+        "reason": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+        "rules": []
+      },
+      "controls/bag": {
+        "codes": [
+          "ARG.008"
+        ],
+        "diagnosed": true,
+        "jdbcRequests": 73,
+        "measured": true,
+        "reason": "MEASURED",
+        "rules": [
+          "OR_EQ_TO_IN"
+        ]
+      },
+      "controls/both": {
+        "codes": [
+          "ARG.008",
+          "FUN.001"
+        ],
+        "diagnosed": true,
+        "jdbcRequests": 136,
+        "measured": true,
+        "reason": "MEASURED",
+        "rules": [
+          "DATE_EQ_TO_RANGE",
+          "OR_EQ_TO_IN"
+        ]
+      },
+      "controls/counters": {
+        "codes": [
+          "FUN.001"
+        ],
+        "diagnosed": true,
+        "jdbcRequests": 74,
+        "measured": false,
+        "reason": "INCOMPLETE_COUNTERS",
+        "rules": [
+          "DATE_EQ_TO_RANGE"
+        ]
+      },
+      "controls/date": {
+        "codes": [
+          "FUN.001"
+        ],
+        "diagnosed": true,
+        "jdbcRequests": 74,
+        "measured": true,
+        "reason": "MEASURED",
+        "rules": [
+          "DATE_EQ_TO_RANGE"
+        ]
+      },
+      "controls/empty": {
+        "codes": [
+          "FUN.001"
+        ],
+        "diagnosed": true,
+        "jdbcRequests": 74,
+        "measured": true,
+        "reason": "MEASURED",
+        "rules": [
+          "DATE_EQ_TO_RANGE"
+        ]
+      },
+      "controls/indexed": {
+        "codes": [],
+        "diagnosed": true,
+        "jdbcRequests": 14,
+        "measured": false,
+        "reason": "NO_MATCH",
+        "rules": []
+      },
+      "controls/or": {
+        "codes": [
+          "ARG.008"
+        ],
+        "diagnosed": true,
+        "jdbcRequests": 73,
+        "measured": true,
+        "reason": "MEASURED",
+        "rules": [
+          "OR_EQ_TO_IN"
+        ]
+      },
+      "controls/overflow": {
+        "codes": [
+          "ARG.008"
+        ],
+        "diagnosed": true,
+        "jdbcRequests": 21,
+        "measured": false,
+        "reason": "RESULT_BUDGET_EXCEEDED",
+        "rules": [
+          "OR_EQ_TO_IN"
+        ]
+      },
+      "controls/placeholder": {
+        "codes": [
+          "FUN.001"
+        ],
+        "diagnosed": true,
+        "jdbcRequests": 0,
+        "measured": false,
+        "reason": "UNBOUND_PARAMETER",
+        "rules": []
+      },
+      "controls/unindexed": {
+        "codes": [
+          "FUN.001"
+        ],
+        "diagnosed": true,
+        "jdbcRequests": 74,
+        "measured": true,
+        "reason": "MEASURED",
+        "rules": [
+          "DATE_EQ_TO_RANGE"
+        ]
+      },
+      "controls/unknown": {
+        "codes": [
+          "FUN.001"
+        ],
+        "diagnosed": true,
+        "jdbcRequests": 0
+      },
+      "extended/day": {
+        "codes": [
+          "CLA.008",
+          "FUN.001",
+          "FUN.002"
+        ],
+        "diagnosed": true,
+        "jdbcRequests": 74,
+        "measured": true,
+        "reason": "MEASURED",
+        "rules": [
+          "DATE_EQ_TO_RANGE"
+        ]
+      },
+      "extended/empty": {
+        "codes": [
+          "CLA.001",
+          "CLA.008",
+          "FUN.005"
+        ],
+        "diagnosed": true,
+        "jdbcRequests": 73,
+        "measured": true,
+        "reason": "MEASURED",
+        "rules": [
+          "COUNT_NOT_NULL"
+        ]
+      },
+      "extended/having": {
+        "codes": [
+          "CLA.001",
+          "CLA.008",
+          "CLA.013"
+        ],
+        "diagnosed": true,
+        "jdbcRequests": 73,
+        "measured": true,
+        "reason": "MEASURED",
+        "rules": [
+          "GROUP_KEY_HAVING"
+        ]
+      },
+      "extended/inner": {
+        "codes": [
+          "ALI.001",
+          "ALI.001",
+          "FUN.001"
+        ],
+        "diagnosed": true,
+        "jdbcRequests": 83,
+        "measured": true,
+        "reason": "MEASURED",
+        "rules": [
+          "DATE_EQ_TO_RANGE"
+        ]
+      },
+      "extended/nonnull": {
+        "codes": [
+          "CLA.001",
+          "CLA.008",
+          "FUN.005"
+        ],
+        "diagnosed": true,
+        "jdbcRequests": 73,
+        "measured": true,
+        "reason": "MEASURED",
+        "rules": [
+          "COUNT_NOT_NULL"
+        ]
+      },
+      "extended/nullable": {
+        "codes": [
+          "CLA.001",
+          "CLA.008",
+          "FUN.005"
+        ],
+        "diagnosed": true,
+        "jdbcRequests": 8,
+        "measured": false,
+        "reason": "SHAPE_PROOF_MISSING",
+        "rules": []
+      },
+      "extended/nulls": {
+        "codes": [
+          "CLA.001",
+          "CLA.008",
+          "FUN.005"
+        ],
+        "diagnosed": true,
+        "jdbcRequests": 73,
+        "measured": true,
+        "reason": "MEASURED",
+        "rules": [
+          "COUNT_NOT_NULL"
+        ]
+      },
+      "extended/page": {
+        "codes": [
+          "CLA.001"
+        ],
+        "diagnosed": true,
+        "jdbcRequests": 73,
+        "measured": true,
+        "reason": "MEASURED",
+        "rules": [
+          "DEFERRED_PAGE_JOIN"
+        ]
+      },
+      "extended/semi": {
+        "codes": [
+          "ALI.001",
+          "ALI.001",
+          "CLA.001",
+          "SUB.001"
+        ],
+        "diagnosed": true,
+        "jdbcRequests": 82,
+        "measured": true,
+        "reason": "MEASURED",
+        "rules": [
+          "POSITIVE_IN_SEMIJOIN"
+        ]
+      },
+      "extended/semi_null": {
+        "codes": [
+          "ALI.001",
+          "ALI.001",
+          "CLA.001",
+          "SUB.001"
+        ],
+        "diagnosed": true,
+        "jdbcRequests": 82,
+        "measured": true,
+        "reason": "MEASURED",
+        "rules": [
+          "POSITIVE_IN_SEMIJOIN"
+        ]
+      },
+      "extended/tied": {
+        "codes": [
+          "CLA.001"
+        ],
+        "diagnosed": true,
+        "jdbcRequests": 8,
+        "measured": false,
+        "reason": "SHAPE_PROOF_MISSING",
+        "rules": []
+      },
+      "extended/year": {
+        "codes": [
+          "CLA.008",
+          "FUN.001",
+          "FUN.002"
+        ],
+        "diagnosed": true,
+        "jdbcRequests": 74,
+        "measured": true,
+        "reason": "MEASURED",
+        "rules": [
+          "YEAR_EQ_TO_RANGE"
+        ]
+      }
+    }
+  },
+  "templateCounts": {
+    "baseline": {
+      "diagnosed": 63,
+      "codes": 62,
+      "rules": 24,
+      "measured": 22
+    },
+    "candidate": {
+      "diagnosed": 63,
+      "codes": 62,
+      "rules": 24,
+      "measured": 22
+    }
+  },
+  "regressions": {},
+  "groups": [
+    {
+      "rounds": [
+        {
+          "baseline": {
+            "astP50Ns": 140083,
+            "astP95Ns": 239291,
+            "batchNs": 11552630,
+            "reviewP50Ns": 173250,
+            "reviewP95Ns": 293667,
+            "peakRssBytes": 100696064,
+            "process": {
+              "wallNs": 720931250,
+              "userNs": 847918000,
+              "systemNs": 116722000,
+              "voluntarySwitches": 2,
+              "involuntarySwitches": 20209
+            }
+          },
+          "candidate": {
+            "astP50Ns": 142166,
+            "astP95Ns": 255208,
+            "batchNs": 11810927,
+            "reviewP50Ns": 173542,
+            "reviewP95Ns": 312209,
+            "peakRssBytes": 101089280,
+            "process": {
+              "wallNs": 747060000,
+              "userNs": 873786000,
+              "systemNs": 122683000,
+              "voluntarySwitches": 2,
+              "involuntarySwitches": 21835
+            }
+          }
+        },
+        {
+          "candidate": {
+            "astP50Ns": 141291,
+            "astP95Ns": 295375,
+            "batchNs": 11903216,
+            "reviewP50Ns": 174667,
+            "reviewP95Ns": 306291,
+            "peakRssBytes": 101548032,
+            "process": {
+              "wallNs": 737967250,
+              "userNs": 869859000,
+              "systemNs": 120901000,
+              "voluntarySwitches": 2,
+              "involuntarySwitches": 21056
+            }
+          },
+          "baseline": {
+            "astP50Ns": 142292,
+            "astP95Ns": 254833,
+            "batchNs": 11825395,
+            "reviewP50Ns": 174292,
+            "reviewP95Ns": 310583,
+            "peakRssBytes": 101433344,
+            "process": {
+              "wallNs": 732918084,
+              "userNs": 859747000,
+              "systemNs": 118779000,
+              "voluntarySwitches": 2,
+              "involuntarySwitches": 21344
+            }
+          }
+        },
+        {
+          "baseline": {
+            "astP50Ns": 146958,
+            "astP95Ns": 323542,
+            "batchNs": 11775265,
+            "reviewP50Ns": 173792,
+            "reviewP95Ns": 302709,
+            "peakRssBytes": 100728832,
+            "process": {
+              "wallNs": 755920458,
+              "userNs": 877677000,
+              "systemNs": 123905000,
+              "voluntarySwitches": 2,
+              "involuntarySwitches": 21661
+            }
+          },
+          "candidate": {
+            "astP50Ns": 139250,
+            "astP95Ns": 246208,
+            "batchNs": 12321924,
+            "reviewP50Ns": 175166,
+            "reviewP95Ns": 331583,
+            "peakRssBytes": 102350848,
+            "process": {
+              "wallNs": 754381542,
+              "userNs": 878534000,
+              "systemNs": 121590000,
+              "voluntarySwitches": 2,
+              "involuntarySwitches": 21802
+            }
+          }
+        },
+        {
+          "candidate": {
+            "astP50Ns": 141625,
+            "astP95Ns": 260667,
+            "batchNs": 11554502,
+            "reviewP50Ns": 173459,
+            "reviewP95Ns": 294209,
+            "peakRssBytes": 101089280,
+            "process": {
+              "wallNs": 737758459,
+              "userNs": 865410000,
+              "systemNs": 120024000,
+              "voluntarySwitches": 2,
+              "involuntarySwitches": 20724
+            }
+          },
+          "baseline": {
+            "astP50Ns": 143583,
+            "astP95Ns": 333542,
+            "batchNs": 12350434,
+            "reviewP50Ns": 175625,
+            "reviewP95Ns": 335375,
+            "peakRssBytes": 100925440,
+            "process": {
+              "wallNs": 756005166,
+              "userNs": 877712000,
+              "systemNs": 125294000,
+              "voluntarySwitches": 2,
+              "involuntarySwitches": 21867
+            }
+          }
+        },
+        {
+          "baseline": {
+            "astP50Ns": 140791,
+            "astP95Ns": 247084,
+            "batchNs": 11449851,
+            "reviewP50Ns": 172875,
+            "reviewP95Ns": 276416,
+            "peakRssBytes": 100941824,
+            "process": {
+              "wallNs": 873064667,
+              "userNs": 880215000,
+              "systemNs": 119760000,
+              "voluntarySwitches": 2,
+              "involuntarySwitches": 21816
+            }
+          },
+          "candidate": {
+            "astP50Ns": 134833,
+            "astP95Ns": 226750,
+            "batchNs": 11020770,
+            "reviewP50Ns": 168583,
+            "reviewP95Ns": 256250,
+            "peakRssBytes": 102006784,
+            "process": {
+              "wallNs": 685843042,
+              "userNs": 819050000,
+              "systemNs": 106143000,
+              "voluntarySwitches": 2,
+              "involuntarySwitches": 19475
+            }
+          }
+        }
+      ],
+      "medians": {
+        "baseline": {
+          "astP50Ns": 142292,
+          "astP95Ns": 254833,
+          "batchNs": 11775265,
+          "reviewP50Ns": 173792,
+          "reviewP95Ns": 302709,
+          "peakRssBytes": 100925440
+        },
+        "candidate": {
+          "astP50Ns": 141291,
+          "astP95Ns": 255208,
+          "batchNs": 11810927,
+          "reviewP50Ns": 173542,
+          "reviewP95Ns": 306291,
+          "peakRssBytes": 101548032
+        }
+      },
+      "changePct": {
+        "astP50Ns": -0.703,
+        "astP95Ns": 0.147,
+        "batchNs": 0.303,
+        "reviewP50Ns": -0.144,
+        "reviewP95Ns": 1.183,
+        "peakRssBytes": 0.617
+      },
+      "exceeded": []
+    }
+  ],
+  "passed": true,
+  "baselineVersion": "v0.6.5",
+  "indexSummary": {
+    "scope": "MERGE_AND_JSON_ONLY",
+    "p95Ns": 163542,
+    "p50Ns": 109708,
+    "keys": 10,
+    "templates": 50,
+    "warmup": 100,
+    "rounds": 200
+  },
+  "environment": "QUALIFIED",
+  "timingPassed": true
+}

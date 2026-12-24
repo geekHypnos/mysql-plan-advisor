@@ -20,7 +20,7 @@ def require(condition, context):
         raise ValueError(context)
 
 
-def matrix(data, catalog):
+def matrix(data, catalog, *, correlated=False):
     expected = {0, *range(101, 139)} if catalog else {0, 47, 48, 66, 67, 69, 73}
     require(data["sourceUnchanged"] is True and re.fullmatch("[0-9a-f]{64}", data["sourceSnapshotSha256"]), "source")
     counts = Counter()
@@ -28,6 +28,13 @@ def matrix(data, catalog):
         n = row["ordinal"]
         expected.remove(n)
         status = "MISMATCH" if n in DIFF else "UNCOMPARABLE" if n in ERROR else "MATCH"
+        if correlated and n == 116:
+            status = "MISMATCH"
+            require(row['sqlSha256']=='bd73071305c6be1be3d8e0827c6ecfbee55a1cb159c2201133e9c853c50b8bb6'
+                    and not row['upstreamIndexCases'] and row['comparison']['missing']==[]
+                    and row['comparison']['extra']==['`sakila`.`peers` `idx_a` (`a`)'], n)
+            require([(t['table'],a['columns'],a['sources']) for t in row['catalogTables'] for a in t['actions']]
+                    == [('sakila.peers',['a'],[dict(queryBlock=1,alias='peers')])],n)
         cmp = row["comparison"]
         require(cmp["status"] == status, n)
         if status == "MATCH":
@@ -56,7 +63,7 @@ def matrix(data, catalog):
     return counts
 
 
-def audit(folder, version, build, *, grouped=False, union=False, soar_build="historical"):
+def audit(folder, version, build, *, grouped=False, union=False, soar_build="historical", correlated=False):
     def read(name):
         data = json.loads((folder / f"{version}-{name}.json").read_text())
         require(data["mysql"] == version and data["jarSha256"] == build, name)
@@ -68,7 +75,7 @@ def audit(folder, version, build, *, grouped=False, union=False, soar_build="his
     results = {"recursive-index": matrix(read("recursive-index"), False)}
     if grouped or union:
         results["physical"] = Counter(r["comparison"]["status"] for r in catalog["cases"])
-        results["fixedDisplay"] = grouping_references(catalog, version, build, union=union, soar_build=soar_build)
+        results["fixedDisplay"] = grouping_references(catalog, version, build, union=union, soar_build=soar_build, correlated=correlated)
         if union:
             results["separateIndexOnlyControls"] = Counter(
                 row["indexOnlyControl"]["comparison"]["status"] for row in catalog["cases"] if row["ordinal"] in ERROR)
@@ -77,7 +84,7 @@ def audit(folder, version, build, *, grouped=False, union=False, soar_build="his
     if "aliasJoins" in catalog:
         results["aliasJoins"] = alias_joins(catalog["aliasJoins"])
     if "indexEffects" in catalog:
-        results["indexEffects"] = index_effects(catalog)
+        results["indexEffects"] = index_effects(catalog, correlated=correlated)
     unique = read("unique-sampling")
     budget = read("index-budget")
     if "configuredSampling" in budget or "fixedRowBudget" in unique:
@@ -109,13 +116,13 @@ def audit(folder, version, build, *, grouped=False, union=False, soar_build="his
     return results
 
 
-def join_references(data, version, build, *, soar_build="historical"):
+def join_references(data, version, build, *, soar_build="historical", correlated=False):
     """Check both the physical and display views, without upgrading a physical mismatch."""
     require((data["mysql"], data["jarSha256"], data["soarSha256"]) == (version, build, BUILDS[soar_build]), version)
     preserved = {111, 112, *range(139, 145)}
     rows = data["cases"]
     require([r["ordinal"] for r in rows] == [0, *range(101, 145)], "catalog fixture inventory")
-    matrix(dict(data, cases=rows[:39]), True)
+    matrix(dict(data, cases=rows[:39]), True, correlated=correlated)
     for row in rows:
         n = row["ordinal"]
         if n not in preserved:
@@ -165,13 +172,13 @@ def check_union_display(row):
     require(action["columns"] == list({155: "ba", 159: "ba", 160: "a", 161: "abc"}.get(n, "ab")), n)
 
 
-def grouping_references(data, version, build, *, union=False, soar_build="historical"):
+def grouping_references(data, version, build, *, union=False, soar_build="historical", correlated=False):
     rows = data["cases"]
     require([r["ordinal"] for r in rows] == [0, *range(101, 164 if union else 155)], "group fixture inventory")
     grouped = {114, 115, 145, 146, 148, 149, 152, 153, 154}
     prior = [{k: v for k, v in row.items() if k not in ("fixedComparison", "fixedReferenceView")}
              if row["ordinal"] in grouped else row for row in rows[:45]]
-    join_references(dict(data, cases=prior), version, build, soar_build=soar_build)
+    join_references(dict(data, cases=prior), version, build, soar_build=soar_build, correlated=correlated)
     for row in rows:
         n = row["ordinal"]
         if union and n in ERROR:
@@ -268,11 +275,11 @@ def alias_joins(rows):
     return dict(physical=counts, comparisonOnly=len(rows))
 
 
-def index_effects(data):
+def index_effects(data, *, correlated=False):
     """Compare measured reads, never classify an index mismatch as an exact match."""
     expected = {r["ordinal"]: r for r in data["cases"] if r["comparison"]["status"] == "MISMATCH" or r["ordinal"] == 148}
     effects = data["indexEffects"]
-    require(len(expected) == 25 and [e["ordinal"] for e in effects] == list(expected), "effect inventory")
+    require(len(expected) == (26 if correlated else 25) and [e["ordinal"] for e in effects] == list(expected), "effect inventory")
     counts = Counter()
     for e in effects:
         n = e["ordinal"]

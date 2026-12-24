@@ -138,4 +138,20 @@ class RecursiveIndexPolicyTest {
         var branch="select x.id from t x where x.a=1 union all select x.id from t x where x.b=2";
         assertEquals(Set.of("t:a","t:b"),new HashSet<>(keys(branch,false)));
     }
+    @Test void correlationUsesOnlyTheLocalLookupColumn(){
+        String q="select x.id from t x where exists(select y.id from u y where y.a=x.id and y.b=1)";
+        for(boolean fixed:List.of(false,true)){
+            assertEquals(List.of("u:a,b"),keys(q,fixed));
+            assertEquals(keys(q,fixed),keys(q.replace("y.a=x.id","x.id=y.a"),fixed));
+            assertEquals(List.of("u:b"),keys(q.replace("x.id and","x.missing and"),fixed));
+            assertEquals(List.of("u:b"),keys(q.replace("x.id and","y.id and"),fixed));
+            assertEquals(List.of("u:b"),keys(q.replace("y.a=x.id","y.a<x.id"),fixed));
+            assertEquals(List.of("u:a,b"),keys(q.replace("from t x","from u x"),fixed));
+        }
+    }
+    @Test void sameInstanceOnDifferentEdgesIsNotOneProvenLookup(){
+        String q="select t.id from t join u on t.a=u.a join v on t.b=v.b";
+        assertEquals(List.of("t:a","t:b","u:a","v:b"),keys(q,false));
+        assertEquals(List.of("t:a,b","u:a,b"),keys("select t.id from t join u on t.a=u.a and t.b=u.b",false));
+    }
 }

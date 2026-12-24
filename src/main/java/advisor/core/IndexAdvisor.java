@@ -21,6 +21,9 @@ final class IndexAdvisor {
     // The fixed advisor builds a separate composite key per join edge, then filters.
     // Preserve physical binding, query block and alias even for a self join.
     private record Access(QueryFacts.Owner owner,int joinId){}
+    // Bound outer values may supply an equality parameter, never an index target.
+    private final Map<Column,Bound> parameters=new IdentityHashMap<>();
+    private final Map<QueryFacts.Owner,Integer> firstEdge=new HashMap<>();
     private Map<Access,Set<String>> joinColumns;
     private final Map<Access,EnumMap<Role,List<String>>> buckets=new LinkedHashMap<>();
     private final Map<Column,Bound> derivedPeers=new IdentityHashMap<>();
@@ -43,6 +46,11 @@ final class IndexAdvisor {
         this(metadata);
         rootBlocks=facts.rootBlocks();
         for(var r:facts.refs()){
+            if(r.owner()!=null && r.block()!=r.owner().block()){
+                var param=metadata.boundColumn(r);
+                if(param!=null)parameters.put(r.node(),new Bound(r.owner(),param.name(),param.type(),param.text(),true));
+                continue;
+            }
             var col=resolve(r);
             if(col!=null)bound.put(r.node(),col);
         }
@@ -70,7 +78,7 @@ final class IndexAdvisor {
         for(var k:facts.usingKeys()){
             var l=advisor.resolve(k.left());var r=advisor.resolve(k.right());
             if(l==null || r==null)continue;
-            int edge=options.fixedSortPolicy()?k.joinId():0;
+            int edge=k.joinId();
             if(k.lookupSide()==null || k.lookupSide().contains(l.owner))advisor.peer(l,r,Role.EQUALITY,edge);
             else if(options.fixedSortPolicy())advisor.referencePeer(l,r,edge);
             if(k.lookupSide()==null || k.lookupSide().contains(r.owner))advisor.peer(r,l,Role.EQUALITY,edge);
@@ -110,7 +118,7 @@ final class IndexAdvisor {
         return needed;
     }
     private boolean predicate(QueryFacts.Predicate p,boolean fixedPolicy){
-        int edge=fixedPolicy?p.joinId():0;
+        int edge=p.joinId();
         var e=p.expression();var lookup=p.lookupSide();boolean usable=false;
         var pair=IndexPredicate.membership(p);
         if(pair!=null && !fixedPolicy){
@@ -142,6 +150,10 @@ final class IndexAdvisor {
             if(IndexWidth.packedLabel(col.type) && !(e instanceof InExpression) && role==Role.RANGE)continue;
             if(e instanceof LikeExpression && !stringType(col.type))continue;
             if(part.peer()!=null){
+                if(edge==0 && role==Role.EQUALITY && parameters.containsKey(part.peer())){
+                    usable|=peer(col,parameters.get(part.peer()),role,0);
+                    continue;
+                }
                 var projected=derivedPeers.get(part.peer());
                 if(projected!=null && p.origin()==QueryFacts.Origin.JOIN_ON && role==Role.EQUALITY
                         && compatible(col,projected) && eligible(col,role)){
@@ -230,9 +242,7 @@ final class IndexAdvisor {
         return new AnalysisReport.FixedIndexView(false,display.candidates(options,Map.of(),0),List.copyOf(bindings));
     }
     private boolean peer(Bound col,Bound right,Role role,int edge){
-        if(!compatible(col,right) || !add(col,role,edge))return false;
-        if(joinColumns!=null)joinColumns.computeIfAbsent(new Access(col.owner,edge),k->new HashSet<>()).add(col.name);
-        return true;
+        return compatible(col,right) && add(col,role,edge,true);
     }
     private static boolean compatible(Bound col,Bound right){
         if(right==null || col.owner.equals(right.owner) || col.text.conflicts(right.text))return false;
@@ -256,8 +266,18 @@ final class IndexAdvisor {
         return TYPES.contains(col.type);
     }
     private boolean add(Bound col,Role role,int edge){
+        return add(col,role,edge,false);
+    }
+    private boolean add(Bound col,Role role,int edge,boolean join){
         if(!eligible(col,role))return false;
+        // Default policy keeps local filters with the first lookup. Subsequent
+        // edges need their own key: their peer may not yet be available.
+        if(edge!=0 && displayOperands==null){
+            Integer first=firstEdge.putIfAbsent(col.owner,edge);
+            if(first==null || first==edge)edge=0;
+        }
         var access=new Access(col.owner,edge);
+        if(join && joinColumns!=null)joinColumns.computeIfAbsent(access,k->new HashSet<>()).add(col.name);
         if(displayOperands!=null)displayOperands.add(new Operand(access,role,col.name,false));
         buckets.computeIfAbsent(access,k->new EnumMap<>(Role.class)).computeIfAbsent(role,k->new ArrayList<>()).add(col.name);
         return true;
