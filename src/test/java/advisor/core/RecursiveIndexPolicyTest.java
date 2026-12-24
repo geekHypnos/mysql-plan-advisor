@@ -129,4 +129,13 @@ class RecursiveIndexPolicyTest {
             assertFalse(keys(q.replace("a as k",invalid),true).contains("u:a"));
         assertFalse(keys(q.replace("join u","right join u"),true).contains("u:a"));
     }
+    @Test void threeTableLookupDoesNotCombineForeignKeysAcrossInstances(){
+        var q="select x.id from t x left join u y on x.id=y.a left join v z on y.id=z.b";
+        assertEquals(List.of("u:a","v:b"),keys(q,false));
+        assertEquals(keys(q,false),keys(q.replace("x.id=y.a","y.a=x.id").replace("y.id=z.b","z.b=y.id"),false));
+        for(String suffix:List.of(" where z.c=7"," and z.c>=3"))
+            assertTrue(keys(q+suffix,false).stream().noneMatch(k->k.startsWith("t:")||k.contains("a,b")));
+        var branch="select x.id from t x where x.a=1 union all select x.id from t x where x.b=2";
+        assertEquals(Set.of("t:a","t:b"),new HashSet<>(keys(branch,false)));
+    }
 }

@@ -5,8 +5,8 @@ import java.util.*;
 import java.util.regex.Pattern;
 import net.sf.jsqlparser.expression.*;
 import net.sf.jsqlparser.expression.operators.conditional.AndExpression;
-import net.sf.jsqlparser.expression.operators.relational.IsNullExpression;
-import net.sf.jsqlparser.expression.operators.relational.ParenthesedExpressionList;
+import net.sf.jsqlparser.expression.operators.relational.*;
+import net.sf.jsqlparser.statement.create.table.CreateTable;
 import net.sf.jsqlparser.schema.*;
 import net.sf.jsqlparser.statement.select.*;
 
@@ -15,7 +15,7 @@ final class CountStar {
     private static final String ID="[A-Za-z_][A-Za-z_0-9]*", WS="[ \\t\\r\\n]*";
     // No whitespace before '(' (MySQL function resolution), quotes, comments or expressions.
     private static final Pattern SIMPLE=Pattern.compile("(?i)COUNT\\("+WS+"(?:"+ID+WS+"\\."+WS+"){0,2}"+ID+WS+"\\)");
-    private record Match(Evidence function,Evidence argument,Table owner,String column,boolean anonymous,Evidence filterProof){
+    private record Match(Evidence function,Evidence argument,Table owner,String column,boolean anonymous,Evidence filterProof, Evidence rangeProof){
         String spelling(){return (String)function.value();}
     }
     static boolean safeLabel(String label){return label!=null && label.length()<=256 && SIMPLE.matcher(label).matches();}
@@ -65,7 +65,8 @@ final class CountStar {
             }
             if(!counts)continue;
             var filtered=new IdentityHashMap<Table,Map<String,Evidence>>();
-            nonNullFilters(sql,p.getWhere(),tables,filtered);
+            var ranges=new HashMap<String,Evidence>();
+            nonNullFilters(sql,p.getWhere(),tables,filtered,ranges);
             for(var item:p.getSelectItems()){
                 if(!(item.getExpression() instanceof Function f) || !"COUNT".equalsIgnoreCase(f.getName()))continue;
                 var fun=OfflineInput.fragment(sql,f);String raw=(String)fun.value();
@@ -76,7 +77,8 @@ final class CountStar {
                 var owner=col.getTable()==null?first:StarExpansion.bind(col.getTable(),tables);
                 var proof=filtered.getOrDefault(owner,Map.of()).get(col.getColumnName().toLowerCase(Locale.ROOT));
                 if(proof==null && nullExtended.contains(owner)){skippedOuter=true;continue;}
-                matches.add(new Match(fun,OfflineInput.fragment(sql,col),owner,col.getColumnName(),item.getAlias()==null,proof));
+                matches.add(new Match(fun,OfflineInput.fragment(sql,col),owner,col.getColumnName(),item.getAlias()==null,proof,
+                        ranges.get(col.getColumnName().toLowerCase(Locale.ROOT))));
             }
         }
         if(matches.isEmpty()){
@@ -90,16 +92,26 @@ final class CountStar {
         };
     }
     // WHERE is evaluated after null extension. Never infer this from ON, OR, or another block.
-    private static void nonNullFilters(String sql,Expression e,List<Table> tables,Map<Table,Map<String,Evidence>> out){
+    private static void nonNullFilters(String sql,Expression e,List<Table> tables,Map<Table,Map<String,Evidence>> out,Map<String,Evidence> ranges){
         if(e instanceof AndExpression a){
-            nonNullFilters(sql,a.getLeftExpression(),tables,out);nonNullFilters(sql,a.getRightExpression(),tables,out);
-        }else if(e instanceof ParenthesedExpressionList<?> p && p.size()==1)nonNullFilters(sql,p.getFirst(),tables,out);
+            nonNullFilters(sql,a.getLeftExpression(),tables,out,ranges);nonNullFilters(sql,a.getRightExpression(),tables,out,ranges);
+        }else if(e instanceof ParenthesedExpressionList<?> p && p.size()==1)nonNullFilters(sql,p.getFirst(),tables,out,ranges);
         else if(e instanceof IsNullExpression n && n.isNot() && n.getLeftExpression() instanceof Column c){
             if(c.getTable()==null && tables.size()!=1)return;
             var owner=c.getTable()==null?tables.getFirst():StarExpansion.bind(c.getTable(),tables);
             var span=OfflineInput.fragment(sql,n).span();
             out.computeIfAbsent(owner,k->new HashMap<>()).putIfAbsent(c.getColumnName().toLowerCase(Locale.ROOT),
                     Evidence.sql(span,"non_null_filter",sql.substring(span.start(),span.end()),"sql"));
+        // A single-table comparison can only be TRUE for a non-null operand.
+        }else if(tables.size()==1 && e instanceof BinaryExpression b && (b instanceof EqualsTo || b instanceof GreaterThan ||
+                b instanceof GreaterThanEquals || b instanceof MinorThan || b instanceof MinorThanEquals)){
+            Expression left=b.getLeftExpression(),right=b.getRightExpression();
+            if(right instanceof Column){left=b.getRightExpression();right=b.getLeftExpression();}
+            if(!(left instanceof Column col) || ConstantFilter.integer(right).filter(n->n.bitLength()<=31).isEmpty())return;
+            if(col.getTable()!=null && !col.getTable().getFullyQualifiedName().equals(QueryScope.visibleName(tables.getFirst())))return;
+            var span=OfflineInput.fragment(sql,b).span();
+            ranges.putIfAbsent(col.getColumnName().toLowerCase(Locale.ROOT),
+                    Evidence.sql(span,"non_null_int_filter",sql.substring(span.start(),span.end()),"sql"));
         }
     }
     // Recognize only the complete single-table, single-column COUNT ... GROUP BY 1 form.
@@ -129,7 +141,17 @@ final class CountStar {
             quoted.put(group.getKey(),table);
             proven.put(group.getKey(),nonNullColumns(c,table,names.values()));
         }
-        var eligible=matches.stream().filter(m->m.filterProof!=null || proven.get(m.owner.getFullyQualifiedName()).contains(m.column)).toList();
+        var eligible=new ArrayList<Match>();
+        var proofs=new LinkedHashSet<Evidence>();
+        for(var m:matches){
+            if(m.filterProof!=null)proofs.add(m.filterProof);
+            else if(!proven.get(m.owner.getFullyQualifiedName()).contains(m.column)){
+                if(m.rangeProof==null || !(OfflineInput.mutation(metadata.definition(m.owner)) instanceof CreateTable def)
+                        || !"INT".equals(TableUniqueness.integerDomain(def,m.column)))continue;
+                proofs.add(m.rangeProof);
+            }
+            eligible.add(m);
+        }
         if(eligible.isEmpty())throw new IllegalArgumentException("无法证明基础列非空，按列计数与按行计数可能不同。");
         var bySource=new LinkedHashMap<String,List<Match>>();
         for(var m:eligible)if(m.anonymous){
@@ -147,7 +169,7 @@ final class CountStar {
         SelectGuard.predicateBranches(candidate.toString(),true);
         var evidence=new LinkedHashSet<Evidence>();
         eligible.forEach(m->evidence.add(m.argument));
-        eligible.forEach(m->{if(m.filterProof!=null)evidence.add(m.filterProof);});
+        evidence.addAll(proofs);
         return new OfflineSqlCandidate("countstar",candidate.toString(),"PENDING_VALIDATION",List.copyOf(evidence),
                 List.of("只改写能证明在计数时非空的列：基础列非空且不被外连接补空，或同一查询块 WHERE 明确排除了该列的 NULL；保持输出标签。"));
 

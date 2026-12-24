@@ -96,6 +96,8 @@ class AutomaticShapesIT {
                         .put("focused",focused).put("baseRows",100000).put("scenarios",tests.size());
                 var results=meta.putObject("results");
                 try(var c=DriverManager.getConnection(url,"reader","fixture-pass");var reader=c.createStatement()){
+                    if(System.getenv("MPA_V064_JAR")!=null)
+                        countRange(admin,c,meta.putObject("countRange"));
                     if(!focused)for(var shape:List.of("joinKeys","semiKeys","groupFilter"))
                         matrix(admin,reader,shape,tests.stream().filter(t->t.legacy.equals(shape)).toList(),results);
                     for(var sql:Files.readAllLines(BASE.resolve("automatic-v063.sql")))admin.execute(sql);
@@ -433,5 +435,68 @@ class AutomaticShapesIT {
             assertEquals("FAILED",failed.at("/verification/status").asText());
             assertFalse(failed.path("optimization").has("order"));
         }
+    }
+
+    private void countRange(Statement admin,Connection c,ObjectNode evidence)throws Exception{
+        String old=System.getenv("MPA_V064_JAR");
+        String digest64=sha(Files.readAllBytes(Path.of(old)));
+        assertEquals("852e32332e990154e464e8c1ad55e82ad398fe660b58fd7d0974d2e01ed7f6e6",digest64);
+        admin.execute("CREATE TABLE cnt65(k INT, z INT, u INT UNSIGNED, label VARCHAR(10))");
+        var sdk=new MysqlAdvisor();
+        String sql="SELECT COUNT(k) AS n, COUNT(z) AS nz FROM cnt65 WHERE k >= 1";
+        String expected=sql.replace("COUNT(k)","COUNT(*)");
+        var digest=M.createObjectNode();add(digest.putArray("classes"),"65","fixture 65","1",1,sql);
+        var profile=M.createObjectNode().put("url",url).put("user","reader").put("sourceSchema","fixture");
+        profile.putObject("samples").putObject("65").put("schema","fixture").put("sha256",hash(sql));
+        Path in=run.resolve("cnt-digest.json"),cfg=run.resolve("cnt-profile.json");
+        M.writeValue(in.toFile(),digest);M.writeValue(cfg.toFile(),profile);
+        for(String phase:List.of("old","new")){
+            Path pub=run.resolve(phase+"-cnt.json"),priv=run.resolve(phase+"-cnt-private.json");
+            MetadataRewriteParityIT.runWorkload(run,in,cfg,pub,priv,"countstar",
+                    phase.equals("old")?old:"target/mysql-plan-advisor-0.1-SNAPSHOT.jar");
+            var item=M.readTree(priv.toFile()).at("/items/0");
+            assertFalse(item.has("measurement"));
+            String reason=item.at("/rewriteSteps/0/reasonCode").asText();
+            evidence.put(phase,reason);
+            if(phase.equals("old"))assertEquals("RULE_PRECONDITION_NOT_MET",reason);
+            else{
+                assertEquals("CANDIDATE_GENERATED",reason);
+                assertEquals(expected,item.at("/_private/rewriteVersions/0").asText());
+                assertEquals("REWRITE_METADATA_ONLY",item.at("/verification/reasonCode").asText());
+            }
+        }
+        var stages=evidence.putArray("counts");
+        for(int i=0;i<3;i++){
+            if(i==1)admin.execute("INSERT INTO cnt65 VALUES(NULL,NULL,NULL,NULL)");
+            if(i==2)admin.execute("INSERT INTO cnt65 VALUES(-1,1,1,'1'),(1,NULL,2,'2'),(1,1,2,'3'),(2147483647,4,5,'4')");
+            var original=MetadataRewriteParityIT.rows(c,sql);
+            assertEquals(0,original.err());
+            assertEquals(expected,sdk.rewriteCountStar(c,sql).candidateSql());
+            MetadataRewriteParityIT.check(original,MetadataRewriteParityIT.rows(c,expected),false);
+            assertEquals(List.of(List.of(i==2?3L:0L,i==2?2L:0L)),original.data());
+            stages.add(((Number)original.data().getFirst().getFirst()).longValue());
+        }
+        String base="SELECT COUNT(k) AS n FROM cnt65 WHERE ";
+        for(String op:List.of("k=1","k>1","k<1","k<=1","1<=k","1>=k","k>=2147483647","k>=1 AND z=1")){
+            String before=base+op,after=sdk.rewriteCountStar(c,before).candidateSql();
+            assertEquals(before.replace("COUNT(k)","COUNT(*)"),after);
+            MetadataRewriteParityIT.check(MetadataRewriteParityIT.rows(c,before),MetadataRewriteParityIT.rows(c,after),false);
+        }
+        for(String op:List.of("z>=1","k>=1 OR z=1","k>=2147483648","k>=1.2","k <=> 1","k>=?"))
+            assertThrows(IllegalArgumentException.class,()->sdk.rewriteCountStar(c,base+op),op);
+        for(String col:List.of("u","label"))
+            assertThrows(IllegalArgumentException.class,()->sdk.rewriteCountStar(c,"SELECT COUNT("+col+") FROM cnt65 WHERE "+col+">=1"));
+        assertThrows(IllegalArgumentException.class,()->sdk.rewriteCountStar(c,expected));
+        admin.execute("CREATE TABLE pair65(a INT NOT NULL,b INT NOT NULL, UNIQUE KEY uq(a,b)) ENGINE=InnoDB");
+        admin.execute("INSERT INTO pair65 VALUES(1,1),(1,2)");
+        String distinct="SELECT DISTINCT * FROM pair65";
+        var unwrapped=sdk.removeDistinctStar(c,distinct);
+        var projected=MetadataRewriteParityIT.rows(c,distinct);
+        assertEquals(0,projected.err());
+        MetadataRewriteParityIT.check(projected,MetadataRewriteParityIT.rows(c,unwrapped.candidateSql()),false);
+        for(String query:List.of("SELECT DISTINCT a FROM pair65","SELECT DISTINCT a+1 FROM pair65",
+                "SELECT DISTINCT * FROM cnt65","SELECT DISTINCT * FROM pair65 LIMIT 1"))
+            assertThrows(IllegalArgumentException.class,()->sdk.removeDistinctStar(c,query));
+        evidence.put("baseline",digest64).put("sqlHash",hash(sql)).put("candidateHash",hash(expected));
     }
 }

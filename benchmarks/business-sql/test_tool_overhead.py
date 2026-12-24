@@ -40,3 +40,27 @@ class ToolOverheadTest(unittest.TestCase):
         with patch('hashlib.sha256') as sha:
             sha.return_value.hexdigest.return_value='399fbc09d1db640027de19f1c9e2a566cecf0fa3038b2f349cccefa7d1855609'
             self.assertEqual('v0.5.0',bench['baseline_version'](Path(__file__)))
+
+    def test_process_pressure_is_per_launch_and_not_a_latency_metric(self):
+        n = iter(range(10))
+        def measure(cmd):
+            return dict(astP95Ns=100, reviewP95Ns=100, batchNs=100, peakRssBytes=100,
+                        process={'involuntarySwitches':next(n)})
+        group = bench['group'](dict(baseline=['a'], candidate=['b']), measure)
+        self.assertEqual([],group['exceeded'])
+        self.assertNotIn('process',group['changePct'])
+        self.assertEqual([0,3,4,7,8],
+                         [r['baseline']['process']['involuntarySwitches'] for r in group['rounds']])
+
+    def test_idle_guard_rejects_saturation_and_missing_samples(self):
+        from unittest.mock import patch
+        def read(idles):
+            text = ''.join(f'CPU usage: 1% user, 1% sys, {n}% idle\n' for n in idles)
+            with patch('subprocess.check_output', return_value=text):
+                return bench['idle_samples']()
+        self.assertEqual([70, 65, 60], read([0, 70, 65, 60]))
+        self.assertFalse(bench['idle_ok'](read([99, 80, 0, 87])))
+        self.assertTrue(bench['idle_ok'](read([0, 70, 65, 60])))
+        for values in ([], [70, 65, 60], [0, 100, 101, 90]):
+            with self.assertRaises(ValueError):
+                read(values)

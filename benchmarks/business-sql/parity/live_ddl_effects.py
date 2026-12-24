@@ -143,7 +143,15 @@ def trial(version,arch,invalid,samples):
                 require("ENGINE=InnoDB" in local["showCreate"] and "COMMENT='qa'" in local["showCreate"],"options")
                 if rule=="intwidth":require(before==local,"display width changed stored definition")
             rows[rule]=dict(original=before,preview=local,equalsFixed=True)
-        return dict(mysql=version,platform=arch,unkeyedAutoIncrement=errors,effects=rows)
+        # Independent fixture-admin oracle for OrderedIndexProbeTest, never supplied SQL.
+        history=[]
+        for statement in ("CREATE TABLE ordered65(a INT,b INT)", "ALTER TABLE ordered65 ADD INDEX ix(a)",
+                          "ALTER TABLE ordered65 RENAME INDEX ix TO iy", "ALTER TABLE ordered65 DROP INDEX iy"):
+            query(statement)
+            history.append(query("SELECT CONCAT(INDEX_NAME,':',COLUMN_NAME) FROM information_schema.statistics "
+                                 "WHERE TABLE_SCHEMA='fixture' AND TABLE_NAME='ordered65'"))
+        require(history==['','ix:a','iy:a',''], 'index rename lost coverage')
+        return dict(mysql=version,platform=arch,unkeyedAutoIncrement=errors,effects=rows,indexHistory=history)
     finally:run("docker","rm","-fv",cid)
 
 

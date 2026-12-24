@@ -34,4 +34,11 @@ class ConstantFilterTest {
     @ParameterizedTest @ValueSource(strings={"select a from t where a=a","select a from t where 1=0","select a from t where ?=?",
         "select a from t where 'x'='X'","select a from t where a=1 or 1=1","select a from t","delete from t where 1=1"})
     void noGuess(String sql){assertThrows(IllegalArgumentException.class,()->sdk.removeTrueFilters(sql));}
+    @Test void neverMoveAnOuterJoinCondition(){
+        var q="select x.id from t x left join u y on ";
+        assertEquals(q+"x.id=y.id",sdk.removeTrueFilters(q+"1=1 AND x.id=y.id").candidateSql());
+        assertEquals(q+"0",sdk.removeTrueFilters(q+"1=1 AND 1=0").candidateSql());
+        assertThrows(IllegalArgumentException.class,()->sdk.removeTrueFilters(q+"1=1 AND NULL"));
+        assertThrows(IllegalArgumentException.class,()->sdk.removeTrueFilters(q+"NOT (NULL)"));
+    }
 }

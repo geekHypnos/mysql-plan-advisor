@@ -1283,3 +1283,15 @@ python3 benchmarks/business-sql/auto-optimize/collect_automatic_v062.py --v064 \
 ```
 
 verify_v064.py 复核同一候选构建、单一运行目录、固定来源、元数据正反例与字典请求、双版专项和三版原文计量。离线文件不能代替真库输入。P19 只证明独立回调预览，I05 等保留差异见报告。
+
+## v0.6.5 · 双口径复核
+
+沿用 v064 固定参照、旧包及夹具，增加 MPA_V064_JAR（验收包 SHA 见计划）。AutomaticShapesIT 在设置该变量时对三个版本分别执行同一合成 COUNT 探针，核对旧/新打包命令及 SDK。仅测试夹具显式比较结果。缺探针时 v065 汇总失败。check_fixed_true.py 使用 --soar-build archive-c12ae96-go1266 输出 target/fixed-true65.json；live_ddl_effects.py 另核对索引重命名。其余同 v064。
+
+```sh
+python3 benchmarks/business-sql/auto-optimize/collect_automatic_v062.py --v065 \
+  --soar target/soar-v065.json --runs target/automatic-v063 \
+  --output target/automatic-v065-summary.json
+```
+
+effective.rows.status 为固定兼容结论，effectiveStatus 为限定任务结论。counts 下的 compatibility、effective 分别展示 total（183）和 remaining（原 8 项）。原合同发生新差异时停止复核，不自动改分。versions.*.business 的两个入口不可相加；原基准中的 old 与 newlyMeasured 仍指历史实验版本，不是 v065 增量。新增 COUNT 预览独立记录，不加入 58 条分母。

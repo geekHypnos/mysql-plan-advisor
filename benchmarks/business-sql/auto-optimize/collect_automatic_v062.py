@@ -135,7 +135,7 @@ def new_templates(cases,out):
     return after-before
 
 
-def version(folder,rows,jar,v063=False):
+def version(folder,rows,jar,v063=False,v065=False):
     meta=read(folder/'meta.json')
     if v063:
         require(meta['focused'] is False and meta['delta']==sha(DELTA) and meta['fixture']==sha(FIXTURE),'wrong fixture')
@@ -172,6 +172,9 @@ def version(folder,rows,jar,v063=False):
             if v063:
                 entry['baselineRoutes']={route:('MEASURED' if ok else batch[i]['verification']['reasonCode'])
                     for route,batch,ok in zip(r['legacy'].split(','),old,baseline,strict=True)}
+            if v065:
+                entry['diagnosed']=item['diagnosis']['status']=='COMPLETED'
+                entry['generated']=bool(secret.get('_private',{}).get('candidateSql'))
             if r['expected']!='MEASURED':
                 require(item['verification']['reasonCode']==r['expected'] and not item['optimization'].get('order'),key)
                 entry['reason']=r['expected']
@@ -245,6 +248,25 @@ def version(folder,rows,jar,v063=False):
             limited=sorted(limited),unproven=sorted(fixed-safe-limited),
             alreadyMeasured=sorted(k for k in measured if out[k]['old']),
             newlyMeasured=sorted(k for k in measured if not out[k]['old']))
+    if v065:
+        report['countRange']=meta['countRange']
+        for phase in ('old','new'):
+            sample,=read(folder/(phase+'-cnt-private.json'))['items']
+            require('measurement' not in sample and sample['rewriteSteps'][0]['reasonCode']==meta['countRange'][phase],phase)
+            candidates=sample['_private'].get('rewriteVersions',[])
+            require([digest(v) for v in candidates]==([meta['countRange']['candidateHash']] if phase=='new' else []),phase)
+        tested=[out[k] for k in fixed if out[k].get('tested')]
+        report['business']={'fixed':len(fixed),'workloadTested':len(tested),
+            'workloadDiagnosed':sum(t['diagnosed'] for t in tested),
+            'workloadGenerated':sum(t['generated'] for t in tested)}
+        for mode in ('compare','workload'):
+            pairs=[out[k][mode] for k in measured]
+            wrong=sum(t['recommended'] and (t['reason']!='QUALIFIED' or t['moreRows']) for t in pairs)
+            require(not wrong,'unsafe recommendation')
+            report['business'][mode]=dict(equal=len(pairs),fewerRows=sum(
+                t['rowsExamined'][1]<t['rowsExamined'][0] for t in pairs),
+                lowerMedian=sum(t['serverMs'][1]<t['serverMs'][0] for t in pairs),
+                recommended=sum(t['recommended'] for t in pairs),wrongRecommendations=wrong)
     return UUID(meta['runId']),report
 
 
@@ -253,11 +275,13 @@ def main():
     version_flags=parser.add_mutually_exclusive_group()
     version_flags.add_argument('--v063',action='store_true')
     version_flags.add_argument('--v064',action='store_true',help='check v0.6.3 measured IDs on the same IT fixtures')
+    version_flags.add_argument('--v065',action='store_true',help='separate scoped proofs from pinned compatibility')
     parser.add_argument('--effective',type=Path,help='isolated CLI pair evidence for this JAR')
     parser.add_argument('--soar-only',action='store_true')
     for key in ('soar','runs','output'):
         parser.add_argument('--'+key,type=Path,required=key=='output')
     a=parser.parse_args()
+    if a.v065: a.v064=True
     if a.v064: a.v063=True
     if a.soar_only:
         oracle=soar_v062.collect(Path(os.environ['MPA_SOAR_ARCHIVE']),Path(os.environ['MPA_SOAR_ORACLE']),JAR)
@@ -272,7 +296,7 @@ def main():
     jar=sha(JAR)
     if a.v063:
         expand(rows)
-    runs={v:version(a.runs/v,rows,jar,a.v063) for v in VERSIONS}
+    runs={v:version(a.runs/v,rows,jar,a.v063,a.v065) for v in VERSIONS}
     require(len({pair[0] for pair in runs.values()})==1,'mixed runs')
     result=dict(jarSha256=jar,javaSourceSha256=source_hash(JAR),baseline=BASE62 if a.v063 else BASE,fixture=sha(CASES),
                        soar=oracle['commit'],cases={r['id']:dict(rule=r['rule'],group=r['group'],
@@ -301,6 +325,8 @@ def main():
             verify_v064.reconcile(a.runs.parent,report)
             report['liveMysql']=True
             result['effective']=report
+            if a.v065:
+                verify_v064.assess65(a.runs.parent,result)
         else:
             result['effective']=effective_v063.attach_rewrites(read(a.effective),oracle,result,metadata)
     save(a.output,result)

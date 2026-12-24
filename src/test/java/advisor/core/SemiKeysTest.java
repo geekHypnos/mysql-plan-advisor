@@ -84,4 +84,11 @@ class SemiKeysTest {
             }
         }
     }
+    @Test void noNewAutomaticProjectionOrCrossBlockGuesses(){
+        for(String projection:List.of("*","count(*)","distinct t1.id"))
+            reject("select "+projection+" from t1 where t1.id in (select id from t2)");
+        for(String inner:List.of("select id from t2 limit 1","select id from t2 group by id having count(*)>1",
+                "select id from t2 union select id from t1","select id from t2 where id in (select id from t1)"))
+            reject("select t1.id from t1 where t1.id in ("+inner+")");
+    }
 }

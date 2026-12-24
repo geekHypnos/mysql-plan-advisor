@@ -1,0 +1,784 @@
+{
+  "jars": {
+    "A": "852e32332e990154e464e8c1ad55e82ad398fe660b58fd7d0974d2e01ed7f6e6",
+    "B": "f738e501521ba89c80a1d77933b4c0c86851be2e110ee4c29f0ba72f8a00ff3a"
+  },
+  "groups": {
+    "AA": {
+      "rounds": [
+        {
+          "baseline": {
+            "astP50Ns": 134958,
+            "astP95Ns": 185125,
+            "batchNs": 10405018,
+            "reviewP50Ns": 166250,
+            "reviewP95Ns": 228917,
+            "peakRssBytes": 101384192,
+            "process": {
+              "wallNs": 643690000,
+              "userNs": 778003000,
+              "systemNs": 91379000,
+              "voluntarySwitches": 2,
+              "involuntarySwitches": 17792
+            }
+          },
+          "candidate": {
+            "astP50Ns": 134542,
+            "astP95Ns": 193000,
+            "batchNs": 10500507,
+            "reviewP50Ns": 165417,
+            "reviewP95Ns": 228834,
+            "peakRssBytes": 101023744,
+            "process": {
+              "wallNs": 638180500,
+              "userNs": 777251000,
+              "systemNs": 88369000,
+              "voluntarySwitches": 0,
+              "involuntarySwitches": 17808
+            }
+          }
+        },
+        {
+          "candidate": {
+            "astP50Ns": 136125,
+            "astP95Ns": 189917,
+            "batchNs": 10516572,
+            "reviewP50Ns": 163458,
+            "reviewP95Ns": 230750,
+            "peakRssBytes": 100990976,
+            "process": {
+              "wallNs": 639943750,
+              "userNs": 778388000,
+              "systemNs": 90146000,
+              "voluntarySwitches": 0,
+              "involuntarySwitches": 17926
+            }
+          },
+          "baseline": {
+            "astP50Ns": 134500,
+            "astP95Ns": 201250,
+            "batchNs": 10558255,
+            "reviewP50Ns": 165708,
+            "reviewP95Ns": 232125,
+            "peakRssBytes": 102154240,
+            "process": {
+              "wallNs": 654457416,
+              "userNs": 795719000,
+              "systemNs": 93536000,
+              "voluntarySwitches": 0,
+              "involuntarySwitches": 18395
+            }
+          }
+        },
+        {
+          "baseline": {
+            "astP50Ns": 132208,
+            "astP95Ns": 189208,
+            "batchNs": 10296565,
+            "reviewP50Ns": 164292,
+            "reviewP95Ns": 229792,
+            "peakRssBytes": 101203968,
+            "process": {
+              "wallNs": 643004917,
+              "userNs": 781322000,
+              "systemNs": 91910000,
+              "voluntarySwitches": 0,
+              "involuntarySwitches": 18306
+            }
+          },
+          "candidate": {
+            "astP50Ns": 136167,
+            "astP95Ns": 194666,
+            "batchNs": 10522947,
+            "reviewP50Ns": 169709,
+            "reviewP95Ns": 235334,
+            "peakRssBytes": 101023744,
+            "process": {
+              "wallNs": 651075875,
+              "userNs": 792085000,
+              "systemNs": 91209000,
+              "voluntarySwitches": 0,
+              "involuntarySwitches": 18197
+            }
+          }
+        },
+        {
+          "candidate": {
+            "astP50Ns": 134000,
+            "astP95Ns": 189792,
+            "batchNs": 10319132,
+            "reviewP50Ns": 165875,
+            "reviewP95Ns": 228208,
+            "peakRssBytes": 100909056,
+            "process": {
+              "wallNs": 634334750,
+              "userNs": 773983000,
+              "systemNs": 88582000,
+              "voluntarySwitches": 0,
+              "involuntarySwitches": 17825
+            }
+          },
+          "baseline": {
+            "astP50Ns": 133333,
+            "astP95Ns": 184250,
+            "batchNs": 10324854,
+            "reviewP50Ns": 165084,
+            "reviewP95Ns": 228416,
+            "peakRssBytes": 100810752,
+            "process": {
+              "wallNs": 635368833,
+              "userNs": 775689000,
+              "systemNs": 88436000,
+              "voluntarySwitches": 0,
+              "involuntarySwitches": 17799
+            }
+          }
+        },
+        {
+          "baseline": {
+            "astP50Ns": 135458,
+            "astP95Ns": 186500,
+            "batchNs": 10498106,
+            "reviewP50Ns": 165458,
+            "reviewP95Ns": 227125,
+            "peakRssBytes": 102023168,
+            "process": {
+              "wallNs": 639744208,
+              "userNs": 779993000,
+              "systemNs": 89174000,
+              "voluntarySwitches": 0,
+              "involuntarySwitches": 17766
+            }
+          },
+          "candidate": {
+            "astP50Ns": 134209,
+            "astP95Ns": 192833,
+            "batchNs": 10340869,
+            "reviewP50Ns": 165250,
+            "reviewP95Ns": 229084,
+            "peakRssBytes": 101023744,
+            "process": {
+              "wallNs": 637199791,
+              "userNs": 777574000,
+              "systemNs": 88413000,
+              "voluntarySwitches": 0,
+              "involuntarySwitches": 17816
+            }
+          }
+        }
+      ],
+      "medians": {
+        "baseline": {
+          "astP50Ns": 134500,
+          "astP95Ns": 186500,
+          "batchNs": 10405018,
+          "reviewP50Ns": 165458,
+          "reviewP95Ns": 228917,
+          "peakRssBytes": 101384192
+        },
+        "candidate": {
+          "astP50Ns": 134542,
+          "astP95Ns": 192833,
+          "batchNs": 10500507,
+          "reviewP50Ns": 165417,
+          "reviewP95Ns": 229084,
+          "peakRssBytes": 101023744
+        }
+      },
+      "changePct": {
+        "astP50Ns": 0.031,
+        "astP95Ns": 3.396,
+        "batchNs": 0.918,
+        "reviewP50Ns": -0.025,
+        "reviewP95Ns": 0.073,
+        "peakRssBytes": -0.356
+      },
+      "exceeded": []
+    },
+    "AB": {
+      "rounds": [
+        {
+          "baseline": {
+            "astP50Ns": 134916,
+            "astP95Ns": 189542,
+            "batchNs": 10391054,
+            "reviewP50Ns": 166334,
+            "reviewP95Ns": 229084,
+            "peakRssBytes": 100827136,
+            "process": {
+              "wallNs": 637309208,
+              "userNs": 776751000,
+              "systemNs": 88895000,
+              "voluntarySwitches": 0,
+              "involuntarySwitches": 17764
+            }
+          },
+          "candidate": {
+            "astP50Ns": 135583,
+            "astP95Ns": 195125,
+            "batchNs": 10384830,
+            "reviewP50Ns": 165292,
+            "reviewP95Ns": 230583,
+            "peakRssBytes": 100843520,
+            "process": {
+              "wallNs": 640034625,
+              "userNs": 779011000,
+              "systemNs": 90421000,
+              "voluntarySwitches": 0,
+              "involuntarySwitches": 18387
+            }
+          }
+        },
+        {
+          "candidate": {
+            "astP50Ns": 133750,
+            "astP95Ns": 188500,
+            "batchNs": 10293708,
+            "reviewP50Ns": 165041,
+            "reviewP95Ns": 230250,
+            "peakRssBytes": 100892672,
+            "process": {
+              "wallNs": 641359167,
+              "userNs": 780861000,
+              "systemNs": 91654000,
+              "voluntarySwitches": 0,
+              "involuntarySwitches": 18487
+            }
+          },
+          "baseline": {
+            "astP50Ns": 134375,
+            "astP95Ns": 190334,
+            "batchNs": 10486997,
+            "reviewP50Ns": 164792,
+            "reviewP95Ns": 228083,
+            "peakRssBytes": 101744640,
+            "process": {
+              "wallNs": 643938583,
+              "userNs": 783374000,
+              "systemNs": 91760000,
+              "voluntarySwitches": 0,
+              "involuntarySwitches": 18459
+            }
+          }
+        },
+        {
+          "baseline": {
+            "astP50Ns": 136625,
+            "astP95Ns": 201500,
+            "batchNs": 11211148,
+            "reviewP50Ns": 169583,
+            "reviewP95Ns": 286625,
+            "peakRssBytes": 101105664,
+            "process": {
+              "wallNs": 678636208,
+              "userNs": 807650000,
+              "systemNs": 103648000,
+              "voluntarySwitches": 7,
+              "involuntarySwitches": 19714
+            }
+          },
+          "candidate": {
+            "astP50Ns": 146916,
+            "astP95Ns": 332083,
+            "batchNs": 11726000,
+            "reviewP50Ns": 179750,
+            "reviewP95Ns": 290333,
+            "peakRssBytes": 101564416,
+            "process": {
+              "wallNs": 764932833,
+              "userNs": 905517000,
+              "systemNs": 139391000,
+              "voluntarySwitches": 0,
+              "involuntarySwitches": 21500
+            }
+          }
+        },
+        {
+          "candidate": {
+            "astP50Ns": 153917,
+            "astP95Ns": 296083,
+            "batchNs": 12055440,
+            "reviewP50Ns": 182166,
+            "reviewP95Ns": 305458,
+            "peakRssBytes": 101531648,
+            "process": {
+              "wallNs": 825026250,
+              "userNs": 973645000,
+              "systemNs": 147843000,
+              "voluntarySwitches": 0,
+              "involuntarySwitches": 22143
+            }
+          },
+          "baseline": {
+            "astP50Ns": 139333,
+            "astP95Ns": 205958,
+            "batchNs": 10472208,
+            "reviewP50Ns": 166625,
+            "reviewP95Ns": 233584,
+            "peakRssBytes": 101122048,
+            "process": {
+              "wallNs": 714622125,
+              "userNs": 872281000,
+              "systemNs": 111710000,
+              "voluntarySwitches": 0,
+              "involuntarySwitches": 19483
+            }
+          }
+        },
+        {
+          "baseline": {
+            "astP50Ns": 139333,
+            "astP95Ns": 206125,
+            "batchNs": 10887927,
+            "reviewP50Ns": 169708,
+            "reviewP95Ns": 244791,
+            "peakRssBytes": 101990400,
+            "process": {
+              "wallNs": 673425208,
+              "userNs": 814817000,
+              "systemNs": 98457000,
+              "voluntarySwitches": 0,
+              "involuntarySwitches": 18661
+            }
+          },
+          "candidate": {
+            "astP50Ns": 136959,
+            "astP95Ns": 198209,
+            "batchNs": 10463338,
+            "reviewP50Ns": 167458,
+            "reviewP95Ns": 231083,
+            "peakRssBytes": 100352000,
+            "process": {
+              "wallNs": 654354416,
+              "userNs": 792826000,
+              "systemNs": 95275000,
+              "voluntarySwitches": 0,
+              "involuntarySwitches": 18252
+            }
+          }
+        }
+      ],
+      "medians": {
+        "baseline": {
+          "astP50Ns": 136625,
+          "astP95Ns": 201500,
+          "batchNs": 10486997,
+          "reviewP50Ns": 166625,
+          "reviewP95Ns": 233584,
+          "peakRssBytes": 101122048
+        },
+        "candidate": {
+          "astP50Ns": 136959,
+          "astP95Ns": 198209,
+          "batchNs": 10463338,
+          "reviewP50Ns": 167458,
+          "reviewP95Ns": 231083,
+          "peakRssBytes": 100892672
+        }
+      },
+      "changePct": {
+        "astP50Ns": 0.244,
+        "astP95Ns": -1.633,
+        "batchNs": -0.226,
+        "reviewP50Ns": 0.5,
+        "reviewP95Ns": -1.071,
+        "peakRssBytes": -0.227
+      },
+      "exceeded": []
+    },
+    "BA": {
+      "rounds": [
+        {
+          "baseline": {
+            "astP50Ns": 133584,
+            "astP95Ns": 195541,
+            "batchNs": 10286398,
+            "reviewP50Ns": 163542,
+            "reviewP95Ns": 232167,
+            "peakRssBytes": 100679680,
+            "process": {
+              "wallNs": 670775458,
+              "userNs": 808695000,
+              "systemNs": 99888000,
+              "voluntarySwitches": 0,
+              "involuntarySwitches": 19791
+            }
+          },
+          "candidate": {
+            "astP50Ns": 139709,
+            "astP95Ns": 237125,
+            "batchNs": 14528070,
+            "reviewP50Ns": 178833,
+            "reviewP95Ns": 533500,
+            "peakRssBytes": 101220352,
+            "process": {
+              "wallNs": 749749667,
+              "userNs": 847047000,
+              "systemNs": 122705000,
+              "voluntarySwitches": 0,
+              "involuntarySwitches": 21401
+            }
+          }
+        },
+        {
+          "candidate": {
+            "astP50Ns": 134209,
+            "astP95Ns": 199834,
+            "batchNs": 10801835,
+            "reviewP50Ns": 167584,
+            "reviewP95Ns": 252041,
+            "peakRssBytes": 100958208,
+            "process": {
+              "wallNs": 707739041,
+              "userNs": 844469000,
+              "systemNs": 108088000,
+              "voluntarySwitches": 0,
+              "involuntarySwitches": 19894
+            }
+          },
+          "baseline": {
+            "astP50Ns": 143083,
+            "astP95Ns": 255708,
+            "batchNs": 12066617,
+            "reviewP50Ns": 181084,
+            "reviewP95Ns": 295333,
+            "peakRssBytes": 100761600,
+            "process": {
+              "wallNs": 709263041,
+              "userNs": 835167000,
+              "systemNs": 115002000,
+              "voluntarySwitches": 1,
+              "involuntarySwitches": 19907
+            }
+          }
+        },
+        {
+          "baseline": {
+            "astP50Ns": 140042,
+            "astP95Ns": 232958,
+            "batchNs": 11035179,
+            "reviewP50Ns": 170333,
+            "reviewP95Ns": 265000,
+            "peakRssBytes": 101105664,
+            "process": {
+              "wallNs": 708483083,
+              "userNs": 845156000,
+              "systemNs": 113042000,
+              "voluntarySwitches": 0,
+              "involuntarySwitches": 20483
+            }
+          },
+          "candidate": {
+            "astP50Ns": 134417,
+            "astP95Ns": 195917,
+            "batchNs": 10550294,
+            "reviewP50Ns": 166708,
+            "reviewP95Ns": 228375,
+            "peakRssBytes": 101957632,
+            "process": {
+              "wallNs": 644960292,
+              "userNs": 782634000,
+              "systemNs": 91781000,
+              "voluntarySwitches": 0,
+              "involuntarySwitches": 17956
+            }
+          }
+        },
+        {
+          "candidate": {
+            "astP50Ns": 133000,
+            "astP95Ns": 191042,
+            "batchNs": 10361625,
+            "reviewP50Ns": 165792,
+            "reviewP95Ns": 228792,
+            "peakRssBytes": 101072896,
+            "process": {
+              "wallNs": 641193334,
+              "userNs": 779571000,
+              "systemNs": 90839000,
+              "voluntarySwitches": 0,
+              "involuntarySwitches": 17892
+            }
+          },
+          "baseline": {
+            "astP50Ns": 135000,
+            "astP95Ns": 189333,
+            "batchNs": 10309265,
+            "reviewP50Ns": 164834,
+            "reviewP95Ns": 227500,
+            "peakRssBytes": 100646912,
+            "process": {
+              "wallNs": 638958667,
+              "userNs": 776605000,
+              "systemNs": 91120000,
+              "voluntarySwitches": 0,
+              "involuntarySwitches": 17870
+            }
+          }
+        },
+        {
+          "baseline": {
+            "astP50Ns": 132792,
+            "astP95Ns": 190625,
+            "batchNs": 10461895,
+            "reviewP50Ns": 166667,
+            "reviewP95Ns": 231958,
+            "peakRssBytes": 100564992,
+            "process": {
+              "wallNs": 638601166,
+              "userNs": 775236000,
+              "systemNs": 91545000,
+              "voluntarySwitches": 0,
+              "involuntarySwitches": 17821
+            }
+          },
+          "candidate": {
+            "astP50Ns": 133209,
+            "astP95Ns": 195583,
+            "batchNs": 10540505,
+            "reviewP50Ns": 165667,
+            "reviewP95Ns": 228584,
+            "peakRssBytes": 101089280,
+            "process": {
+              "wallNs": 642958833,
+              "userNs": 781741000,
+              "systemNs": 90748000,
+              "voluntarySwitches": 0,
+              "involuntarySwitches": 17884
+            }
+          }
+        }
+      ],
+      "medians": {
+        "baseline": {
+          "astP50Ns": 135000,
+          "astP95Ns": 195541,
+          "batchNs": 10461895,
+          "reviewP50Ns": 166667,
+          "reviewP95Ns": 232167,
+          "peakRssBytes": 100679680
+        },
+        "candidate": {
+          "astP50Ns": 134209,
+          "astP95Ns": 195917,
+          "batchNs": 10550294,
+          "reviewP50Ns": 166708,
+          "reviewP95Ns": 228792,
+          "peakRssBytes": 101089280
+        }
+      },
+      "changePct": {
+        "astP50Ns": -0.586,
+        "astP95Ns": 0.192,
+        "batchNs": 0.845,
+        "reviewP50Ns": 0.025,
+        "reviewP95Ns": -1.454,
+        "peakRssBytes": 0.407
+      },
+      "exceeded": []
+    },
+    "BB": {
+      "rounds": [
+        {
+          "baseline": {
+            "astP50Ns": 133917,
+            "astP95Ns": 192709,
+            "batchNs": 10413833,
+            "reviewP50Ns": 166666,
+            "reviewP95Ns": 230708,
+            "peakRssBytes": 101072896,
+            "process": {
+              "wallNs": 643926292,
+              "userNs": 781230000,
+              "systemNs": 91527000,
+              "voluntarySwitches": 0,
+              "involuntarySwitches": 17993
+            }
+          },
+          "candidate": {
+            "astP50Ns": 135292,
+            "astP95Ns": 188083,
+            "batchNs": 10327395,
+            "reviewP50Ns": 165541,
+            "reviewP95Ns": 229000,
+            "peakRssBytes": 100663296,
+            "process": {
+              "wallNs": 638334000,
+              "userNs": 776931000,
+              "systemNs": 89332000,
+              "voluntarySwitches": 0,
+              "involuntarySwitches": 17806
+            }
+          }
+        },
+        {
+          "candidate": {
+            "astP50Ns": 133333,
+            "astP95Ns": 189125,
+            "batchNs": 10395718,
+            "reviewP50Ns": 166208,
+            "reviewP95Ns": 231000,
+            "peakRssBytes": 100614144,
+            "process": {
+              "wallNs": 640740000,
+              "userNs": 779084000,
+              "systemNs": 90387000,
+              "voluntarySwitches": 0,
+              "involuntarySwitches": 17903
+            }
+          },
+          "baseline": {
+            "astP50Ns": 134458,
+            "astP95Ns": 192959,
+            "batchNs": 10528570,
+            "reviewP50Ns": 167875,
+            "reviewP95Ns": 235541,
+            "peakRssBytes": 100712448,
+            "process": {
+              "wallNs": 646032000,
+              "userNs": 785266000,
+              "systemNs": 90333000,
+              "voluntarySwitches": 0,
+              "involuntarySwitches": 17843
+            }
+          }
+        },
+        {
+          "baseline": {
+            "astP50Ns": 136875,
+            "astP95Ns": 200375,
+            "batchNs": 10566437,
+            "reviewP50Ns": 168208,
+            "reviewP95Ns": 233292,
+            "peakRssBytes": 100564992,
+            "process": {
+              "wallNs": 647374125,
+              "userNs": 785813000,
+              "systemNs": 93672000,
+              "voluntarySwitches": 0,
+              "involuntarySwitches": 18049
+            }
+          },
+          "candidate": {
+            "astP50Ns": 137166,
+            "astP95Ns": 201166,
+            "batchNs": 10723606,
+            "reviewP50Ns": 166709,
+            "reviewP95Ns": 234167,
+            "peakRssBytes": 101662720,
+            "process": {
+              "wallNs": 659942250,
+              "userNs": 798911000,
+              "systemNs": 95551000,
+              "voluntarySwitches": 0,
+              "involuntarySwitches": 18386
+            }
+          }
+        },
+        {
+          "candidate": {
+            "astP50Ns": 140875,
+            "astP95Ns": 408875,
+            "batchNs": 14753841,
+            "reviewP50Ns": 172875,
+            "reviewP95Ns": 337000,
+            "peakRssBytes": 101072896,
+            "process": {
+              "wallNs": 827218584,
+              "userNs": 811425000,
+              "systemNs": 105590000,
+              "voluntarySwitches": 0,
+              "involuntarySwitches": 19172
+            }
+          },
+          "baseline": {
+            "astP50Ns": 136542,
+            "astP95Ns": 198667,
+            "batchNs": 10506833,
+            "reviewP50Ns": 167458,
+            "reviewP95Ns": 232084,
+            "peakRssBytes": 101220352,
+            "process": {
+              "wallNs": 658933625,
+              "userNs": 792168000,
+              "systemNs": 96874000,
+              "voluntarySwitches": 7,
+              "involuntarySwitches": 18241
+            }
+          }
+        },
+        {
+          "baseline": {
+            "astP50Ns": 134792,
+            "astP95Ns": 186834,
+            "batchNs": 10582862,
+            "reviewP50Ns": 166375,
+            "reviewP95Ns": 229000,
+            "peakRssBytes": 100990976,
+            "process": {
+              "wallNs": 644097250,
+              "userNs": 782050000,
+              "systemNs": 91779000,
+              "voluntarySwitches": 0,
+              "involuntarySwitches": 17832
+            }
+          },
+          "candidate": {
+            "astP50Ns": 135250,
+            "astP95Ns": 193583,
+            "batchNs": 10594067,
+            "reviewP50Ns": 166125,
+            "reviewP95Ns": 228541,
+            "peakRssBytes": 101908480,
+            "process": {
+              "wallNs": 642548666,
+              "userNs": 782647000,
+              "systemNs": 90185000,
+              "voluntarySwitches": 0,
+              "involuntarySwitches": 17832
+            }
+          }
+        }
+      ],
+      "medians": {
+        "baseline": {
+          "astP50Ns": 134792,
+          "astP95Ns": 192959,
+          "batchNs": 10528570,
+          "reviewP50Ns": 167458,
+          "reviewP95Ns": 232084,
+          "peakRssBytes": 100990976
+        },
+        "candidate": {
+          "astP50Ns": 135292,
+          "astP95Ns": 193583,
+          "batchNs": 10594067,
+          "reviewP50Ns": 166208,
+          "reviewP95Ns": 231000,
+          "peakRssBytes": 101072896
+        }
+      },
+      "changePct": {
+        "astP50Ns": 0.371,
+        "astP95Ns": 0.323,
+        "batchNs": 0.622,
+        "reviewP50Ns": -0.746,
+        "reviewP95Ns": -0.467,
+        "peakRssBytes": 0.081
+      },
+      "exceeded": []
+    }
+  },
+  "idlePct": {
+    "before": [
+      84.3,
+      87.26,
+      83.48
+    ],
+    "after": [
+      79.97,
+      86.69,
+      81.28
+    ]
+  }
+}

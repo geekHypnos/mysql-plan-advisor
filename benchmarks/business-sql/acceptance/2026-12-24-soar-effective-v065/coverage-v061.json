@@ -1,0 +1,121 @@
+{
+  "jarSha256": "f738e501521ba89c80a1d77933b4c0c86851be2e110ee4c29f0ba72f8a00ff3a",
+  "version": "8.0.44",
+  "synthetic": {
+    "controls": {
+      "tsvSha256": "77fcd3c2192120ea1c62f440b014e47a3f32e4bbf386fee1145e193b7e6c30fd",
+      "inputRows": 12,
+      "n": 9,
+      "counts": {
+        "selected": 9,
+        "authorized": 8,
+        "admitted": 7,
+        "completed": 6,
+        "four": 4,
+        "completeCounters": 6
+      },
+      "blocked": {
+        "UNSUPPORTED_SHAPE": 1,
+        "NO_SAMPLE": 1,
+        "RESULT_BUDGET_EXCEEDED": 1
+      },
+      "acOnly": {
+        "MULTIPLE_CANDIDATES": 1,
+        "NO_SAFE_REWRITE": 1
+      },
+      "fractions": {
+        "selected": 1.0,
+        "authorized": 0.888889,
+        "admitted": 0.777778,
+        "completed": 0.666667,
+        "four": 0.444444,
+        "completeCounters": 0.666667
+      },
+      "weightedSeconds": "UNKNOWN",
+      "completionPerAuthorized": 0.75
+    },
+    "extended": {
+      "tsvSha256": "3fcc7c9f18f2d589f3d475af5cecf1e075ff76ffb612f55e8f36eaf146c8b7fe",
+      "inputRows": 12,
+      "n": 12,
+      "counts": {
+        "selected": 12,
+        "authorized": 12,
+        "admitted": 0,
+        "completed": 0,
+        "four": 0,
+        "completeCounters": 0
+      },
+      "blocked": {
+        "UNSUPPORTED_SHAPE": 12
+      },
+      "acOnly": {},
+      "fractions": {
+        "selected": 1.0,
+        "authorized": 1.0,
+        "admitted": 0.0,
+        "completed": 0.0,
+        "four": 0.0,
+        "completeCounters": 0.0
+      },
+      "weightedSeconds": "UNKNOWN",
+      "completionPerAuthorized": 0.0
+    },
+    "business-v04": {
+      "tsvSha256": "e4f223d5cfad22980bc66c684c434af4f5ed706f1c44f77bb80c2e321c86681c",
+      "inputRows": 40,
+      "n": 40,
+      "counts": {
+        "selected": 40,
+        "authorized": 40,
+        "admitted": 0,
+        "completed": 0,
+        "four": 0,
+        "completeCounters": 0
+      },
+      "blocked": {
+        "UNSUPPORTED_SHAPE": 40
+      },
+      "acOnly": {},
+      "fractions": {
+        "selected": 1.0,
+        "authorized": 1.0,
+        "admitted": 0.0,
+        "completed": 0.0,
+        "four": 0.0,
+        "completeCounters": 0.0
+      },
+      "weightedSeconds": "UNKNOWN",
+      "completionPerAuthorized": 0.0
+    },
+    "group-page-v05": {
+      "tsvSha256": "0abd84affc4201f2352ec1ca7517fb33f33d372d06fc50605173c0687d0f6979",
+      "inputRows": 16,
+      "n": 16,
+      "counts": {
+        "selected": 16,
+        "authorized": 16,
+        "admitted": 8,
+        "completed": 8,
+        "four": 6,
+        "completeCounters": 8
+      },
+      "blocked": {
+        "UNSUPPORTED_SHAPE": 8
+      },
+      "acOnly": {
+        "NO_SAFE_REWRITE": 2
+      },
+      "fractions": {
+        "selected": 1.0,
+        "authorized": 1.0,
+        "admitted": 0.5,
+        "completed": 0.5,
+        "four": 0.375,
+        "completeCounters": 0.5
+      },
+      "weightedSeconds": "UNKNOWN",
+      "completionPerAuthorized": 0.5
+    }
+  }
+}

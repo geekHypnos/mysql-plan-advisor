@@ -50,4 +50,13 @@ class OrderedIndexProbeTest {
         assertEquals("COLUMN_ALREADY_DECLARED",failed.reasonCode());assertEquals(1060,failed.correspondingMysqlErrno());assertEquals(1,failed.stoppedAt());
         assertThrows(IllegalArgumentException.class,()->probe.review(List.of(ddl.getFirst())));
     }
+    @Test void renameKeepsCoverageUntilExplicitDrop(){
+        var history=List.of("CREATE TABLE t(a INT,b INT)","ALTER TABLE t ADD INDEX ix(a)",
+                "ALTER TABLE t RENAME INDEX ix TO iy","ALTER TABLE t DROP INDEX iy");
+        for(int i=0;i<4;i++){
+            var r=new OrderedIndexProbe(i,"SELECT b FROM t WHERE a=1",AnalyzeOptions.DEFAULT).review(history);
+            if(i==0||i==3)assertEquals(List.of("a"),r.candidates().getFirst().columns());
+            else assertEquals("NO_NEW_CANDIDATE",r.reasonCode());
+        }
+    }
 }

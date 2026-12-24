@@ -270,8 +270,11 @@ class MetadataRewriteParityIT {
         }
     }
     private static void runWorkload(Path dir,Path in,Path cfg,Path pub,Path priv,String rule)throws Exception{
+        runWorkload(dir,in,cfg,pub,priv,rule,"target/mysql-plan-advisor-0.1-SNAPSHOT.jar");
+    }
+    static void runWorkload(Path dir,Path in,Path cfg,Path pub,Path priv,String rule,String jar)throws Exception{
         var args=new ArrayList<>(List.of(Path.of(System.getProperty("java.home"),"bin","java").toString(),
-                "-jar","target/mysql-plan-advisor-0.1-SNAPSHOT.jar","workload","--digest",in.toString(),
+                "-jar",jar,"workload","--digest",in.toString(),
                 "--target-profile",cfg.toString(),"--mode","or2in".equals(rule)?"compare":"analyze",
                 "--isolated-readonly","--password-stdin","--include-sql","--private-report",priv.toString(),"--format","json"));
         if(rule!=null)args.addAll(List.of("--soar-rewrite",rule));

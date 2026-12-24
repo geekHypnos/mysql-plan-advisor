@@ -1,0 +1,625 @@
+{
+  "order": "A=v0.6.4 B=v0.6.5; differences are second versus first",
+  "cross": {
+    "jars": {
+      "A": "852e32332e990154e464e8c1ad55e82ad398fe660b58fd7d0974d2e01ed7f6e6",
+      "B": "f738e501521ba89c80a1d77933b4c0c86851be2e110ee4c29f0ba72f8a00ff3a"
+    },
+    "groups": {
+      "AA": {
+        "rounds": [
+          {
+            "baseline": {
+              "astP50Ns": 407583,
+              "astP95Ns": 3012750,
+              "batchNs": 39027638,
+              "reviewP50Ns": 484333,
+              "reviewP95Ns": 1488958,
+              "peakRssBytes": 102465536
+            },
+            "candidate": {
+              "astP50Ns": 389167,
+              "astP95Ns": 1940250,
+              "batchNs": 41009393,
+              "reviewP50Ns": 493250,
+              "reviewP95Ns": 1634584,
+              "peakRssBytes": 101351424
+            }
+          },
+          {
+            "candidate": {
+              "astP50Ns": 378042,
+              "astP95Ns": 2331667,
+              "batchNs": 29554692,
+              "reviewP50Ns": 437834,
+              "reviewP95Ns": 769917,
+              "peakRssBytes": 101810176
+            },
+            "baseline": {
+              "astP50Ns": 361125,
+              "astP95Ns": 704417,
+              "batchNs": 34701343,
+              "reviewP50Ns": 471625,
+              "reviewP95Ns": 970709,
+              "peakRssBytes": 101433344
+            }
+          },
+          {
+            "baseline": {
+              "astP50Ns": 355084,
+              "astP95Ns": 657542,
+              "batchNs": 31539085,
+              "reviewP50Ns": 453209,
+              "reviewP95Ns": 867083,
+              "peakRssBytes": 102219776
+            },
+            "candidate": {
+              "astP50Ns": 362875,
+              "astP95Ns": 661792,
+              "batchNs": 29300627,
+              "reviewP50Ns": 439291,
+              "reviewP95Ns": 734958,
+              "peakRssBytes": 101810176
+            }
+          },
+          {
+            "candidate": {
+              "astP50Ns": 366000,
+              "astP95Ns": 723084,
+              "batchNs": 34776341,
+              "reviewP50Ns": 490375,
+              "reviewP95Ns": 1011500,
+              "peakRssBytes": 101842944
+            },
+            "baseline": {
+              "astP50Ns": 365584,
+              "astP95Ns": 751917,
+              "batchNs": 43713888,
+              "reviewP50Ns": 515375,
+              "reviewP95Ns": 1661666,
+              "peakRssBytes": 101711872
+            }
+          },
+          {
+            "baseline": {
+              "astP50Ns": 431625,
+              "astP95Ns": 1959791,
+              "batchNs": 59512963,
+              "reviewP50Ns": 581792,
+              "reviewP95Ns": 2882875,
+              "peakRssBytes": 102219776
+            },
+            "candidate": {
+              "astP50Ns": 359667,
+              "astP95Ns": 656166,
+              "batchNs": 32015276,
+              "reviewP50Ns": 456208,
+              "reviewP95Ns": 893875,
+              "peakRssBytes": 101482496
+            }
+          }
+        ],
+        "medians": {
+          "baseline": {
+            "astP50Ns": 365584,
+            "astP95Ns": 751917,
+            "batchNs": 39027638,
+            "reviewP50Ns": 484333,
+            "reviewP95Ns": 1488958,
+            "peakRssBytes": 102219776
+          },
+          "candidate": {
+            "astP50Ns": 366000,
+            "astP95Ns": 723084,
+            "batchNs": 32015276,
+            "reviewP50Ns": 456208,
+            "reviewP95Ns": 893875,
+            "peakRssBytes": 101810176
+          }
+        },
+        "changePct": {
+          "astP50Ns": 0.114,
+          "astP95Ns": -3.835,
+          "batchNs": -17.968,
+          "reviewP50Ns": -5.807,
+          "reviewP95Ns": -39.966,
+          "peakRssBytes": -0.401
+        },
+        "exceeded": []
+      },
+      "AB": {
+        "rounds": [
+          {
+            "baseline": {
+              "astP50Ns": 380458,
+              "astP95Ns": 847833,
+              "batchNs": 30728895,
+              "reviewP50Ns": 459542,
+              "reviewP95Ns": 808958,
+              "peakRssBytes": 101433344
+            },
+            "candidate": {
+              "astP50Ns": 363375,
+              "astP95Ns": 712708,
+              "batchNs": 31469143,
+              "reviewP50Ns": 466125,
+              "reviewP95Ns": 854792,
+              "peakRssBytes": 101269504
+            }
+          },
+          {
+            "candidate": {
+              "astP50Ns": 371250,
+              "astP95Ns": 702958,
+              "batchNs": 37130408,
+              "reviewP50Ns": 489209,
+              "reviewP95Ns": 1170375,
+              "peakRssBytes": 101482496
+            },
+            "baseline": {
+              "astP50Ns": 370292,
+              "astP95Ns": 723417,
+              "batchNs": 31623463,
+              "reviewP50Ns": 457000,
+              "reviewP95Ns": 904125,
+              "peakRssBytes": 101335040
+            }
+          },
+          {
+            "baseline": {
+              "astP50Ns": 370292,
+              "astP95Ns": 642834,
+              "batchNs": 29973375,
+              "reviewP50Ns": 444000,
+              "reviewP95Ns": 784125,
+              "peakRssBytes": 102023168
+            },
+            "candidate": {
+              "astP50Ns": 364833,
+              "astP95Ns": 696125,
+              "batchNs": 32984856,
+              "reviewP50Ns": 464375,
+              "reviewP95Ns": 910750,
+              "peakRssBytes": 101662720
+            }
+          },
+          {
+            "candidate": {
+              "astP50Ns": 373542,
+              "astP95Ns": 697000,
+              "batchNs": 34893492,
+              "reviewP50Ns": 480209,
+              "reviewP95Ns": 1055666,
+              "peakRssBytes": 101875712
+            },
+            "baseline": {
+              "astP50Ns": 348583,
+              "astP95Ns": 562417,
+              "batchNs": 28131333,
+              "reviewP50Ns": 426334,
+              "reviewP95Ns": 725916,
+              "peakRssBytes": 101875712
+            }
+          },
+          {
+            "baseline": {
+              "astP50Ns": 369250,
+              "astP95Ns": 716375,
+              "batchNs": 33815403,
+              "reviewP50Ns": 434959,
+              "reviewP95Ns": 840000,
+              "peakRssBytes": 101187584
+            },
+            "candidate": {
+              "astP50Ns": 362833,
+              "astP95Ns": 623667,
+              "batchNs": 29879458,
+              "reviewP50Ns": 454709,
+              "reviewP95Ns": 779875,
+              "peakRssBytes": 101564416
+            }
+          }
+        ],
+        "medians": {
+          "baseline": {
+            "astP50Ns": 370292,
+            "astP95Ns": 716375,
+            "batchNs": 30728895,
+            "reviewP50Ns": 444000,
+            "reviewP95Ns": 808958,
+            "peakRssBytes": 101433344
+          },
+          "candidate": {
+            "astP50Ns": 364833,
+            "astP95Ns": 697000,
+            "batchNs": 32984856,
+            "reviewP50Ns": 466125,
+            "reviewP95Ns": 910750,
+            "peakRssBytes": 101564416
+          }
+        },
+        "changePct": {
+          "astP50Ns": -1.474,
+          "astP95Ns": -2.705,
+          "batchNs": 7.341,
+          "reviewP50Ns": 4.983,
+          "reviewP95Ns": 12.583,
+          "peakRssBytes": 0.129
+        },
+        "exceeded": []
+      },
+      "BA": {
+        "rounds": [
+          {
+            "baseline": {
+              "astP50Ns": 348416,
+              "astP95Ns": 603584,
+              "batchNs": 26291596,
+              "reviewP50Ns": 410292,
+              "reviewP95Ns": 647125,
+              "peakRssBytes": 101122048
+            },
+            "candidate": {
+              "astP50Ns": 343792,
+              "astP95Ns": 548875,
+              "batchNs": 27110377,
+              "reviewP50Ns": 422709,
+              "reviewP95Ns": 675792,
+              "peakRssBytes": 101449728
+            }
+          },
+          {
+            "candidate": {
+              "astP50Ns": 325667,
+              "astP95Ns": 521375,
+              "batchNs": 27373890,
+              "reviewP50Ns": 420125,
+              "reviewP95Ns": 677208,
+              "peakRssBytes": 101629952
+            },
+            "baseline": {
+              "astP50Ns": 348750,
+              "astP95Ns": 567291,
+              "batchNs": 27171312,
+              "reviewP50Ns": 424958,
+              "reviewP95Ns": 662167,
+              "peakRssBytes": 101777408
+            }
+          },
+          {
+            "baseline": {
+              "astP50Ns": 334875,
+              "astP95Ns": 549708,
+              "batchNs": 26729731,
+              "reviewP50Ns": 415209,
+              "reviewP95Ns": 666791,
+              "peakRssBytes": 102187008
+            },
+            "candidate": {
+              "astP50Ns": 336292,
+              "astP95Ns": 551250,
+              "batchNs": 26763552,
+              "reviewP50Ns": 412125,
+              "reviewP95Ns": 684375,
+              "peakRssBytes": 101728256
+            }
+          },
+          {
+            "candidate": {
+              "astP50Ns": 340584,
+              "astP95Ns": 541667,
+              "batchNs": 26101406,
+              "reviewP50Ns": 407417,
+              "reviewP95Ns": 636833,
+              "peakRssBytes": 101302272
+            },
+            "baseline": {
+              "astP50Ns": 496000,
+              "astP95Ns": 1890958,
+              "batchNs": 96695442,
+              "reviewP50Ns": 1050125,
+              "reviewP95Ns": 4385709,
+              "peakRssBytes": 101138432
+            }
+          },
+          {
+            "baseline": {
+              "astP50Ns": 389375,
+              "astP95Ns": 918958,
+              "batchNs": 26593294,
+              "reviewP50Ns": 413708,
+              "reviewP95Ns": 671916,
+              "peakRssBytes": 101384192
+            },
+            "candidate": {
+              "astP50Ns": 340875,
+              "astP95Ns": 568000,
+              "batchNs": 28287559,
+              "reviewP50Ns": 427875,
+              "reviewP95Ns": 723458,
+              "peakRssBytes": 101777408
+            }
+          }
+        ],
+        "medians": {
+          "baseline": {
+            "astP50Ns": 348750,
+            "astP95Ns": 603584,
+            "batchNs": 26729731,
+            "reviewP50Ns": 415209,
+            "reviewP95Ns": 666791,
+            "peakRssBytes": 101384192
+          },
+          "candidate": {
+            "astP50Ns": 340584,
+            "astP95Ns": 548875,
+            "batchNs": 27110377,
+            "reviewP50Ns": 420125,
+            "reviewP95Ns": 677208,
+            "peakRssBytes": 101629952
+          }
+        },
+        "changePct": {
+          "astP50Ns": -2.342,
+          "astP95Ns": -9.064,
+          "batchNs": 1.424,
+          "reviewP50Ns": 1.184,
+          "reviewP95Ns": 1.562,
+          "peakRssBytes": 0.242
+        },
+        "exceeded": []
+      },
+      "BB": {
+        "rounds": [
+          {
+            "baseline": {
+              "astP50Ns": 337917,
+              "astP95Ns": 511584,
+              "batchNs": 26953651,
+              "reviewP50Ns": 409875,
+              "reviewP95Ns": 686083,
+              "peakRssBytes": 101416960
+            },
+            "candidate": {
+              "astP50Ns": 342209,
+              "astP95Ns": 584167,
+              "batchNs": 26493882,
+              "reviewP50Ns": 413750,
+              "reviewP95Ns": 671458,
+              "peakRssBytes": 102531072
+            }
+          },
+          {
+            "candidate": {
+              "astP50Ns": 340625,
+              "astP95Ns": 546167,
+              "batchNs": 26686135,
+              "reviewP50Ns": 412334,
+              "reviewP95Ns": 662292,
+              "peakRssBytes": 101236736
+            },
+            "baseline": {
+              "astP50Ns": 347042,
+              "astP95Ns": 576666,
+              "batchNs": 26039848,
+              "reviewP50Ns": 404750,
+              "reviewP95Ns": 651708,
+              "peakRssBytes": 101662720
+            }
+          },
+          {
+            "baseline": {
+              "astP50Ns": 344333,
+              "astP95Ns": 610333,
+              "batchNs": 27327994,
+              "reviewP50Ns": 418125,
+              "reviewP95Ns": 714167,
+              "peakRssBytes": 101564416
+            },
+            "candidate": {
+              "astP50Ns": 363042,
+              "astP95Ns": 645750,
+              "batchNs": 29224278,
+              "reviewP50Ns": 430667,
+              "reviewP95Ns": 795583,
+              "peakRssBytes": 101482496
+            }
+          },
+          {
+            "candidate": {
+              "astP50Ns": 346333,
+              "astP95Ns": 601125,
+              "batchNs": 25769705,
+              "reviewP50Ns": 401833,
+              "reviewP95Ns": 670667,
+              "peakRssBytes": 101498880
+            },
+            "baseline": {
+              "astP50Ns": 351208,
+              "astP95Ns": 609375,
+              "batchNs": 32505252,
+              "reviewP50Ns": 451917,
+              "reviewP95Ns": 982500,
+              "peakRssBytes": 101646336
+            }
+          },
+          {
+            "baseline": {
+              "astP50Ns": 333625,
+              "astP95Ns": 527750,
+              "batchNs": 31470054,
+              "reviewP50Ns": 443417,
+              "reviewP95Ns": 896458,
+              "peakRssBytes": 101810176
+            },
+            "candidate": {
+              "astP50Ns": 364750,
+              "astP95Ns": 856875,
+              "batchNs": 29435000,
+              "reviewP50Ns": 434292,
+              "reviewP95Ns": 827375,
+              "peakRssBytes": 101826560
+            }
+          }
+        ],
+        "medians": {
+          "baseline": {
+            "astP50Ns": 344333,
+            "astP95Ns": 576666,
+            "batchNs": 27327994,
+            "reviewP50Ns": 418125,
+            "reviewP95Ns": 714167,
+            "peakRssBytes": 101646336
+          },
+          "candidate": {
+            "astP50Ns": 346333,
+            "astP95Ns": 601125,
+            "batchNs": 26686135,
+            "reviewP50Ns": 413750,
+            "reviewP95Ns": 671458,
+            "peakRssBytes": 101498880
+          }
+        },
+        "changePct": {
+          "astP50Ns": 0.581,
+          "astP95Ns": 4.241,
+          "batchNs": -2.349,
+          "reviewP50Ns": -1.046,
+          "reviewP95Ns": -5.98,
+          "peakRssBytes": -0.145
+        },
+        "exceeded": []
+      }
+    }
+  },
+  "probeColumns": [
+    "request",
+    "startToWorker",
+    "workerWall"
+  ],
+  "probe": [
+    {
+      "jar": "A",
+      "virtual": false,
+      "p95Ns": [
+        736166,
+        236500,
+        472417
+      ],
+      "tailStartOverHalf": 11,
+      "tailCpuMedianNs": 356000
+    },
+    {
+      "jar": "B",
+      "virtual": false,
+      "p95Ns": [
+        671584,
+        207792,
+        448834
+      ],
+      "tailStartOverHalf": 13,
+      "tailCpuMedianNs": 354000
+    },
+    {
+      "jar": "B",
+      "virtual": true,
+      "p95Ns": [
+        590250,
+        105042,
+        449375
+      ],
+      "tailStartOverHalf": 1,
+      "tailCpuMedianNs": null
+    },
+    {
+      "jar": "A",
+      "virtual": true,
+      "p95Ns": [
+        502291,
+        93000,
+        413333
+      ],
+      "tailStartOverHalf": 2,
+      "tailCpuMedianNs": null
+    },
+    {
+      "jar": "A",
+      "virtual": true,
+      "p95Ns": [
+        664333,
+        132958,
+        475708
+      ],
+      "tailStartOverHalf": 4,
+      "tailCpuMedianNs": null
+    },
+    {
+      "jar": "B",
+      "virtual": true,
+      "p95Ns": [
+        518584,
+        95458,
+        412042
+      ],
+      "tailStartOverHalf": 1,
+      "tailCpuMedianNs": null
+    },
+    {
+      "jar": "B",
+      "virtual": false,
+      "p95Ns": [
+        640542,
+        227500,
+        434625
+      ],
+      "tailStartOverHalf": 21,
+      "tailCpuMedianNs": 332000
+    },
+    {
+      "jar": "A",
+      "virtual": false,
+      "p95Ns": [
+        753625,
+        264875,
+        463833
+      ],
+      "tailStartOverHalf": 18,
+      "tailCpuMedianNs": 343000
+    }
+  ],
+  "classLoadCount": [
+    0,
+    0
+  ],
+  "idlePreflight": {
+    "java": "openjdk version \"25.0.5.1\" 2026-11-17\nOpenJDK Runtime Environment Homebrew (build 25.0.5.1)\nOpenJDK 64-Bit Server VM Homebrew (build 25.0.5.1, mixed mode, sharing)",
+    "os": "Darwin",
+    "arch": "arm64",
+    "flags": [
+      "-Xms128m",
+      "-Xmx128m",
+      "-XX:+UseSerialGC",
+      "-XX:ActiveProcessorCount=2",
+      "-XX:TieredStopAtLevel=1"
+    ],
+    "concurrency": 1,
+    "corpusSha256": "6c9916ca42b45155791532f33ffc1e047af50a2990226e0dd13dc4ca0cca01d6",
+    "templates": 63,
+    "jarSha256": {
+      "baseline": "852e32332e990154e464e8c1ad55e82ad398fe660b58fd7d0974d2e01ed7f6e6",
+      "candidate": "f738e501521ba89c80a1d77933b4c0c86851be2e110ee4c29f0ba72f8a00ff3a"
+    },
+    "warmupPasses": 5,
+    "measuredPasses": 16,
+    "scope": "batchNs: mean full reviewSql pass; peak RSS: entire timing JVM; coverage: synthetic JDBC only",
+    "idlePct": {
+      "before": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "passed": false,
+    "environment": "BUSY_BEFORE"
+  }
+}

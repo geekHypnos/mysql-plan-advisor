@@ -224,3 +224,92 @@ def reconcile(root,report):
         counts=Counter(r['status'] for r in subset)
         require(sum(counts.values())==(183 if name=='total' else 67),name)
         report['counts'][name]={k:counts[k] for k in ('VERIFIED','PARTIAL','MISSING','INSUFFICIENT')}
+
+
+# v065 is a second assessment of the same frozen controls. Keep the compatibility
+# result from reconcile separate from the safety of the user-facing operation.
+def baseline65():
+    from oracle_rewrites import sha
+    path=Path(__file__).resolve().parents[1]/'acceptance/2026-12-23-soar-effective-v064/automatic-v064-summary.json'
+    require(sha(path)=='1c47114616298a74e30d3ff3a76e7aca46395c471c3ca1ed2bd777f2c6e57012','v064 changed')
+    rows=json.loads(path.read_text())['effective']['rows']
+    old={(r['category'],r['key']):r for r in rows}
+    require(len(rows)==len(old)==183 and sum(r['status']=='VERIFIED' for r in rows)==175,'baseline')
+    return old
+
+
+def match65(old,rows):
+    require(len(rows)==183 and {(r['category'],r['key']) for r in rows}==old.keys(),'identity')
+    for row in rows:
+        prior=old[row['category'],row['key']]
+        # A newly claimed match needs fresh review, not an edited status.
+        for field in ('status','source','reference','control'):
+            require(row.get(field)==prior.get(field),(row['key'],field))
+
+
+def count_probes(probes):
+    import hashlib
+    def digest(q):return hashlib.sha256(q.encode()).hexdigest()
+    sql='SELECT COUNT(k) AS n, COUNT(z) AS nz FROM cnt65 WHERE k >= 1'
+    expected=dict(old='RULE_PRECONDITION_NOT_MET',new='CANDIDATE_GENERATED',counts=[0,0,3],
+        baseline='852e32332e990154e464e8c1ad55e82ad398fe660b58fd7d0974d2e01ed7f6e6',
+        sqlHash=digest(sql),candidateHash=digest(sql.replace('COUNT(k)','COUNT(*)')))
+    require(set(probes)=={*VERSIONS,'8.4.4'} and all(p==expected for p in probes.values()),'count comparison')
+
+
+def assess65(root,result):
+    from collections import Counter
+    from oracle_rewrites import REBUILT,COMMIT
+    from replay_workload_rewrites import read_cases
+    report=result['effective']
+    old=baseline65()
+    match65(old,report['rows'])
+    require(report['liveMysql'] and report['jarSha256']==result['jarSha256'],'mixed evidence')
+    count_probes({v:r.get('countRange') for v,r in result['versions'].items()})
+    history={d['mysql']:d['indexHistory'] for d in json.loads((root/'ddl-effects.json').read_text())['versions']}
+    require(history=={v:['','ix:a','iy:a',''] for v in VERSIONS},'index projection')
+    report['indexRenameControl']=history
+    fixed=json.loads((root/'fixed-true65.json').read_text())
+    require((fixed['commit'],fixed['soarBinarySha256'],fixed['jarSha256'])==
+            (COMMIT,REBUILT,result['jarSha256']),'constant filter build')
+    witnesses=fixed['cases']
+    lines=[c.line for c in read_cases(Path(os.environ['MPA_SOAR_ARCHIVE']))[0] if c.rules==['ALWAYS_TRUE']]
+    require(len(lines)==17 and len(witnesses)==26 and [c['line'] for c in witnesses[:17]]==lines
+            and all(c['comparison'] in ('LEXICAL','EXACT','UPSTREAM_LEXICAL_IDENTITY_NO_CANDIDATE')
+                    for c in witnesses),'constant filter replay')
+    # These are extra scoped proofs, not new automatic execution permissions.
+    for v in VERSIONS:
+        _,meta=read_run(root,'metadata-rewrite',v,result['jarSha256'])
+        outcomes={r['line']:r['outcome'] for r in meta['cases']+meta['independentControls']}
+        for line in (594,602):
+            require(outcomes[line]=='SAME_LABELS_TYPES_AND_ROWS',line)
+        for line in (902,903):
+            require(outcomes[line]=='CORRECTLY_WITHHELD_NON_EQUIVALENT_CANDIDATE',line)
+        require(outcomes[901]=='PROVEN_NON_NULL_CANDIDATE' and
+                all(outcomes[k]=='ORIGINAL_REJECTED_NO_EQUIVALENCE' for k in (329,333)),v)
+        require(report['indexChecks'][v]['separateIndexOnlyControls']=={'MATCH':2},v)
+    checks=report['rewriteChecks']
+    require(set(checks['alwaystrue']['ids'])=={453,457,465,485},'unsafe reference')
+    require(set(checks['countstar']['ids'])>={918,919,920,921,922},'count block controls')
+    scoped={'I09':'133/134 index-only match, reader 1142, no DML execution',
+            'countstar':'901/902 + outer join controls + signed INT comparison on three servers',
+            'distinctstar':'594/602 equality and 903 duplicate protection, single base table',
+            'alwaystrue':'17 fixed inputs + 9 controls; four unsafe outputs isolated from default'}
+    for row in report['rows']:
+        key=row['key']
+        row['previous']=old[row['category'],key]['status']
+        row['effectiveStatus']=row['status']
+        if row['previous']=='VERIFIED':
+            row['action']='REGRESSION_CHECK'
+        elif key in scoped:
+            row.update(effectiveStatus='VERIFIED',scopeProof=scoped[key],
+                       action='EXTENDED_PREVIEW' if key=='countstar' else 'EVIDENCE_ONLY')
+    counts={}
+    for label,field in [('compatibility','status'),('effective','effectiveStatus')]:
+        counts[label]={}
+        for group,rows in [('total',report['rows']),('remaining',[r for r in report['rows'] if r['previous']=='PARTIAL'])]:
+            tally=Counter(r[field] for r in rows)
+            require(sum(tally.values())==(183 if group=='total' else 8),group)
+            counts[label][group]={k:tally[k] for k in ('VERIFIED','PARTIAL','MISSING','INSUFFICIENT')}
+    report['counts']=counts
+    report['previousVersion']='v0.6.4'

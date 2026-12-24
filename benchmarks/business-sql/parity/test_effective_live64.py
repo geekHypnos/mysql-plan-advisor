@@ -71,3 +71,23 @@ class LiveControls(unittest.TestCase):
             with self.assertRaises(ValueError):
                 rewrite_check(dict(key='unionall',lifecycle=status),observed)
         self.assertEqual('select-effects',rewrite_check(dict(key='unionall',lifecycle='LEXICAL'),observed))
+
+    def test_65_frozen_identities_and_current_controls(self):
+        import verify_v064 as live
+        old=live.baseline65()
+        self.assertEqual(183,len(old))
+        rows=list(old.values())
+        for bad in (rows[:-1],rows[:-1]+rows[:1],
+                    [dict(r,status='VERIFIED') for r in rows]):
+            with self.assertRaises(ValueError):
+                live.match65(old,bad)
+        for key in ('I05','I09','countstar'):
+            changed=[dict(r,control=dict(mode='display',versions=[])) if r['key']==key else r for r in rows]
+            with self.assertRaises(ValueError):
+                live.match65(old,changed)
+
+    def test_65_missing_or_mixed_count_probes_never_pass(self):
+        import verify_v064 as live
+        for invalid in ({}, {'8.0.20':{}}, {k:{'old':'CANDIDATE_GENERATED'} for k in ('8.0.20','8.0.44','8.4.4')}):
+            with self.assertRaises(ValueError):
+                live.count_probes(invalid)

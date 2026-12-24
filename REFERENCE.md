@@ -1394,3 +1394,15 @@ INSERT INTO stock (`sku`, `qty`) SELECT `s`.`sku`, `s`.`qty` FROM staging s;
 ### v0.6.4
 
 已绑定列的 BETWEEN / NOT BETWEEN 复用隐式比较诊断，不自动更改引号。传统计划的 filtered 先按十进制比较，JSON 和传统计划均检查百分比范围；估计比例不代表真实检查行数。未增加生产开关。见[限定范围与三版真库复核](benchmarks/business-sql/acceptance/2026-12-23-soar-effective-v064/README.md)。
+
+### v0.6.5：带过滤条件的 COUNT 预览
+
+显式 workload analyze 使用 `--soar-rewrite countstar`；SDK 使用 `MysqlAdvisor.rewriteCountStar(connection, sql)`。在原有非空证明之外，单表 WHERE 顶层合取中，普通有符号 INT 列与 0..2147483647 的十进制整数字面量直接比较（=、<、>、<=、>=，允许交换操作数），可为该列提供非空证明。按查询块和聚合参数独立判断。命中时保留投影标签，并以 `non_null_int_filter` 定位谓词。
+
+```sql
+SELECT COUNT(k) AS n, COUNT(z) AS nz FROM cnt65 WHERE k >= 1;
+-- 预览
+SELECT COUNT(*) AS n, COUNT(z) AS nz FROM cnt65 WHERE k >= 1;
+```
+
+不从 OR、ON、HAVING、其他查询块或不同列借用证明。这里的非空性只针对过滤后留下的行，不是表结构变化。只返回预览，不自动执行，不声称更快。

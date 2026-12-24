@@ -54,4 +54,8 @@ class MutationIndexHintsTest {
     void refusesUnsupportedOrIncompleteWriteEnvelopes(String sql){
         assertThrows(IllegalArgumentException.class,()->sdk.inspectMutationIndexHints(sql));
     }
+    @Test void noPhysicalKeyFromWriteValues(){
+        assertTrue(keys("UPDATE t SET a=b,b=1").isEmpty());
+        assertEquals(List.of("u.b"),keys("REPLACE INTO t(a) SELECT x.a FROM u x WHERE x.b=3"));
+    }
 }
