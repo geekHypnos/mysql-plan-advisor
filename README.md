@@ -1,8 +1,8 @@
 # MySQL Plan Advisor
 
-**简体中文** · [English](README.en.md) · [v0.6.3](https://github.com/geekHypnos/mysql-plan-advisor/releases/tag/v0.6.3) · [CLI & SDK](REFERENCE.md)
+**简体中文** · [English](README.en.md) · [v0.6.4](https://github.com/geekHypnos/mysql-plan-advisor/releases/tag/v0.6.4) · [CLI & SDK](REFERENCE.md)
 
-[v0.6.4 开发记录](benchmarks/business-sql/acceptance/2026-12-23-soar-effective-v064/README.md)：范围比较诊断与计划阈值修复。三版真库对照见报告，SOAR 限定场景已验证 175/183，8 项部分覆盖，当前发布版仍是 v0.6.3。
+[v0.6.4 验收报告](benchmarks/business-sql/acceptance/2026-12-23-soar-effective-v064/README.md)：范围比较诊断与计划阈值修复。三版真库对照见报告，SOAR 限定场景已验证 175/183，8 项部分覆盖。
 
 用 Java CLI 或 SDK 找出最值得优化的 MySQL 查询。按累计耗时排序，结合 SQL 语法树和执行计划定位问题。对支持的查询，程序可以生成改写 SQL，在隔离库比较结果、检查行数和耗时，并解释为什么推荐或跳过某个方案。
 
@@ -141,7 +141,7 @@ String plan = sdk.explain(connection, sql);
 
 ## 验证范围与参考资料
 
-v0.6.3 在 MySQL 8.0.20、8.0.44 和 8.4.4 上完成验收。合成实验不代表生产收益。GitHub Release 提供源码，不附带 JAR。
+v0.6.4 在 MySQL 8.0.20、8.0.44 和 8.4.4 上完成验收。合成实验不代表生产收益。GitHub Release 提供源码，不附带 JAR。
 
 - [完整 CLI 与 SDK 参考手册（中英文混排）](REFERENCE.md)
 - [三版本验收报告](benchmarks/business-sql/acceptance/2026-12-15-index-v06/README.md) · [JSON](benchmarks/business-sql/acceptance/2026-12-15-index-v06/index-v06-summary.json)

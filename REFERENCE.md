@@ -1391,6 +1391,6 @@ INSERT INTO stock (`sku`, `qty`) SELECT `s`.`sku`, `s`.`qty` FROM staging s;
 
 沿用单次签发和服务器计量限制。无损表示受原 SELECT 解析器限制，超出有符号 long 表示能力的值不强制改写，即使列为 BIGINT UNSIGNED。公开报告不包含 SQL；请按既有私有报告选项查看完整候选。
 
-### v0.6.4 候选版（未发布）
+### v0.6.4
 
 已绑定列的 BETWEEN / NOT BETWEEN 复用隐式比较诊断，不自动更改引号。传统计划的 filtered 先按十进制比较，JSON 和传统计划均检查百分比范围；估计比例不代表真实检查行数。未增加生产开关。见[限定范围与三版真库复核](benchmarks/business-sql/acceptance/2026-12-23-soar-effective-v064/README.md)。
