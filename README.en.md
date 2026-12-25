@@ -1,6 +1,8 @@
 # MySQL Plan Advisor
 
-[简体中文](README.md) · **English** · [v0.7.0](https://github.com/geekHypnos/mysql-plan-advisor/releases/tag/v0.7.0) · [CLI & SDK](REFERENCE.md)
+[简体中文](README.md) · **English** · [v0.7.1](https://github.com/geekHypnos/mysql-plan-advisor/releases/tag/v0.7.1) · [CLI & SDK](REFERENCE.md)
+
+[v0.7.1 validation report](benchmarks/business-sql/acceptance/2026-12-25-business-coverage-v071/README.md): checked grouped-count previews and metadata-only sales report analysis. On 33 distinct replay templates, fixed-policy index advice increased from 13 to 26 templates, not 26 verified speedups. No new automatic rewrite recommendation.
 
 [v0.7.0: annual order counts](benchmarks/business-sql/acceptance/2026-12-25-business-gain-v070/orders.md) · Opt in with `--auto-shape yearCount` on an isolated read-only replica. In the public replay only the indexed fixture benefited.
 

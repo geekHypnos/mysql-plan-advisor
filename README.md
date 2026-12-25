@@ -1,6 +1,8 @@
 # MySQL Plan Advisor
 
-**简体中文** · [English](README.en.md) · [v0.7.0](https://github.com/geekHypnos/mysql-plan-advisor/releases/tag/v0.7.0) · [CLI & SDK](REFERENCE.md)
+**简体中文** · [English](README.en.md) · [v0.7.1](https://github.com/geekHypnos/mysql-plan-advisor/releases/tag/v0.7.1) · [CLI & SDK](REFERENCE.md)
+
+[v0.7.1 验收报告](benchmarks/business-sql/acceptance/2026-12-25-business-coverage-v071/README.md)：分组计数受检预览及销售报表索引审核。在 33 条去重回放模板上，固定策略可给出索引建议的模板从 13 条增至 26 条；没有新增自动改写推荐。
 
 [v0.7.0：年度订单计数](benchmarks/business-sql/acceptance/2026-12-25-business-gain-v070/orders.md) · 显式 `--auto-shape yearCount`，仅限隔离只读回放。日期索引场景获益，无日期索引时未推荐。
 

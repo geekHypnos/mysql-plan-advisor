@@ -13,6 +13,24 @@
 
 [v0.3.0 三版本验收](benchmarks/business-sql/acceptance/2026-12-13-operations/README.md) · 新增 slowlog 原始日志聚合、audit 离线门禁、watch 本地趋势巡检和 serve 回环报告服务。verify 在原有 8.0 版本范围之外仅增加官方 MySQL Community 8.4.4，不代表所有 8.4 补丁均已验证。
 
+## 分组计数及报表键 / Grouped counts and report keys (v0.7.1)
+
+以下两个入口分开用，均要求受信任的来源库、完整样本哈希和隔离只读连接。密码从标准输入读取；私有报告路径须未被占用。
+
+~~~sh
+java -jar "$JAR" workload --mode analyze --digest digest.json --target-profile profile.json \
+  --isolated-readonly --password-stdin --soar-rewrite countstar --format json \
+  --include-sql --private-report private-count.json
+java -jar "$JAR" workload --mode analyze --digest digest.json --target-profile profile.json \
+  --isolated-readonly --password-stdin --soar-rule-policy --soar-index-advice --format json
+~~~
+
+- countstar 增加两个受限预览：单表 HOUR 分组与带显式别名的 COUNT(列)，以及按单列分组、HAVING COUNT(列)>整数。后者最多两条普通内连接边。只替换唯一可绑定且已证明非空的计数列；拒绝 DISTINCT、外连接补空、临时表和不确定归属。保留标签，不把聚合移入 WHERE。PENDING_VALIDATION 不代表已实测。
+- 目录审核支持部分 SUM/AVG(列乘列)、ROUND、销售额占比、聚合排序及 HAVING 计数的报表。读取表结构不授权执行原始报表，也不对新增目录形态做抽样。固定策略对外层数值列大于独立单表 AVG(数值列) 的过滤可建议范围键。索引只是候选，不会自动应用。已有普通分析路径仍按原策略处理。
+- 基准专用 A=benchmarks/business-sql/auto-optimize。将 A/ScreenShapes.java 用 javac -proc:none -cp "$JAR" -d "$OUT" 单独编译，用 java -cp "$OUT:$JAR" advisor.core.ScreenShapes 私有输入文件 运行。输入为匿名编号（例如 K01）到完整 SQL 的 JSON 对象，只打印可能的语法入口，不连接数据库，不表示已获授权。离线 business_gain 多实值审核需要 edits 上独立核定的 blockId 与 targetOrdinal（同一模板内稳定的目标 token 序号）；无证据不作模板级推荐。跨版本只有两端私有赢家文本摘要 sqlSha256 相同才可按同一赢家计零增量，否则 needsThreeWay 单列，不直接比较跨批毫秒。
+
+[验收明细 / Evidence](benchmarks/business-sql/acceptance/2026-12-25-business-coverage-v071/README.md)
+
 ## 年度订单计数 / Annual count (yearCount)
 
 仅限显式单库自动比较，会真实执行原文与程序生成的候选。示例：将 `select count(order_id) from orders where year(order_purchase_timestamp) = 2017` 保存为 query.sql。隔离只读副本，密码从标准输入读取，完整 SQL 只写新建私有文件。

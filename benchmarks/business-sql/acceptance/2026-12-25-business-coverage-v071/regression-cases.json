@@ -1,0 +1,130 @@
+{
+  "8.0.20": {
+    "K09": {
+      "candidateSha256": "d7adb6fcbe8460d473835d484c7dc6095000f99d6b26f640e7e6407a8fb5c38e",
+      "span": {
+        "start": 189,
+        "end": 197
+      },
+      "stage": "REWRITE_METADATA_ONLY",
+      "resultRows": 10,
+      "matchingValueMultiset": true
+    },
+    "P08": {
+      "candidateSha256": "24d2e5c98d48abed0c554130a2c95fd279ac4bb80dd6448dcb72c825a8ae36bf",
+      "span": {
+        "start": 44,
+        "end": 52
+      },
+      "stage": "REWRITE_METADATA_ONLY",
+      "resultRows": 15,
+      "matchingValueMultiset": true
+    }
+  },
+  "8.0.44": {
+    "K09": {
+      "candidateSha256": "d7adb6fcbe8460d473835d484c7dc6095000f99d6b26f640e7e6407a8fb5c38e",
+      "span": {
+        "start": 189,
+        "end": 197
+      },
+      "stage": "REWRITE_METADATA_ONLY",
+      "resultRows": 10,
+      "matchingValueMultiset": true
+    },
+    "P08": {
+      "candidateSha256": "24d2e5c98d48abed0c554130a2c95fd279ac4bb80dd6448dcb72c825a8ae36bf",
+      "span": {
+        "start": 44,
+        "end": 52
+      },
+      "stage": "REWRITE_METADATA_ONLY",
+      "resultRows": 15,
+      "matchingValueMultiset": true
+    }
+  },
+  "8.4.4": {
+    "K09": {
+      "candidateSha256": "d7adb6fcbe8460d473835d484c7dc6095000f99d6b26f640e7e6407a8fb5c38e",
+      "span": {
+        "start": 189,
+        "end": 197
+      },
+      "stage": "REWRITE_METADATA_ONLY",
+      "resultRows": 10,
+      "matchingValueMultiset": true
+    },
+    "P08": {
+      "candidateSha256": "24d2e5c98d48abed0c554130a2c95fd279ac4bb80dd6448dcb72c825a8ae36bf",
+      "span": {
+        "start": 44,
+        "end": 52
+      },
+      "stage": "REWRITE_METADATA_ONLY",
+      "resultRows": 15,
+      "matchingValueMultiset": true
+    }
+  },
+  "olist": {
+    "raw": {
+      "compare": "SHAPE_PROOF_MISSING",
+      "workload": "SHAPE_PROOF_MISSING"
+    },
+    "plain": {
+      "compare": {
+        "status": "NO_GAIN",
+        "measurements": [
+          [
+            99441.0,
+            13.0663615
+          ],
+          [
+            99441.0,
+            14.8050275
+          ]
+        ]
+      },
+      "workload": {
+        "status": "NO_GAIN",
+        "measurements": [
+          [
+            99441.0,
+            14.607691500000001
+          ],
+          [
+            99441.0,
+            16.082259999999998
+          ]
+        ]
+      }
+    },
+    "indexed": {
+      "compare": {
+        "status": "RECOMMENDED",
+        "measurements": [
+          [
+            99441.0,
+            9.995463999999998
+          ],
+          [
+            45101.0,
+            6.27059
+          ]
+        ]
+      },
+      "workload": {
+        "status": "RECOMMENDED",
+        "measurements": [
+          [
+            99441.0,
+            10.736630000000002
+          ],
+          [
+            45101.0,
+            6.876013
+          ]
+        ]
+      }
+    }
+  }
+}

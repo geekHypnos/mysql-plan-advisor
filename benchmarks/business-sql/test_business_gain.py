@@ -9,6 +9,7 @@ from test_automatic_v062 import sample
 
 def result(ms=8, rule='OR_EQ_TO_IN'):
     o = sample()
+    o['candidates'][0]['edits'][0].update(blockId=0, targetOrdinal=1)
     trial = o['candidates'][0]
     trial['edits'][0]['rule'] = rule
     trial['serverMsMedian'] = ms
@@ -87,3 +88,45 @@ class BusinessGain(unittest.TestCase):
         self.assertEqual([['b','s']], data['excluded'])
         self.assertEqual(['18','17'], data['pairedMs'])
         self.assertEqual(5.555556, data['pairedGainPct'])
+
+    def test_strategy_requires_stable_target_across_parameters(self):
+        a,b = result(), result()
+        def compare():
+            return summarize([('t',1,{'short':a,'long':b})])['R']
+        edit = b['optimization']['candidates'][0]['edits'][0]
+        edit['blockId'] = 2
+        self.assertEqual(0, compare())
+        edit.update(blockId=0, targetOrdinal=4)
+        self.assertEqual(0, compare())
+        edit.pop('targetOrdinal')
+        self.assertEqual(0, compare())
+        edit.update(targetOrdinal=1, span={'start':88,'end':99})
+        self.assertEqual(1, compare())
+
+    def test_no_cross_batch_timing_and_first_win_from_valid(self):
+        from business_gain import paired
+        # Both previous timings are 10ms baselines; only the new pair may price the gain.
+        old = result(12)
+        opt = old['optimization']
+        for s in [opt['baseline'],*opt['candidates']]:
+            s['serverMsMedian'] *= 5
+            for r in s['rounds']:
+                r['serverMs'] *= 5
+        data = paired([('valid',1,{'s':(old,result(7))}),
+                       ('new',1,{'s':({},result())})])
+        self.assertEqual(['valid'],data['firstWinFromV'])
+        self.assertEqual(['new'],data['firstWinNewV'])
+        self.assertEqual(['10','7'],data['pairedMs'])
+        self.assertEqual('2',data['newOnlySavedMs'])
+
+    def test_changes_require_direct_comparison(self):
+        from business_gain import paired
+        a,b = result(), result(7)
+        def stats():
+            return paired([('a',1,{'s':(a,b)})])
+        self.assertIsNone(stats()['pairedMs'])
+        for item in (a,b):
+            item['optimization']['candidates'][0]['sqlSha256']='a'*64
+        self.assertEqual(0,stats()['pairedGainPct'])
+        b['optimization']['candidates'][0]['sqlSha256']='b'*64
+        self.assertEqual([['a','s']],stats()['needsThreeWay'])

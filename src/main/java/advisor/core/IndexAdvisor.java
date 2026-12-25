@@ -5,6 +5,8 @@ import advisor.internal.IndexEvidence;
 import net.sf.jsqlparser.expression.*;
 import net.sf.jsqlparser.expression.operators.relational.*;
 import net.sf.jsqlparser.schema.Column;
+import net.sf.jsqlparser.statement.select.ParenthesedSelect;
+import net.sf.jsqlparser.statement.select.PlainSelect;
 
 /** Candidate construction uses bound column identities, never column-name inference. */
 final class IndexAdvisor {
@@ -120,6 +122,21 @@ final class IndexAdvisor {
     private boolean predicate(QueryFacts.Predicate p,boolean fixedPolicy){
         int edge=p.joinId();
         var e=p.expression();var lookup=p.lookupSide();boolean usable=false;
+        // Fixed-policy range advice for a scalar average. Do not promote a
+        // correlated input or the inner aggregate column to a lookup key.
+        if(fixedPolicy && p.origin()==QueryFacts.Origin.WHERE && e instanceof GreaterThan gt &&
+                gt.getLeftExpression() instanceof Column c && gt.getRightExpression() instanceof ParenthesedSelect sub &&
+                sub.getSelect() instanceof PlainSelect q && q.getFromItem() instanceof net.sf.jsqlparser.schema.Table &&
+                SelectGuard.list(q.getJoins()).isEmpty() && q.getWhere()==null && q.getGroupBy()==null &&
+                q.getHaving()==null && q.getLimit()==null && q.getOrderByElements()==null &&
+                q.getSelectItems().size()==1 && q.getSelectItem(0).getExpression() instanceof Function f &&
+                "AVG".equalsIgnoreCase(f.getName()) && f.getParameters()!=null && f.getParameters().size()==1 &&
+                f.getParameters().getFirst() instanceof Column arg){
+            var outer=bound.get(c);var inner=bound.get(arg);
+            if(outer!=null && inner!=null && outer.owner.block()==p.block() && inner.owner.block()!=p.block() &&
+                    arg.getTable()==null && NUMERIC.contains(outer.type) && NUMERIC.contains(inner.type))
+                return add(outer,Role.RANGE,0);
+        }
         var pair=IndexPredicate.membership(p);
         if(pair!=null && !fixedPolicy){
             var outer=bound.get(pair.outer());var inner=bound.get(pair.inner());

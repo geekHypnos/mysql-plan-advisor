@@ -4,6 +4,10 @@
 
 基线：[双版本验收](../benchmarks/business-sql/acceptance/2026-12-12-ddl-locations/README.md) · [逐项对照](../benchmarks/business-sql/acceptance/2026-12-12-ddl-locations/evidence-index.json)。下表保留原始差距，最新状态以本页进度表为准。P0 为自动优化主线，P1 为独立数据与发布能力，P2 为按需平台化。编号稳定，后续每项用“状态、提交、通过的测试、报告、剩余限制”更新，未验收不划掉。
 
+## v0.7.1 业务 SQL 与 SOAR 同样本对照（完成受限预览和索引改进，自动推荐未净增）
+
+[设计](superpowers/specs/2026-12-25-business-coverage-v071.md) · [实施计划 T59–T64](superpowers/plans/2026-12-25-business-coverage-v071.md)。[对照报告](../benchmarks/business-sql/acceptance/2026-12-25-business-coverage-v071/README.md)。两个分组计数预览缺口与 30 个固定建议键已补齐。剩余：无授权真实权重及对应快照、缺独立盲测、未出现通过收益门槛的新自动改写；窗口查询方言差异及未逐项核实的语义不得宣称完全等价。
+
 ## v0.7.0 业务 SQL 自动优化收益（[离线证据](../benchmarks/business-sql/acceptance/2026-12-25-business-gain-v070/README.md)；[订单复现](../benchmarks/business-sql/acceptance/2026-12-25-business-gain-v070/orders.md)）
 
 [设计](superpowers/specs/2026-12-25-business-gain-v070.md) · [计划 T54–T58](superpowers/plans/2026-12-25-business-gain-v070.md)。先固定业务样本和旧版对照，再选一项能带来实测推荐净增的改进。已新增受限 yearCount，普通列 rows 的 YEAR 仍是条件候选，不把预览、合成收益或 SOAR 合同达标当作业务成功。下列历史计划状态以各版验收为准。

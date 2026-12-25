@@ -129,8 +129,9 @@ public final class MysqlAdvisor {
      * Only an independent source-session attestation may enable a literal view. */
     public PreparedIndexRead prepareWorkloadQueryIndexes(String sql,AnalyzeOptions options,String exactDatabase,boolean sourceDoubleQuoteLiterals){
         String view=sourceDoubleQuoteLiterals?SelectGuard.indexLiteralView(sql):sql;
-        var branches=SelectGuard.parseForIndexHints(view,true);
-        boolean onlyCatalog=requireLocalReadTables(branches,exactDatabase) || !view.equals(sql);
+        var read=SelectGuard.catalogRead(view);
+        var branches=read.branches();
+        boolean onlyCatalog=requireLocalReadTables(branches,exactDatabase) || !view.equals(sql) || read.metadataOnly();
         return new PreparedIndexRead(){
             public AnalysisReport inspect(Connection c){return boundIndexReview(c,branches,options);}
             public AnalysisReport inspectForWorkload(Connection c)throws SQLException{

@@ -4,6 +4,8 @@ import java.util.*;
 import java.util.regex.*;
 import static java.util.stream.Collectors.joining;
 import net.sf.jsqlparser.expression.*;
+import net.sf.jsqlparser.expression.operators.arithmetic.Division;
+import net.sf.jsqlparser.expression.operators.arithmetic.Multiplication;
 import net.sf.jsqlparser.expression.operators.conditional.*;
 import net.sf.jsqlparser.expression.operators.relational.*;
 import net.sf.jsqlparser.parser.CCJSqlParserUtil;
@@ -42,6 +44,20 @@ final class SelectGuard {
     static List<ParsedQuery> parseForIndexHints(String sql,boolean requireBound){
         if(sql==null)throw unsupported();
         if(!(OfflineInput.single(sql) instanceof Select select))throw unsupported();
+        return indexBranches(sql,select,requireBound);
+    }
+    record CatalogRead(List<ParsedQuery> branches,boolean metadataOnly){}
+    static CatalogRead catalogRead(String sql){
+        if(!(OfflineInput.single(sql) instanceof Select source))throw unsupported();
+        try{return new CatalogRead(indexBranches(sql,source,true),false);}
+        catch(UnboundParameterException|MysqlAdvisor.DoubleQuoteModeRequired bad){throw bad;}
+        catch(IllegalArgumentException bad){
+            if(!(source instanceof PlainSelect p))throw bad;
+            requireIndexText(sql,select(p,Mode.INDEX_HINTS,true),true);
+            return new CatalogRead(List.of(new ParsedQuery(sql,p)),true);
+        }
+    }
+    private static List<ParsedQuery> indexBranches(String sql,Select select,boolean requireBound){
         var branches=new ArrayList<PlainSelect>();
         var shape=readShape(select,Mode.INDEX_HINTS,branches);
         requireIndexText(sql,shape.text(),requireBound);
@@ -127,11 +143,46 @@ final class SelectGuard {
     private static String alias(Alias a){return a==null?"":(a.isUseAs()?" AS ":" ")+id(a.getName());}
     static <T> List<T> list(List<T> v){return v==null?List.of():v;}
     private static String select(PlainSelect p){return select(p,Mode.STANDARD);}
-    private static String select(PlainSelect p,Mode requested){
+    private static String select(PlainSelect p,Mode requested){return select(p,requested,false);}
+    // Render only known arithmetic in an aggregate projection; never an index predicate.
+    private static String reportAggregate(Function f){
+        var args=f.getParameters();
+        if(args==null || args.size()!=1 || !("SUM".equalsIgnoreCase(f.getName()) ||
+                "AVG".equalsIgnoreCase(f.getName())))throw unsupported();
+        var arg=args.getFirst();
+        if(arg instanceof Column c)return f.getName()+"("+expr(c)+")";
+        if(arg instanceof Multiplication m &&
+                m.getLeftExpression() instanceof Column a && m.getRightExpression() instanceof Column b)
+            return f.getName()+"("+expr(a)+"*"+expr(b)+")";
+        throw unsupported();
+    }
+    private static String reportValue(Expression e){
+        if(e instanceof Function f)return reportAggregate(f);
+        // Only the outer ratio may contain a scalar SELECT, and its total must
+        // itself be a direct rounded aggregate, not another ratio.
+        if(e instanceof Multiplication m && m.getRightExpression() instanceof LongValue n &&
+                "100".equals(n.getStringValue()) && m.getLeftExpression() instanceof Division d &&
+                d.getLeftExpression() instanceof Function numerator &&
+                d.getRightExpression() instanceof ParenthesedSelect sub && sub.getSelect() instanceof PlainSelect p &&
+                p.getSelectItems().size()==1 && p.getSelectItem(0).getExpression() instanceof Function total &&
+                "ROUND".equalsIgnoreCase(total.getName()) && total.getParameters()!=null &&
+                total.getParameters().size()==2 && total.getParameters().getFirst() instanceof Function)
+            return reportAggregate(numerator)+"/("+select(p,Mode.INDEX_HINTS,true)+")*100";
+        throw unsupported();
+    }
+    private static String select(PlainSelect p,Mode requested,boolean report){
         var mode=requested==Mode.PARENS?Mode.PREDICATE_REWRITE:requested;
         boolean distinct=(requested==Mode.PARENS || mode==Mode.STAR || mode==Mode.NAMED_PROJECTION) && p.getDistinct()!=null;
         String s=(distinct?"SELECT DISTINCT ":"SELECT ")+p.getSelectItems().stream().map(i->{
             var e=i.getExpression();
+            if(report && e instanceof Function f && f.getParameters()!=null){
+                var args=f.getParameters();
+                if("ROUND".equalsIgnoreCase(f.getName()) && args.size()==2 &&
+                        args.get(1) instanceof LongValue scale && scale.getStringValue().matches("[0-9]{1,2}"))
+                    return "ROUND("+reportValue(args.getFirst())+","+scale.getStringValue()+")"+alias(i.getAlias());
+                if(args.size()==1 && args.getFirst() instanceof Multiplication)
+                    return reportAggregate(f)+alias(i.getAlias());
+            }
             // Final token comparison excludes DISTINCT, other arguments and modifiers.
             if(mode==Mode.AUTO_SOURCE && e instanceof Function fn && "COUNT".equalsIgnoreCase(fn.getName())){
                 if(fn.getParameters()!=null && fn.getParameters().size()==1 && fn.getParameters().getFirst() instanceof Column c)
@@ -223,15 +274,23 @@ final class SelectGuard {
             }
             s+=" GROUP BY "+String.join(",",names);
         }
-        if((mode==Mode.GROUP_PUSH || mode==Mode.AUTO_SOURCE || mode==Mode.INDEX_HINTS) && p.getHaving()!=null)s+=" HAVING "+expr(p.getHaving(),mode);
+        if(report && p.getGroupBy()!=null && p.getHaving() instanceof GreaterThan gt &&
+                gt.getLeftExpression() instanceof Function f && "COUNT".equalsIgnoreCase(f.getName()) &&
+                f.getParameters()!=null && f.getParameters().size()==1 && f.getParameters().getFirst() instanceof Column col &&
+                gt.getRightExpression() instanceof LongValue n && n.getStringValue().matches("[0-9]{1,9}"))
+            s+=" HAVING COUNT("+expr(col)+")>"+n.getStringValue();
+        else if((mode==Mode.GROUP_PUSH || mode==Mode.AUTO_SOURCE || mode==Mode.INDEX_HINTS) && p.getHaving()!=null)s+=" HAVING "+expr(p.getHaving(),mode);
         if(requested==Mode.PARENS && p.getHaving()!=null)s+=" HAVING "+expr(p.getHaving(),Mode.PARENS);
-        return s+tail(p,mode);
+        return s+tail(p,mode,report);
     }
-    private static String tail(Select p,Mode mode){
+    private static String tail(Select p,Mode mode){return tail(p,mode,false);}
+    private static String tail(Select p,Mode mode,boolean report){
         String s="";
         if(p.getOrderByElements()!=null)s+=" ORDER BY "+p.getOrderByElements().stream().map(o->{
             if(mode==Mode.PREDICATE_REWRITE && o.getExpression() instanceof NullValue && !o.isAscDescPresent())return "NULL";
-            return expr(o.getExpression(),mode==Mode.INDEX_HINTS?mode:Mode.STANDARD)+(o.isAscDescPresent()?(o.isAsc()?" ASC":" DESC"):"");
+            String key=report && o.getExpression() instanceof Function f && "SUM".equalsIgnoreCase(f.getName())
+                    ?reportAggregate(f):expr(o.getExpression(),mode==Mode.INDEX_HINTS?mode:Mode.STANDARD);
+            return key+(o.isAscDescPresent()?(o.isAsc()?" ASC":" DESC"):"");
         }).collect(joining(","));
         if(p.getLimit()!=null){
             var l=p.getLimit();

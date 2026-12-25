@@ -154,4 +154,11 @@ class RecursiveIndexPolicyTest {
         assertEquals(List.of("t:a","t:b","u:a","v:b"),keys(q,false));
         assertEquals(List.of("t:a,b","u:a,b"),keys("select t.id from t join u on t.a=u.a and t.b=u.b",false));
     }
+    @Test void scalarAverageUsesOnlyBoundOuterRange(){
+        String q="SELECT id FROM t WHERE a>(SELECT AVG(b) FROM u)";
+        assertEquals(List.of("t:a"),keys(q,true));
+        assertTrue(keys(q,false).isEmpty());
+        assertTrue(keys(q.replace("AVG(b)","AVG(t.b)"),true).isEmpty());
+        assertTrue(keys(q.replace("AVG(b)","AVG(missing)"),true).isEmpty());
+    }
 }

@@ -163,4 +163,32 @@ class CountStarTest {
         assertEquals(List.of("x.id","x.id IS NOT NULL"),result.evidence().stream().map(Evidence::value).toList());
         assertEquals(List.of("SHOW CREATE TABLE `t`","SELECT `id` FROM `t` LIMIT 0"),fixture.calls);
     }
+    private static final String HOURLY="SELECT HOUR(tm) AS h, COUNT(id) AS n FROM t GROUP BY HOUR(tm)";
+    private static final String HAVING="SELECT name FROM t JOIN u ON t.k=u.k GROUP BY name HAVING COUNT(id)>1";
+    @Test void groupedCountPreservesLabelAndFilter()throws SQLException{
+        fixture.nullability=ResultSetMetaData.columnNoNulls;
+        fixture.definitions=Map.of("SHOW CREATE TABLE `t`","CREATE TABLE t(id INT NOT NULL,k INT,tm TIME)",
+                "SHOW CREATE TABLE `u`","CREATE TABLE u(k INT,name VARCHAR(8))");
+        for(var q:List.of(HOURLY,HAVING)){
+            var c=sdk.rewriteCountStar(fixture.connection("id"),q);
+            assertEquals(q.replace("COUNT(id)","COUNT(*)"),c.candidateSql());
+        }
+        assertTrue(fixture.calls.stream().noneMatch(s->s.contains("GROUP BY")));
+    }
+    @Test void groupedCountNeedsUniqueNonNullOwner(){
+        fixture.ddl="CREATE TABLE t(id INT,k INT,tm TIME)";
+        assertThrows(IllegalArgumentException.class,()->sdk.rewriteCountStar(fixture.connection("id"),HOURLY));
+        fixture.nullability=ResultSetMetaData.columnNoNulls;
+        assertThrows(IllegalArgumentException.class,()->sdk.rewriteCountStar(fixture.connection("id"),HAVING));
+        fixture.temporary=true;
+        assertThrows(IllegalArgumentException.class,()->sdk.rewriteCountStar(fixture.connection("id"),HOURLY));
+    }
+    @Test void unsafeGroupedShapesStopBeforeJdbc(){
+        for(var q:List.of(HOURLY+" LIMIT 1",HOURLY.replace("tm) AS","k) AS"),HOURLY.replace("COUNT(","COUNT(DISTINCT "),
+                HAVING.replace(" JOIN "," LEFT JOIN "),HAVING.replace(">1",">?"),HAVING+" OR 1=1",
+                HAVING.replace("COUNT(","COUNT ("),HAVING.replace("JOIN u","JOIN db.u"))){
+            assertThrows(IllegalArgumentException.class,()->sdk.rewriteCountStar(fixture.connection("id"),q),q);
+        }
+        assertTrue(fixture.calls.isEmpty());
+    }
 }

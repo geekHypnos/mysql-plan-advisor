@@ -1,0 +1,100 @@
+{
+  "environment": "QUALIFIED",
+  "jarSha256": {
+    "baseline": "16b593da3bea664a04ecdde60407af17a2aadff1b6bf321487553066dcb8a639",
+    "candidate": "955b3d5373334e09df3a2afba9e17aa893dc3f15255354ec086c7febcd226abf"
+  },
+  "corpusSha256": "6c9916ca42b45155791532f33ffc1e047af50a2990226e0dd13dc4ca0cca01d6",
+  "idlePct": {
+    "before": [
+      84.73,
+      85.55,
+      88.72
+    ],
+    "after": [
+      88.97,
+      89.67,
+      88.86
+    ]
+  },
+  "templateCounts": {
+    "baseline": {
+      "diagnosed": 63,
+      "codes": 62,
+      "rules": 24,
+      "measured": 22
+    },
+    "candidate": {
+      "diagnosed": 63,
+      "codes": 62,
+      "rules": 24,
+      "measured": 22
+    }
+  },
+  "regressions": {},
+  "passed": true,
+  "performance": [
+    {
+      "changePct": {
+        "astP50Ns": -0.653,
+        "astP95Ns": -3.022,
+        "batchNs": 0.029,
+        "reviewP50Ns": 0.051,
+        "reviewP95Ns": 0.018,
+        "peakRssBytes": 0.244
+      },
+      "medians": {
+        "baseline": {
+          "astP50Ns": 134000,
+          "astP95Ns": 190250,
+          "batchNs": 10321289,
+          "reviewP50Ns": 165750,
+          "reviewP95Ns": 228542,
+          "peakRssBytes": 100679680
+        },
+        "candidate": {
+          "astP50Ns": 133125,
+          "astP95Ns": 184500,
+          "batchNs": 10324289,
+          "reviewP50Ns": 165834,
+          "reviewP95Ns": 228583,
+          "peakRssBytes": 100925440
+        }
+      },
+      "exceeded": []
+    }
+  ],
+  "unit": {
+    "suites": 186,
+    "tests": 2117,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "firstIT": {
+    "suites": 21,
+    "tests": 45,
+    "failures": 2,
+    "errors": 0,
+    "skipped": 0
+  },
+  "latestBySuite": {
+    "suites": 21,
+    "tests": 45,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "oracle": "c12ae96ca63adac5eda38ca07b6d0fdf33a8552b",
+  "failedInitial": [
+    "8.0.20/semi9:INCOMPLETE_COUNTERS",
+    "8.0.44/go738:INCOMPLETE_COUNTERS"
+  ],
+  "rerun": "AutomaticShapesIT:3/3",
+  "clockProbe": {
+    "samplesPerCondition": 400,
+    "invalidBefore": 1,
+    "invalidDuringPause": 0,
+    "cause": "UNCONFIRMED"
+  }
+}

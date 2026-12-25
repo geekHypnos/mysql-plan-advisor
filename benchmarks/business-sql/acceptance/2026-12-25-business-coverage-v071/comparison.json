@@ -1,0 +1,4196 @@
+{
+  "baseline": "b894b9534a2437dc82426d29c8663d18c9d70f0bdbbc81794b1de9c66c8c332a",
+  "candidate": "955b3d5373334e09df3a2afba9e17aa893dc3f15255354ec086c7febcd226abf",
+  "groups": {
+    "K": {
+      "old": {
+        "N": 19,
+        "E": 19,
+        "G": 0,
+        "V": 0,
+        "R": 0,
+        "H_ms": null,
+        "ratesPct": {
+          "R/N": 0.0,
+          "R/E": 0.0,
+          "G/E": 0.0,
+          "V/G": null,
+          "R/V": null
+        },
+        "reachedPct": null,
+        "recommended": [],
+        "verified": [],
+        "beforeMs": null,
+        "adoptedMs": null,
+        "savedMs": null,
+        "replayGainPct": null,
+        "excluded": [
+          [
+            "K01",
+            "source"
+          ],
+          [
+            "K02",
+            "source"
+          ],
+          [
+            "K03",
+            "source"
+          ],
+          [
+            "K04",
+            "source"
+          ],
+          [
+            "K05",
+            "source"
+          ],
+          [
+            "K06",
+            "source"
+          ],
+          [
+            "K07",
+            "source"
+          ],
+          [
+            "K08",
+            "source"
+          ],
+          [
+            "K09",
+            "source"
+          ],
+          [
+            "K10",
+            "source"
+          ],
+          [
+            "K11",
+            "source"
+          ],
+          [
+            "K13",
+            "source"
+          ],
+          [
+            "K15",
+            "source"
+          ],
+          [
+            "K16",
+            "source"
+          ],
+          [
+            "K17",
+            "source"
+          ],
+          [
+            "K18",
+            "source"
+          ],
+          [
+            "K19",
+            "source"
+          ],
+          [
+            "K20",
+            "source"
+          ],
+          [
+            "K21",
+            "source"
+          ]
+        ],
+        "failures": {},
+        "blocked": false
+      },
+      "new": {
+        "N": 19,
+        "E": 19,
+        "G": 0,
+        "V": 0,
+        "R": 0,
+        "H_ms": null,
+        "ratesPct": {
+          "R/N": 0.0,
+          "R/E": 0.0,
+          "G/E": 0.0,
+          "V/G": null,
+          "R/V": null
+        },
+        "reachedPct": null,
+        "recommended": [],
+        "verified": [],
+        "beforeMs": null,
+        "adoptedMs": null,
+        "savedMs": null,
+        "replayGainPct": null,
+        "excluded": [
+          [
+            "K01",
+            "source"
+          ],
+          [
+            "K02",
+            "source"
+          ],
+          [
+            "K03",
+            "source"
+          ],
+          [
+            "K04",
+            "source"
+          ],
+          [
+            "K05",
+            "source"
+          ],
+          [
+            "K06",
+            "source"
+          ],
+          [
+            "K07",
+            "source"
+          ],
+          [
+            "K08",
+            "source"
+          ],
+          [
+            "K09",
+            "source"
+          ],
+          [
+            "K10",
+            "source"
+          ],
+          [
+            "K11",
+            "source"
+          ],
+          [
+            "K13",
+            "source"
+          ],
+          [
+            "K15",
+            "source"
+          ],
+          [
+            "K16",
+            "source"
+          ],
+          [
+            "K17",
+            "source"
+          ],
+          [
+            "K18",
+            "source"
+          ],
+          [
+            "K19",
+            "source"
+          ],
+          [
+            "K20",
+            "source"
+          ],
+          [
+            "K21",
+            "source"
+          ]
+        ],
+        "failures": {},
+        "blocked": false
+      },
+      "added": [],
+      "lost": [],
+      "firstWinFromV": [],
+      "firstWinNewV": [],
+      "newOnlySavedMs": null,
+      "needsThreeWay": [],
+      "net": 0,
+      "excluded": [
+        [
+          "K01",
+          "source"
+        ],
+        [
+          "K02",
+          "source"
+        ],
+        [
+          "K03",
+          "source"
+        ],
+        [
+          "K04",
+          "source"
+        ],
+        [
+          "K05",
+          "source"
+        ],
+        [
+          "K06",
+          "source"
+        ],
+        [
+          "K07",
+          "source"
+        ],
+        [
+          "K08",
+          "source"
+        ],
+        [
+          "K09",
+          "source"
+        ],
+        [
+          "K10",
+          "source"
+        ],
+        [
+          "K11",
+          "source"
+        ],
+        [
+          "K13",
+          "source"
+        ],
+        [
+          "K15",
+          "source"
+        ],
+        [
+          "K16",
+          "source"
+        ],
+        [
+          "K17",
+          "source"
+        ],
+        [
+          "K18",
+          "source"
+        ],
+        [
+          "K19",
+          "source"
+        ],
+        [
+          "K20",
+          "source"
+        ],
+        [
+          "K21",
+          "source"
+        ]
+      ],
+      "pairedMs": null,
+      "pairedGainPct": null
+    },
+    "P": {
+      "old": {
+        "N": 14,
+        "E": 14,
+        "G": 0,
+        "V": 0,
+        "R": 0,
+        "H_ms": null,
+        "ratesPct": {
+          "R/N": 0.0,
+          "R/E": 0.0,
+          "G/E": 0.0,
+          "V/G": null,
+          "R/V": null
+        },
+        "reachedPct": null,
+        "recommended": [],
+        "verified": [],
+        "beforeMs": null,
+        "adoptedMs": null,
+        "savedMs": null,
+        "replayGainPct": null,
+        "excluded": [
+          [
+            "P01",
+            "source"
+          ],
+          [
+            "P02",
+            "source"
+          ],
+          [
+            "P03",
+            "source"
+          ],
+          [
+            "P04",
+            "source"
+          ],
+          [
+            "P05",
+            "source"
+          ],
+          [
+            "P06",
+            "source"
+          ],
+          [
+            "P07",
+            "source"
+          ],
+          [
+            "P08",
+            "source"
+          ],
+          [
+            "P09",
+            "source"
+          ],
+          [
+            "P10",
+            "source"
+          ],
+          [
+            "P11",
+            "source"
+          ],
+          [
+            "P12",
+            "source"
+          ],
+          [
+            "P13",
+            "source"
+          ],
+          [
+            "P14",
+            "source"
+          ]
+        ],
+        "failures": {},
+        "blocked": false
+      },
+      "new": {
+        "N": 14,
+        "E": 14,
+        "G": 0,
+        "V": 0,
+        "R": 0,
+        "H_ms": null,
+        "ratesPct": {
+          "R/N": 0.0,
+          "R/E": 0.0,
+          "G/E": 0.0,
+          "V/G": null,
+          "R/V": null
+        },
+        "reachedPct": null,
+        "recommended": [],
+        "verified": [],
+        "beforeMs": null,
+        "adoptedMs": null,
+        "savedMs": null,
+        "replayGainPct": null,
+        "excluded": [
+          [
+            "P01",
+            "source"
+          ],
+          [
+            "P02",
+            "source"
+          ],
+          [
+            "P03",
+            "source"
+          ],
+          [
+            "P04",
+            "source"
+          ],
+          [
+            "P05",
+            "source"
+          ],
+          [
+            "P06",
+            "source"
+          ],
+          [
+            "P07",
+            "source"
+          ],
+          [
+            "P08",
+            "source"
+          ],
+          [
+            "P09",
+            "source"
+          ],
+          [
+            "P10",
+            "source"
+          ],
+          [
+            "P11",
+            "source"
+          ],
+          [
+            "P12",
+            "source"
+          ],
+          [
+            "P13",
+            "source"
+          ],
+          [
+            "P14",
+            "source"
+          ]
+        ],
+        "failures": {},
+        "blocked": false
+      },
+      "added": [],
+      "lost": [],
+      "firstWinFromV": [],
+      "firstWinNewV": [],
+      "newOnlySavedMs": null,
+      "needsThreeWay": [],
+      "net": 0,
+      "excluded": [
+        [
+          "P01",
+          "source"
+        ],
+        [
+          "P02",
+          "source"
+        ],
+        [
+          "P03",
+          "source"
+        ],
+        [
+          "P04",
+          "source"
+        ],
+        [
+          "P05",
+          "source"
+        ],
+        [
+          "P06",
+          "source"
+        ],
+        [
+          "P07",
+          "source"
+        ],
+        [
+          "P08",
+          "source"
+        ],
+        [
+          "P09",
+          "source"
+        ],
+        [
+          "P10",
+          "source"
+        ],
+        [
+          "P11",
+          "source"
+        ],
+        [
+          "P12",
+          "source"
+        ],
+        [
+          "P13",
+          "source"
+        ],
+        [
+          "P14",
+          "source"
+        ]
+      ],
+      "pairedMs": null,
+      "pairedGainPct": null
+    },
+    "S": {
+      "old": {
+        "N": 14,
+        "E": 0,
+        "G": 0,
+        "V": 0,
+        "R": 0,
+        "H_ms": null,
+        "ratesPct": {
+          "R/N": 0.0,
+          "R/E": null,
+          "G/E": null,
+          "V/G": null,
+          "R/V": null
+        },
+        "reachedPct": null,
+        "recommended": [],
+        "verified": [],
+        "beforeMs": null,
+        "adoptedMs": null,
+        "savedMs": null,
+        "replayGainPct": null,
+        "excluded": [],
+        "failures": {},
+        "blocked": false
+      },
+      "new": {
+        "N": 14,
+        "E": 0,
+        "G": 0,
+        "V": 0,
+        "R": 0,
+        "H_ms": null,
+        "ratesPct": {
+          "R/N": 0.0,
+          "R/E": null,
+          "G/E": null,
+          "V/G": null,
+          "R/V": null
+        },
+        "reachedPct": null,
+        "recommended": [],
+        "verified": [],
+        "beforeMs": null,
+        "adoptedMs": null,
+        "savedMs": null,
+        "replayGainPct": null,
+        "excluded": [],
+        "failures": {},
+        "blocked": false
+      },
+      "added": [],
+      "lost": [],
+      "firstWinFromV": [],
+      "firstWinNewV": [],
+      "newOnlySavedMs": null,
+      "needsThreeWay": [],
+      "net": 0,
+      "excluded": [],
+      "pairedMs": null,
+      "pairedGainPct": null
+    }
+  },
+  "rows": {
+    "K01": {
+      "soar": [
+        "CLA.001",
+        "COL.001"
+      ],
+      "policy": [
+        "COL.001",
+        "CLA.001"
+      ],
+      "missingCodes": [],
+      "included": true,
+      "access": [
+        "ALL"
+      ],
+      "resultRows": 10,
+      "autoStop": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+      "countstar": [
+        "NO_APPLICABLE_REWRITE",
+        "NO_APPLICABLE_REWRITE"
+      ],
+      "soarIndex": [],
+      "old": [],
+      "oldStage": "ANALYZE_ONLY",
+      "oldUnmatched": [],
+      "new": [],
+      "newStage": "ANALYZE_ONLY",
+      "newUnmatched": [],
+      "native": [],
+      "diagnosticLocations": {
+        "CLA.001": [
+          0,
+          [
+            [
+              0,
+              23
+            ]
+          ]
+        ],
+        "COL.001": [
+          0,
+          [
+            [
+              7,
+              8
+            ]
+          ]
+        ]
+      },
+      "locationParity": "UNKNOWN",
+      "indexParity": "NOT_APPLICABLE",
+      "indexSources": {}
+    },
+    "K02": {
+      "soar": [
+        "CLA.001",
+        "COL.001"
+      ],
+      "policy": [
+        "COL.001",
+        "CLA.001"
+      ],
+      "missingCodes": [],
+      "included": true,
+      "access": [
+        "ALL"
+      ],
+      "resultRows": 6,
+      "autoStop": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+      "countstar": [
+        "NO_APPLICABLE_REWRITE",
+        "NO_APPLICABLE_REWRITE"
+      ],
+      "soarIndex": [],
+      "old": [],
+      "oldStage": "ANALYZE_ONLY",
+      "oldUnmatched": [],
+      "new": [],
+      "newStage": "ANALYZE_ONLY",
+      "newUnmatched": [],
+      "native": [],
+      "diagnosticLocations": {
+        "CLA.001": [
+          0,
+          [
+            [
+              0,
+              22
+            ]
+          ]
+        ],
+        "COL.001": [
+          0,
+          [
+            [
+              7,
+              8
+            ]
+          ]
+        ]
+      },
+      "locationParity": "UNKNOWN",
+      "indexParity": "NOT_APPLICABLE",
+      "indexSources": {}
+    },
+    "K03": {
+      "soar": [
+        "CLA.001",
+        "COL.001"
+      ],
+      "policy": [
+        "COL.001",
+        "CLA.001"
+      ],
+      "missingCodes": [],
+      "included": true,
+      "access": [
+        "ALL"
+      ],
+      "resultRows": 20,
+      "autoStop": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+      "countstar": [
+        "NO_APPLICABLE_REWRITE",
+        "NO_APPLICABLE_REWRITE"
+      ],
+      "soarIndex": [],
+      "old": [],
+      "oldStage": "ANALYZE_ONLY",
+      "oldUnmatched": [],
+      "new": [],
+      "newStage": "ANALYZE_ONLY",
+      "newUnmatched": [],
+      "native": [],
+      "diagnosticLocations": {
+        "CLA.001": [
+          0,
+          [
+            [
+              0,
+              20
+            ]
+          ]
+        ],
+        "COL.001": [
+          0,
+          [
+            [
+              7,
+              8
+            ]
+          ]
+        ]
+      },
+      "locationParity": "UNKNOWN",
+      "indexParity": "NOT_APPLICABLE",
+      "indexSources": {}
+    },
+    "K04": {
+      "soar": [
+        "CLA.001"
+      ],
+      "policy": [
+        "CLA.001"
+      ],
+      "missingCodes": [],
+      "included": true,
+      "access": [
+        "ALL",
+        "ALL",
+        "eq_ref"
+      ],
+      "resultRows": 20,
+      "autoStop": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+      "countstar": [
+        "NO_APPLICABLE_REWRITE",
+        "NO_APPLICABLE_REWRITE"
+      ],
+      "soarIndex": [
+        "orders.customer_id",
+        "orders.product_id"
+      ],
+      "old": [
+        "orders.customer_id",
+        "orders.product_id"
+      ],
+      "oldStage": "ANALYZE_ONLY",
+      "oldUnmatched": [],
+      "new": [
+        "orders.customer_id",
+        "orders.product_id"
+      ],
+      "newStage": "ANALYZE_ONLY",
+      "newUnmatched": [],
+      "native": [
+        "orders.customer_id",
+        "orders.product_id"
+      ],
+      "diagnosticLocations": {
+        "CLA.001": [
+          0,
+          [
+            [
+              0,
+              169
+            ]
+          ]
+        ]
+      },
+      "locationParity": "UNKNOWN",
+      "indexParity": "EQUIVALENT",
+      "indexSources": {
+        "orders.customer_id": [
+          [
+            0,
+            "orders"
+          ]
+        ],
+        "orders.product_id": [
+          [
+            0,
+            "orders"
+          ]
+        ]
+      }
+    },
+    "K05": {
+      "soar": [
+        "CLA.001"
+      ],
+      "policy": [
+        "CLA.001"
+      ],
+      "missingCodes": [],
+      "included": true,
+      "access": [
+        "ALL",
+        "ALL",
+        "eq_ref"
+      ],
+      "resultRows": 20,
+      "autoStop": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+      "countstar": [
+        "NO_APPLICABLE_REWRITE",
+        "NO_APPLICABLE_REWRITE"
+      ],
+      "soarIndex": [
+        "orders.customer_id",
+        "orders.product_id"
+      ],
+      "old": [
+        "orders.customer_id",
+        "orders.product_id"
+      ],
+      "oldStage": "ANALYZE_ONLY",
+      "oldUnmatched": [],
+      "new": [
+        "orders.customer_id",
+        "orders.product_id"
+      ],
+      "newStage": "ANALYZE_ONLY",
+      "newUnmatched": [],
+      "native": [
+        "orders.customer_id",
+        "orders.product_id"
+      ],
+      "diagnosticLocations": {
+        "CLA.001": [
+          0,
+          [
+            [
+              0,
+              191
+            ]
+          ]
+        ]
+      },
+      "locationParity": "UNKNOWN",
+      "indexParity": "EQUIVALENT",
+      "indexSources": {
+        "orders.customer_id": [
+          [
+            0,
+            "orders"
+          ]
+        ],
+        "orders.product_id": [
+          [
+            0,
+            "orders"
+          ]
+        ]
+      }
+    },
+    "K06": {
+      "soar": [
+        "CLA.001",
+        "CLA.008",
+        "RES.001"
+      ],
+      "policy": [
+        "CLA.001",
+        "CLA.008",
+        "RES.001"
+      ],
+      "missingCodes": [],
+      "included": true,
+      "access": [
+        "ALL",
+        "ALL"
+      ],
+      "resultRows": 6,
+      "autoStop": "UNSUPPORTED_ONLINE_SHAPE",
+      "countstar": [
+        "NO_APPLICABLE_REWRITE",
+        "NO_APPLICABLE_REWRITE"
+      ],
+      "soarIndex": [
+        "orders.product_id",
+        "products.product_name"
+      ],
+      "old": [],
+      "oldStage": "UNSUPPORTED_ONLINE_SHAPE",
+      "oldUnmatched": [
+        "orders.product_id",
+        "products.product_name"
+      ],
+      "new": [
+        "orders.product_id",
+        "products.product_name"
+      ],
+      "newStage": "INDEX_METADATA_ONLY",
+      "newUnmatched": [],
+      "native": [
+        "orders.product_id",
+        "products.product_id,product_name"
+      ],
+      "diagnosticLocations": {
+        "CLA.001": [
+          0,
+          [
+            [
+              0,
+              151
+            ]
+          ]
+        ],
+        "CLA.008": [
+          0,
+          [
+            [
+              0,
+              151
+            ]
+          ]
+        ],
+        "RES.001": [
+          0,
+          [
+            [
+              0,
+              151
+            ]
+          ]
+        ]
+      },
+      "locationParity": "UNKNOWN",
+      "indexParity": "EQUIVALENT",
+      "indexSources": {
+        "orders.product_id": [
+          [
+            0,
+            "orders"
+          ]
+        ],
+        "products.product_name": [
+          [
+            0,
+            "products"
+          ]
+        ]
+      }
+    },
+    "K07": {
+      "soar": [
+        "CLA.001",
+        "CLA.009",
+        "RES.001"
+      ],
+      "policy": [
+        "CLA.001",
+        "CLA.009",
+        "RES.001"
+      ],
+      "missingCodes": [],
+      "included": true,
+      "access": [
+        "ALL",
+        "eq_ref"
+      ],
+      "resultRows": 5,
+      "autoStop": "UNSUPPORTED_ONLINE_SHAPE",
+      "countstar": [
+        "NO_APPLICABLE_REWRITE",
+        "NO_APPLICABLE_REWRITE"
+      ],
+      "soarIndex": [
+        "orders.product_id",
+        "products.product_name"
+      ],
+      "old": [],
+      "oldStage": "UNSUPPORTED_ONLINE_SHAPE",
+      "oldUnmatched": [
+        "orders.product_id",
+        "products.product_name"
+      ],
+      "new": [
+        "orders.product_id",
+        "products.product_name"
+      ],
+      "newStage": "INDEX_METADATA_ONLY",
+      "newUnmatched": [],
+      "native": [
+        "orders.product_id",
+        "products.product_id,product_name"
+      ],
+      "diagnosticLocations": {
+        "CLA.001": [
+          0,
+          [
+            [
+              0,
+              174
+            ]
+          ]
+        ],
+        "CLA.009": [
+          0,
+          [
+            [
+              154,
+              161
+            ],
+            [
+              22,
+              52
+            ]
+          ]
+        ],
+        "RES.001": [
+          0,
+          [
+            [
+              0,
+              174
+            ]
+          ]
+        ]
+      },
+      "locationParity": "UNKNOWN",
+      "indexParity": "EQUIVALENT",
+      "indexSources": {
+        "orders.product_id": [
+          [
+            0,
+            "orders"
+          ]
+        ],
+        "products.product_name": [
+          [
+            0,
+            "products"
+          ]
+        ]
+      }
+    },
+    "K08": {
+      "soar": [
+        "CLA.001",
+        "CLA.008",
+        "RES.001"
+      ],
+      "policy": [
+        "CLA.001",
+        "CLA.008",
+        "RES.001"
+      ],
+      "missingCodes": [],
+      "included": true,
+      "access": [
+        "ALL",
+        "ALL",
+        "eq_ref"
+      ],
+      "resultRows": 5,
+      "autoStop": "UNSUPPORTED_ONLINE_SHAPE",
+      "countstar": [
+        "NO_APPLICABLE_REWRITE",
+        "NO_APPLICABLE_REWRITE"
+      ],
+      "soarIndex": [
+        "customers.city",
+        "orders.customer_id",
+        "orders.product_id"
+      ],
+      "old": [],
+      "oldStage": "UNSUPPORTED_ONLINE_SHAPE",
+      "oldUnmatched": [
+        "customers.city",
+        "orders.customer_id",
+        "orders.product_id"
+      ],
+      "new": [
+        "customers.city",
+        "orders.customer_id",
+        "orders.product_id"
+      ],
+      "newStage": "INDEX_METADATA_ONLY",
+      "newUnmatched": [],
+      "native": [
+        "customers.customer_id,city",
+        "orders.customer_id",
+        "orders.product_id"
+      ],
+      "diagnosticLocations": {
+        "CLA.001": [
+          0,
+          [
+            [
+              0,
+              189
+            ]
+          ]
+        ],
+        "CLA.008": [
+          0,
+          [
+            [
+              0,
+              189
+            ]
+          ]
+        ],
+        "RES.001": [
+          0,
+          [
+            [
+              0,
+              189
+            ]
+          ]
+        ]
+      },
+      "locationParity": "UNKNOWN",
+      "indexParity": "EQUIVALENT",
+      "indexSources": {
+        "customers.city": [
+          [
+            0,
+            "customers"
+          ]
+        ],
+        "orders.customer_id": [
+          [
+            0,
+            "orders"
+          ]
+        ],
+        "orders.product_id": [
+          [
+            0,
+            "orders"
+          ]
+        ]
+      }
+    },
+    "K09": {
+      "soar": [
+        "CLA.001",
+        "CLA.008",
+        "CLA.013",
+        "FUN.001"
+      ],
+      "policy": [
+        "CLA.001",
+        "CLA.013",
+        "CLA.008",
+        "FUN.001"
+      ],
+      "missingCodes": [],
+      "included": true,
+      "access": [
+        "index",
+        "ALL",
+        "eq_ref"
+      ],
+      "resultRows": 10,
+      "autoStop": "UNSUPPORTED_ONLINE_SHAPE",
+      "countstar": [
+        "NO_APPLICABLE_REWRITE",
+        "CANDIDATE_GENERATED"
+      ],
+      "soarIndex": [
+        "orders.customer_id",
+        "orders.product_id"
+      ],
+      "old": [],
+      "oldStage": "UNSUPPORTED_ONLINE_SHAPE",
+      "oldUnmatched": [
+        "orders.customer_id",
+        "orders.product_id"
+      ],
+      "new": [
+        "customers.customer_name",
+        "orders.customer_id",
+        "orders.product_id"
+      ],
+      "newStage": "INDEX_METADATA_ONLY",
+      "newUnmatched": [],
+      "native": [
+        "customers.customer_id,customer_name",
+        "orders.customer_id",
+        "orders.product_id"
+      ],
+      "diagnosticLocations": {
+        "CLA.001": [
+          0,
+          [
+            [
+              0,
+              202
+            ]
+          ]
+        ],
+        "CLA.008": [
+          0,
+          [
+            [
+              0,
+              202
+            ]
+          ]
+        ],
+        "CLA.013": [
+          0,
+          [
+            [
+              183,
+              202
+            ]
+          ]
+        ],
+        "FUN.001": [
+          0,
+          [
+            [
+              183,
+              198
+            ]
+          ]
+        ]
+      },
+      "locationParity": "UNKNOWN",
+      "indexParity": "EQUIVALENT",
+      "indexSources": {
+        "customers.customer_name": [
+          [
+            0,
+            "customers"
+          ]
+        ],
+        "orders.customer_id": [
+          [
+            0,
+            "orders"
+          ]
+        ],
+        "orders.product_id": [
+          [
+            0,
+            "orders"
+          ]
+        ]
+      }
+    },
+    "K10": {
+      "soar": [
+        "CLA.001",
+        "CLA.008",
+        "RES.001"
+      ],
+      "policy": [
+        "CLA.001",
+        "CLA.008",
+        "RES.001"
+      ],
+      "missingCodes": [],
+      "included": true,
+      "access": [
+        "ALL",
+        "ALL",
+        "eq_ref"
+      ],
+      "resultRows": 10,
+      "autoStop": "UNSUPPORTED_ONLINE_SHAPE",
+      "countstar": [
+        "NO_APPLICABLE_REWRITE",
+        "NO_APPLICABLE_REWRITE"
+      ],
+      "soarIndex": [
+        "customers.customer_name",
+        "orders.customer_id",
+        "orders.product_id"
+      ],
+      "old": [],
+      "oldStage": "UNSUPPORTED_ONLINE_SHAPE",
+      "oldUnmatched": [
+        "customers.customer_name",
+        "orders.customer_id",
+        "orders.product_id"
+      ],
+      "new": [
+        "customers.customer_name",
+        "orders.customer_id",
+        "orders.product_id"
+      ],
+      "newStage": "INDEX_METADATA_ONLY",
+      "newUnmatched": [],
+      "native": [
+        "customers.customer_id,customer_name",
+        "orders.customer_id",
+        "orders.product_id"
+      ],
+      "diagnosticLocations": {
+        "CLA.001": [
+          0,
+          [
+            [
+              0,
+              218
+            ]
+          ]
+        ],
+        "CLA.008": [
+          0,
+          [
+            [
+              0,
+              218
+            ]
+          ]
+        ],
+        "RES.001": [
+          0,
+          [
+            [
+              0,
+              218
+            ]
+          ]
+        ]
+      },
+      "locationParity": "UNKNOWN",
+      "indexParity": "EQUIVALENT",
+      "indexSources": {
+        "customers.customer_name": [
+          [
+            0,
+            "customers"
+          ]
+        ],
+        "orders.customer_id": [
+          [
+            0,
+            "orders"
+          ]
+        ],
+        "orders.product_id": [
+          [
+            0,
+            "orders"
+          ]
+        ]
+      }
+    },
+    "K11": {
+      "soar": [
+        "CLA.001",
+        "JOI.002",
+        "SUB.001",
+        "SUB.006"
+      ],
+      "policy": [
+        "SUB.001",
+        "JOI.002",
+        "CLA.001",
+        "SUB.006"
+      ],
+      "missingCodes": [],
+      "included": true,
+      "access": [
+        "ALL",
+        "ALL"
+      ],
+      "resultRows": 2,
+      "autoStop": "UNSUPPORTED_ONLINE_SHAPE",
+      "countstar": [
+        "NO_APPLICABLE_REWRITE",
+        "NO_APPLICABLE_REWRITE"
+      ],
+      "soarIndex": [
+        "products.price"
+      ],
+      "old": [],
+      "oldStage": "INDEX_METADATA_ONLY",
+      "oldUnmatched": [
+        "products.price"
+      ],
+      "new": [
+        "products.price"
+      ],
+      "newStage": "INDEX_METADATA_ONLY",
+      "newUnmatched": [],
+      "native": [],
+      "diagnosticLocations": {
+        "CLA.001": [
+          0,
+          [
+            [
+              49,
+              80
+            ]
+          ]
+        ],
+        "JOI.002": [
+          0,
+          [
+            [
+              72,
+              80
+            ]
+          ]
+        ],
+        "SUB.001": [
+          0,
+          [
+            [
+              48,
+              81
+            ]
+          ]
+        ],
+        "SUB.006": [
+          0,
+          [
+            [
+              56,
+              66
+            ]
+          ]
+        ]
+      },
+      "locationParity": "UNKNOWN",
+      "indexParity": "EQUIVALENT",
+      "indexSources": {
+        "products.price": [
+          [
+            0,
+            "products"
+          ]
+        ]
+      }
+    },
+    "K12": {
+      "soar": [
+        "CLA.001",
+        "CLA.008",
+        "RES.001"
+      ],
+      "policy": [
+        "CLA.001",
+        "CLA.008",
+        "RES.001"
+      ],
+      "missingCodes": [],
+      "included": false,
+      "access": [
+        "ALL",
+        "ALL"
+      ],
+      "resultRows": 6,
+      "autoStop": "UNSUPPORTED_ONLINE_SHAPE",
+      "countstar": [
+        "NO_APPLICABLE_REWRITE",
+        "NO_APPLICABLE_REWRITE"
+      ],
+      "soarIndex": [
+        "orders.product_id",
+        "products.product_name"
+      ],
+      "old": [],
+      "oldStage": "UNSUPPORTED_ONLINE_SHAPE",
+      "oldUnmatched": [
+        "orders.product_id",
+        "products.product_name"
+      ],
+      "new": [
+        "orders.product_id",
+        "products.product_name"
+      ],
+      "newStage": "INDEX_METADATA_ONLY",
+      "newUnmatched": [],
+      "native": [
+        "orders.product_id",
+        "products.product_id,product_name"
+      ],
+      "diagnosticLocations": {
+        "CLA.001": [
+          0,
+          [
+            [
+              0,
+              131
+            ]
+          ]
+        ],
+        "CLA.008": [
+          0,
+          [
+            [
+              0,
+              131
+            ]
+          ]
+        ],
+        "RES.001": [
+          0,
+          [
+            [
+              0,
+              131
+            ]
+          ]
+        ]
+      },
+      "locationParity": "UNKNOWN",
+      "indexParity": "EQUIVALENT",
+      "indexSources": {
+        "orders.product_id": [
+          [
+            0,
+            "orders"
+          ]
+        ],
+        "products.product_name": [
+          [
+            0,
+            "products"
+          ]
+        ]
+      }
+    },
+    "K13": {
+      "soar": [
+        "CLA.001",
+        "CLA.009",
+        "RES.001"
+      ],
+      "policy": [
+        "CLA.001",
+        "CLA.009",
+        "RES.001"
+      ],
+      "missingCodes": [],
+      "included": true,
+      "access": [
+        "ALL",
+        "ALL",
+        "eq_ref"
+      ],
+      "resultRows": 1,
+      "autoStop": "UNSUPPORTED_ONLINE_SHAPE",
+      "countstar": [
+        "NO_APPLICABLE_REWRITE",
+        "NO_APPLICABLE_REWRITE"
+      ],
+      "soarIndex": [
+        "customers.customer_name",
+        "orders.customer_id",
+        "orders.product_id"
+      ],
+      "old": [],
+      "oldStage": "UNSUPPORTED_ONLINE_SHAPE",
+      "oldUnmatched": [
+        "customers.customer_name",
+        "orders.customer_id",
+        "orders.product_id"
+      ],
+      "new": [
+        "customers.customer_name",
+        "orders.customer_id",
+        "orders.product_id"
+      ],
+      "newStage": "INDEX_METADATA_ONLY",
+      "newUnmatched": [],
+      "native": [
+        "customers.customer_id,customer_name",
+        "orders.customer_id",
+        "orders.product_id"
+      ],
+      "diagnosticLocations": {
+        "CLA.001": [
+          0,
+          [
+            [
+              0,
+              246
+            ]
+          ]
+        ],
+        "CLA.009": [
+          0,
+          [
+            [
+              222,
+              233
+            ],
+            [
+              23,
+              57
+            ]
+          ]
+        ],
+        "RES.001": [
+          0,
+          [
+            [
+              0,
+              246
+            ]
+          ]
+        ]
+      },
+      "locationParity": "UNKNOWN",
+      "indexParity": "EQUIVALENT",
+      "indexSources": {
+        "customers.customer_name": [
+          [
+            0,
+            "customers"
+          ]
+        ],
+        "orders.customer_id": [
+          [
+            0,
+            "orders"
+          ]
+        ],
+        "orders.product_id": [
+          [
+            0,
+            "orders"
+          ]
+        ]
+      }
+    },
+    "K14": {
+      "soar": [
+        "CLA.001",
+        "CLA.008",
+        "RES.001"
+      ],
+      "policy": [
+        "CLA.001",
+        "CLA.008",
+        "RES.001"
+      ],
+      "missingCodes": [],
+      "included": false,
+      "access": [
+        "ALL",
+        "ALL",
+        "eq_ref"
+      ],
+      "resultRows": 5,
+      "autoStop": "UNSUPPORTED_ONLINE_SHAPE",
+      "countstar": [
+        "NO_APPLICABLE_REWRITE",
+        "NO_APPLICABLE_REWRITE"
+      ],
+      "soarIndex": [
+        "customers.city",
+        "orders.customer_id",
+        "orders.product_id"
+      ],
+      "old": [],
+      "oldStage": "UNSUPPORTED_ONLINE_SHAPE",
+      "oldUnmatched": [
+        "customers.city",
+        "orders.customer_id",
+        "orders.product_id"
+      ],
+      "new": [
+        "customers.city",
+        "orders.customer_id",
+        "orders.product_id"
+      ],
+      "newStage": "INDEX_METADATA_ONLY",
+      "newUnmatched": [],
+      "native": [
+        "customers.customer_id,city",
+        "orders.customer_id",
+        "orders.product_id"
+      ],
+      "diagnosticLocations": {
+        "CLA.001": [
+          0,
+          [
+            [
+              0,
+              194
+            ]
+          ]
+        ],
+        "CLA.008": [
+          0,
+          [
+            [
+              0,
+              194
+            ]
+          ]
+        ],
+        "RES.001": [
+          0,
+          [
+            [
+              0,
+              194
+            ]
+          ]
+        ]
+      },
+      "locationParity": "UNKNOWN",
+      "indexParity": "EQUIVALENT",
+      "indexSources": {
+        "customers.city": [
+          [
+            0,
+            "customers"
+          ]
+        ],
+        "orders.customer_id": [
+          [
+            0,
+            "orders"
+          ]
+        ],
+        "orders.product_id": [
+          [
+            0,
+            "orders"
+          ]
+        ]
+      }
+    },
+    "K15": {
+      "soar": [
+        "CLA.001",
+        "CLA.009",
+        "RES.001"
+      ],
+      "policy": [
+        "CLA.001",
+        "CLA.009",
+        "RES.001"
+      ],
+      "missingCodes": [],
+      "included": true,
+      "access": [
+        "ALL",
+        "ALL",
+        "eq_ref"
+      ],
+      "resultRows": 1,
+      "autoStop": "UNSUPPORTED_ONLINE_SHAPE",
+      "countstar": [
+        "NO_APPLICABLE_REWRITE",
+        "NO_APPLICABLE_REWRITE"
+      ],
+      "soarIndex": [
+        "orders.customer_id",
+        "orders.product_id",
+        "products.category"
+      ],
+      "old": [],
+      "oldStage": "UNSUPPORTED_ONLINE_SHAPE",
+      "oldUnmatched": [
+        "orders.customer_id",
+        "orders.product_id",
+        "products.category"
+      ],
+      "new": [
+        "orders.customer_id",
+        "orders.product_id",
+        "products.category"
+      ],
+      "newStage": "INDEX_METADATA_ONLY",
+      "newUnmatched": [],
+      "native": [
+        "orders.customer_id",
+        "orders.product_id",
+        "products.product_id,category"
+      ],
+      "diagnosticLocations": {
+        "CLA.001": [
+          0,
+          [
+            [
+              0,
+              228
+            ]
+          ]
+        ],
+        "CLA.009": [
+          0,
+          [
+            [
+              208,
+              215
+            ],
+            [
+              18,
+              48
+            ]
+          ]
+        ],
+        "RES.001": [
+          0,
+          [
+            [
+              0,
+              228
+            ]
+          ]
+        ]
+      },
+      "locationParity": "UNKNOWN",
+      "indexParity": "EQUIVALENT",
+      "indexSources": {
+        "orders.customer_id": [
+          [
+            0,
+            "orders"
+          ]
+        ],
+        "orders.product_id": [
+          [
+            0,
+            "orders"
+          ]
+        ],
+        "products.category": [
+          [
+            0,
+            "products"
+          ]
+        ]
+      }
+    },
+    "K16": {
+      "soar": [
+        "CLA.001",
+        "CLA.009",
+        "FUN.006"
+      ],
+      "policy": [
+        "CLA.001",
+        "CLA.009",
+        "FUN.006"
+      ],
+      "missingCodes": [],
+      "included": true,
+      "access": [
+        "ALL",
+        "eq_ref"
+      ],
+      "resultRows": 1,
+      "autoStop": "UNSUPPORTED_ONLINE_SHAPE",
+      "countstar": [
+        "NO_APPLICABLE_REWRITE",
+        "NO_APPLICABLE_REWRITE"
+      ],
+      "soarIndex": [
+        "orders.product_id",
+        "products.product_name"
+      ],
+      "old": [],
+      "oldStage": "UNSUPPORTED_ONLINE_SHAPE",
+      "oldUnmatched": [
+        "orders.product_id",
+        "products.product_name"
+      ],
+      "new": [
+        "orders.product_id",
+        "products.product_name"
+      ],
+      "newStage": "INDEX_METADATA_ONLY",
+      "newUnmatched": [],
+      "native": [
+        "orders.product_id",
+        "products.product_id,product_name"
+      ],
+      "diagnosticLocations": {
+        "CLA.001": [
+          0,
+          [
+            [
+              0,
+              164
+            ]
+          ]
+        ],
+        "CLA.009": [
+          0,
+          [
+            [
+              138,
+              151
+            ]
+          ]
+        ],
+        "FUN.006": [
+          0,
+          [
+            [
+              22,
+              35
+            ]
+          ]
+        ]
+      },
+      "locationParity": "UNKNOWN",
+      "indexParity": "EQUIVALENT",
+      "indexSources": {
+        "orders.product_id": [
+          [
+            0,
+            "orders"
+          ]
+        ],
+        "products.product_name": [
+          [
+            0,
+            "products"
+          ]
+        ]
+      }
+    },
+    "K17": {
+      "soar": [
+        "CLA.001",
+        "CLA.008"
+      ],
+      "policy": [
+        "CLA.001",
+        "CLA.008"
+      ],
+      "missingCodes": [],
+      "included": true,
+      "access": [
+        "ALL"
+      ],
+      "resultRows": 3,
+      "autoStop": "UNSUPPORTED_ONLINE_SHAPE",
+      "countstar": [
+        "NO_APPLICABLE_REWRITE",
+        "NO_APPLICABLE_REWRITE"
+      ],
+      "soarIndex": [
+        "products.category"
+      ],
+      "old": [
+        "products.category"
+      ],
+      "oldStage": "INDEX_METADATA_ONLY",
+      "oldUnmatched": [],
+      "new": [
+        "products.category"
+      ],
+      "newStage": "INDEX_METADATA_ONLY",
+      "newUnmatched": [],
+      "native": [
+        "products.category"
+      ],
+      "diagnosticLocations": {
+        "CLA.001": [
+          0,
+          [
+            [
+              0,
+              61
+            ]
+          ]
+        ],
+        "CLA.008": [
+          0,
+          [
+            [
+              0,
+              61
+            ]
+          ]
+        ]
+      },
+      "locationParity": "UNKNOWN",
+      "indexParity": "EQUIVALENT",
+      "indexSources": {
+        "products.category": [
+          [
+            0,
+            "products"
+          ]
+        ]
+      }
+    },
+    "K18": {
+      "soar": [
+        "CLA.001",
+        "CLA.008"
+      ],
+      "policy": [
+        "CLA.001",
+        "CLA.008"
+      ],
+      "missingCodes": [],
+      "included": true,
+      "access": [
+        "ALL"
+      ],
+      "resultRows": 3,
+      "autoStop": "UNSUPPORTED_ONLINE_SHAPE",
+      "countstar": [
+        "NO_APPLICABLE_REWRITE",
+        "NO_APPLICABLE_REWRITE"
+      ],
+      "soarIndex": [
+        "products.category"
+      ],
+      "old": [
+        "products.category"
+      ],
+      "oldStage": "INDEX_METADATA_ONLY",
+      "oldUnmatched": [],
+      "new": [
+        "products.category"
+      ],
+      "newStage": "INDEX_METADATA_ONLY",
+      "newUnmatched": [],
+      "native": [
+        "products.category"
+      ],
+      "diagnosticLocations": {
+        "CLA.001": [
+          0,
+          [
+            [
+              0,
+              61
+            ]
+          ]
+        ],
+        "CLA.008": [
+          0,
+          [
+            [
+              0,
+              61
+            ]
+          ]
+        ]
+      },
+      "locationParity": "UNKNOWN",
+      "indexParity": "EQUIVALENT",
+      "indexSources": {
+        "products.category": [
+          [
+            0,
+            "products"
+          ]
+        ]
+      }
+    },
+    "K19": {
+      "soar": [
+        "ARG.006"
+      ],
+      "policy": [
+        "ARG.006"
+      ],
+      "missingCodes": [],
+      "included": true,
+      "access": [
+        "ALL",
+        "ALL"
+      ],
+      "resultRows": 0,
+      "autoStop": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+      "countstar": [
+        "NO_APPLICABLE_REWRITE",
+        "NO_APPLICABLE_REWRITE"
+      ],
+      "soarIndex": [
+        "orders.customer_id"
+      ],
+      "old": [
+        "orders.customer_id"
+      ],
+      "oldStage": "ANALYZE_ONLY",
+      "oldUnmatched": [],
+      "new": [
+        "orders.customer_id"
+      ],
+      "newStage": "ANALYZE_ONLY",
+      "newUnmatched": [],
+      "native": [
+        "orders.customer_id"
+      ],
+      "diagnosticLocations": {
+        "ARG.006": [
+          0,
+          [
+            [
+              115,
+              122
+            ]
+          ]
+        ]
+      },
+      "locationParity": "UNKNOWN",
+      "indexParity": "EQUIVALENT",
+      "indexSources": {
+        "orders.customer_id": [
+          [
+            0,
+            "orders"
+          ]
+        ]
+      }
+    },
+    "K20": {
+      "soar": [
+        "ARG.006"
+      ],
+      "policy": [
+        "ARG.006"
+      ],
+      "missingCodes": [],
+      "included": true,
+      "access": [
+        "ALL",
+        "ALL"
+      ],
+      "resultRows": 0,
+      "autoStop": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+      "countstar": [
+        "NO_APPLICABLE_REWRITE",
+        "NO_APPLICABLE_REWRITE"
+      ],
+      "soarIndex": [
+        "orders.product_id"
+      ],
+      "old": [
+        "orders.product_id"
+      ],
+      "oldStage": "ANALYZE_ONLY",
+      "oldUnmatched": [],
+      "new": [
+        "orders.product_id"
+      ],
+      "newStage": "ANALYZE_ONLY",
+      "newUnmatched": [],
+      "native": [
+        "orders.product_id"
+      ],
+      "diagnosticLocations": {
+        "ARG.006": [
+          0,
+          [
+            [
+              111,
+              118
+            ]
+          ]
+        ]
+      },
+      "locationParity": "UNKNOWN",
+      "indexParity": "EQUIVALENT",
+      "indexSources": {
+        "orders.product_id": [
+          [
+            0,
+            "orders"
+          ]
+        ]
+      }
+    },
+    "K21": {
+      "soar": [
+        "CLA.001",
+        "CLA.009",
+        "FUN.006"
+      ],
+      "policy": [
+        "CLA.001",
+        "CLA.009",
+        "FUN.006"
+      ],
+      "missingCodes": [],
+      "included": true,
+      "access": [
+        "index",
+        "ALL",
+        "eq_ref"
+      ],
+      "resultRows": 1,
+      "autoStop": "UNSUPPORTED_ONLINE_SHAPE",
+      "countstar": [
+        "NO_APPLICABLE_REWRITE",
+        "NO_APPLICABLE_REWRITE"
+      ],
+      "soarIndex": [
+        "customers.customer_name",
+        "orders.customer_id",
+        "orders.product_id"
+      ],
+      "old": [
+        "customers.customer_name",
+        "orders.customer_id",
+        "orders.product_id"
+      ],
+      "oldStage": "INDEX_METADATA_ONLY",
+      "oldUnmatched": [],
+      "new": [
+        "customers.customer_name",
+        "orders.customer_id",
+        "orders.product_id"
+      ],
+      "newStage": "INDEX_METADATA_ONLY",
+      "newUnmatched": [],
+      "native": [
+        "customers.customer_id,customer_name",
+        "orders.customer_id",
+        "orders.product_id"
+      ],
+      "diagnosticLocations": {
+        "CLA.001": [
+          0,
+          [
+            [
+              0,
+              244
+            ]
+          ]
+        ],
+        "CLA.009": [
+          0,
+          [
+            [
+              217,
+              231
+            ],
+            [
+              22,
+              53
+            ]
+          ]
+        ],
+        "FUN.006": [
+          0,
+          [
+            [
+              22,
+              35
+            ]
+          ]
+        ]
+      },
+      "locationParity": "UNKNOWN",
+      "indexParity": "EQUIVALENT",
+      "indexSources": {
+        "customers.customer_name": [
+          [
+            0,
+            "customers"
+          ]
+        ],
+        "orders.customer_id": [
+          [
+            0,
+            "orders"
+          ]
+        ],
+        "orders.product_id": [
+          [
+            0,
+            "orders"
+          ]
+        ]
+      }
+    },
+    "P01": {
+      "soar": [
+        "CLA.001"
+      ],
+      "policy": [
+        "CLA.001"
+      ],
+      "missingCodes": [],
+      "included": true,
+      "access": [
+        "index"
+      ],
+      "resultRows": 1,
+      "autoStop": "UNSUPPORTED_ONLINE_SHAPE",
+      "countstar": [
+        "CANDIDATE_GENERATED",
+        "CANDIDATE_GENERATED"
+      ],
+      "soarIndex": [],
+      "old": [],
+      "oldStage": "INDEX_METADATA_ONLY",
+      "oldUnmatched": [],
+      "new": [],
+      "newStage": "INDEX_METADATA_ONLY",
+      "newUnmatched": [],
+      "native": [],
+      "diagnosticLocations": {
+        "CLA.001": [
+          0,
+          [
+            [
+              0,
+              50
+            ]
+          ]
+        ]
+      },
+      "locationParity": "UNKNOWN",
+      "indexParity": "NOT_APPLICABLE",
+      "indexSources": {}
+    },
+    "P02": {
+      "soar": [
+        "CLA.001"
+      ],
+      "policy": [
+        "CLA.001"
+      ],
+      "missingCodes": [],
+      "included": true,
+      "access": [
+        "ALL",
+        "eq_ref"
+      ],
+      "resultRows": 1,
+      "autoStop": "UNSUPPORTED_ONLINE_SHAPE",
+      "countstar": [
+        "NO_APPLICABLE_REWRITE",
+        "NO_APPLICABLE_REWRITE"
+      ],
+      "soarIndex": [
+        "orders_details.pizza_id"
+      ],
+      "old": [],
+      "oldStage": "UNSUPPORTED_ONLINE_SHAPE",
+      "oldUnmatched": [
+        "orders_details.pizza_id"
+      ],
+      "new": [
+        "orders_details.pizza_id"
+      ],
+      "newStage": "INDEX_METADATA_ONLY",
+      "newUnmatched": [],
+      "native": [
+        "orders_details.pizza_id"
+      ],
+      "diagnosticLocations": {
+        "CLA.001": [
+          0,
+          [
+            [
+              0,
+              185
+            ]
+          ]
+        ]
+      },
+      "locationParity": "UNKNOWN",
+      "indexParity": "EQUIVALENT",
+      "indexSources": {
+        "orders_details.pizza_id": [
+          [
+            0,
+            "orders_details"
+          ]
+        ]
+      }
+    },
+    "P03": {
+      "soar": [
+        "CLA.001"
+      ],
+      "policy": [
+        "CLA.001"
+      ],
+      "missingCodes": [],
+      "included": true,
+      "access": [
+        "ALL",
+        "eq_ref"
+      ],
+      "resultRows": 1,
+      "autoStop": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+      "countstar": [
+        "NO_APPLICABLE_REWRITE",
+        "NO_APPLICABLE_REWRITE"
+      ],
+      "soarIndex": [
+        "pizzas.pizza_type_id"
+      ],
+      "old": [
+        "pizzas.pizza_type_id"
+      ],
+      "oldStage": "ANALYZE_ONLY",
+      "oldUnmatched": [],
+      "new": [
+        "pizzas.pizza_type_id"
+      ],
+      "newStage": "ANALYZE_ONLY",
+      "newUnmatched": [],
+      "native": [
+        "pizzas.pizza_type_id,price"
+      ],
+      "diagnosticLocations": {
+        "CLA.001": [
+          0,
+          [
+            [
+              0,
+              174
+            ]
+          ]
+        ]
+      },
+      "locationParity": "UNKNOWN",
+      "indexParity": "EQUIVALENT",
+      "indexSources": {
+        "pizzas.pizza_type_id": [
+          [
+            0,
+            "pizzas"
+          ]
+        ]
+      }
+    },
+    "P04": {
+      "soar": [
+        "CLA.001",
+        "CLA.008"
+      ],
+      "policy": [
+        "CLA.001",
+        "CLA.008"
+      ],
+      "missingCodes": [],
+      "included": true,
+      "access": [
+        "ALL"
+      ],
+      "resultRows": 4,
+      "autoStop": "UNSUPPORTED_ONLINE_SHAPE",
+      "countstar": [
+        "CANDIDATE_GENERATED",
+        "CANDIDATE_GENERATED"
+      ],
+      "soarIndex": [
+        "orders_details.quantity"
+      ],
+      "old": [
+        "orders_details.quantity"
+      ],
+      "oldStage": "INDEX_METADATA_ONLY",
+      "oldUnmatched": [],
+      "new": [
+        "orders_details.quantity"
+      ],
+      "newStage": "INDEX_METADATA_ONLY",
+      "newUnmatched": [],
+      "native": [
+        "orders_details.quantity"
+      ],
+      "diagnosticLocations": {
+        "CLA.001": [
+          0,
+          [
+            [
+              0,
+              87
+            ]
+          ]
+        ],
+        "CLA.008": [
+          0,
+          [
+            [
+              0,
+              87
+            ]
+          ]
+        ]
+      },
+      "locationParity": "UNKNOWN",
+      "indexParity": "EQUIVALENT",
+      "indexSources": {
+        "orders_details.quantity": [
+          [
+            0,
+            "orders_details"
+          ]
+        ]
+      }
+    },
+    "P05": {
+      "soar": [
+        "CLA.001",
+        "CLA.006",
+        "CLA.009"
+      ],
+      "policy": [
+        "CLA.006",
+        "CLA.001",
+        "CLA.009"
+      ],
+      "missingCodes": [],
+      "included": true,
+      "access": [
+        "ALL",
+        "eq_ref"
+      ],
+      "resultRows": 5,
+      "autoStop": "UNSUPPORTED_ONLINE_SHAPE",
+      "countstar": [
+        "CANDIDATE_GENERATED",
+        "CANDIDATE_GENERATED"
+      ],
+      "soarIndex": [
+        "orders_details.pizza_id",
+        "pizzas.size"
+      ],
+      "old": [
+        "orders_details.pizza_id",
+        "pizzas.size"
+      ],
+      "oldStage": "INDEX_METADATA_ONLY",
+      "oldUnmatched": [],
+      "new": [
+        "orders_details.pizza_id",
+        "pizzas.size"
+      ],
+      "newStage": "INDEX_METADATA_ONLY",
+      "newUnmatched": [],
+      "native": [
+        "orders_details.pizza_id",
+        "pizzas.pizza_id,size"
+      ],
+      "diagnosticLocations": {
+        "CLA.001": [
+          0,
+          [
+            [
+              0,
+              222
+            ]
+          ]
+        ],
+        "CLA.006": [
+          0,
+          [
+            [
+              206,
+              217
+            ],
+            [
+              185,
+              196
+            ]
+          ]
+        ],
+        "CLA.009": [
+          0,
+          [
+            [
+              206,
+              217
+            ],
+            [
+              29,
+              82
+            ]
+          ]
+        ]
+      },
+      "locationParity": "UNKNOWN",
+      "indexParity": "EQUIVALENT",
+      "indexSources": {
+        "orders_details.pizza_id": [
+          [
+            0,
+            "orders_details"
+          ]
+        ],
+        "pizzas.size": [
+          [
+            0,
+            "pizzas"
+          ]
+        ]
+      }
+    },
+    "P06": {
+      "soar": [
+        "CLA.001",
+        "CLA.006",
+        "CLA.009"
+      ],
+      "policy": [
+        "CLA.006",
+        "CLA.001",
+        "CLA.009"
+      ],
+      "missingCodes": [],
+      "included": true,
+      "access": [
+        "ALL",
+        "eq_ref",
+        "eq_ref"
+      ],
+      "resultRows": 5,
+      "autoStop": "UNSUPPORTED_ONLINE_SHAPE",
+      "countstar": [
+        "NO_APPLICABLE_REWRITE",
+        "NO_APPLICABLE_REWRITE"
+      ],
+      "soarIndex": [
+        "orders_details.pizza_id",
+        "pizza_types.name",
+        "pizzas.pizza_type_id"
+      ],
+      "old": [
+        "orders_details.pizza_id",
+        "pizza_types.name",
+        "pizzas.pizza_type_id"
+      ],
+      "oldStage": "INDEX_METADATA_ONLY",
+      "oldUnmatched": [],
+      "new": [
+        "orders_details.pizza_id",
+        "pizza_types.name",
+        "pizzas.pizza_type_id"
+      ],
+      "newStage": "INDEX_METADATA_ONLY",
+      "newUnmatched": [],
+      "native": [
+        "orders_details.pizza_id",
+        "pizza_types.pizza_type_id,name",
+        "pizzas.pizza_type_id"
+      ],
+      "diagnosticLocations": {
+        "CLA.001": [
+          0,
+          [
+            [
+              0,
+              301
+            ]
+          ]
+        ],
+        "CLA.006": [
+          0,
+          [
+            [
+              280,
+              288
+            ],
+            [
+              254,
+              270
+            ]
+          ]
+        ],
+        "CLA.009": [
+          0,
+          [
+            [
+              280,
+              288
+            ],
+            [
+              30,
+              70
+            ]
+          ]
+        ]
+      },
+      "locationParity": "UNKNOWN",
+      "indexParity": "EQUIVALENT",
+      "indexSources": {
+        "orders_details.pizza_id": [
+          [
+            0,
+            "orders_details"
+          ]
+        ],
+        "pizza_types.name": [
+          [
+            0,
+            "pizza_types"
+          ]
+        ],
+        "pizzas.pizza_type_id": [
+          [
+            0,
+            "pizzas"
+          ]
+        ]
+      }
+    },
+    "P07": {
+      "soar": [
+        "CLA.001",
+        "CLA.006",
+        "CLA.009"
+      ],
+      "policy": [
+        "CLA.006",
+        "CLA.001",
+        "CLA.009"
+      ],
+      "missingCodes": [],
+      "included": true,
+      "access": [
+        "ALL",
+        "eq_ref",
+        "eq_ref"
+      ],
+      "resultRows": 4,
+      "autoStop": "UNSUPPORTED_ONLINE_SHAPE",
+      "countstar": [
+        "NO_APPLICABLE_REWRITE",
+        "NO_APPLICABLE_REWRITE"
+      ],
+      "soarIndex": [
+        "orders_details.pizza_id",
+        "pizza_types.category",
+        "pizzas.pizza_type_id"
+      ],
+      "old": [
+        "orders_details.pizza_id",
+        "pizza_types.category",
+        "pizzas.pizza_type_id"
+      ],
+      "oldStage": "INDEX_METADATA_ONLY",
+      "oldUnmatched": [],
+      "new": [
+        "orders_details.pizza_id",
+        "pizza_types.category",
+        "pizzas.pizza_type_id"
+      ],
+      "newStage": "INDEX_METADATA_ONLY",
+      "newUnmatched": [],
+      "native": [
+        "orders_details.pizza_id",
+        "pizza_types.pizza_type_id,category",
+        "pizzas.pizza_type_id"
+      ],
+      "diagnosticLocations": {
+        "CLA.001": [
+          0,
+          [
+            [
+              0,
+              305
+            ]
+          ]
+        ],
+        "CLA.006": [
+          0,
+          [
+            [
+              292,
+              300
+            ],
+            [
+              262,
+              282
+            ]
+          ]
+        ],
+        "CLA.009": [
+          0,
+          [
+            [
+              292,
+              300
+            ],
+            [
+              38,
+              78
+            ]
+          ]
+        ]
+      },
+      "locationParity": "UNKNOWN",
+      "indexParity": "EQUIVALENT",
+      "indexSources": {
+        "orders_details.pizza_id": [
+          [
+            0,
+            "orders_details"
+          ]
+        ],
+        "pizza_types.category": [
+          [
+            0,
+            "pizza_types"
+          ]
+        ],
+        "pizzas.pizza_type_id": [
+          [
+            0,
+            "pizzas"
+          ]
+        ]
+      }
+    },
+    "P08": {
+      "soar": [
+        "CLA.001",
+        "CLA.008",
+        "CLA.010"
+      ],
+      "policy": [
+        "CLA.001",
+        "CLA.008",
+        "CLA.010"
+      ],
+      "missingCodes": [],
+      "included": true,
+      "access": [
+        "ALL"
+      ],
+      "resultRows": 15,
+      "autoStop": "UNSUPPORTED_ONLINE_SHAPE",
+      "countstar": [
+        "NO_APPLICABLE_REWRITE",
+        "CANDIDATE_GENERATED"
+      ],
+      "soarIndex": [],
+      "old": [],
+      "oldStage": "UNSUPPORTED_ONLINE_SHAPE",
+      "oldUnmatched": [],
+      "new": [],
+      "newStage": "UNSUPPORTED_ONLINE_SHAPE",
+      "newUnmatched": [],
+      "native": [],
+      "diagnosticLocations": {
+        "CLA.001": [
+          0,
+          [
+            [
+              0,
+              110
+            ]
+          ]
+        ],
+        "CLA.008": [
+          0,
+          [
+            [
+              0,
+              110
+            ]
+          ]
+        ],
+        "CLA.010": [
+          0,
+          [
+            [
+              94,
+              110
+            ]
+          ]
+        ]
+      },
+      "locationParity": "UNKNOWN",
+      "indexParity": "NOT_APPLICABLE",
+      "indexSources": {}
+    },
+    "P09": {
+      "soar": [
+        "CLA.001",
+        "CLA.008",
+        "FUN.005"
+      ],
+      "policy": [
+        "CLA.001",
+        "CLA.008",
+        "FUN.005"
+      ],
+      "missingCodes": [],
+      "included": true,
+      "access": [
+        "ALL"
+      ],
+      "resultRows": 4,
+      "autoStop": "UNSUPPORTED_ONLINE_SHAPE",
+      "countstar": [
+        "NO_APPLICABLE_REWRITE",
+        "NO_APPLICABLE_REWRITE"
+      ],
+      "soarIndex": [
+        "pizza_types.category"
+      ],
+      "old": [
+        "pizza_types.category"
+      ],
+      "oldStage": "INDEX_METADATA_ONLY",
+      "oldUnmatched": [],
+      "new": [
+        "pizza_types.category"
+      ],
+      "newStage": "INDEX_METADATA_ONLY",
+      "newUnmatched": [],
+      "native": [
+        "pizza_types.category"
+      ],
+      "diagnosticLocations": {
+        "CLA.001": [
+          0,
+          [
+            [
+              0,
+              72
+            ]
+          ]
+        ],
+        "CLA.008": [
+          0,
+          [
+            [
+              0,
+              72
+            ]
+          ]
+        ],
+        "FUN.005": [
+          22,
+          [
+            [
+              22,
+              33
+            ],
+            [
+              22,
+              33
+            ]
+          ]
+        ]
+      },
+      "locationParity": "UNKNOWN",
+      "indexParity": "EQUIVALENT",
+      "indexSources": {
+        "pizza_types.category": [
+          [
+            0,
+            "pizza_types"
+          ]
+        ]
+      }
+    },
+    "P10": {
+      "soar": [
+        "CLA.001",
+        "CLA.008",
+        "SUB.001",
+        "SUB.006"
+      ],
+      "policy": [
+        "CLA.001",
+        "SUB.001",
+        "CLA.008",
+        "SUB.006"
+      ],
+      "missingCodes": [],
+      "included": true,
+      "access": [
+        "ALL",
+        "ALL",
+        "eq_ref"
+      ],
+      "resultRows": 1,
+      "autoStop": "UNSUPPORTED_ONLINE_SHAPE",
+      "countstar": [
+        "NO_APPLICABLE_REWRITE",
+        "NO_APPLICABLE_REWRITE"
+      ],
+      "soarIndex": [
+        "orders.order_date",
+        "orders_details.order_id"
+      ],
+      "old": [],
+      "oldStage": "UNSUPPORTED_ONLINE_SHAPE",
+      "oldUnmatched": [
+        "orders.order_date",
+        "orders_details.order_id"
+      ],
+      "new": [
+        "orders.order_date",
+        "orders_details.order_id"
+      ],
+      "newStage": "INDEX_METADATA_ONLY",
+      "newUnmatched": [],
+      "native": [
+        "orders.order_id,order_date",
+        "orders_details.order_id"
+      ],
+      "diagnosticLocations": {
+        "CLA.001": [
+          0,
+          [
+            [
+              0,
+              293
+            ]
+          ]
+        ],
+        "CLA.008": [
+          0,
+          [
+            [
+              75,
+              274
+            ]
+          ]
+        ],
+        "SUB.001": [
+          0,
+          [
+            [
+              74,
+              275
+            ]
+          ]
+        ],
+        "SUB.006": [
+          0,
+          [
+            [
+              110,
+              138
+            ]
+          ]
+        ]
+      },
+      "locationParity": "UNKNOWN",
+      "indexParity": "EQUIVALENT",
+      "indexSources": {
+        "orders.order_date": [
+          [
+            1,
+            "orders"
+          ]
+        ],
+        "orders_details.order_id": [
+          [
+            1,
+            "orders_details"
+          ]
+        ]
+      }
+    },
+    "P11": {
+      "soar": [
+        "CLA.001",
+        "CLA.006",
+        "CLA.009",
+        "RES.001"
+      ],
+      "policy": [
+        "CLA.006",
+        "CLA.001",
+        "CLA.009",
+        "RES.001"
+      ],
+      "missingCodes": [],
+      "included": true,
+      "access": [
+        "ALL",
+        "eq_ref",
+        "eq_ref"
+      ],
+      "resultRows": 3,
+      "autoStop": "UNSUPPORTED_ONLINE_SHAPE",
+      "countstar": [
+        "NO_APPLICABLE_REWRITE",
+        "NO_APPLICABLE_REWRITE"
+      ],
+      "soarIndex": [
+        "orders_details.pizza_id",
+        "pizza_types.name",
+        "pizzas.pizza_type_id"
+      ],
+      "old": [],
+      "oldStage": "UNSUPPORTED_ONLINE_SHAPE",
+      "oldUnmatched": [
+        "orders_details.pizza_id",
+        "pizza_types.name",
+        "pizzas.pizza_type_id"
+      ],
+      "new": [
+        "orders_details.pizza_id",
+        "pizza_types.name",
+        "pizzas.pizza_type_id"
+      ],
+      "newStage": "INDEX_METADATA_ONLY",
+      "newUnmatched": [],
+      "native": [
+        "orders_details.pizza_id",
+        "pizza_types.pizza_type_id,name",
+        "pizzas.pizza_type_id"
+      ],
+      "diagnosticLocations": {
+        "CLA.001": [
+          0,
+          [
+            [
+              0,
+              318
+            ]
+          ]
+        ],
+        "CLA.006": [
+          0,
+          [
+            [
+              298,
+              305
+            ],
+            [
+              272,
+              288
+            ]
+          ]
+        ],
+        "CLA.009": [
+          0,
+          [
+            [
+              298,
+              305
+            ],
+            [
+              34,
+              88
+            ]
+          ]
+        ],
+        "RES.001": [
+          0,
+          [
+            [
+              0,
+              318
+            ]
+          ]
+        ]
+      },
+      "locationParity": "UNKNOWN",
+      "indexParity": "EQUIVALENT",
+      "indexSources": {
+        "orders_details.pizza_id": [
+          [
+            0,
+            "orders_details"
+          ]
+        ],
+        "pizza_types.name": [
+          [
+            0,
+            "pizza_types"
+          ]
+        ],
+        "pizzas.pizza_type_id": [
+          [
+            0,
+            "pizzas"
+          ]
+        ]
+      }
+    },
+    "P12": {
+      "soar": [
+        "CLA.001",
+        "CLA.006",
+        "CLA.009",
+        "JOI.002",
+        "RES.001",
+        "SUB.001",
+        "SUB.006"
+      ],
+      "policy": [
+        "CLA.006",
+        "CLA.001",
+        "SUB.001",
+        "JOI.002",
+        "SUB.006",
+        "CLA.009",
+        "RES.001"
+      ],
+      "missingCodes": [],
+      "included": true,
+      "access": [
+        "ALL",
+        "eq_ref",
+        "eq_ref",
+        "ALL",
+        "eq_ref"
+      ],
+      "resultRows": 4,
+      "autoStop": "UNSUPPORTED_ONLINE_SHAPE",
+      "countstar": [
+        "NO_APPLICABLE_REWRITE",
+        "NO_APPLICABLE_REWRITE"
+      ],
+      "soarIndex": [
+        "orders_details.pizza_id",
+        "pizza_types.category",
+        "pizzas.pizza_type_id"
+      ],
+      "old": [],
+      "oldStage": "UNSUPPORTED_ONLINE_SHAPE",
+      "oldUnmatched": [
+        "orders_details.pizza_id",
+        "pizza_types.category",
+        "pizzas.pizza_type_id"
+      ],
+      "new": [
+        "orders_details.pizza_id",
+        "pizza_types.category",
+        "pizzas.pizza_type_id"
+      ],
+      "newStage": "INDEX_METADATA_ONLY",
+      "newUnmatched": [],
+      "native": [
+        "orders_details.pizza_id",
+        "pizza_types.pizza_type_id,category",
+        "pizzas.pizza_type_id"
+      ],
+      "diagnosticLocations": {
+        "CLA.001": [
+          0,
+          [
+            [
+              0,
+              636
+            ]
+          ]
+        ],
+        "CLA.006": [
+          0,
+          [
+            [
+              624,
+              631
+            ],
+            [
+              594,
+              614
+            ]
+          ]
+        ],
+        "CLA.009": [
+          0,
+          [
+            [
+              624,
+              631
+            ],
+            [
+              38,
+              410
+            ]
+          ]
+        ],
+        "JOI.002": [
+          0,
+          [
+            [
+              261,
+              275
+            ]
+          ]
+        ],
+        "RES.001": [
+          0,
+          [
+            [
+              0,
+              636
+            ]
+          ]
+        ],
+        "SUB.001": [
+          0,
+          [
+            [
+              90,
+              377
+            ]
+          ]
+        ],
+        "SUB.006": [
+          0,
+          [
+            [
+              119,
+              204
+            ]
+          ]
+        ]
+      },
+      "locationParity": "UNKNOWN",
+      "indexParity": "EQUIVALENT",
+      "indexSources": {
+        "orders_details.pizza_id": [
+          [
+            0,
+            "orders_details"
+          ],
+          [
+            1,
+            "orders_details"
+          ]
+        ],
+        "pizza_types.category": [
+          [
+            0,
+            "pizza_types"
+          ]
+        ],
+        "pizzas.pizza_type_id": [
+          [
+            0,
+            "pizzas"
+          ]
+        ]
+      }
+    },
+    "P13": {
+      "soar": [
+        "ERR.000",
+        "FUN.006"
+      ],
+      "policy": [
+        "CLA.001",
+        "SUB.001",
+        "CLA.008",
+        "SUB.006",
+        "RES.001",
+        "FUN.006"
+      ],
+      "missingCodes": [
+        "ERR.000"
+      ],
+      "included": true,
+      "access": [
+        "ALL",
+        "ALL",
+        "eq_ref",
+        "eq_ref"
+      ],
+      "resultRows": 358,
+      "autoStop": "UNSUPPORTED_ONLINE_SHAPE",
+      "countstar": [
+        "NO_APPLICABLE_REWRITE",
+        "NO_APPLICABLE_REWRITE"
+      ],
+      "soarIndex": [],
+      "old": [],
+      "oldStage": "UNSUPPORTED_ONLINE_SHAPE",
+      "oldUnmatched": [],
+      "new": [],
+      "newStage": "UNSUPPORTED_ONLINE_SHAPE",
+      "newUnmatched": [],
+      "native": [],
+      "diagnosticLocations": {
+        "ERR.000": [
+          0,
+          []
+        ],
+        "FUN.006": [
+          0,
+          [
+            [
+              25,
+              37
+            ]
+          ]
+        ]
+      },
+      "locationParity": "UNKNOWN",
+      "indexParity": "NOT_APPLICABLE",
+      "indexSources": {}
+    },
+    "P14": {
+      "soar": [
+        "ERR.000"
+      ],
+      "policy": [
+        "SUB.001",
+        "CLA.001",
+        "SUB.006",
+        "CLA.008",
+        "RES.001"
+      ],
+      "missingCodes": [
+        "ERR.000"
+      ],
+      "included": true,
+      "access": [
+        "ALL",
+        "ALL",
+        "ALL",
+        "eq_ref",
+        "eq_ref"
+      ],
+      "resultRows": 12,
+      "autoStop": "UNSUPPORTED_ONLINE_SHAPE",
+      "countstar": [
+        "NO_APPLICABLE_REWRITE",
+        "NO_APPLICABLE_REWRITE"
+      ],
+      "soarIndex": [],
+      "old": [],
+      "oldStage": "UNSUPPORTED_ONLINE_SHAPE",
+      "oldUnmatched": [],
+      "new": [],
+      "newStage": "UNSUPPORTED_ONLINE_SHAPE",
+      "newUnmatched": [],
+      "native": [],
+      "diagnosticLocations": {
+        "ERR.000": [
+          0,
+          []
+        ]
+      },
+      "locationParity": "UNKNOWN",
+      "indexParity": "NOT_APPLICABLE",
+      "indexSources": {}
+    },
+    "S01": {
+      "soar": [
+        "CLA.001"
+      ],
+      "policy": [
+        "CLA.001"
+      ],
+      "missingCodes": [],
+      "included": true,
+      "diagnosticLocations": {
+        "CLA.001": [
+          0,
+          [
+            [
+              0,
+              68
+            ]
+          ]
+        ]
+      },
+      "locationParity": "UNKNOWN",
+      "indexParity": "UNKNOWN"
+    },
+    "S02": {
+      "soar": [
+        "CLA.001"
+      ],
+      "policy": [
+        "CLA.001"
+      ],
+      "missingCodes": [],
+      "included": true,
+      "diagnosticLocations": {
+        "CLA.001": [
+          0,
+          [
+            [
+              0,
+              59
+            ]
+          ]
+        ]
+      },
+      "locationParity": "UNKNOWN",
+      "indexParity": "UNKNOWN"
+    },
+    "S03": {
+      "soar": [
+        "CLA.001"
+      ],
+      "policy": [
+        "CLA.001"
+      ],
+      "missingCodes": [],
+      "included": true,
+      "diagnosticLocations": {
+        "CLA.001": [
+          0,
+          [
+            [
+              0,
+              74
+            ]
+          ]
+        ]
+      },
+      "locationParity": "UNKNOWN",
+      "indexParity": "UNKNOWN"
+    },
+    "S04": {
+      "soar": [
+        "CLA.001",
+        "CLA.009"
+      ],
+      "policy": [
+        "CLA.001",
+        "CLA.009"
+      ],
+      "missingCodes": [],
+      "included": true,
+      "diagnosticLocations": {
+        "CLA.001": [
+          0,
+          [
+            [
+              0,
+              92
+            ]
+          ]
+        ],
+        "CLA.009": [
+          0,
+          [
+            [
+              76,
+              87
+            ],
+            [
+              15,
+              38
+            ]
+          ]
+        ]
+      },
+      "locationParity": "UNKNOWN",
+      "indexParity": "UNKNOWN"
+    },
+    "S05": {
+      "soar": [
+        "ALI.001",
+        "CLA.001",
+        "CLA.009",
+        "CLA.010"
+      ],
+      "policy": [
+        "CLA.001",
+        "CLA.010",
+        "CLA.009",
+        "ALI.001"
+      ],
+      "missingCodes": [],
+      "included": true,
+      "diagnosticLocations": {
+        "ALI.001": [
+          0,
+          [
+            [
+              213,
+              221
+            ]
+          ]
+        ],
+        "CLA.001": [
+          0,
+          [
+            [
+              0,
+              376
+            ]
+          ]
+        ],
+        "CLA.009": [
+          0,
+          [
+            [
+              353,
+              363
+            ],
+            [
+              7,
+              39
+            ]
+          ]
+        ],
+        "CLA.010": [
+          0,
+          [
+            [
+              279,
+              297
+            ]
+          ]
+        ]
+      },
+      "locationParity": "UNKNOWN",
+      "indexParity": "UNKNOWN"
+    },
+    "S06": {
+      "soar": [
+        "ALI.001",
+        "CLA.001",
+        "CLA.006",
+        "CLA.009"
+      ],
+      "policy": [
+        "CLA.006",
+        "CLA.001",
+        "CLA.009",
+        "ALI.001"
+      ],
+      "missingCodes": [],
+      "included": true,
+      "diagnosticLocations": {
+        "ALI.001": [
+          0,
+          [
+            [
+              134,
+              144
+            ]
+          ]
+        ],
+        "CLA.001": [
+          0,
+          [
+            [
+              0,
+              283
+            ]
+          ]
+        ],
+        "CLA.006": [
+          0,
+          [
+            [
+              256,
+              269
+            ],
+            [
+              206,
+              218
+            ]
+          ]
+        ],
+        "CLA.009": [
+          0,
+          [
+            [
+              256,
+              269
+            ],
+            [
+              49,
+              96
+            ]
+          ]
+        ]
+      },
+      "locationParity": "UNKNOWN",
+      "indexParity": "UNKNOWN"
+    },
+    "S07": {
+      "soar": [
+        "ALI.001",
+        "CLA.001",
+        "CLA.006",
+        "CLA.009"
+      ],
+      "policy": [
+        "CLA.006",
+        "CLA.001",
+        "CLA.009",
+        "ALI.001"
+      ],
+      "missingCodes": [],
+      "included": true,
+      "diagnosticLocations": {
+        "ALI.001": [
+          0,
+          [
+            [
+              83,
+              94
+            ]
+          ]
+        ],
+        "CLA.001": [
+          0,
+          [
+            [
+              0,
+              257
+            ]
+          ]
+        ],
+        "CLA.006": [
+          0,
+          [
+            [
+              230,
+              243
+            ],
+            [
+              199,
+              212
+            ]
+          ]
+        ],
+        "CLA.009": [
+          0,
+          [
+            [
+              230,
+              243
+            ],
+            [
+              30,
+              77
+            ]
+          ]
+        ]
+      },
+      "locationParity": "UNKNOWN",
+      "indexParity": "UNKNOWN"
+    },
+    "S08": {
+      "soar": [
+        "ALI.001",
+        "CLA.001",
+        "CLA.006",
+        "CLA.009"
+      ],
+      "policy": [
+        "CLA.006",
+        "CLA.001",
+        "CLA.009",
+        "ALI.001"
+      ],
+      "missingCodes": [],
+      "included": true,
+      "diagnosticLocations": {
+        "ALI.001": [
+          0,
+          [
+            [
+              152,
+              162
+            ]
+          ]
+        ],
+        "CLA.001": [
+          0,
+          [
+            [
+              0,
+              262
+            ]
+          ]
+        ],
+        "CLA.006": [
+          0,
+          [
+            [
+              244,
+              257
+            ],
+            [
+              224,
+              234
+            ]
+          ]
+        ],
+        "CLA.009": [
+          0,
+          [
+            [
+              244,
+              257
+            ],
+            [
+              99,
+              146
+            ]
+          ]
+        ]
+      },
+      "locationParity": "UNKNOWN",
+      "indexParity": "UNKNOWN"
+    },
+    "S09": {
+      "soar": [
+        "ALI.001",
+        "CLA.001",
+        "CLA.006",
+        "CLA.009"
+      ],
+      "policy": [
+        "CLA.006",
+        "CLA.001",
+        "CLA.009",
+        "ALI.001"
+      ],
+      "missingCodes": [],
+      "included": true,
+      "diagnosticLocations": {
+        "ALI.001": [
+          0,
+          [
+            [
+              112,
+              123
+            ]
+          ]
+        ],
+        "CLA.001": [
+          0,
+          [
+            [
+              0,
+              262
+            ]
+          ]
+        ],
+        "CLA.006": [
+          0,
+          [
+            [
+              244,
+              257
+            ],
+            [
+              228,
+              234
+            ]
+          ]
+        ],
+        "CLA.009": [
+          0,
+          [
+            [
+              244,
+              257
+            ],
+            [
+              59,
+              106
+            ]
+          ]
+        ]
+      },
+      "locationParity": "UNKNOWN",
+      "indexParity": "UNKNOWN"
+    },
+    "S10": {
+      "soar": [
+        "CLA.001",
+        "CLA.009",
+        "FUN.006"
+      ],
+      "policy": [
+        "CLA.001",
+        "CLA.009",
+        "FUN.006"
+      ],
+      "missingCodes": [],
+      "included": true,
+      "diagnosticLocations": {
+        "CLA.001": [
+          0,
+          [
+            [
+              0,
+              197
+            ]
+          ]
+        ],
+        "CLA.009": [
+          0,
+          [
+            [
+              178,
+              192
+            ],
+            [
+              23,
+              49
+            ]
+          ]
+        ],
+        "FUN.006": [
+          0,
+          [
+            [
+              57,
+              68
+            ]
+          ]
+        ]
+      },
+      "locationParity": "UNKNOWN",
+      "indexParity": "UNKNOWN"
+    },
+    "S11": {
+      "soar": [
+        "CLA.001",
+        "CLA.009",
+        "FUN.006"
+      ],
+      "policy": [
+        "CLA.001",
+        "CLA.009",
+        "FUN.006"
+      ],
+      "missingCodes": [],
+      "included": true,
+      "diagnosticLocations": {
+        "CLA.001": [
+          0,
+          [
+            [
+              0,
+              197
+            ]
+          ]
+        ],
+        "CLA.009": [
+          0,
+          [
+            [
+              178,
+              192
+            ],
+            [
+              23,
+              49
+            ]
+          ]
+        ],
+        "FUN.006": [
+          0,
+          [
+            [
+              57,
+              68
+            ]
+          ]
+        ]
+      },
+      "locationParity": "UNKNOWN",
+      "indexParity": "UNKNOWN"
+    },
+    "S12": {
+      "soar": [
+        "CLA.009",
+        "FUN.002",
+        "FUN.006"
+      ],
+      "policy": [
+        "CLA.009",
+        "FUN.002",
+        "FUN.006"
+      ],
+      "missingCodes": [],
+      "included": true,
+      "diagnosticLocations": {
+        "CLA.009": [
+          0,
+          [
+            [
+              179,
+              196
+            ],
+            [
+              56,
+              98
+            ]
+          ]
+        ],
+        "FUN.002": [
+          0,
+          [
+            [
+              23,
+              31
+            ]
+          ]
+        ],
+        "FUN.006": [
+          0,
+          [
+            [
+              62,
+              73
+            ]
+          ]
+        ]
+      },
+      "locationParity": "UNKNOWN",
+      "indexParity": "UNKNOWN"
+    },
+    "S13": {
+      "soar": [
+        "ALI.001",
+        "CLA.001",
+        "CLA.006",
+        "CLA.009",
+        "CLA.013",
+        "FUN.001"
+      ],
+      "policy": [
+        "CLA.006",
+        "CLA.001",
+        "CLA.013",
+        "FUN.001",
+        "CLA.009",
+        "ALI.001"
+      ],
+      "missingCodes": [],
+      "included": true,
+      "diagnosticLocations": {
+        "ALI.001": [
+          0,
+          [
+            [
+              127,
+              138
+            ]
+          ]
+        ],
+        "CLA.001": [
+          0,
+          [
+            [
+              0,
+              329
+            ]
+          ]
+        ],
+        "CLA.006": [
+          0,
+          [
+            [
+              312,
+              324
+            ],
+            [
+              243,
+              256
+            ]
+          ]
+        ],
+        "CLA.009": [
+          0,
+          [
+            [
+              312,
+              324
+            ],
+            [
+              30,
+              72
+            ]
+          ]
+        ],
+        "CLA.013": [
+          0,
+          [
+            [
+              272,
+              302
+            ]
+          ]
+        ],
+        "FUN.001": [
+          0,
+          [
+            [
+              272,
+              298
+            ]
+          ]
+        ]
+      },
+      "locationParity": "UNKNOWN",
+      "indexParity": "UNKNOWN"
+    },
+    "S14": {
+      "soar": [
+        "ALI.001",
+        "CLA.001",
+        "CLA.006",
+        "CLA.009",
+        "FUN.001"
+      ],
+      "policy": [
+        "CLA.006",
+        "CLA.001",
+        "FUN.001",
+        "CLA.009",
+        "ALI.001"
+      ],
+      "missingCodes": [],
+      "included": true,
+      "diagnosticLocations": {
+        "ALI.001": [
+          0,
+          [
+            [
+              285,
+              296
+            ]
+          ]
+        ],
+        "CLA.001": [
+          0,
+          [
+            [
+              0,
+              450
+            ]
+          ]
+        ],
+        "CLA.006": [
+          0,
+          [
+            [
+              432,
+              445
+            ],
+            [
+              401,
+              414
+            ]
+          ]
+        ],
+        "CLA.009": [
+          0,
+          [
+            [
+              432,
+              445
+            ],
+            [
+              74,
+              121
+            ]
+          ]
+        ],
+        "FUN.001": [
+          0,
+          [
+            [
+              133,
+              153
+            ]
+          ]
+        ]
+      },
+      "locationParity": "UNKNOWN",
+      "indexParity": "UNKNOWN"
+    }
+  }
+}

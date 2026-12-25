@@ -1,0 +1,279 @@
+{
+  "cases": {
+    "K01": [
+      "E-commerce sales analysis.sql",
+      6,
+      "1f129a9ea53b631d5ddc0cdf4ced5412d83c744c8da9bf0212b414dfb15650de"
+    ],
+    "K02": [
+      "E-commerce sales analysis.sql",
+      7,
+      "05eb25bfa9a16a2a2a5a29f4507ad34fbd8ea9bff07823e89b0b1ddb0adc9bd6"
+    ],
+    "K03": [
+      "E-commerce sales analysis.sql",
+      8,
+      "8d74d53d3bc72766c9c15f7b665b7113ff9f7ef4834f1f0b2bafb0f7547eb45b"
+    ],
+    "K04": [
+      "E-commerce sales analysis.sql",
+      9,
+      "0c32521a2f657e3b55c1332a7153f0bc01df473def88499104c97ecd966f73ca"
+    ],
+    "K05": [
+      "E-commerce sales analysis.sql",
+      10,
+      "893d79a55ac3502cdbc581625e6d399c36c57f1758706921cf09d603ab541377"
+    ],
+    "K06": [
+      "E-commerce sales analysis.sql",
+      11,
+      "6e8e141e2896b2f6a9bacc5259a682bf4117e923f22367b2c208374b9e14a0e0"
+    ],
+    "K07": [
+      "E-commerce sales analysis.sql",
+      12,
+      "4ff2c833a7f22b51ab015bbc331ee7fafc68ecbc418b80a78a1c98a524d3ce8c"
+    ],
+    "K08": [
+      "E-commerce sales analysis.sql",
+      13,
+      "1de8466575fa0203351ddf4a9adb51dff9e6f5e502a0622f95dc46f52e93d50f"
+    ],
+    "K09": [
+      "E-commerce sales analysis.sql",
+      14,
+      "e152731ece4810261e9cad27bd84b9dafe1daed85aa43650b4566782ae0cbfc6"
+    ],
+    "K10": [
+      "E-commerce sales analysis.sql",
+      15,
+      "48359d45c49f6c4be581f96343af164c503381e2cd1edc34b611411a9c81e59a"
+    ],
+    "K11": [
+      "E-commerce sales analysis.sql",
+      16,
+      "5f441301394f5bde093f20aac92bc3806df88b382565fce3f1f8cde81bedd245"
+    ],
+    "K12": [
+      "E-commerce sales analysis.sql",
+      17,
+      "e1579a6c0b593a09d5b3e6ceda77db868ba3502470799713808843a7c7b44926"
+    ],
+    "K13": [
+      "E-commerce sales analysis.sql",
+      18,
+      "25d545105c8f1a5407ce208e3d68db78a6c3040949f0e4f05820a62990f00a2a"
+    ],
+    "K14": [
+      "E-commerce sales analysis.sql",
+      19,
+      "501399fa141b192bfcd92d7462a2eb3daddbd9f8e1179a5b6471e73e91e73f10"
+    ],
+    "K15": [
+      "E-commerce sales analysis.sql",
+      20,
+      "4f3ae3eacd1817a13c271831d7fda3bccac109da15942514a01e8dc1b0eb8ee6"
+    ],
+    "K16": [
+      "E-commerce sales analysis.sql",
+      21,
+      "c477e9f95785a55d7d17a62ceba452052d42b157e3f6ba6af11499066036a9dd"
+    ],
+    "K17": [
+      "E-commerce sales analysis.sql",
+      22,
+      "d77e753669904de4d38be242fbc243f0549e70c5b9f7a4b6d9a8c33c769c231f"
+    ],
+    "K18": [
+      "E-commerce sales analysis.sql",
+      23,
+      "8127afd65c71124458ea3d0795d68a519851cf11e1b361b020e5d0496b155a14"
+    ],
+    "K19": [
+      "E-commerce sales analysis.sql",
+      24,
+      "f461ac74bff7e6cd4c3a91d9a8028bc704e8271c4b6bdb1cc3aefb90bad790c2"
+    ],
+    "K20": [
+      "E-commerce sales analysis.sql",
+      25,
+      "309d998e724e004b2e4fb46f45786d1be102bd1bcda9cd7aff6c74355529e9e4"
+    ],
+    "K21": [
+      "E-commerce sales analysis.sql",
+      26,
+      "e85264a9a240fd2834691a81e0dd854ae44cc50d2d56df5cfed16cd1768b04fe"
+    ],
+    "P01": [
+      "01_total_orders.sql",
+      1,
+      "872196de6d187e3e188608ba357695fab62573c9311c3c1d969dadc41b0c0325"
+    ],
+    "P02": [
+      "02_total_revenue.sql",
+      1,
+      "3518cdd2c3501c0d01953e17212a0317cdf656feafe7da3c7d2c164367b12bb9"
+    ],
+    "P03": [
+      "03_highest_priced_pizza.sql",
+      1,
+      "b462a5c74f975bec95b4dab15376ded6cb54a1b2f46bed4337ca22cbbaa75b30"
+    ],
+    "P04": [
+      "04_common_pizza_size.sql",
+      1,
+      "2a658670515f2fcf17f67b3f4470987085b609fcad6c845b1959eedea48dd6d2"
+    ],
+    "P05": [
+      "04_common_pizza_size.sql",
+      2,
+      "48a56bfca629ae57856dcbd6df8e52880bd477f26ca8f4c4135db242fcb0bd33"
+    ],
+    "P06": [
+      "05_top5_pizza_types.sql",
+      1,
+      "1981d3f66b517ab491f5c6ac63e0a041ac61fd18bd5ba60b6661ac619d553027"
+    ],
+    "P07": [
+      "06_category_quantity.sql",
+      1,
+      "6c60e4103cc507a816294c17b2232c7bb71234e3613417bb8251215eb8703e80"
+    ],
+    "P08": [
+      "07_orders_by_hour.sql",
+      1,
+      "7c64fe109388f9af1580df9fb02fa3e04fab64bfc043ae36e7b42d9a9b2035e9"
+    ],
+    "P09": [
+      "08_category_wise_pizzas.sql",
+      1,
+      "2a3382b2741b7acc4ad2b88ac316d1d8e4108543e47c72536749ec8ab8eeb5c4"
+    ],
+    "P10": [
+      "09_avg_pizzas_per_day.sql",
+      1,
+      "48d04fb4e531a9658fb5493263c5db167123b4937fdf909be67a6f7414be3545"
+    ],
+    "P11": [
+      "10_top3_pizzas_revenue.sql",
+      1,
+      "cea29cf68ae0aa13d584b54a9dd83acbb3ef5b128bfec990843ce005820d3837"
+    ],
+    "P12": [
+      "11_percentage_contribution.sql",
+      1,
+      "03b7d6c49f0f0c6bfdc041b57e5262a3e6668650553919b23228325b58abdcdb"
+    ],
+    "P13": [
+      "12_cumulative_revenue.sql",
+      1,
+      "db2c2003603f0a8b1b1aa8bda077c944a3264a3bb6b94d1e2ad1d1068fb8e99e"
+    ],
+    "P14": [
+      "13_top3_per_category.sql",
+      1,
+      "ab7938ada2a10ef246e97469658b361ad14325c0ec0553e0df45d45173aeb668"
+    ],
+    "S01": [
+      "analysis_queries.sql",
+      2,
+      "74ec5f3a2e278a8a2305ef98e461dcdb022cd6bd3018e48f084fcebb30645ea1"
+    ],
+    "S02": [
+      "analysis_queries.sql",
+      3,
+      "cf1948c150800067d9a8bdeee786521bfb4fb0aa6d05127dce617c929be533e5"
+    ],
+    "S03": [
+      "analysis_queries.sql",
+      4,
+      "690337ba8373966873ae47b646cca7729ce5279d60c8f694a8713c7dcd000832"
+    ],
+    "S04": [
+      "analysis_queries.sql",
+      5,
+      "3cb7682af6357408c7b738df82fe7d88e030de84dc7c52ca60368f08d8a1ffdb"
+    ],
+    "S05": [
+      "analysis_queries.sql",
+      6,
+      "f17e553a498da5f7438e344a61e48aed4543698e7ef50300357c8fc1964f1a95"
+    ],
+    "S06": [
+      "analysis_queries.sql",
+      7,
+      "538aecc2c8f079416f27fc88f29a2af22badafef7b667a2f9fe55b59323ff3dd"
+    ],
+    "S07": [
+      "analysis_queries.sql",
+      8,
+      "2095df890e0aa4d3d728a53fa71c5948316d7f720414452bf8e6408aa1f930b7"
+    ],
+    "S08": [
+      "analysis_queries.sql",
+      9,
+      "5f033e9b07d9229d6dda578613948d8ab5bcd445cd01dc7b94c87c6107df3b9d"
+    ],
+    "S09": [
+      "analysis_queries.sql",
+      10,
+      "f21094688d5cc17380b1feeededbe95cab78f4d92bb4d39868589294d7e1344e"
+    ],
+    "S10": [
+      "analysis_queries.sql",
+      11,
+      "a45a2919ef522e04ec0b3d127a6bcf8357827597b83662c69f003abce15f1d96"
+    ],
+    "S11": [
+      "analysis_queries.sql",
+      12,
+      "e5ab0ae795a566d29c2faaf495854e080de20e3317dbd2479fc368e9659b6476"
+    ],
+    "S12": [
+      "analysis_queries.sql",
+      13,
+      "f7cf3f211320f9d836f34b671fb6d520908448576b25fdc3b1c3e29a6b8802a8"
+    ],
+    "S13": [
+      "analysis_queries.sql",
+      14,
+      "2dc35668e92260f37c4d9c71f27761409214dda93cd8aca102e65c379effc518"
+    ],
+    "S14": [
+      "analysis_queries.sql",
+      15,
+      "fefcf1fb0ade726f63634c424a99a77246a5762ac54e78cf6b6e18b8d6e2a812"
+    ]
+  },
+  "files": {
+    "K-E-commerce sales analysis.sql": "a47d5e66341ebb599fae40721ee87ad493af4adbf76fe2e9c17ede21ef561f6c",
+    "K-customers.csv": "5112ab2e9d9a23ed35217bb76301f8bd5fb65b59ef243a114140ff797c8b7608",
+    "K-orders.csv": "b8f06ac1ac3c114006583f4218cdcbf5ad317151f11588cb0a4af9a56021223e",
+    "K-products.csv": "723d6b868ff6795f27b6a465ca10e0061a2133fdc4c993f25ea2ed0ba08a1fa8",
+    "K-schema.sql": "02e80495fd5e0482c3d4a5b0acb898e870c66a54324abc300e1da050f53845c6",
+    "P-01_total_orders.sql": "19fb0f2228e80572485878b7794a6a44cea28562208c719c5be6225a98f0e9b3",
+    "P-02_total_revenue.sql": "465636b2a647f01d9a882a7033bc5ada9fa572442b30e82b897873c4afbb8307",
+    "P-03_highest_priced_pizza.sql": "5231e90e9634dbca25c66fdd582392c73c61ca7f0a5cec2cd20f0a3f87289b2b",
+    "P-04_common_pizza_size.sql": "9a4db54dcc3cf4aa9a6188b1e6987c5687d5522893e0a84459231f535db61928",
+    "P-05_top5_pizza_types.sql": "1579e5c044ad6f75321bddf3b1ebc67cc12feba1f0ae9a97f084027f06a591cc",
+    "P-06_category_quantity.sql": "5b53000cf3239f4e1ea5a758e6628a84a9d904a30e6cc036c219ca0718e40fa5",
+    "P-07_orders_by_hour.sql": "5f024dde1f9e71f3cdaa8d3646c9cb2d6230640bc71ddfcb0509a0a34045fc31",
+    "P-08_category_wise_pizzas.sql": "494aecb89e520a85a44ce30f6356c305cf5c26216b81b457754fb721ac4df08f",
+    "P-09_avg_pizzas_per_day.sql": "d7ab461d7ef2f94180a81d8d8690a1c61844076d145ebf80e6a2d5fe267adf8e",
+    "P-10_top3_pizzas_revenue.sql": "411554c5625d7bb5cbd4c93d1ff5625a1f38754598123c7a0410b915e27f2f57",
+    "P-11_percentage_contribution.sql": "18f5e436353a4ab532b9a7638d885229fc7d05e81a40d5404b099cd15e513c8a",
+    "P-12_cumulative_revenue.sql": "08ffa624833805163e9b01ae89d158d96d73608a4a0bbaf6842f91d5dca2dc4b",
+    "P-13_top3_per_category.sql": "8cd1817f8a0f575518bdd76c06968e54522e8cecc549dbd5fc0e5bc8c8e37953",
+    "P-order_details.csv": "cd8bde974bfd2a43893754c334e825e94165fae296ac7bd88578fb4b0f9623d5",
+    "P-orders.csv": "6da16eb0152063a094a3fc105937e16e45ab4cf488f517b1b7cf82b85c01cfb8",
+    "P-pizza_types.csv": "efabb4891772bcdf9656541837f6a4cc3d613f62d67333535b239215da9588c2",
+    "P-pizzas.csv": "3b08ccae25bf8854f0b2191f481094bbda15bd6fb52f7f482efc593cef9bc457",
+    "S-analysis_queries.sql": "fb1f06f39eba33ac0e547939b9cb522b09c1f17966cb799aa7a60fe3288363bf",
+    "S-customers_clean.csv": "a4375c08dccfb6734917d2e83a0a514d573a68d6f696539e88cf2b097b854c59",
+    "S-orders_clean.csv": "12bdc40b1f12ba21222c3b5a68e7a120c0095702eee289c9b5b19c988694fbf3",
+    "S-payments_clean.csv": "9935ce687faa1e2cfe94487bb502f037796c6bd1ee0b1fc98934e57b087f7d43",
+    "S-products_clean.csv": "da5bf9d8f4a0c3a8127e397ca55faf926201770b460c4ead0fa392000d42d1c5",
+    "S-schema.sql": "dd1d98b57aa8c237d912408466d70d26373a4e50a3264f1ca1e229b3a9f1682a"
+  }
+}

@@ -1,0 +1,1338 @@
+{
+  "P02": [
+    {
+      "keys": {
+        "orders_details": [
+          "pizza_id"
+        ]
+      },
+      "plans": [
+        [
+          {
+            "block": "1",
+            "table": "orders_details",
+            "access": "ALL",
+            "key": "NULL"
+          },
+          {
+            "block": "1",
+            "table": "pizzas",
+            "access": "eq_ref",
+            "key": "PRIMARY"
+          }
+        ],
+        [
+          {
+            "block": "1",
+            "table": "pizzas",
+            "access": "ALL",
+            "key": "NULL"
+          },
+          {
+            "block": "1",
+            "table": "orders_details",
+            "access": "ref",
+            "key": "ix_pizza_id"
+          }
+        ]
+      ],
+      "resultRows": 1,
+      "sameValues": true,
+      "ms": [
+        21.7972055,
+        17.729318499999998
+      ],
+      "wins": 8,
+      "rounds": [
+        [
+          [
+            21.832369,
+            97240
+          ],
+          [
+            22.095167,
+            97240
+          ],
+          [
+            21.853213,
+            97240
+          ],
+          [
+            21.732194,
+            97240
+          ],
+          [
+            21.585913,
+            97240
+          ],
+          [
+            21.87339,
+            97240
+          ],
+          [
+            21.568862,
+            97240
+          ],
+          [
+            21.762042,
+            97240
+          ]
+        ],
+        [
+          [
+            17.961935,
+            48716
+          ],
+          [
+            17.705723,
+            48716
+          ],
+          [
+            17.736113,
+            48716
+          ],
+          [
+            17.391817,
+            48716
+          ],
+          [
+            17.824324,
+            48716
+          ],
+          [
+            17.466104,
+            48716
+          ],
+          [
+            18.218438,
+            48716
+          ],
+          [
+            17.722524,
+            48716
+          ]
+        ]
+      ],
+      "examined": [
+        97240.0,
+        48716.0
+      ],
+      "decreasePct": 18.662,
+      "readGate": true
+    },
+    {
+      "keys": {
+        "orders_details": [
+          "pizza_id"
+        ]
+      },
+      "plans": [
+        [
+          {
+            "block": "1",
+            "table": "orders_details",
+            "access": "ALL",
+            "key": "NULL"
+          },
+          {
+            "block": "1",
+            "table": "pizzas",
+            "access": "eq_ref",
+            "key": "PRIMARY"
+          }
+        ],
+        [
+          {
+            "block": "1",
+            "table": "pizzas",
+            "access": "ALL",
+            "key": "NULL"
+          },
+          {
+            "block": "1",
+            "table": "orders_details",
+            "access": "ref",
+            "key": "ix_pizza_id"
+          }
+        ]
+      ],
+      "resultRows": 1,
+      "sameValues": true,
+      "ms": [
+        23.118074,
+        17.9448635
+      ],
+      "wins": 8,
+      "rounds": [
+        [
+          [
+            23.441256,
+            97240
+          ],
+          [
+            23.017128,
+            97240
+          ],
+          [
+            22.790431,
+            97240
+          ],
+          [
+            23.323697,
+            97240
+          ],
+          [
+            23.115927,
+            97240
+          ],
+          [
+            23.150486,
+            97240
+          ],
+          [
+            22.928459,
+            97240
+          ],
+          [
+            23.120221,
+            97240
+          ]
+        ],
+        [
+          [
+            18.056899,
+            48716
+          ],
+          [
+            17.747745,
+            48716
+          ],
+          [
+            18.135146,
+            48716
+          ],
+          [
+            17.744076,
+            48716
+          ],
+          [
+            18.140691,
+            48716
+          ],
+          [
+            17.811067,
+            48716
+          ],
+          [
+            18.081494,
+            48716
+          ],
+          [
+            17.832828,
+            48716
+          ]
+        ]
+      ],
+      "examined": [
+        97240.0,
+        48716.0
+      ],
+      "decreasePct": 22.377,
+      "readGate": true
+    }
+  ],
+  "P04": [
+    {
+      "keys": {
+        "orders_details": [
+          "quantity"
+        ]
+      },
+      "plans": [
+        [
+          {
+            "block": "1",
+            "table": "orders_details",
+            "access": "ALL",
+            "key": "NULL"
+          }
+        ],
+        [
+          {
+            "block": "1",
+            "table": "orders_details",
+            "access": "index",
+            "key": "ix_quantity"
+          }
+        ]
+      ],
+      "resultRows": 4,
+      "sameValues": true,
+      "ms": [
+        6.579872,
+        3.242537
+      ],
+      "wins": 8,
+      "rounds": [
+        [
+          [
+            6.426378,
+            48620
+          ],
+          [
+            6.397071,
+            48620
+          ],
+          [
+            6.572785,
+            48620
+          ],
+          [
+            6.671376,
+            48620
+          ],
+          [
+            6.586959,
+            48620
+          ],
+          [
+            6.739743,
+            48620
+          ],
+          [
+            6.669249,
+            48620
+          ],
+          [
+            6.545355,
+            48620
+          ]
+        ],
+        [
+          [
+            3.282683,
+            48620
+          ],
+          [
+            3.24112,
+            48620
+          ],
+          [
+            3.243954,
+            48620
+          ],
+          [
+            3.174878,
+            48620
+          ],
+          [
+            3.26238,
+            48620
+          ],
+          [
+            3.186051,
+            48620
+          ],
+          [
+            3.292187,
+            48620
+          ],
+          [
+            3.218775,
+            48620
+          ]
+        ]
+      ],
+      "examined": [
+        48620.0,
+        48620.0
+      ],
+      "decreasePct": 50.72,
+      "readGate": true
+    },
+    {
+      "keys": {
+        "orders_details": [
+          "quantity"
+        ]
+      },
+      "plans": [
+        [
+          {
+            "block": "1",
+            "table": "orders_details",
+            "access": "ALL",
+            "key": "NULL"
+          }
+        ],
+        [
+          {
+            "block": "1",
+            "table": "orders_details",
+            "access": "index",
+            "key": "ix_quantity"
+          }
+        ]
+      ],
+      "resultRows": 4,
+      "sameValues": true,
+      "ms": [
+        6.4939745,
+        3.237097
+      ],
+      "wins": 8,
+      "rounds": [
+        [
+          [
+            6.482698,
+            48620
+          ],
+          [
+            6.452475,
+            48620
+          ],
+          [
+            6.505251,
+            48620
+          ],
+          [
+            6.435216,
+            48620
+          ],
+          [
+            6.598256,
+            48620
+          ],
+          [
+            6.466732,
+            48620
+          ],
+          [
+            6.514339,
+            48620
+          ],
+          [
+            6.544604,
+            48620
+          ]
+        ],
+        [
+          [
+            3.222069,
+            48620
+          ],
+          [
+            3.250958,
+            48620
+          ],
+          [
+            3.312197,
+            48620
+          ],
+          [
+            3.266924,
+            48620
+          ],
+          [
+            3.237993,
+            48620
+          ],
+          [
+            3.188885,
+            48620
+          ],
+          [
+            3.236201,
+            48620
+          ],
+          [
+            3.228239,
+            48620
+          ]
+        ]
+      ],
+      "examined": [
+        48620.0,
+        48620.0
+      ],
+      "decreasePct": 50.152,
+      "readGate": true
+    }
+  ],
+  "P10": [
+    {
+      "keys": {
+        "orders": [
+          "order_date"
+        ],
+        "orders_details": [
+          "order_id"
+        ]
+      },
+      "plans": [
+        [
+          {
+            "block": "1",
+            "table": "<derived2>",
+            "access": "ALL",
+            "key": "NULL"
+          },
+          {
+            "block": "2",
+            "table": "orders_details",
+            "access": "ALL",
+            "key": "NULL"
+          },
+          {
+            "block": "2",
+            "table": "orders",
+            "access": "eq_ref",
+            "key": "PRIMARY"
+          }
+        ],
+        [
+          {
+            "block": "1",
+            "table": "<derived2>",
+            "access": "ALL",
+            "key": "NULL"
+          },
+          {
+            "block": "2",
+            "table": "orders",
+            "access": "index",
+            "key": "ix_order_date"
+          },
+          {
+            "block": "2",
+            "table": "orders_details",
+            "access": "ref",
+            "key": "ix_order_id"
+          }
+        ]
+      ],
+      "resultRows": 1,
+      "sameValues": true,
+      "ms": [
+        17.1356675,
+        25.3775575
+      ],
+      "wins": 0,
+      "rounds": [
+        [
+          [
+            17.150445,
+            358
+          ],
+          [
+            17.12089,
+            358
+          ],
+          [
+            16.840749,
+            358
+          ],
+          [
+            17.347002,
+            358
+          ],
+          [
+            17.050313,
+            358
+          ],
+          [
+            17.923582,
+            358
+          ],
+          [
+            17.064153,
+            358
+          ],
+          [
+            17.223107,
+            358
+          ]
+        ],
+        [
+          [
+            25.638271,
+            358
+          ],
+          [
+            25.330242,
+            358
+          ],
+          [
+            25.281592,
+            358
+          ],
+          [
+            25.219062,
+            358
+          ],
+          [
+            25.424873,
+            358
+          ],
+          [
+            27.489529,
+            358
+          ],
+          [
+            25.933335,
+            358
+          ],
+          [
+            25.309606,
+            358
+          ]
+        ]
+      ],
+      "examined": [
+        358.0,
+        358.0
+      ],
+      "decreasePct": -48.098,
+      "readGate": false
+    },
+    {
+      "keys": {
+        "orders": [
+          "order_date"
+        ],
+        "orders_details": [
+          "order_id"
+        ]
+      },
+      "plans": [
+        [
+          {
+            "block": "1",
+            "table": "<derived2>",
+            "access": "ALL",
+            "key": "NULL"
+          },
+          {
+            "block": "2",
+            "table": "orders_details",
+            "access": "ALL",
+            "key": "NULL"
+          },
+          {
+            "block": "2",
+            "table": "orders",
+            "access": "eq_ref",
+            "key": "PRIMARY"
+          }
+        ],
+        [
+          {
+            "block": "1",
+            "table": "<derived2>",
+            "access": "ALL",
+            "key": "NULL"
+          },
+          {
+            "block": "2",
+            "table": "orders",
+            "access": "index",
+            "key": "ix_order_date"
+          },
+          {
+            "block": "2",
+            "table": "orders_details",
+            "access": "ref",
+            "key": "ix_order_id"
+          }
+        ]
+      ],
+      "resultRows": 1,
+      "sameValues": true,
+      "ms": [
+        17.350254,
+        25.4850275
+      ],
+      "wins": 0,
+      "rounds": [
+        [
+          [
+            17.41141,
+            358
+          ],
+          [
+            17.451346,
+            358
+          ],
+          [
+            17.148778,
+            358
+          ],
+          [
+            17.289098,
+            358
+          ],
+          [
+            17.249621,
+            358
+          ],
+          [
+            17.4408,
+            358
+          ],
+          [
+            17.120264,
+            358
+          ],
+          [
+            17.459267,
+            358
+          ]
+        ],
+        [
+          [
+            25.256664,
+            358
+          ],
+          [
+            24.932293,
+            358
+          ],
+          [
+            25.315776,
+            358
+          ],
+          [
+            25.912283,
+            358
+          ],
+          [
+            25.765293,
+            358
+          ],
+          [
+            25.779717,
+            358
+          ],
+          [
+            25.654279,
+            358
+          ],
+          [
+            25.234944,
+            358
+          ]
+        ]
+      ],
+      "examined": [
+        358.0,
+        358.0
+      ],
+      "decreasePct": -46.886,
+      "readGate": false
+    }
+  ],
+  "P11": [
+    {
+      "keys": {
+        "orders_details": [
+          "pizza_id"
+        ],
+        "pizzas": [
+          "pizza_type_id"
+        ],
+        "pizza_types": [
+          "name"
+        ]
+      },
+      "plans": [
+        [
+          {
+            "block": "1",
+            "table": "orders_details",
+            "access": "ALL",
+            "key": "NULL"
+          },
+          {
+            "block": "1",
+            "table": "pizzas",
+            "access": "eq_ref",
+            "key": "PRIMARY"
+          },
+          {
+            "block": "1",
+            "table": "pizza_types",
+            "access": "eq_ref",
+            "key": "PRIMARY"
+          }
+        ],
+        [
+          {
+            "block": "1",
+            "table": "pizza_types",
+            "access": "index",
+            "key": "ix_name"
+          },
+          {
+            "block": "1",
+            "table": "pizzas",
+            "access": "ref",
+            "key": "ix_pizza_type_id"
+          },
+          {
+            "block": "1",
+            "table": "orders_details",
+            "access": "ref",
+            "key": "ix_pizza_id"
+          }
+        ]
+      ],
+      "resultRows": 3,
+      "sameValues": true,
+      "ms": [
+        49.620902,
+        23.4231015
+      ],
+      "wins": 8,
+      "rounds": [
+        [
+          [
+            49.540133,
+            145863
+          ],
+          [
+            50.146936,
+            145863
+          ],
+          [
+            50.359834,
+            145863
+          ],
+          [
+            49.83995,
+            145863
+          ],
+          [
+            49.701671,
+            145863
+          ],
+          [
+            49.306391,
+            145863
+          ],
+          [
+            48.827527,
+            145863
+          ],
+          [
+            49.284588,
+            145863
+          ]
+        ],
+        [
+          [
+            23.882227,
+            48751
+          ],
+          [
+            23.350794,
+            48751
+          ],
+          [
+            23.736404,
+            48751
+          ],
+          [
+            22.992615,
+            48751
+          ],
+          [
+            24.108798,
+            48751
+          ],
+          [
+            23.160116,
+            48751
+          ],
+          [
+            23.495409,
+            48751
+          ],
+          [
+            23.012875,
+            48751
+          ]
+        ]
+      ],
+      "examined": [
+        145863.0,
+        48751.0
+      ],
+      "decreasePct": 52.796,
+      "readGate": true
+    },
+    {
+      "keys": {
+        "orders_details": [
+          "pizza_id"
+        ],
+        "pizzas": [
+          "pizza_type_id"
+        ],
+        "pizza_types": [
+          "name"
+        ]
+      },
+      "plans": [
+        [
+          {
+            "block": "1",
+            "table": "orders_details",
+            "access": "ALL",
+            "key": "NULL"
+          },
+          {
+            "block": "1",
+            "table": "pizzas",
+            "access": "eq_ref",
+            "key": "PRIMARY"
+          },
+          {
+            "block": "1",
+            "table": "pizza_types",
+            "access": "eq_ref",
+            "key": "PRIMARY"
+          }
+        ],
+        [
+          {
+            "block": "1",
+            "table": "pizza_types",
+            "access": "index",
+            "key": "ix_name"
+          },
+          {
+            "block": "1",
+            "table": "pizzas",
+            "access": "ref",
+            "key": "ix_pizza_type_id"
+          },
+          {
+            "block": "1",
+            "table": "orders_details",
+            "access": "ref",
+            "key": "ix_pizza_id"
+          }
+        ]
+      ],
+      "resultRows": 3,
+      "sameValues": true,
+      "ms": [
+        49.6524395,
+        23.807731
+      ],
+      "wins": 8,
+      "rounds": [
+        [
+          [
+            50.013536,
+            145863
+          ],
+          [
+            49.921573,
+            145863
+          ],
+          [
+            49.572899,
+            145863
+          ],
+          [
+            49.780836,
+            145863
+          ],
+          [
+            49.596077,
+            145863
+          ],
+          [
+            49.619965,
+            145863
+          ],
+          [
+            49.684914,
+            145863
+          ],
+          [
+            49.608583,
+            145863
+          ]
+        ],
+        [
+          [
+            23.995367,
+            48751
+          ],
+          [
+            23.484152,
+            48751
+          ],
+          [
+            24.094166,
+            48751
+          ],
+          [
+            23.458223,
+            48751
+          ],
+          [
+            24.195592,
+            48751
+          ],
+          [
+            23.655697,
+            48751
+          ],
+          [
+            23.959765,
+            48751
+          ],
+          [
+            23.495492,
+            48751
+          ]
+        ]
+      ],
+      "examined": [
+        145863.0,
+        48751.0
+      ],
+      "decreasePct": 52.051,
+      "readGate": true
+    }
+  ],
+  "P12": [
+    {
+      "keys": {
+        "orders_details": [
+          "pizza_id"
+        ],
+        "pizzas": [
+          "pizza_type_id"
+        ],
+        "pizza_types": [
+          "category"
+        ]
+      },
+      "plans": [
+        [
+          {
+            "block": "1",
+            "table": "orders_details",
+            "access": "ALL",
+            "key": "NULL"
+          },
+          {
+            "block": "1",
+            "table": "pizzas",
+            "access": "eq_ref",
+            "key": "PRIMARY"
+          },
+          {
+            "block": "1",
+            "table": "pizza_types",
+            "access": "eq_ref",
+            "key": "PRIMARY"
+          },
+          {
+            "block": "2",
+            "table": "orders_details",
+            "access": "ALL",
+            "key": "NULL"
+          },
+          {
+            "block": "2",
+            "table": "pizzas",
+            "access": "eq_ref",
+            "key": "PRIMARY"
+          }
+        ],
+        [
+          {
+            "block": "1",
+            "table": "pizza_types",
+            "access": "index",
+            "key": "ix_category"
+          },
+          {
+            "block": "1",
+            "table": "pizzas",
+            "access": "ref",
+            "key": "ix_pizza_type_id"
+          },
+          {
+            "block": "1",
+            "table": "orders_details",
+            "access": "ref",
+            "key": "ix_pizza_id"
+          },
+          {
+            "block": "2",
+            "table": "pizzas",
+            "access": "ALL",
+            "key": "NULL"
+          },
+          {
+            "block": "2",
+            "table": "orders_details",
+            "access": "ref",
+            "key": "ix_pizza_id"
+          }
+        ]
+      ],
+      "resultRows": 4,
+      "sameValues": true,
+      "ms": [
+        69.8026965,
+        38.0948295
+      ],
+      "wins": 8,
+      "rounds": [
+        [
+          [
+            69.343863,
+            243104
+          ],
+          [
+            69.76078,
+            243104
+          ],
+          [
+            69.844613,
+            243104
+          ],
+          [
+            70.513447,
+            243104
+          ],
+          [
+            69.390928,
+            243104
+          ],
+          [
+            69.974804,
+            243104
+          ],
+          [
+            71.049466,
+            243104
+          ],
+          [
+            69.230807,
+            243104
+          ]
+        ],
+        [
+          [
+            38.039594,
+            97468
+          ],
+          [
+            37.511538,
+            97468
+          ],
+          [
+            38.22948,
+            97468
+          ],
+          [
+            37.508411,
+            97468
+          ],
+          [
+            38.303309,
+            97468
+          ],
+          [
+            37.924578,
+            97468
+          ],
+          [
+            38.426787,
+            97468
+          ],
+          [
+            38.150065,
+            97468
+          ]
+        ]
+      ],
+      "examined": [
+        243104.0,
+        97468.0
+      ],
+      "decreasePct": 45.425,
+      "readGate": true
+    },
+    {
+      "keys": {
+        "orders_details": [
+          "pizza_id"
+        ],
+        "pizzas": [
+          "pizza_type_id"
+        ],
+        "pizza_types": [
+          "category"
+        ]
+      },
+      "plans": [
+        [
+          {
+            "block": "1",
+            "table": "orders_details",
+            "access": "ALL",
+            "key": "NULL"
+          },
+          {
+            "block": "1",
+            "table": "pizzas",
+            "access": "eq_ref",
+            "key": "PRIMARY"
+          },
+          {
+            "block": "1",
+            "table": "pizza_types",
+            "access": "eq_ref",
+            "key": "PRIMARY"
+          },
+          {
+            "block": "2",
+            "table": "orders_details",
+            "access": "ALL",
+            "key": "NULL"
+          },
+          {
+            "block": "2",
+            "table": "pizzas",
+            "access": "eq_ref",
+            "key": "PRIMARY"
+          }
+        ],
+        [
+          {
+            "block": "1",
+            "table": "pizza_types",
+            "access": "index",
+            "key": "ix_category"
+          },
+          {
+            "block": "1",
+            "table": "pizzas",
+            "access": "ref",
+            "key": "ix_pizza_type_id"
+          },
+          {
+            "block": "1",
+            "table": "orders_details",
+            "access": "ref",
+            "key": "ix_pizza_id"
+          },
+          {
+            "block": "2",
+            "table": "pizzas",
+            "access": "ALL",
+            "key": "NULL"
+          },
+          {
+            "block": "2",
+            "table": "orders_details",
+            "access": "ref",
+            "key": "ix_pizza_id"
+          }
+        ]
+      ],
+      "resultRows": 4,
+      "sameValues": true,
+      "ms": [
+        69.5076945,
+        38.4643685
+      ],
+      "wins": 8,
+      "rounds": [
+        [
+          [
+            69.810721,
+            243104
+          ],
+          [
+            69.596531,
+            243104
+          ],
+          [
+            69.353451,
+            243104
+          ],
+          [
+            69.500441,
+            243104
+          ],
+          [
+            69.782458,
+            243104
+          ],
+          [
+            69.514948,
+            243104
+          ],
+          [
+            69.260113,
+            243104
+          ],
+          [
+            69.343863,
+            243104
+          ]
+        ],
+        [
+          [
+            38.700299,
+            97468
+          ],
+          [
+            38.704759,
+            97468
+          ],
+          [
+            38.127429,
+            97468
+          ],
+          [
+            37.990777,
+            97468
+          ],
+          [
+            38.831447,
+            97468
+          ],
+          [
+            38.228438,
+            97468
+          ],
+          [
+            39.005242,
+            97468
+          ],
+          [
+            38.103834,
+            97468
+          ]
+        ]
+      ],
+      "examined": [
+        243104.0,
+        97468.0
+      ],
+      "decreasePct": 44.662,
+      "readGate": true
+    }
+  ]
+}
