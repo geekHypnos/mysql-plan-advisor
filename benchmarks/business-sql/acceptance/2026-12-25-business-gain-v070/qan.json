@@ -1,0 +1,339 @@
+{
+  "source": "44dc676879a470120e39e39593083854e4248987",
+  "jar": "61da2545460ab1c54714050d5491e3eaab804b255bb02838678c11b6a9cf549d",
+  "A": {
+    "summary": {
+      "N": 20,
+      "E": 0,
+      "G": 0,
+      "V": 0,
+      "R": 0,
+      "H_ms": "21650869.049000",
+      "ratesPct": {
+        "R/N": 0.0,
+        "R/E": null,
+        "G/E": null,
+        "V/G": null,
+        "R/V": null
+      },
+      "reachedPct": 0.0,
+      "recommended": [],
+      "beforeMs": null,
+      "adoptedMs": null,
+      "savedMs": null,
+      "replayGainPct": null,
+      "excluded": [],
+      "failures": {},
+      "blocked": false
+    },
+    "calls": 226331714,
+    "cases": [
+      {
+        "id": "Q1559",
+        "calls": 108822236,
+        "ms": "11665774.599000",
+        "rules": [],
+        "yearScreen": false,
+        "gap": "NO_MATCHING_SNAPSHOT"
+      },
+      {
+        "id": "Q1560",
+        "calls": 108825139,
+        "ms": "8384482.201000",
+        "rules": [
+          "COL.001"
+        ],
+        "yearScreen": false,
+        "gap": "NO_MATCHING_SNAPSHOT"
+      },
+      {
+        "id": "Q1563",
+        "calls": 715861,
+        "ms": "679914.217000",
+        "rules": [],
+        "yearScreen": false,
+        "gap": "NO_MATCHING_SNAPSHOT"
+      },
+      {
+        "id": "Q1569",
+        "calls": 6656407,
+        "ms": "313580.543000",
+        "rules": [
+          "RES.002"
+        ],
+        "yearScreen": false,
+        "gap": "NO_MATCHING_SNAPSHOT"
+      },
+      {
+        "id": "Q1571",
+        "calls": 27220,
+        "ms": "221831.389000",
+        "rules": [
+          "RES.007"
+        ],
+        "yearScreen": false,
+        "gap": "NO_MATCHING_SNAPSHOT"
+      },
+      {
+        "id": "Q1609",
+        "calls": 932108,
+        "ms": "135974.675000",
+        "rules": [
+          "RES.002",
+          "COL.001"
+        ],
+        "yearScreen": false,
+        "gap": "NO_MATCHING_SNAPSHOT"
+      },
+      {
+        "id": "Q1582",
+        "calls": 149888,
+        "ms": "122607.081000",
+        "rules": [
+          "COL.001"
+        ],
+        "yearScreen": false,
+        "gap": "NO_MATCHING_SNAPSHOT"
+      },
+      {
+        "id": "Q5350",
+        "calls": 1,
+        "ms": "55331.4000",
+        "rules": [
+          "CLA.001",
+          "COL.001"
+        ],
+        "yearScreen": false,
+        "gap": "NO_MATCHING_SNAPSHOT"
+      },
+      {
+        "id": "Q1570",
+        "calls": 123883,
+        "ms": "32739.081000",
+        "rules": [],
+        "yearScreen": false,
+        "gap": "NO_MATCHING_SNAPSHOT"
+      },
+      {
+        "id": "Q1612",
+        "calls": 16492,
+        "ms": "9329.377000",
+        "rules": [],
+        "yearScreen": false,
+        "gap": "NO_MATCHING_SNAPSHOT"
+      },
+      {
+        "id": "Q1623",
+        "calls": 27661,
+        "ms": "8132.465000",
+        "rules": [
+          "SEC.003"
+        ],
+        "yearScreen": false,
+        "gap": "NOT_SELECT"
+      },
+      {
+        "id": "Q1671",
+        "calls": 5613,
+        "ms": "4615.151000",
+        "rules": [
+          "SEC.003"
+        ],
+        "yearScreen": false,
+        "gap": "NOT_SELECT"
+      },
+      {
+        "id": "Q5351",
+        "calls": 1,
+        "ms": "3705.18000",
+        "rules": [
+          "CLA.001",
+          "COL.001"
+        ],
+        "yearScreen": false,
+        "gap": "NO_MATCHING_SNAPSHOT"
+      },
+      {
+        "id": "Q5352",
+        "calls": 1,
+        "ms": "2234.74000",
+        "rules": [
+          "CLA.001",
+          "COL.001"
+        ],
+        "yearScreen": false,
+        "gap": "NO_MATCHING_SNAPSHOT"
+      },
+      {
+        "id": "Q1639",
+        "calls": 15517,
+        "ms": "2019.94000",
+        "rules": [
+          "COL.001"
+        ],
+        "yearScreen": false,
+        "gap": "NO_MATCHING_SNAPSHOT"
+      },
+      {
+        "id": "Q5353",
+        "calls": 1,
+        "ms": "1884.71000",
+        "rules": [
+          "CLA.001",
+          "COL.001"
+        ],
+        "yearScreen": false,
+        "gap": "NO_MATCHING_SNAPSHOT"
+      },
+      {
+        "id": "Q1668",
+        "calls": 236,
+        "ms": "1824.280000",
+        "rules": [
+          "CLA.008",
+          "CLA.001"
+        ],
+        "yearScreen": false,
+        "gap": "NO_MATCHING_SNAPSHOT"
+      },
+      {
+        "id": "Q1657",
+        "calls": 696,
+        "ms": "1668.193000",
+        "rules": [],
+        "yearScreen": false,
+        "gap": "NO_MATCHING_SNAPSHOT"
+      },
+      {
+        "id": "Q1627",
+        "calls": 2127,
+        "ms": "1642.864000",
+        "rules": [
+          "COL.001"
+        ],
+        "yearScreen": false,
+        "gap": "NO_MATCHING_SNAPSHOT"
+      },
+      {
+        "id": "Q1629",
+        "calls": 10626,
+        "ms": "1576.963000",
+        "rules": [
+          "RES.002",
+          "COL.001"
+        ],
+        "yearScreen": false,
+        "gap": "NO_MATCHING_SNAPSHOT"
+      }
+    ]
+  },
+  "B": {
+    "summary": {
+      "N": 9,
+      "E": 0,
+      "G": 0,
+      "V": 0,
+      "R": 0,
+      "H_ms": "5319.373000",
+      "ratesPct": {
+        "R/N": 0.0,
+        "R/E": null,
+        "G/E": null,
+        "V/G": null,
+        "R/V": null
+      },
+      "reachedPct": 0.0,
+      "recommended": [],
+      "beforeMs": null,
+      "adoptedMs": null,
+      "savedMs": null,
+      "replayGainPct": null,
+      "excluded": [],
+      "failures": {},
+      "blocked": false
+    },
+    "calls": 15950,
+    "cases": [
+      {
+        "id": "Q5354",
+        "calls": 1,
+        "ms": "815.081000",
+        "rules": [
+          "CLA.001",
+          "COL.001"
+        ],
+        "yearScreen": false,
+        "gap": "NO_MATCHING_SNAPSHOT"
+      },
+      {
+        "id": "Q4914",
+        "calls": 3,
+        "ms": "296.618000",
+        "rules": [],
+        "yearScreen": false,
+        "gap": "NO_MATCHING_SNAPSHOT"
+      },
+      {
+        "id": "Q2660",
+        "calls": 4,
+        "ms": "143.626000",
+        "rules": [
+          "STA.001"
+        ],
+        "yearScreen": false,
+        "gap": "NO_MATCHING_SNAPSHOT"
+      },
+      {
+        "id": "Q2639",
+        "calls": 46,
+        "ms": "264.285000",
+        "rules": [],
+        "yearScreen": false,
+        "gap": "NOT_SELECT"
+      },
+      {
+        "id": "Q2654",
+        "calls": 36,
+        "ms": "139.890000",
+        "rules": [],
+        "yearScreen": false,
+        "gap": "NOT_SELECT"
+      },
+      {
+        "id": "Q1655",
+        "calls": 298,
+        "ms": "420.610000",
+        "rules": [],
+        "yearScreen": false,
+        "gap": "NO_MATCHING_SNAPSHOT"
+      },
+      {
+        "id": "Q1689",
+        "calls": 5169,
+        "ms": "1348.39000",
+        "rules": [],
+        "yearScreen": false,
+        "gap": "NO_MATCHING_SNAPSHOT"
+      },
+      {
+        "id": "Q1699",
+        "calls": 5211,
+        "ms": "1117.462000",
+        "rules": [],
+        "yearScreen": false,
+        "gap": "NO_MATCHING_SNAPSHOT"
+      },
+      {
+        "id": "Q1656",
+        "calls": 5182,
+        "ms": "773.411000",
+        "rules": [
+          "RES.002",
+          "COL.001"
+        ],
+        "yearScreen": false,
+        "gap": "NO_MATCHING_SNAPSHOT"
+      }
+    ]
+  }
+}

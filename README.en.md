@@ -1,8 +1,12 @@
 # MySQL Plan Advisor
 
-[简体中文](README.md) · **English** · [v0.6.7](https://github.com/geekHypnos/mysql-plan-advisor/releases/tag/v0.6.7) · [CLI & SDK](REFERENCE.md)
+[简体中文](README.md) · **English** · [v0.7.0](https://github.com/geekHypnos/mysql-plan-advisor/releases/tag/v0.7.0) · [CLI & SDK](REFERENCE.md)
+
+[v0.7.0: annual order counts](benchmarks/business-sql/acceptance/2026-12-25-business-gain-v070/orders.md) · Opt in with `--auto-shape yearCount` on an isolated read-only replica. In the public replay only the indexed fixture benefited.
 
 v0.6.7: fix a false positive in the SQL privacy test and review eight SOAR differences. No runtime changes. [Offline report](benchmarks/business-sql/acceptance/2026-12-25-soar-fixed-v067/README.md)
+
+[First batch: offline QAN review](benchmarks/business-sql/acceptance/2026-12-25-business-gain-v070/README.md): 29 public examples audited offline; no matching snapshot or runtime change.
 
 v0.6.6: separate JOIN lookup edges, suggest local keys for correlated filters, and track offline table recreation. No expansion of automatic execution. [Acceptance report](benchmarks/business-sql/acceptance/2026-12-24-soar-effective-v066/README.md)
 

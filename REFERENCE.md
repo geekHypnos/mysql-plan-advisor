@@ -13,6 +13,22 @@
 
 [v0.3.0 三版本验收](benchmarks/business-sql/acceptance/2026-12-13-operations/README.md) · 新增 slowlog 原始日志聚合、audit 离线门禁、watch 本地趋势巡检和 serve 回环报告服务。verify 在原有 8.0 版本范围之外仅增加官方 MySQL Community 8.4.4，不代表所有 8.4 补丁均已验证。
 
+## 年度订单计数 / Annual count (yearCount)
+
+仅限显式单库自动比较，会真实执行原文与程序生成的候选。示例：将 `select count(order_id) from orders where year(order_purchase_timestamp) = 2017` 保存为 query.sql。隔离只读副本，密码从标准输入读取，完整 SQL 只写新建私有文件。
+
+~~~sh
+java -jar "$JAR" compare --auto-optimize --auto-shape yearCount --isolated-readonly \
+  --sql-file query.sql --url "$URL" --user "$READER" --password-stdin --format json --save-json private.json
+java -jar "$JAR" workload --mode compare --auto-optimize --auto-shape yearCount --top 10 \
+  --digest digest.json --target-profile profile.json --isolated-readonly --password-stdin \
+  --format json --include-sql --private-report private-workload.json
+~~~
+
+只支持单表单一 COUNT(列) 和 YEAR(列)=四位整数，年份 1000–9998，日期为普通 DATE 或 DATETIME。保留 COUNT 参数与 NULL 语义，右端使用次年元旦的开区间。不支持 COUNT(*)、DISTINCT、其他条件、连接、分组、文本日期、TIMESTAMP 或自动建键。校验合法日期可能全表扫描；仅对照两条查询本身的服务端计时。未推荐时仍看检查行和每轮指标。详见[公开数据复现](benchmarks/business-sql/acceptance/2026-12-25-business-gain-v070/orders.md)。
+
+Opt-in only. Both commands execute queries on an isolated read-only snapshot. Only the year filter changes; a nullable COUNT argument is preserved. No index is created. Full SQL is private. A full date validation scan can add overhead outside the timed queries.
+
 ## 自动生成、比较和推荐 SQL
 
 在同一个隔离副本上比较程序生成的方案，不需要手填优化 SQL。下面的查询要求 orders.created_at 为 DATETIME、state 为整数、id 为有界列。把它保存为 query.sql：

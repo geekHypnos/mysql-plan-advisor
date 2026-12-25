@@ -11,8 +11,8 @@ import static advisor.core.SelectGuard.*;
 
 /** Opt-in families. Source tokens must match the guard rendering before any connection is opened. */
 public final class AutomaticShape {
-    public enum Kind { rows,group,join,semi,page,join3,self,outer,exists,group2,page2,joinKeys,semiKeys,groupFilter,orKeys;
-        public boolean expanded(){return this==orKeys || this==joinKeys || this==semiKeys || this==groupFilter;}
+    public enum Kind { rows,group,join,semi,page,join3,self,outer,exists,group2,page2,joinKeys,semiKeys,groupFilter,orKeys,yearCount;
+        public boolean expanded(){return this==yearCount || this==orKeys || this==joinKeys || this==semiKeys || this==groupFilter;}
         public boolean business(){return expanded() || this==join3 || this==self || this==outer || this==exists || this==group2 || this==page2;}
     }
     public enum Issue {
@@ -58,6 +58,7 @@ public final class AutomaticShape {
     private Table right,dateOwner;
     private String key,innerKey,date,count;
     private boolean year;
+    private int countYear;
     private OrKeys orKeys;
     private JoinKeys joinKeys;
     private SemiKeys semiKeys;
@@ -74,7 +75,7 @@ public final class AutomaticShape {
             refs.get(table()).addAll(compositePage.projection());
             return;
         }
-        if(kind.expanded()){
+        if(kind.expanded() && kind!=Kind.yearCount){
             require(q.getFromItem() instanceof Table && q.getSelectItems().size()<=8);
             left=(Table)q.getFromItem();
             if(kind==Kind.joinKeys){joinKeys=new JoinKeys(query);refs.putAll(joinKeys.refs());}
@@ -91,6 +92,7 @@ public final class AutomaticShape {
         if(kind!=Kind.join && !businessJoin)require(list(q.getJoins()).isEmpty());
         if(kind!=Kind.page)require(q.getLimit()==null && q.getOrderByElements()==null);
         switch(kind){
+            case yearCount -> annualCount(q);
             case group -> group(q);
             case group2 -> groupPush=GroupPush.match(query);
             case join -> join(q);
@@ -146,6 +148,15 @@ public final class AutomaticShape {
     ParsedQuery query(){return query;}
     ParsedQuery parseGenerated(String sql){
         if(kind.expanded())require(sql.length()<=10000 && tokens(sql).size()<=512);
+        if(countYear!=0){
+            var span=query.extent(query.ast().getWhere());
+            var start=java.time.LocalDate.of(countYear,1,1);
+            String expected=query.sql().substring(0,span.start())+SqlRewriter.interval(date,start,start.plusYears(1))
+                    +query.sql().substring(span.end());
+            // The executor strips outer whitespace and the final statement delimiter only.
+            require(sql.equals(expected) || sql.equals(expected.strip().replaceFirst(";$","").stripTrailing()));
+            return parseAutomaticSource(sql);
+        }
         if(groupFilter!=null)return parseForGroupedHaving(sql);
         return groupPush==null?parseForAnalysis(sql):parseGroupPush(sql);}
     public String table(){return left.getName();}
@@ -190,14 +201,28 @@ public final class AutomaticShape {
         require(e.getLeftExpression() instanceof Function);
         var f=(Function)e.getLeftExpression();
         year="YEAR".equalsIgnoreCase(f.getName());
-        require(year?kind==Kind.group && e.getRightExpression() instanceof LongValue:
+        require(year?(kind==Kind.group || kind==Kind.yearCount) && e.getRightExpression() instanceof LongValue:
                 "DATE".equalsIgnoreCase(f.getName()) && e.getRightExpression() instanceof StringValue);
         require(f.getParameters()!=null && f.getParameters().size()==1);
         if(dateOwner==null)dateOwner=left;
         var arg=f.getParameters().getFirst();
-        if(kind.business() && (!(arg instanceof Column c) || c.getTable()==null ||
+        if(kind.business() && kind!=Kind.yearCount && (!(arg instanceof Column c) || c.getTable()==null ||
                 !alias(dateOwner).equals(c.getTable().getFullyQualifiedName())))throw new Invalid(Issue.DATE_OWNER_UNPROVEN);
         date=column(arg,dateOwner);
+    }
+    // Keep COUNT(column) unchanged: a nullable argument must never become COUNT(*).
+    private void annualCount(PlainSelect q){
+        require(q.getHaving()==null && q.getSelectItems().size()==1 && q.getSelectItem(0).getAlias()==null);
+        require(q.getSelectItem(0).getExpression() instanceof Function);
+        var fn=(Function)q.getSelectItem(0).getExpression();
+        require("COUNT".equalsIgnoreCase(fn.getName()) && !fn.isDistinct()
+                && fn.getParameters()!=null && fn.getParameters().size()==1);
+        column(fn.getParameters().getFirst(),left);
+        dateFilter(q);
+        require(year);
+        var value=((LongValue)((EqualsTo)q.getWhere()).getRightExpression()).getStringValue();
+        require(value.matches("[1-9][0-9]{3}") && !value.equals("9999"));
+        countYear=Integer.parseInt(value);
     }
     private void group(PlainSelect q){
         require(q.getSelectItems().size()==2 && q.getGroupBy()!=null && q.getSelectItem(0).getAlias()==null);
@@ -383,7 +408,7 @@ public final class AutomaticShape {
             var domain=domain(tables,edge.from());
             if(domain==null || !domain.equals(domain(tables,edge.to())))return Issue.KEY_DOMAIN_MISMATCH;
         }
-        if(edges.isEmpty() && !TableUniqueness.integer(main,key,ordered()))return Issue.TABLE_UNPROVEN;
+        if(countYear==0 && edges.isEmpty() && !TableUniqueness.integer(main,key,ordered()))return Issue.TABLE_UNPROVEN;
         if(edges.isEmpty() && right!=null && !TableUniqueness.integer(tables.get(right.getName()),innerKey,false))return Issue.TABLE_UNPROVEN;
         if(count!=null && !TableUniqueness.integer(main,count,true))return Issue.TABLE_UNPROVEN;
         if(date!=null){
@@ -418,12 +443,20 @@ public final class AutomaticShape {
             case orKeys -> Issue.OR_SCOPE_LIMIT.advice();
             case groupFilter -> Issue.GROUP_IN_UNPROVEN.advice();
             case group2 -> Issue.GROUP_DOMAIN_UNPROVEN.advice();
+            case yearCount -> "仅限单表 COUNT(列)，YEAR 过滤列须为 DATE 或 DATETIME。";
             case group -> "未确认持久表、整数分组键、COUNT 列非空或日期列类型。";
             default -> "未确认两张持久 InnoDB 表、有界投影、两侧整数连接键或日期类型。";
         };
     }
     OptimizationCandidates fromReport(SqlRules.Matches matches,MetadataReader md,boolean validDates,
                                       com.fasterxml.jackson.databind.JsonNode plan,AnalysisReport report){
+        if(countYear!=0 && validDates && !report.rewriteCandidates().isEmpty()){
+            require(matches.ranges().size()==1 && report.rewriteCandidates().size()==1);
+            var r=report.rewriteCandidates().getFirst();
+            require(matches.ranges().getFirst().predicate()==query.ast().getWhere()
+                    && r.ruleCode().equals("YEAR_EQ_TO_RANGE") && r.sourceSpan().equals(query.extent(query.ast().getWhere())));
+            return choice(r.ruleCode(),r.candidateSql(),r.sourceSpan(),r.blockId(),r.preconditions().getFirst());
+        }
         return orKeys!=null?orKeys.build(matches,report.rewriteCandidates()):alternatives(matches,md,validDates,plan);
     }
     OptimizationCandidates alternatives(SqlRules.Matches matches,MetadataReader md,boolean validDates){

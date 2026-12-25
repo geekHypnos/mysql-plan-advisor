@@ -1,0 +1,194 @@
+{
+  "version": "8.0.44",
+  "jar": "61da2545460ab1c54714050d5491e3eaab804b255bb02838678c11b6a9cf549d",
+  "mall": {
+    "oms_order": {
+      "size": 65,
+      "resultRows": 48,
+      "access": "ALL",
+      "rows": 65,
+      "ms": 0.6362
+    },
+    "pms_sku_stock": {
+      "size": 96,
+      "resultRows": 1,
+      "access": "const",
+      "rows": 1,
+      "ms": 0.373236
+    }
+  },
+  "raw": {
+    "0": {
+      "access": "ALL",
+      "key": "NULL",
+      "estimate": 98150,
+      "times": [
+        53.631432,
+        47.252493,
+        72.825664,
+        47.42371,
+        69.888015,
+        98.928358,
+        185.190003,
+        53.318736
+      ],
+      "rows": [
+        99441,
+        99441,
+        99441,
+        99441,
+        99441,
+        99441,
+        99441,
+        99441
+      ],
+      "median": 61.75972349999999
+    },
+    "cli": {
+      "compare": {
+        "exit": 1,
+        "code": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+        "decision": "NO_ELIGIBLE_CANDIDATE"
+      },
+      "workload": {
+        "exit": 0,
+        "code": "UNSUPPORTED_ONLINE_SHAPE",
+        "decision": "NO_ELIGIBLE_CANDIDATE"
+      }
+    }
+  },
+  "plain": {
+    "0": {
+      "access": "ALL",
+      "key": "NULL",
+      "estimate": 101218,
+      "times": [
+        22.490152,
+        23.017464,
+        18.087295,
+        20.321309,
+        19.979195,
+        34.789706,
+        17.704839,
+        21.776771
+      ],
+      "rows": [
+        99441,
+        99441,
+        99441,
+        99441,
+        99441,
+        99441,
+        99441,
+        99441
+      ],
+      "median": 21.049039999999998
+    },
+    "1": {
+      "access": "ALL",
+      "key": "NULL",
+      "estimate": 101218,
+      "times": [
+        27.446647,
+        21.678037,
+        20.344932,
+        21.214648,
+        21.591947,
+        35.846117,
+        21.748739,
+        21.492299
+      ],
+      "rows": [
+        99441,
+        99441,
+        99441,
+        99441,
+        99441,
+        99441,
+        99441,
+        99441
+      ],
+      "median": 21.634992
+    },
+    "wins": 2,
+    "cli": {
+      "compare": {
+        "exit": 1,
+        "code": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+        "decision": "NO_ELIGIBLE_CANDIDATE"
+      },
+      "workload": {
+        "exit": 0,
+        "code": "UNSUPPORTED_ONLINE_SHAPE",
+        "decision": "NO_ELIGIBLE_CANDIDATE"
+      }
+    }
+  },
+  "indexed": {
+    "0": {
+      "access": "index",
+      "key": "ix_time",
+      "estimate": 98750,
+      "times": [
+        15.990937,
+        16.788746,
+        16.451,
+        17.032632,
+        16.4458,
+        16.863593,
+        15.562659,
+        14.80583
+      ],
+      "rows": [
+        99441,
+        99441,
+        99441,
+        99441,
+        99441,
+        99441,
+        99441,
+        99441
+      ],
+      "median": 16.4484
+    },
+    "1": {
+      "access": "range",
+      "key": "ix_time",
+      "estimate": 49375,
+      "times": [
+        9.420862,
+        12.471479,
+        10.245341,
+        10.170037,
+        9.873562,
+        10.871283,
+        10.398987,
+        10.690094
+      ],
+      "rows": [
+        45101,
+        45101,
+        45101,
+        45101,
+        45101,
+        45101,
+        45101,
+        45101
+      ],
+      "median": 10.322164
+    },
+    "wins": 8,
+    "cli": {
+      "compare": {
+        "exit": 1,
+        "code": "SOURCE_OUTSIDE_COMPARE_SHAPE",
+        "decision": "NO_ELIGIBLE_CANDIDATE"
+      },
+      "workload": {
+        "exit": 0,
+        "code": "UNSUPPORTED_ONLINE_SHAPE",
+        "decision": "NO_ELIGIBLE_CANDIDATE"
+      }
+    }
+  }
+}

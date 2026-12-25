@@ -465,6 +465,7 @@ public final class MysqlAdvisor {
                             List.of(Evidence.sql(edit.span(),"having_group_key",true,"predicate")),GroupPush.ADVICE));
                 }else if(extension!=null && extension.expanded() && findings.stream().noneMatch(f->f.code().equals(edit.rule()))){
                     String message=switch(edit.rule()){
+                        case "YEAR_EQ_TO_RANGE" -> "保留 COUNT 原参数，将年度过滤改为同列半开范围。";
                         case GroupFilter.RULE -> "分组前过滤精确文本键，保留完整分组。";
                         case "OR_EQ_TO_IN" -> "同列等值析取可按列合并为 IN。";
                         case "POSITIVE_IN_SEMIJOIN" -> "正向 IN 可比较先过滤再去重的内键连接。";

@@ -127,6 +127,8 @@ def baseline_version(path):
         return 'v0.6.4'
     if sha == 'f738e501521ba89c80a1d77933b4c0c86851be2e110ee4c29f0ba72f8a00ff3a':
         return 'v0.6.5'
+    if sha == '61da2545460ab1c54714050d5491e3eaab804b255bb02838678c11b6a9cf549d':
+        return 'v0.6.7'
     return 'legacy'
 
 
@@ -149,7 +151,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--require-idle', action='store_true',
                         help='macOS release check: require >=50%% idle before and after; exit 2 if inconclusive')
-    parser.add_argument('--baseline-version', choices=['legacy', 'v0.5.0', 'v0.6.0', 'v0.6.1', 'v0.6.2', 'v0.6.3', 'v0.6.4', 'v0.6.5'])
+    parser.add_argument('--baseline-version', choices=['legacy', 'v0.5.0', 'v0.6.0', 'v0.6.1', 'v0.6.2', 'v0.6.3', 'v0.6.4', 'v0.6.5', 'v0.6.7'])
     for name in ('baseline', 'candidate', 'output'):
         parser.add_argument('--' + name, required=True, type=Path)
     args = parser.parse_args()
@@ -196,6 +198,8 @@ def main():
                 frozen = HERE.parent/'acceptance/2026-12-23-automatic-shapes-v062/tool-overhead-v062.json'
             if version == 'v0.6.3':
                 frozen = HERE.parent/'acceptance/2026-12-23-automatic-v063/tool-overhead-v063.json'
+            if version == 'v0.6.7':  # Same runtime as v0.6.6
+                frozen = HERE.parent/'acceptance/2026-12-24-soar-effective-v066/perf-qualified-v066.json'
             if version == 'v0.6.5':
                 frozen = HERE.parent/'acceptance/2026-12-24-soar-effective-v065/perf-qualified-v065.json'
             if version == 'v0.6.4':

@@ -1,8 +1,12 @@
 # MySQL Plan Advisor
 
-**简体中文** · [English](README.en.md) · [v0.6.7](https://github.com/geekHypnos/mysql-plan-advisor/releases/tag/v0.6.7) · [CLI & SDK](REFERENCE.md)
+**简体中文** · [English](README.en.md) · [v0.7.0](https://github.com/geekHypnos/mysql-plan-advisor/releases/tag/v0.7.0) · [CLI & SDK](REFERENCE.md)
+
+[v0.7.0：年度订单计数](benchmarks/business-sql/acceptance/2026-12-25-business-gain-v070/orders.md) · 显式 `--auto-shape yearCount`，仅限隔离只读回放。日期索引场景获益，无日期索引时未推荐。
 
 v0.6.7：修复验收测试将耗时小数误判为 SQL 泄漏的问题，复核 8 项 SOAR 行为差异。运行时代码不变。[离线验收报告](benchmarks/business-sql/acceptance/2026-12-25-soar-fixed-v067/README.md)
+
+[第一批 QAN 离线评估](benchmarks/business-sql/acceptance/2026-12-25-business-gain-v070/README.md)：已审核 29 条公开样本，暂无匹配快照；未扩大自动执行。
 
 v0.6.6：分开不同 JOIN 边的索引候选，识别相关子查询内表查找列，离线跟踪同名表重建；未扩大自动执行权限。 [验收报告](benchmarks/business-sql/acceptance/2026-12-24-soar-effective-v066/README.md)
 

@@ -5,7 +5,8 @@ from datetime import datetime, timedelta
 from decimal import Decimal as D
 from pathlib import Path
 
-arc, out, examples = map(Path, sys.argv[1:])
+explore = sys.argv[4:] == ["--explore"]
+arc, out, examples = map(Path, sys.argv[1:4] if explore else sys.argv[1:])
 out.mkdir(exist_ok=True, parents=True)
 examples.mkdir(exist_ok=False, parents=True, mode=0o700)
 commit = "44dc676879a470120e39e39593083854e4248987"
@@ -57,11 +58,13 @@ def unescape(s):
     chars={'n':'\n','r':'\r','t':'\t','0':'\0','b':'\b','Z':'\x1a','\\':'\\'}
     return re.sub(r'\\([nrt0bZ\\])',lambda m:chars[m[1]],s)
 refs={}
-for i in order[:20]:
+for i in (order if explore else order[:20]):
     matches=sorted((r for r in ex if r[0]==i and r[1]=='3' and '2013-07-01'<=r[3]<'2013-07-08' and r[6] not in ('',r'\N')),key=lambda r:(r[3],r[2],r[6]))
     if matches:
         r=matches[0]; b=unescape(r[6]).encode()
         (examples/(tid(i)+'.sql')).write_bytes(b)
+        if explore:
+            (examples/(tid(i)+'.fp')).write_text(classes[i][3])
         refs[tid(i)]={'example_ts':r[3],'period':r[2],'sql_sha256':hashlib.sha256(b).hexdigest()}
 dump("provenance.json",dict(commit=commit,source_sha256=hashes,global_buckets=len(g),class_buckets=len(m),global_calls=sum(int(r[4]) for r in g),published_class_calls=sum(int(r[4]) for r in m),published_classes=len(classes),scope_classes=len(ids),scope_daily={k:[v[0],str(v[1])] for k,v in sorted(daily.items())},selected_calls=sum(agg[i][0] for i in order[:20]),examples=refs))
 

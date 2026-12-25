@@ -4,6 +4,10 @@
 
 基线：[双版本验收](../benchmarks/business-sql/acceptance/2026-12-12-ddl-locations/README.md) · [逐项对照](../benchmarks/business-sql/acceptance/2026-12-12-ddl-locations/evidence-index.json)。下表保留原始差距，最新状态以本页进度表为准。P0 为自动优化主线，P1 为独立数据与发布能力，P2 为按需平台化。编号稳定，后续每项用“状态、提交、通过的测试、报告、剩余限制”更新，未验收不划掉。
 
+## v0.7.0 业务 SQL 自动优化收益（[离线证据](../benchmarks/business-sql/acceptance/2026-12-25-business-gain-v070/README.md)；[订单复现](../benchmarks/business-sql/acceptance/2026-12-25-business-gain-v070/orders.md)）
+
+[设计](superpowers/specs/2026-12-25-business-gain-v070.md) · [计划 T54–T58](superpowers/plans/2026-12-25-business-gain-v070.md)。先固定业务样本和旧版对照，再选一项能带来实测推荐净增的改进。已新增受限 yearCount，普通列 rows 的 YEAR 仍是条件候选，不把预览、合成收益或 SOAR 合同达标当作业务成功。下列历史计划状态以各版验收为准。
+
 ## v0.6.2 优先补 SOAR 自动验证（已修订，待复审，未实施）
 
 [详细设计](superpowers/specs/2026-12-22-automatic-shapes-v062.md) · [实施计划 T21–T26](superpowers/plans/2026-12-22-automatic-shapes-v062.md)。以固定 SOAR c12ae96 的 or2in、sub2join、having 为发布主线。复用账本按 188 项更新能力差异，原例 13、历史扩展 45、新增业务结构 N 分列。7 个原文锚点必须实测，每版新增 ≥9 个 SOAR 路径结构且每规则 ≥3。12 个为争取目标；JOIN 日期、正向 EXISTS、整数分组范围可以延期，不冲抵 SOAR 缺口。不新增引擎、平台、组合枚举或双库形态。

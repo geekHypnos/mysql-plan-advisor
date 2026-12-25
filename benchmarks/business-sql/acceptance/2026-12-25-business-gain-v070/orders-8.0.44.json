@@ -1,0 +1,887 @@
+{
+  "version": "8.0.44",
+  "jar": "16b593da3bea664a04ecdde60407af17a2aadff1b6bf321487553066dcb8a639",
+  "data": "8df58ef3d2d7e9944010f7beecd9b75367f5588ec6e3c91cec19ae3345ef9ecf",
+  "raw": {
+    "compare": {
+      "exit": 1,
+      "code": "SHAPE_PROOF_MISSING"
+    },
+    "workload": {
+      "exit": 0,
+      "code": "SHAPE_PROOF_MISSING"
+    }
+  },
+  "plain": {
+    "compare": {
+      "exit": 0,
+      "code": "MEASURED",
+      "optimization": {
+        "comparison": "TYPED_UNORDERED_MULTISET",
+        "dateIntegrity": "SNAPSHOT_CHECKED",
+        "counterSource": "performance_schema.events_statements_history",
+        "counterScope": "STATEMENT",
+        "warmupRounds": 1,
+        "resultRows": 1,
+        "orderConvention": "0=baseline,1..3=candidates; first row=warmup",
+        "baseline": {
+          "rowsExaminedMedian": 99441.0,
+          "serverMsMedian": 19.0433285,
+          "accessPlan": [
+            {
+              "path": "root/table",
+              "indexRole": "NONE",
+              "queryBlock": 1,
+              "estimatedRowsPerScan": 99118,
+              "access": "ALL"
+            }
+          ],
+          "rounds": [
+            {
+              "rowsExamined": 99441,
+              "serverMs": 11.38788,
+              "reasonCode": null
+            },
+            {
+              "rowsExamined": 99441,
+              "serverMs": 18.679223,
+              "reasonCode": null
+            },
+            {
+              "rowsExamined": 99441,
+              "serverMs": 22.317926,
+              "reasonCode": null
+            },
+            {
+              "rowsExamined": 99441,
+              "serverMs": 23.206347,
+              "reasonCode": null
+            },
+            {
+              "rowsExamined": 99441,
+              "serverMs": 19.407434,
+              "reasonCode": null
+            },
+            {
+              "rowsExamined": 99441,
+              "serverMs": 15.024021,
+              "reasonCode": null
+            },
+            {
+              "rowsExamined": 99441,
+              "serverMs": 17.557943,
+              "reasonCode": null
+            },
+            {
+              "rowsExamined": 99441,
+              "serverMs": 42.10549,
+              "reasonCode": null
+            }
+          ]
+        },
+        "candidates": [
+          {
+            "id": "C1",
+            "admitted": true,
+            "status": "COMPARED",
+            "equalResults": true,
+            "rowsExaminedMedian": 99441.0,
+            "serverMsMedian": 23.419931,
+            "pairing": "FIELD_COMPARISON",
+            "accessPlan": [
+              {
+                "path": "root/table",
+                "indexRole": "NONE",
+                "queryBlock": 1,
+                "estimatedRowsPerScan": 99118,
+                "access": "ALL"
+              }
+            ],
+            "planNotes": [
+              "SAME_ACCESS"
+            ],
+            "rounds": [
+              {
+                "rowsExamined": 99441,
+                "serverMs": 12.774021,
+                "reasonCode": null
+              },
+              {
+                "rowsExamined": 99441,
+                "serverMs": 13.08575,
+                "reasonCode": null
+              },
+              {
+                "rowsExamined": 99441,
+                "serverMs": 45.390512,
+                "reasonCode": null
+              },
+              {
+                "rowsExamined": 99441,
+                "serverMs": 18.606381,
+                "reasonCode": null
+              },
+              {
+                "rowsExamined": 99441,
+                "serverMs": 30.612264,
+                "reasonCode": null
+              },
+              {
+                "rowsExamined": 99441,
+                "serverMs": 81.258546,
+                "reasonCode": null
+              },
+              {
+                "rowsExamined": 99441,
+                "serverMs": 25.933554,
+                "reasonCode": null
+              },
+              {
+                "rowsExamined": 99441,
+                "serverMs": 20.906308,
+                "reasonCode": null
+              }
+            ],
+            "edits": [
+              {
+                "rule": "YEAR_EQ_TO_RANGE",
+                "blockId": 0,
+                "span": {
+                  "start": 41,
+                  "end": 78
+                }
+              }
+            ]
+          }
+        ],
+        "skips": [],
+        "order": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "metrics": {
+          "rowsExamined": {
+            "column": "ROWS_EXAMINED",
+            "sourceUnit": "rows",
+            "unit": "rows/statement"
+          },
+          "serverMs": {
+            "column": "TIMER_WAIT",
+            "sourceUnit": "ps",
+            "unit": "ms/statement"
+          }
+        },
+        "decision": {
+          "status": "NO_GAIN",
+          "reasonCode": "NO_GAIN",
+          "explanation": "当前样本未达到推荐门槛。",
+          "winner": null,
+          "thresholds": {
+            "rounds": 8,
+            "minPairedWins": 6,
+            "minPct": 10,
+            "minMs": 1,
+            "minSeparationPct": 5
+          },
+          "leaders": [],
+          "scores": [
+            {
+              "id": "C1",
+              "reasonCode": "TOO_FEW_PAIRED_WINS",
+              "wins": 3,
+              "serverMsDelta": 4.3766025,
+              "rowsDelta": 0
+            }
+          ]
+        }
+      }
+    },
+    "workload": {
+      "exit": 0,
+      "code": "MEASURED",
+      "optimization": {
+        "comparison": "TYPED_UNORDERED_MULTISET",
+        "dateIntegrity": "SNAPSHOT_CHECKED",
+        "counterSource": "performance_schema.events_statements_history",
+        "counterScope": "STATEMENT",
+        "warmupRounds": 1,
+        "resultRows": 1,
+        "orderConvention": "0=baseline,1..3=candidates; first row=warmup",
+        "baseline": {
+          "rowsExaminedMedian": 99441.0,
+          "serverMsMedian": 14.899664999999999,
+          "accessPlan": [
+            {
+              "path": "root/table",
+              "indexRole": "NONE",
+              "queryBlock": 1,
+              "estimatedRowsPerScan": 99118,
+              "access": "ALL"
+            }
+          ],
+          "rounds": [
+            {
+              "rowsExamined": 99441,
+              "serverMs": 19.616833,
+              "reasonCode": null
+            },
+            {
+              "rowsExamined": 99441,
+              "serverMs": 18.267916,
+              "reasonCode": null
+            },
+            {
+              "rowsExamined": 99441,
+              "serverMs": 14.432848,
+              "reasonCode": null
+            },
+            {
+              "rowsExamined": 99441,
+              "serverMs": 14.530835,
+              "reasonCode": null
+            },
+            {
+              "rowsExamined": 99441,
+              "serverMs": 15.268495,
+              "reasonCode": null
+            },
+            {
+              "rowsExamined": 99441,
+              "serverMs": 12.447476,
+              "reasonCode": null
+            },
+            {
+              "rowsExamined": 99441,
+              "serverMs": 13.164217,
+              "reasonCode": null
+            },
+            {
+              "rowsExamined": 99441,
+              "serverMs": 17.504679,
+              "reasonCode": null
+            }
+          ]
+        },
+        "candidates": [
+          {
+            "id": "C1",
+            "admitted": true,
+            "status": "COMPARED",
+            "equalResults": true,
+            "rowsExaminedMedian": 99441.0,
+            "serverMsMedian": 15.057423,
+            "pairing": "FIELD_COMPARISON",
+            "accessPlan": [
+              {
+                "path": "root/table",
+                "indexRole": "NONE",
+                "queryBlock": 1,
+                "estimatedRowsPerScan": 99118,
+                "access": "ALL"
+              }
+            ],
+            "planNotes": [
+              "SAME_ACCESS"
+            ],
+            "rounds": [
+              {
+                "rowsExamined": 99441,
+                "serverMs": 17.008305,
+                "reasonCode": null
+              },
+              {
+                "rowsExamined": 99441,
+                "serverMs": 14.970043,
+                "reasonCode": null
+              },
+              {
+                "rowsExamined": 99441,
+                "serverMs": 15.871453,
+                "reasonCode": null
+              },
+              {
+                "rowsExamined": 99441,
+                "serverMs": 14.147946,
+                "reasonCode": null
+              },
+              {
+                "rowsExamined": 99441,
+                "serverMs": 14.774365,
+                "reasonCode": null
+              },
+              {
+                "rowsExamined": 99441,
+                "serverMs": 16.008357,
+                "reasonCode": null
+              },
+              {
+                "rowsExamined": 99441,
+                "serverMs": 15.144803,
+                "reasonCode": null
+              },
+              {
+                "rowsExamined": 99441,
+                "serverMs": 14.854525,
+                "reasonCode": null
+              }
+            ],
+            "edits": [
+              {
+                "rule": "YEAR_EQ_TO_RANGE",
+                "blockId": 0,
+                "span": {
+                  "start": 41,
+                  "end": 78
+                }
+              }
+            ]
+          }
+        ],
+        "skips": [],
+        "order": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "metrics": {
+          "serverMs": {
+            "column": "TIMER_WAIT",
+            "sourceUnit": "ps",
+            "unit": "ms/statement"
+          },
+          "rowsExamined": {
+            "column": "ROWS_EXAMINED",
+            "sourceUnit": "rows",
+            "unit": "rows/statement"
+          }
+        },
+        "decision": {
+          "status": "NO_GAIN",
+          "reasonCode": "NO_GAIN",
+          "explanation": "当前样本未达到推荐门槛。",
+          "winner": null,
+          "thresholds": {
+            "rounds": 8,
+            "minPairedWins": 6,
+            "minPct": 10,
+            "minMs": 1,
+            "minSeparationPct": 5
+          },
+          "leaders": [],
+          "scores": [
+            {
+              "id": "C1",
+              "reasonCode": "TOO_FEW_PAIRED_WINS",
+              "wins": 5,
+              "serverMsDelta": 0.157758,
+              "rowsDelta": 0
+            }
+          ]
+        }
+      }
+    }
+  },
+  "indexed": {
+    "compare": {
+      "exit": 0,
+      "code": "MEASURED",
+      "optimization": {
+        "comparison": "TYPED_UNORDERED_MULTISET",
+        "dateIntegrity": "SNAPSHOT_CHECKED",
+        "counterSource": "performance_schema.events_statements_history",
+        "counterScope": "STATEMENT",
+        "warmupRounds": 1,
+        "resultRows": 1,
+        "orderConvention": "0=baseline,1..3=candidates; first row=warmup",
+        "baseline": {
+          "rowsExaminedMedian": 99441.0,
+          "serverMsMedian": 9.475813,
+          "accessPlan": [
+            {
+              "path": "root/table",
+              "indexRole": "SELECTED",
+              "queryBlock": 1,
+              "estimatedRowsPerScan": 98789,
+              "access": "index"
+            }
+          ],
+          "rounds": [
+            {
+              "rowsExamined": 99441,
+              "serverMs": 9.555365,
+              "reasonCode": null
+            },
+            {
+              "rowsExamined": 99441,
+              "serverMs": 9.600088,
+              "reasonCode": null
+            },
+            {
+              "rowsExamined": 99441,
+              "serverMs": 9.396261,
+              "reasonCode": null
+            },
+            {
+              "rowsExamined": 99441,
+              "serverMs": 9.132523,
+              "reasonCode": null
+            },
+            {
+              "rowsExamined": 99441,
+              "serverMs": 9.608989,
+              "reasonCode": null
+            },
+            {
+              "rowsExamined": 99441,
+              "serverMs": 8.948653,
+              "reasonCode": null
+            },
+            {
+              "rowsExamined": 99441,
+              "serverMs": 8.920385,
+              "reasonCode": null
+            },
+            {
+              "rowsExamined": 99441,
+              "serverMs": 14.487235,
+              "reasonCode": null
+            }
+          ]
+        },
+        "candidates": [
+          {
+            "id": "C1",
+            "admitted": true,
+            "status": "COMPARED",
+            "equalResults": true,
+            "rowsExaminedMedian": 45101.0,
+            "serverMsMedian": 6.042304,
+            "pairing": "FIELD_COMPARISON",
+            "accessPlan": [
+              {
+                "path": "root/table",
+                "indexRole": "SELECTED",
+                "queryBlock": 1,
+                "estimatedRowsPerScan": 49394,
+                "access": "range"
+              }
+            ],
+            "planNotes": [],
+            "rounds": [
+              {
+                "rowsExamined": 45101,
+                "serverMs": 10.16389,
+                "reasonCode": null
+              },
+              {
+                "rowsExamined": 45101,
+                "serverMs": 6.079221,
+                "reasonCode": null
+              },
+              {
+                "rowsExamined": 45101,
+                "serverMs": 6.257269,
+                "reasonCode": null
+              },
+              {
+                "rowsExamined": 45101,
+                "serverMs": 5.942901,
+                "reasonCode": null
+              },
+              {
+                "rowsExamined": 45101,
+                "serverMs": 5.542336,
+                "reasonCode": null
+              },
+              {
+                "rowsExamined": 45101,
+                "serverMs": 5.770254,
+                "reasonCode": null
+              },
+              {
+                "rowsExamined": 45101,
+                "serverMs": 6.064412,
+                "reasonCode": null
+              },
+              {
+                "rowsExamined": 45101,
+                "serverMs": 6.020196,
+                "reasonCode": null
+              }
+            ],
+            "edits": [
+              {
+                "rule": "YEAR_EQ_TO_RANGE",
+                "blockId": 0,
+                "span": {
+                  "start": 41,
+                  "end": 78
+                }
+              }
+            ]
+          }
+        ],
+        "skips": [],
+        "order": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "metrics": {
+          "serverMs": {
+            "column": "TIMER_WAIT",
+            "sourceUnit": "ps",
+            "unit": "ms/statement"
+          },
+          "rowsExamined": {
+            "column": "ROWS_EXAMINED",
+            "sourceUnit": "rows",
+            "unit": "rows/statement"
+          }
+        },
+        "decision": {
+          "status": "RECOMMENDED",
+          "reasonCode": "RECOMMENDED",
+          "explanation": "仅当前样本达到推荐门槛。",
+          "winner": "C1",
+          "thresholds": {
+            "rounds": 8,
+            "minPairedWins": 6,
+            "minPct": 10,
+            "minMs": 1,
+            "minSeparationPct": 5
+          },
+          "leaders": [
+            "C1"
+          ],
+          "scores": [
+            {
+              "id": "C1",
+              "reasonCode": "QUALIFIED",
+              "wins": 7,
+              "serverMsDelta": -3.433509,
+              "rowsDelta": -54340.0
+            }
+          ]
+        }
+      }
+    },
+    "workload": {
+      "exit": 0,
+      "code": "MEASURED",
+      "optimization": {
+        "comparison": "TYPED_UNORDERED_MULTISET",
+        "dateIntegrity": "SNAPSHOT_CHECKED",
+        "counterSource": "performance_schema.events_statements_history",
+        "counterScope": "STATEMENT",
+        "warmupRounds": 1,
+        "resultRows": 1,
+        "orderConvention": "0=baseline,1..3=candidates; first row=warmup",
+        "baseline": {
+          "rowsExaminedMedian": 99441.0,
+          "serverMsMedian": 14.0761345,
+          "accessPlan": [
+            {
+              "path": "root/table",
+              "indexRole": "SELECTED",
+              "queryBlock": 1,
+              "estimatedRowsPerScan": 98789,
+              "access": "index"
+            }
+          ],
+          "rounds": [
+            {
+              "rowsExamined": 99441,
+              "serverMs": 11.626457,
+              "reasonCode": null
+            },
+            {
+              "rowsExamined": 99441,
+              "serverMs": 14.052621,
+              "reasonCode": null
+            },
+            {
+              "rowsExamined": 99441,
+              "serverMs": 20.926654,
+              "reasonCode": null
+            },
+            {
+              "rowsExamined": 99441,
+              "serverMs": 14.671524,
+              "reasonCode": null
+            },
+            {
+              "rowsExamined": 99441,
+              "serverMs": 14.257704,
+              "reasonCode": null
+            },
+            {
+              "rowsExamined": 99441,
+              "serverMs": 13.186276,
+              "reasonCode": null
+            },
+            {
+              "rowsExamined": 99441,
+              "serverMs": 14.099648,
+              "reasonCode": null
+            },
+            {
+              "rowsExamined": 99441,
+              "serverMs": 11.910858,
+              "reasonCode": null
+            }
+          ]
+        },
+        "candidates": [
+          {
+            "id": "C1",
+            "admitted": true,
+            "status": "COMPARED",
+            "equalResults": true,
+            "rowsExaminedMedian": 45101.0,
+            "serverMsMedian": 8.2186865,
+            "pairing": "FIELD_COMPARISON",
+            "accessPlan": [
+              {
+                "path": "root/table",
+                "indexRole": "SELECTED",
+                "queryBlock": 1,
+                "estimatedRowsPerScan": 49394,
+                "access": "range"
+              }
+            ],
+            "planNotes": [],
+            "rounds": [
+              {
+                "rowsExamined": 45101,
+                "serverMs": 19.666828,
+                "reasonCode": null
+              },
+              {
+                "rowsExamined": 45101,
+                "serverMs": 9.134727,
+                "reasonCode": null
+              },
+              {
+                "rowsExamined": 45101,
+                "serverMs": 6.983424,
+                "reasonCode": null
+              },
+              {
+                "rowsExamined": 45101,
+                "serverMs": 7.054824,
+                "reasonCode": null
+              },
+              {
+                "rowsExamined": 45101,
+                "serverMs": 7.295082,
+                "reasonCode": null
+              },
+              {
+                "rowsExamined": 45101,
+                "serverMs": 10.148749,
+                "reasonCode": null
+              },
+              {
+                "rowsExamined": 45101,
+                "serverMs": 9.232225,
+                "reasonCode": null
+              },
+              {
+                "rowsExamined": 45101,
+                "serverMs": 7.302646,
+                "reasonCode": null
+              }
+            ],
+            "edits": [
+              {
+                "rule": "YEAR_EQ_TO_RANGE",
+                "blockId": 0,
+                "span": {
+                  "start": 41,
+                  "end": 78
+                }
+              }
+            ]
+          }
+        ],
+        "skips": [],
+        "order": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "metrics": {
+          "rowsExamined": {
+            "column": "ROWS_EXAMINED",
+            "sourceUnit": "rows",
+            "unit": "rows/statement"
+          },
+          "serverMs": {
+            "column": "TIMER_WAIT",
+            "sourceUnit": "ps",
+            "unit": "ms/statement"
+          }
+        },
+        "decision": {
+          "status": "RECOMMENDED",
+          "reasonCode": "RECOMMENDED",
+          "explanation": "仅当前样本达到推荐门槛。",
+          "winner": "C1",
+          "thresholds": {
+            "rounds": 8,
+            "minPairedWins": 6,
+            "minPct": 10,
+            "minMs": 1,
+            "minSeparationPct": 5
+          },
+          "leaders": [
+            "C1"
+          ],
+          "scores": [
+            {
+              "id": "C1",
+              "reasonCode": "QUALIFIED",
+              "wins": 7,
+              "serverMsDelta": -5.857448,
+              "rowsDelta": -54340.0
+            }
+          ]
+        }
+      }
+    }
+  }
+}

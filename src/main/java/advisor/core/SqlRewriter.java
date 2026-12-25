@@ -20,6 +20,9 @@ final class SqlRewriter {
             return skip(warnings,code,"当前只改写单一基础表，不处理 JOIN 或派生表。");
         return range(q,m,metadata,warnings);
     }
+    static String interval(String col,LocalDate start,LocalDate end){
+        return "("+col+" >= '"+start+"' AND "+col+" < '"+end+"')";
+    }
     // Only for a caller that already proved the query shape and unique binding.
     static List<RewriteCandidate> range(ParsedQuery q,SqlRules.RangeMatch m,MetadataReader metadata,List<String> warnings){
         String code=m.code();
@@ -45,10 +48,14 @@ final class SqlRewriter {
         if(!"datetime".equals(column.type()) && !(year && "date".equals(column.type())))return skip(warnings,code,
                 "列类型为 "+column.type().toUpperCase(Locale.ROOT)+"，仅支持 "+(year?"DATE 或 DATETIME":"DATETIME")+"。");
         String col=q.source(ref.node());
-        String range="("+col+" >= '"+start+"' AND "+col+" < '"+end+"')";
+        String range=interval(col,start,end);
         var span=m.span();
         String candidate=q.sql().substring(0,span.start())+range+q.sql().substring(span.end());
-        SelectGuard.parseForAnalysis(candidate);
+        if(year && q.ast().getGroupBy()==null && q.ast().getSelectItems().size()==1
+                && q.ast().getSelectItem(0).getExpression() instanceof net.sf.jsqlparser.expression.Function f
+                && "COUNT".equalsIgnoreCase(f.getName()))
+            SelectGuard.parseAutomaticSource(candidate);
+        else SelectGuard.parseForAnalysis(candidate);
         return List.of(new RewriteCandidate(code,m.block(),span,candidate,"PENDING_VALIDATION",
             List.of("列为 "+(year?"DATE 或 DATETIME":"DATETIME")+"；所有非 NULL 值必须为完整合法日期，不含零月或零日。"),
             List.of("在同一快照比较结果，包括重复行和约定顺序。","分别运行普通 EXPLAIN 比较访问方式与预计扫描行数。")));

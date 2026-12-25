@@ -1,0 +1,86 @@
+{
+  "source": "v0.6.6 synthetic controls only",
+  "version": "8.0.44",
+  "jar": "ce4f0cff6a0b9a8d40911e70053be5275137aea7a2f9bb1ae3c39ecb2acbf148",
+  "reportSha256": "70a9fb6b429d9b3cb7ec01ee5551035c7aae752c5ebf0e1ce9c783c1704c298c",
+  "summary": {
+    "N": 8,
+    "E": 7,
+    "G": 6,
+    "V": 4,
+    "R": 0,
+    "H_ms": null,
+    "ratesPct": {
+      "R/N": 0.0,
+      "R/E": 0.0,
+      "G/E": 85.714286,
+      "V/G": 66.666667,
+      "R/V": 0.0
+    },
+    "reachedPct": null,
+    "recommended": [],
+    "beforeMs": "2.26106650000000011",
+    "adoptedMs": "2.26106650000000011",
+    "savedMs": "0E-17",
+    "replayGainPct": 0.0,
+    "excluded": [
+      [
+        "indexed",
+        "S1"
+      ],
+      [
+        "overflow",
+        "S1"
+      ]
+    ],
+    "failures": {
+      "NO_GAIN": 3,
+      "REGRESSION": 3,
+      "EMPTY": 1,
+      "RESULT_BUDGET_EXCEEDED": 1
+    },
+    "blocked": false
+  },
+  "cases": [
+    {
+      "id": "date",
+      "code": "MEASURED",
+      "status": "NO_GAIN"
+    },
+    {
+      "id": "or",
+      "code": "MEASURED",
+      "status": "NO_GAIN"
+    },
+    {
+      "id": "both",
+      "code": "MEASURED",
+      "status": "NO_GAIN"
+    },
+    {
+      "id": "indexed",
+      "code": "NO_MATCH",
+      "status": "NO_ELIGIBLE_CANDIDATE"
+    },
+    {
+      "id": "empty",
+      "code": "MEASURED",
+      "status": "NO_GAIN"
+    },
+    {
+      "id": "bag",
+      "code": "MEASURED",
+      "status": "NO_GAIN"
+    },
+    {
+      "id": "placeholder",
+      "code": "UNBOUND_PARAMETER",
+      "status": "NO_ELIGIBLE_CANDIDATE"
+    },
+    {
+      "id": "overflow",
+      "code": "RESULT_BUDGET_EXCEEDED",
+      "status": "INCONCLUSIVE"
+    }
+  ]
+}

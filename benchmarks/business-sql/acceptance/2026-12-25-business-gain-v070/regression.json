@@ -1,0 +1,344 @@
+{
+  "jarSha256": {
+    "baseline": "61da2545460ab1c54714050d5491e3eaab804b255bb02838678c11b6a9cf549d",
+    "candidate": "16b593da3bea664a04ecdde60407af17a2aadff1b6bf321487553066dcb8a639"
+  },
+  "jdk": 25,
+  "unit": {
+    "suites": 185,
+    "tests": 2099,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "python": {
+    "business": 79,
+    "parity": 97
+  },
+  "fullIT": {
+    "suites": 21,
+    "tests": 45,
+    "failures": 1,
+    "errors": 0,
+    "skipped": 0
+  },
+  "automaticShapesIT": [
+    [
+      "8.0.44 semi9 baseline INCOMPLETE_COUNTERS"
+    ],
+    [
+      "8.0.20 noInnerIndex TIMEOUT",
+      "8.4.4 groupBag incomplete timing"
+    ],
+    []
+  ],
+  "timerProbe": {
+    "samplesPerCondition": 400,
+    "invalidBefore": 0,
+    "invalidPaused": 0,
+    "cause": "UNCONFIRMED"
+  },
+  "latestPerSuite": {
+    "suites": 21,
+    "tests": 45,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "baseline": "v0.6.7",
+  "corpusSha256": "6c9916ca42b45155791532f33ffc1e047af50a2990226e0dd13dc4ca0cca01d6",
+  "limitPct": 15,
+  "performance": [
+    {
+      "idlePct": {
+        "before": [
+          0.0,
+          0.1,
+          0.1
+        ]
+      },
+      "environment": "BUSY_BEFORE",
+      "passed": false
+    },
+    {
+      "idlePct": {
+        "before": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "environment": "BUSY_BEFORE",
+      "passed": false
+    },
+    {
+      "idlePct": {
+        "before": [
+          0.0,
+          0.1,
+          0.0
+        ]
+      },
+      "environment": "BUSY_BEFORE",
+      "passed": false
+    },
+    {
+      "idlePct": {
+        "before": [
+          0.9,
+          0.0,
+          0.0
+        ]
+      },
+      "environment": "BUSY_BEFORE",
+      "passed": false
+    },
+    {
+      "idlePct": {
+        "before": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "environment": "BUSY_BEFORE",
+      "passed": false
+    },
+    {
+      "idlePct": {
+        "before": [
+          0.83,
+          1.17,
+          0.63
+        ]
+      },
+      "environment": "BUSY_BEFORE",
+      "passed": false
+    },
+    {
+      "idlePct": {
+        "before": [
+          4.64,
+          1.73,
+          3.17
+        ]
+      },
+      "environment": "BUSY_BEFORE",
+      "passed": false
+    },
+    {
+      "idlePct": {
+        "before": [
+          3.86,
+          3.47,
+          4.88
+        ]
+      },
+      "environment": "BUSY_BEFORE",
+      "passed": false
+    },
+    {
+      "idlePct": {
+        "before": [
+          23.89,
+          27.94,
+          24.35
+        ]
+      },
+      "environment": "BUSY_BEFORE",
+      "passed": false
+    },
+    {
+      "idlePct": {
+        "before": [
+          13.63,
+          16.46,
+          32.36
+        ]
+      },
+      "environment": "BUSY_BEFORE",
+      "passed": false
+    },
+    {
+      "idlePct": {
+        "before": [
+          51.94,
+          27.68,
+          38.22
+        ]
+      },
+      "environment": "BUSY_BEFORE",
+      "passed": false
+    },
+    {
+      "idlePct": {
+        "before": [
+          62.65,
+          56.94,
+          56.89
+        ],
+        "after": [
+          5.9,
+          11.3,
+          6.6
+        ]
+      },
+      "environment": "BUSY_AFTER",
+      "passed": false,
+      "templateCounts": {
+        "baseline": {
+          "diagnosed": 63,
+          "codes": 62,
+          "rules": 24,
+          "measured": 22
+        },
+        "candidate": {
+          "diagnosed": 63,
+          "codes": 62,
+          "rules": 24,
+          "measured": 22
+        }
+      },
+      "regressions": {},
+      "timingPassed": true,
+      "groups": [
+        {
+          "medians": {
+            "baseline": {
+              "astP50Ns": 340417,
+              "astP95Ns": 852375,
+              "batchNs": 38107317,
+              "reviewP50Ns": 440792,
+              "reviewP95Ns": 1284500,
+              "peakRssBytes": 101629952
+            },
+            "candidate": {
+              "astP50Ns": 313291,
+              "astP95Ns": 779167,
+              "batchNs": 29002335,
+              "reviewP50Ns": 413958,
+              "reviewP95Ns": 854708,
+              "peakRssBytes": 101662720
+            }
+          },
+          "changePct": {
+            "astP50Ns": -7.968,
+            "astP95Ns": -8.589,
+            "batchNs": -23.893,
+            "reviewP50Ns": -6.088,
+            "reviewP95Ns": -33.46,
+            "peakRssBytes": 0.032
+          },
+          "exceeded": []
+        }
+      ]
+    },
+    {
+      "idlePct": {
+        "before": [
+          44.38,
+          46.74,
+          47.46
+        ]
+      },
+      "environment": "BUSY_BEFORE",
+      "passed": false
+    },
+    {
+      "idlePct": {
+        "before": [
+          14.31,
+          8.26,
+          1.62
+        ]
+      },
+      "environment": "BUSY_BEFORE",
+      "passed": false
+    },
+    {
+      "idlePct": {
+        "before": [
+          3.5,
+          1.46,
+          11.41
+        ]
+      },
+      "environment": "BUSY_BEFORE",
+      "passed": false
+    },
+    {
+      "idlePct": {
+        "before": [
+          49.19,
+          56.42,
+          58.61
+        ]
+      },
+      "environment": "BUSY_BEFORE",
+      "passed": false
+    },
+    {
+      "idlePct": {
+        "before": [
+          68.2,
+          67.84,
+          79.1
+        ],
+        "after": [
+          70.87,
+          73.5,
+          71.34
+        ]
+      },
+      "environment": "QUALIFIED",
+      "passed": true,
+      "templateCounts": {
+        "baseline": {
+          "diagnosed": 63,
+          "codes": 62,
+          "rules": 24,
+          "measured": 22
+        },
+        "candidate": {
+          "diagnosed": 63,
+          "codes": 62,
+          "rules": 24,
+          "measured": 22
+        }
+      },
+      "regressions": {},
+      "timingPassed": true,
+      "groups": [
+        {
+          "medians": {
+            "baseline": {
+              "astP50Ns": 136292,
+              "astP95Ns": 193292,
+              "batchNs": 10655958,
+              "reviewP50Ns": 168375,
+              "reviewP95Ns": 234708,
+              "peakRssBytes": 101023744
+            },
+            "candidate": {
+              "astP50Ns": 137166,
+              "astP95Ns": 195000,
+              "batchNs": 10810598,
+              "reviewP50Ns": 168958,
+              "reviewP95Ns": 243334,
+              "peakRssBytes": 100909056
+            }
+          },
+          "changePct": {
+            "astP50Ns": 0.641,
+            "astP95Ns": 0.884,
+            "batchNs": 1.451,
+            "reviewP50Ns": 0.346,
+            "reviewP95Ns": 3.675,
+            "peakRssBytes": -0.114
+          },
+          "exceeded": []
+        }
+      ]
+    }
+  ]
+}
