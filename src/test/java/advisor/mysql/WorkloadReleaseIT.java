@@ -288,7 +288,7 @@ class WorkloadReleaseIT {
         assertEquals(3,m.path("resultRows").asInt(),item::toString);assertTrue(m.path("equalResults").asBoolean());assertEquals(8,m.path("measuredPairs").asInt());
         int idx=item.path("candidates").size()-1;assertEquals("$.items[0].candidates["+idx+"]",m.path("candidatePath").asText());
         assertEquals("or2in",item.path("candidates").get(idx).path("ruleCode").asText());
-        assertFalse(item.toString().contains("4711"));assertFalse(m.has("resultGroups"));
+        WorkloadPrivacyTest.assertNoProbeLiteral(item);assertFalse(m.has("resultGroups"));
         var privateItem=M.readTree(priv.toFile()).at("/items/0/_private");String after=privateItem.path("candidateSql").get(idx).textValue();
         assertTrue(after.toUpperCase(Locale.ROOT).contains(" IN "));
         for(String side:List.of("before","after")){
